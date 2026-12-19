@@ -23,6 +23,12 @@ export type PanZoomOptions = {
   minSpan?: number
   /** How far past "fit" you may zoom out, as a factor of the fit scale (default 0.7). */
   slack?: number
+  /**
+   * Keep the viewport inside `bounds` (a basemap whose data ends at its edges): the
+   * zoom-out limit is the scale at which bounds *cover* the element, and panning stops
+   * at the edges instead of at the centre. slack is ignored.
+   */
+  cover?: boolean
   longPressMs?: number
   /** Return true when the tap hit something (a marker), so it doesn't count toward a double-tap zoom. */
   onTap?: (p: PointInfo) => boolean
@@ -49,15 +55,30 @@ export function fitView(b: Bounds, size: Size, padding = 0): View {
   return { cx: (b.minX + b.maxX) / 2, cy: (b.minY + b.maxY) / 2, k: Math.min(aw / bw, ah / bh) }
 }
 
-export function zoomLimits(b: Bounds, size: Size, padding: number, minSpan: number, slack: number): [number, number] {
-  const kMin = fitView(b, size, padding).k * slack
+export function zoomLimits(b: Bounds, size: Size, padding: number, minSpan: number, slack: number, cover = false): [number, number] {
+  const kMin = cover ? coverK(b, size) : fitView(b, size, padding).k * slack
   const kMax = Math.max(kMin, Math.min(size.w, size.h) / minSpan)
   return [kMin, kMax]
 }
 
-/** Zoom within [kMin, kMax]; keep the centre over the bounds so the venue can't be lost. */
-export function clampView(v: View, b: Bounds, kMin: number, kMax: number): View {
-  return { k: clamp(v.k, kMin, kMax), cx: clamp(v.cx, b.minX, b.maxX), cy: clamp(v.cy, b.minY, b.maxY) }
+/** Smallest scale at which the bounds fill the whole element. */
+export function coverK(b: Bounds, size: Size): number {
+  return Math.max(size.w / Math.max(1, b.maxX - b.minX), size.h / Math.max(1, b.maxY - b.minY))
+}
+
+/**
+ * Zoom within [kMin, kMax]. Default: keep the centre over the bounds so the venue
+ * can't be lost. cover: keep the whole viewport inside the bounds (centred on an
+ * axis where it is wider than they are).
+ */
+export function clampView(v: View, b: Bounds, kMin: number, kMax: number, size?: Size): View {
+  const k = clamp(v.k, kMin, kMax)
+  if (!size?.w) return { k, cx: clamp(v.cx, b.minX, b.maxX), cy: clamp(v.cy, b.minY, b.maxY) }
+  const hw = size.w / k / 2
+  const hh = size.h / k / 2
+  const cx = b.maxX - b.minX > 2 * hw ? clamp(v.cx, b.minX + hw, b.maxX - hw) : (b.minX + b.maxX) / 2
+  const cy = b.maxY - b.minY > 2 * hh ? clamp(v.cy, b.minY + hh, b.maxY - hh) : (b.minY + b.maxY) / 2
+  return { k, cx, cy }
 }
 
 export function screenToWorld(v: View, size: Size, p: XY): XY {
@@ -96,14 +117,15 @@ export function usePanZoom(opts: PanZoomOptions) {
 
   const limits = useCallback((): [number, number] => {
     const o = optsRef.current
-    return zoomLimits(o.bounds, sizeRef.current, o.padding ?? 16, o.minSpan ?? 25, o.slack ?? 0.7)
+    return zoomLimits(o.bounds, sizeRef.current, o.padding ?? 16, o.minSpan ?? 25, o.slack ?? 0.7, o.cover)
   }, [])
 
   /** Set the view now (clamped); React state follows once per animation frame. */
   const commit = useCallback(
     (v: View) => {
       const [kMin, kMax] = limits()
-      viewRef.current = clampView(v, optsRef.current.bounds, kMin, kMax)
+      const o = optsRef.current
+      viewRef.current = clampView(v, o.bounds, kMin, kMax, o.cover ? sizeRef.current : undefined)
       if (frame.current == null)
         frame.current = requestAnimationFrame(() => {
           frame.current = null
@@ -122,7 +144,8 @@ export function usePanZoom(opts: PanZoomOptions) {
     (target: View, animate = true) => {
       cancelAnim()
       const [kMin, kMax] = limits()
-      const to = clampView(target, optsRef.current.bounds, kMin, kMax)
+      const o = optsRef.current
+      const to = clampView(target, o.bounds, kMin, kMax, o.cover ? sizeRef.current : undefined)
       const from = viewRef.current
       const reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
       if (!from || !animate || reduce) {

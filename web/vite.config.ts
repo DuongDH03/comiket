@@ -30,8 +30,8 @@ export default defineConfig(({ command, mode }) => ({
         short_name: 'Ariake',
         description: 'Offline wishlist, map and route for doujin events at Tokyo Big Sight',
         lang: 'ja',
-        theme_color: '#F5F5F2',
-        background_color: '#F5F5F2',
+        theme_color: '#F3EDE2',
+        background_color: '#F3EDE2',
         display: 'standalone',
         orientation: 'portrait',
         start_url: base,
@@ -45,9 +45,25 @@ export default defineConfig(({ command, mode }) => ({
       workbox: {
         // Everything the app needs at the venue is precached, including lazily
         // imported data chunks (seed lists, layouts).
-        globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,webmanifest,woff2}'],
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
+        // First install: take control right away so runtime caches (avatars) work
+        // on the very first visit. Updates still wait for the user (prompt).
+        clientsClaim: true,
+        // Circle avatars (online-only, low priority): cache the images the first
+        // time they're seen so they still show at the venue with no signal.
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.hostname === 'pbs.twimg.com' || url.hostname === 'unavatar.io',
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'avatars',
+              expiration: { maxEntries: 600, maxAgeSeconds: 60 * 24 * 3600 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+        ],
       },
     }),
   ],

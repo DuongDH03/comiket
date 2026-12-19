@@ -29,6 +29,120 @@
   vector-effect: non-scaling-stroke;
 }
 
+/* ---------------------------------------------------------------- surroundings */
+/* A quiet basemap under the venue (OSM): calm water, soft roads by class, the
+   elevated Yurikamome as the one coloured line, faint buildings. Widths are set
+   per zoom by the layer (metres with a px floor). */
+.mapview .mv-ctx,
+.mapview .mv-ctx-labels {
+  pointer-events: none;
+}
+.mapview .mv-ctx path {
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.mapview .cx-water {
+  fill: var(--map-water);
+}
+.mapview .cx-land {
+  fill: var(--map-bg);
+}
+.mapview .cx-green {
+  fill: var(--map-park);
+}
+.mapview .cx-plaza {
+  fill: var(--map-road);
+  fill-opacity: 0.55;
+}
+.mapview .cx-building {
+  fill: var(--map-context-building);
+  stroke: color-mix(in srgb, var(--map-hall-stroke) 45%, var(--map-context-building));
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.mapview :is(.cx-foot, .cx-case path, .cx-road, .cx-road-major, .cx-deck-case, .cx-deck, .cx-rail-case, .cx-rail) {
+  fill: none;
+}
+.mapview .cx-foot {
+  stroke: var(--map-road);
+  stroke-opacity: 0.85;
+}
+.mapview .cx-case path {
+  stroke: color-mix(in srgb, var(--map-hall-stroke) 55%, var(--map-bg));
+}
+.mapview .cx-road {
+  stroke: var(--map-road);
+}
+.mapview .cx-road-major {
+  stroke: var(--map-road-major);
+}
+/* Decks and footbridges: the walking routes from the stations, a pale band with a keyline. */
+.mapview .cx-deck-case {
+  stroke: color-mix(in srgb, var(--map-hall-stroke) 85%, var(--map-bg));
+}
+.mapview .cx-deck {
+  stroke: var(--map-road);
+}
+.mapview .cx-rail-case {
+  stroke: var(--map-bg);
+  stroke-opacity: 0.9;
+}
+.mapview .cx-rail {
+  stroke: var(--map-rail);
+}
+
+/* Labels: constant size, collision-checked in the view. */
+.mapview :is(.cx-lbl, .cx-stn-lbl) {
+  paint-order: stroke;
+  stroke: var(--map-bg);
+  stroke-linejoin: round;
+}
+.mapview .cx-lbl {
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--map-context-label);
+  stroke-width: 3px;
+}
+.mapview .cx-lbl-park {
+  fill: color-mix(in srgb, var(--done) 45%, var(--map-context-label));
+}
+.mapview .cx-lbl-water {
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  fill: color-mix(in srgb, var(--map-water) 15%, var(--map-context-label));
+  stroke: var(--map-water);
+}
+.mapview .cx-stn-ic {
+  fill: var(--map-rail);
+  stroke: var(--surface);
+  stroke-width: 1.5;
+}
+.mapview .cx-stn-glyph {
+  fill: none;
+  stroke: var(--surface);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mapview .cx-stn-lbl {
+  stroke-width: 3.5px;
+}
+.mapview .cx-stn-name {
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--ink);
+}
+.mapview .cx-stn-sub {
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--ink-2);
+}
+.mapview .cx-exit {
+  fill: var(--map-rail);
+  stroke: var(--surface);
+  stroke-width: 1.5;
+}
+
 /* ---------------------------------------------------------------- ground */
 .mapview .mv-building {
   fill: var(--map-building);
@@ -65,6 +179,39 @@
 .mapview .hall-unused {
   fill: var(--map-closed);
 }
+/* Zones (East / West / South): a soft tint on circle halls and buildings and a
+   coloured outline on every hall, so a glance says which side you're looking at. */
+.mapview .mv-hall.zone-east {
+  stroke: color-mix(in srgb, var(--zone-east) 50%, var(--map-hall-stroke));
+}
+.mapview .mv-hall.zone-west {
+  stroke: color-mix(in srgb, var(--zone-west) 50%, var(--map-hall-stroke));
+}
+.mapview .mv-hall.zone-south {
+  stroke: color-mix(in srgb, var(--zone-south) 50%, var(--map-hall-stroke));
+}
+.mapview .hall-circles.zone-east {
+  fill: var(--zone-east-soft);
+}
+.mapview .hall-circles.zone-west {
+  fill: var(--zone-west-soft);
+}
+.mapview .hall-circles.zone-south {
+  fill: var(--zone-south-soft);
+}
+.mapview .mv-building.zone-east {
+  fill: color-mix(in srgb, var(--zone-east) 4%, var(--map-building));
+  stroke: color-mix(in srgb, var(--zone-east) 30%, var(--map-hall-stroke));
+}
+.mapview .mv-building.zone-west {
+  fill: color-mix(in srgb, var(--zone-west) 4%, var(--map-building));
+  stroke: color-mix(in srgb, var(--zone-west) 30%, var(--map-hall-stroke));
+}
+/* The South building stands in for S1-S4 (no per-hall outlines yet), so it takes the hall tint. */
+.mapview .mv-building.zone-south {
+  fill: color-mix(in srgb, var(--zone-south) 7%, var(--map-building));
+  stroke: color-mix(in srgb, var(--zone-south) 40%, var(--map-hall-stroke));
+}
 .mapview .mv-hatch {
   stroke: none;
   pointer-events: none;
@@ -91,53 +238,80 @@
 .mapview .mv-names {
   pointer-events: none;
 }
-.mapview :is(.mv-hl-name, .mv-hl-sub, .mv-area-lbl, .mv-stn-lbl, .mv-blk, .mv-name, .mv-me-txt) {
+.mapview :is(.mv-hl-name, .mv-hl-sub, .mv-area-lbl, .mv-blk, .mv-name, .mv-me-txt) {
   paint-order: stroke;
   stroke-linejoin: round;
 }
+/* Hall stamps (DESIGN §3.1): the hall name printed on its zone ink, display face
+   800 with tabular figures, like the list's section heads. Closed halls get a
+   quiet paper plate; approximate halls (no outline) a dashed one. */
+.mapview .mv-hl {
+  --zc: var(--ink);
+}
+.mapview .mv-hl.zone-east {
+  --zc: var(--zone-east);
+}
+.mapview .mv-hl.zone-west {
+  --zc: var(--zone-west);
+}
+.mapview .mv-hl.zone-south {
+  --zc: var(--zone-south);
+}
+.mapview .mv-hl-plate {
+  fill: var(--zc);
+}
 .mapview .mv-hl-name {
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
   letter-spacing: -0.01em;
-  fill: var(--map-label);
-  stroke: var(--map-hall);
-  stroke-width: 4px;
+  fill: var(--on-zone);
 }
 .mapview .mv-hl-sub {
+  font-family: var(--font-display);
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   fill: var(--ink-2);
   stroke: var(--map-hall);
   stroke-width: 3px;
 }
-.mapview .hl-corporate :is(.mv-hl-name, .mv-hl-sub) {
+.mapview .hl-corporate .mv-hl-sub {
   stroke: var(--map-corporate);
 }
-.mapview .hl-cosplay :is(.mv-hl-name, .mv-hl-sub) {
+.mapview .hl-cosplay .mv-hl-sub {
   stroke: var(--map-cosplay);
 }
-.mapview .hl-closed :is(.mv-hl-name, .mv-hl-sub),
-.mapview .hl-unused :is(.mv-hl-name, .mv-hl-sub) {
+.mapview :is(.hl-closed, .hl-unused) .mv-hl-plate {
+  fill: var(--map-hall);
+  stroke: var(--map-hall-stroke);
+  stroke-width: 1.5;
+}
+.mapview :is(.hl-closed, .hl-unused) .mv-hl-name {
+  fill: var(--ink-3);
+}
+.mapview :is(.hl-closed, .hl-unused) .mv-hl-sub {
+  fill: var(--ink-3);
   stroke: var(--map-closed);
 }
-.mapview .hl-closed .mv-hl-name {
-  fill: var(--ink-2);
-}
-/* No polygon: the label sits on the building ground, not on a hall. */
-.mapview .mv-hl.approx :is(.mv-hl-name, .mv-hl-sub) {
-  stroke: var(--map-building);
+/* No outline in OSM (E8, S1-S4): the stamp is dashed, like every approximate thing. */
+.mapview .mv-hl.approx .mv-hl-plate {
+  fill: var(--map-building);
+  stroke: var(--zc);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
 }
 .mapview .mv-hl.approx .mv-hl-name {
-  fill: var(--ink-2);
+  fill: var(--zc);
 }
-/* Zoomed into a hall: the name becomes a quiet watermark under the markers. */
-.mapview .tier-near .mv-hl-name {
-  fill-opacity: 0.4;
-  stroke-width: 0;
+.mapview .mv-hl.approx .mv-hl-sub {
+  stroke: var(--map-building);
 }
-.mapview .tier-near .mv-hl-sub {
-  opacity: 0.7;
+/* Zone labels (zoomed far out): 東 / 西 / 南 stamps, caption EAST / WEST / SOUTH in the zone ink. */
+.mapview .mv-hl.is-zone .mv-hl-sub {
+  fill: var(--zc);
+  stroke: var(--map-bg);
 }
 .mapview .mv-area-lbl {
   font-size: 12px;
@@ -146,25 +320,10 @@
   stroke: var(--map-corridor);
   stroke-width: 3px;
 }
-.mapview .mv-stn-ic {
-  fill: var(--ink-2);
-}
-.mapview .mv-stn-glyph {
-  fill: none;
-  stroke: var(--surface);
-  stroke-width: 1.5;
-  stroke-linecap: round;
-}
-.mapview .mv-stn-lbl {
-  font-size: 12px;
-  font-weight: 600;
-  fill: var(--ink-2);
-  stroke: var(--map-bg);
-  stroke-width: 3px;
-}
 .mapview .mv-blk {
+  font-family: var(--font-display);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 800;
   fill: var(--ink-2);
   stroke: var(--map-hall);
   stroke-width: 3px;
@@ -221,6 +380,9 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+.mapview .mv-av-bg {
+  fill: var(--surface-2);
+}
 /* Block-level position (exact space unknown): hollow, so it reads as approximate. */
 .mapview .mv-approx {
   fill: var(--surface);
@@ -237,8 +399,9 @@
   fill: var(--ink);
 }
 .mapview .mv-badge-txt {
-  font-size: 13px;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
   fill: var(--surface);
 }
@@ -301,10 +464,19 @@
 .mapview .mv-me-shadow {
   fill: rgb(0 0 0 / 0.2);
 }
+/* You: the pink teardrop with a paper edge and a sumi keyline, so it never reads
+   as a selected (round, priority-coloured) marker. */
+.mapview .mv-me-key {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4.5;
+  stroke-linejoin: round;
+}
 .mapview .mv-me-pin {
   fill: var(--me);
   stroke: var(--surface);
   stroke-width: 2;
+  stroke-linejoin: round;
 }
 .mapview .mv-me-eye {
   fill: var(--surface);
@@ -369,11 +541,12 @@
   color: var(--ink);
 }
 .mapview .mv-callout-code {
-  font-size: 12px;
+  font-family: var(--font-display);
+  font-size: 13px;
   line-height: 16px;
-  font-weight: 600;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
-  color: var(--ink-2);
+  color: var(--accent-2);
 }
 @keyframes mv-pop {
   from {
@@ -521,8 +694,9 @@
   background: none;
   background-clip: padding-box;
   color: var(--ink-2);
-  font-size: 14px;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 800;
   cursor: pointer;
 }
 .mapview .mv-floors > button[aria-pressed='true'] {
@@ -542,8 +716,9 @@
   background: var(--ink);
   color: var(--surface);
   box-shadow: 0 0 0 2px var(--surface);
+  font-family: var(--font-display);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 18px;
   text-align: center;
   font-variant-numeric: tabular-nums;
@@ -613,6 +788,80 @@
 .mapview .mv-under-top > * {
   pointer-events: auto;
 }
+/* Zone chip: what the middle of the view is over, once hall names have stepped aside.
+   32 px chip, 44 px hit area; the dot carries the zone colour. Tap: fit to it. */
+.mapview .mv-where {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  height: 32px;
+  padding: 0 13px 0 11px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow-float);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 18px;
+  white-space: nowrap;
+  cursor: pointer;
+  animation: mv-where-in 0.16s ease-out;
+}
+.mapview .mv-where::before {
+  content: '';
+  position: absolute;
+  inset: -6px 0;
+}
+.mapview .mv-where:active {
+  background: var(--surface-2);
+}
+.mapview .mv-where-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ink-3);
+}
+.mapview .mv-where.zone-east .mv-where-dot {
+  background: var(--zone-east);
+  box-shadow: 0 0 0 3px var(--zone-east-soft);
+}
+.mapview .mv-where.zone-west .mv-where-dot {
+  background: var(--zone-west);
+  box-shadow: 0 0 0 3px var(--zone-west-soft);
+}
+.mapview .mv-where.zone-south .mv-where-dot {
+  background: var(--zone-south);
+  box-shadow: 0 0 0 3px var(--zone-south-soft);
+}
+.mapview .mv-where-title {
+  flex: none;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+/* In a hall the title is the hall stamp itself (brand.css .hall-stamp), so no dot. */
+.mapview .mv-where .hall-stamp {
+  height: 22px;
+  min-width: 30px;
+  margin-left: -5px;
+  font-size: 13px;
+}
+.mapview .mv-where-detail {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+@keyframes mv-where-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
 .mapview .mv-attr {
   padding: 0 6px;
   border-radius: 6px;
@@ -654,6 +903,47 @@
   align-items: flex-start;
   gap: 12px;
   padding-right: 32px;
+}
+/* Avatar (photo or monogram) with a priority-coloured ring; done: muted with a ✓ badge. */
+.mapview .mv-peek-av {
+  --ring: var(--maybe);
+  position: relative;
+  flex: none;
+  display: inline-grid;
+  margin: 3px 2px 0;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4.5px var(--ring);
+}
+.mapview .mv-peek-av.must {
+  --ring: var(--must);
+}
+.mapview .mv-peek-av.want {
+  --ring: var(--want);
+}
+.mapview .mv-peek-av.done {
+  --ring: var(--done);
+}
+.mapview .mv-peek-av.done .avatar {
+  opacity: 0.6;
+}
+.mapview .mv-peek-av-done {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--done);
+  color: var(--surface);
+  box-shadow: 0 0 0 2px var(--surface);
+}
+.mapview .mv-peek-av-done svg {
+  width: 12px;
+  height: 12px;
 }
 .mapview .mv-peek-dot {
   flex: none;
@@ -710,9 +1000,11 @@
   color: var(--ink-2);
 }
 .mapview .mv-peek-code {
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
-  color: var(--ink);
+  color: var(--accent-2);
 }
 .mapview .mv-peek-slot {
   display: inline-flex;
@@ -768,24 +1060,35 @@
 .mapview .mv-peek-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  align-items: start;
   gap: 8px;
   margin-top: 14px;
+  padding-bottom: 3px; /* room for Got it's printed edge */
 }
 .mapview .mv-peek-actions .btn {
   min-height: 48px;
   font-size: 16px;
 }
+/* Got it is the primary action: pink with the printed bottom edge, pressing down onto it. */
 .mapview .mv-peek-got {
   background: var(--accent);
   color: var(--on-accent);
+  box-shadow: 0 3px 0 var(--accent-deep);
+}
+.mapview .mv-peek-got:active {
+  background: var(--accent);
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--accent-deep);
 }
 .mapview .mv-peek-got svg {
   width: 19px;
   height: 19px;
 }
-.mapview .mv-peek-got.undo {
+.mapview .mv-peek-got.undo,
+.mapview .mv-peek-got.undo:active {
   background: var(--surface-2);
   color: var(--ink);
+  box-shadow: none;
 }
 
 /* ---------------------------------------------------------------- empty state */
@@ -837,13 +1140,13 @@
 }
 
 /* ---------------------------------------------------------------- sheets */
-.mapview .mv-press {
+.mv-press {
   display: flex;
   align-items: center;
   gap: 14px;
   margin: 4px 0 10px;
 }
-.mapview .mv-press-pin {
+.mv-press-pin {
   flex: none;
   width: 14px;
   height: 14px;
@@ -851,31 +1154,31 @@
   background: var(--me);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--me) 20%, transparent);
 }
-.mapview .mv-press-where {
+.mv-press-where {
   font-size: 20px;
   line-height: 26px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
-.mapview .mv-press-floor {
+.mv-press-floor {
   font-size: 13px;
   line-height: 18px;
   font-weight: 500;
   color: var(--ink-2);
 }
-.mapview .mv-press-note,
-.mapview .mv-sheet-note {
+.mv-press-note,
+.mv-sheet-note {
   margin: 0 0 8px;
   font-size: 13px;
   line-height: 18px;
   color: var(--ink-2);
 }
-.mapview .mv-rows {
+.mv-rows {
   list-style: none;
   margin: 0;
   padding: 0;
 }
-.mapview .mv-row-btn {
+.mv-row-btn {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -888,10 +1191,10 @@
   text-align: left;
   cursor: pointer;
 }
-.mapview .mv-rows li:last-child .mv-row-btn {
+.mv-rows li:last-child .mv-row-btn {
   border-bottom: 0;
 }
-.mapview .mv-row-dot {
+.mv-row-dot {
   flex: none;
   display: grid;
   place-items: center;
@@ -901,30 +1204,30 @@
   border-radius: 50%;
   background: var(--maybe);
 }
-.mapview .mv-row-dot.must {
+.mv-row-dot.must {
   background: var(--must);
 }
-.mapview .mv-row-dot.want {
+.mv-row-dot.want {
   background: var(--want);
 }
-.mapview .mv-row-dot.done {
+.mv-row-dot.done {
   width: 16px;
   height: 16px;
   margin: 0;
   background: none;
   color: var(--done);
 }
-.mapview .mv-row-dot svg {
+.mv-row-dot svg {
   width: 16px;
   height: 16px;
 }
-.mapview .mv-row-main {
+.mv-row-main {
   flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
 }
-.mapview .mv-row-name {
+.mv-row-name {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -932,18 +1235,18 @@
   line-height: 22px;
   font-weight: 600;
 }
-.mapview .mv-row-btn.done .mv-row-name {
+.mv-row-btn.done .mv-row-name {
   color: var(--ink-3);
   text-decoration: line-through;
 }
-.mapview .mv-row-code {
+.mv-row-code {
   font-size: 13px;
   line-height: 18px;
   font-weight: 500;
   color: var(--ink-2);
   font-variant-numeric: tabular-nums;
 }
-.mapview .mv-row-chev {
+.mv-row-chev {
   flex: none;
   width: 16px;
   height: 16px;

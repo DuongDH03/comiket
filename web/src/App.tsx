@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import { useApp, type Tab } from './store/store'
+import { LogoMark } from './ui/Brand'
 import { IconList, IconMap } from './ui/icons'
 import { IconMore } from './ui/icons-extra'
 import { Onboarding } from './ui/Onboarding'
@@ -20,7 +21,12 @@ export default function App() {
   const todo = useMemo(() => dayTargets.filter((t) => t.picked && t.status === 'todo').length, [dayTargets])
   const firstRun = state.ready && state.targets.length === 0
 
-  if (!state.ready) return <div className="empty">Loading…</div>
+  if (!state.ready)
+    return (
+      <div className="empty" role="status" aria-label="Loading">
+        <LogoMark size={56} />
+      </div>
+    )
 
   return (
     <div className="app">

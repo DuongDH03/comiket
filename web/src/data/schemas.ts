@@ -45,6 +45,54 @@ export const Venue = z.object({
 })
 export type Venue = z.infer<typeof Venue>
 
+/** Flat coordinates [x0, y0, x1, y1, ...] in venue metres (rings are implicitly closed). */
+const Flat = z.array(z.number()).refine((a) => a.length >= 4 && a.length % 2 === 0, 'need >= 2 points as x,y pairs')
+/** A polygon: outer ring first, then holes. */
+const Poly = z.array(Flat).min(1)
+
+/** The basemap around the venue (tools/venue/build_context.py, OSM). Same metric frame as the venue. */
+export const VenueContext = z.object({
+  schema: z.literal('venue-context/1'),
+  venue: z.string(),
+  attribution: z.string(),
+  origin: z.object({ lat: z.number(), lng: z.number() }),
+  /** Data rectangle [x0, y0, x1, y1]: everything outside it is unknown. */
+  rect: z.tuple([z.number(), z.number(), z.number(), z.number()]),
+  land: z.array(Poly),
+  water: z.array(Poly),
+  green: z.array(Poly),
+  plaza: z.array(Poly),
+  buildings: z.array(Poly),
+  roads: z.object({
+    major: z.array(Flat),
+    minor: z.array(Flat),
+    service: z.array(Flat),
+    foot: z.array(Flat),
+    deck: z.array(Flat),
+  }),
+  rail: z.array(Flat),
+  stations: z.array(
+    z.object({
+      id: z.string(),
+      name: Names,
+      line: Names,
+      ref: z.string().nullable().optional(),
+      at: XY,
+      entrances: z.array(XY).default([]),
+    }),
+  ),
+  labels: z.array(
+    z.object({
+      id: z.string(),
+      kind: z.enum(['landmark', 'park', 'water']),
+      name: Names,
+      rank: z.number().int().min(1).max(3),
+      at: XY,
+    }),
+  ),
+})
+export type VenueContext = z.infer<typeof VenueContext>
+
 export const Confidence = z.enum(['confirmed', 'likely', 'reported', 'unverified'])
 export type Confidence = z.infer<typeof Confidence>
 

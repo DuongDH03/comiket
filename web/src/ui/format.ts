@@ -42,7 +42,14 @@ export const hallName = (id: string | null | undefined) => {
   return `${area}${id.slice(1)}`
 }
 
-/** "東1 · East 1" style long name */
+/** "East 1" (the 東1 stamp sits next to it); null -> "Hall unknown". */
+export const hallEnglish = (id: string | null | undefined) => {
+  if (!id) return 'Hall unknown'
+  const en = { E: 'East', W: 'West', S: 'South' }[id[0]!]
+  return en ? `${en} ${id.slice(1)}` : hallName(id)
+}
+
+/** "East 1 (東1)" style long name */
 export const hallLong = (id: string | null | undefined) => {
   if (!id) return 'Unknown hall'
   const en = { E: 'East', W: 'West', S: 'South' }[id[0]!] ?? id

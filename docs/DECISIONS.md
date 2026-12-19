@@ -139,3 +139,41 @@ Format: context → decision → consequences. Newest at the bottom. Status is
   - Accuracy is "right column, right row, a few metres absolute", because the PDF is schematic.
   - Each new hall group, such as W12 and S12, needs its own orientation check.
 
+
+## D12: Circle avatars come from X via public proxies, online only, cached for offline (accepted, 2026-12-20)
+- **Context:** The owner wants circle avatars "if there's internet". X has no free, keyless API. A browser can call `api.fxtwitter.com/{handle}` (CORS `*`; it returns `avatar_url` and the current display name) and `unavatar.io/x/{handle}` (an image, rate-limited).
+- **Decision:**
+  - The handle comes from an item's X/Twitter link.
+  - Look up the profile through fxtwitter, falling back to the unavatar image URL. The lookup is stored in IndexedDB; the image bytes are cached by the service worker (`avatars`, CacheFirst, 60 days).
+  - When offline or unknown, show a coloured monogram.
+  - More → "Download avatars for offline" warms the cache at home.
+- **Consequences:**
+  - These third-party services see which handles are looked up. They're public circle accounts, so this is acceptable.
+  - If a service disappears, the app silently falls back to monograms.
+  - The X display name, which often contains the circle's space (e.g. "mignon@3日目東ア05ab"), is shown in the item sheet. It could later be used to verify placements automatically.
+
+## D13: An OSM surroundings basemap plus zoom tiers, bundled (accepted, 2026-12-20)
+- **Context:** The owner wants roads and stations around Big Sight, and to know which zone they're looking at when zoomed in.
+- **Decision:**
+  - Bundle a simplified OSM context layer (`venue-context/1`, about 38 KB gzip) as a lazy, precached chunk.
+  - Fit-all frames the venue plus Tokyo Big Sight station (U11) and Kokusai-Tenjijo (R03).
+  - Zoom tiers:
+    - far out: one label and pill per zone (東 EAST / 西 WEST / 南 SOUTH);
+    - venue zoom: hall names and pills;
+    - in a hall: the zone chip ("東1 · East Hall 1 · 1F", tap to fit) and avatar markers.
+  - Halls are tinted by zone (`--zone-east/west/south`).
+- **Consequences:**
+  - A new venue or year re-runs `tools/venue/build_context.py`.
+  - Station names and the 東京湾 label position are hand-specified in the build script.
+
+## D14: "Riso Catalogue" identity with a bundled Latin display face (accepted, 2026-12-20)
+- **Context:** The owner said v2 had "no life… the font, the color… have a style."
+- **Decision:**
+  - The identity is "Riso Catalogue": newsprint paper and sumi ink, with two spot inks. Riso pink (`--accent`) is the only colour you tap; riso blue (`--accent-2`) carries information.
+  - Signature touches: hall stamps, hard-offset "print" shadows (at most one per screen), stamp micro-interactions and illustrated empty states.
+  - Typeface: **Bricolage Grotesque** (SIL OFL), 700 and 800 latin woff2, about 44 KB, bundled and precached for offline. Japanese stays on system fonts (Hiragino / Noto Sans JP).
+  - Full rules are in DESIGN.md §3.
+- **Consequences:**
+  - The first paint may swap fonts (`font-display: swap`).
+  - Japanese and Latin pairing needs a real-iPhone check, because WebKit on Windows uses fallback JP fonts.
+  - Any new UI must follow the identity's do/don't list.

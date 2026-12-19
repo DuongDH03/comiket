@@ -4,22 +4,50 @@ import { boundsOf, uvToXY, type Bounds } from '../../data/geo'
 import type { LayoutFile, XY } from '../../data/schemas'
 import { labelPoint, type Floor, type HallInfo, type VenueModel } from '../../data/venueModel'
 import { hallName } from '../../ui/format'
+import { zoneOf, type Zone } from './zone'
 
-export type Shape = { id: string; d: string }
+export type Shape = { id: string; d: string; zone: Zone | null }
 export type HallKind = 'circles' | 'corporate' | 'cosplay' | 'closed' | 'unused'
 export type HallShape = Shape & { floor: Floor; kind: HallKind }
 export type AreaShape = Shape & { floor: Floor; label: string; at: XY }
-export type HallLabel = { key: string; at: XY; floor: Floor; text: string; sub: string | null; kind: HallKind; approx: boolean }
-export type Station = { id: string; at: XY; label: string }
+export type HallLabel = { key: string; at: XY; floor: Floor; text: string; sub: string | null; kind: HallKind; approx: boolean; zone: Zone | null }
 export type Geometry = {
   buildings: Shape[]
   corridors: Shape[]
   areas: AreaShape[]
   halls: HallShape[]
   labels: HallLabel[]
-  stations: Station[]
-  /** Buildings + halls only (no stations): the "fit all" frame. */
+  /** Zoomed far out: one label per zone and floor (東 EAST) at the mean of its hall anchors. */
+  zoneLabels: HallLabel[]
+  /** The "fit all" frame: buildings + halls + the two access stations (venue `station` points). */
   home: Bounds
+}
+
+/** Room west of the stations for their icon and the start of a label, metres. */
+const STATION_PAD_M = 40
+
+const ZONE_TEXT: Record<Zone, [string, string]> = { east: ['東', 'East'], west: ['西', 'West'], south: ['南', 'South'] }
+
+function zoneLabels(model: VenueModel): HallLabel[] {
+  const acc = new Map<string, { zone: Zone; floor: Floor; pts: XY[] }>()
+  for (const h of model.halls.values()) {
+    const zone = zoneOf(h)
+    if (!zone || !h.anchor) continue
+    const key = `zone:${zone}:${h.floor}`
+    const a = acc.get(key) ?? { zone, floor: h.floor, pts: [] }
+    a.pts.push(h.anchor)
+    acc.set(key, a)
+  }
+  return [...acc].map(([key, a]) => ({
+    key,
+    at: [r1(a.pts.reduce((t, p) => t + p[0], 0) / a.pts.length), r1(a.pts.reduce((t, p) => t + p[1], 0) / a.pts.length)] as XY,
+    floor: a.floor,
+    text: ZONE_TEXT[a.zone][0],
+    sub: ZONE_TEXT[a.zone][1],
+    kind: 'circles' as const,
+    approx: false,
+    zone: a.zone,
+  }))
 }
 
 const USE_CAPTION: Record<HallKind, string | null> = {
@@ -64,28 +92,30 @@ function hallLabels(model: VenueModel): HallLabel[] {
       sub: kinds.length === 1 ? USE_CAPTION[kind] : null,
       kind,
       approx: first.approx,
+      zone: zoneOf(first),
     })
   }
   return out
 }
 
 export function buildGeometry(model: VenueModel): Geometry {
-  const g: Omit<Geometry, 'home'> = { buildings: [], corridors: [], areas: [], halls: [], labels: hallLabels(model), stations: [] }
+  const g: Omit<Geometry, 'home'> = { buildings: [], corridors: [], areas: [], halls: [], labels: hallLabels(model), zoneLabels: zoneLabels(model) }
   const homePts: XY[] = []
   for (const f of model.features) {
-    if (f.kind === 'station' && f.point) g.stations.push({ id: f.id, at: f.point, label: f.name.ja })
+    if (f.kind === 'station' && f.point) homePts.push(f.point, [f.point[0] - STATION_PAD_M, f.point[1]])
     if (!f.polygon) continue
     const d = pathOf(f.polygon)
+    const zone = zoneOf(f)
     if (f.kind === 'building') {
-      g.buildings.push({ id: f.id, d })
+      g.buildings.push({ id: f.id, d, zone })
       homePts.push(...f.polygon)
-    } else if (f.kind === 'corridor') g.corridors.push({ id: f.id, d })
+    } else if (f.kind === 'corridor') g.corridors.push({ id: f.id, d, zone })
     else if (f.kind === 'area')
-      g.areas.push({ id: f.id, d, floor: floorOfLevel(f.level), label: f.name.ja, at: labelPoint(f.polygon, f.centroid) })
+      g.areas.push({ id: f.id, d, zone, floor: floorOfLevel(f.level), label: f.name.ja, at: labelPoint(f.polygon, f.centroid) })
   }
   for (const h of model.halls.values()) {
     if (!h.polygon) continue // approx halls (E8, S1-S4): label only, no invented shape
-    g.halls.push({ id: h.id, d: pathOf(h.polygon), floor: h.floor, kind: hallKind(h) })
+    g.halls.push({ id: h.id, d: pathOf(h.polygon), floor: h.floor, kind: hallKind(h), zone: zoneOf(h) })
     homePts.push(...h.polygon)
   }
   return { ...g, home: homePts.length ? boundsOf(homePts) : model.bounds }

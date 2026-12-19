@@ -2,12 +2,26 @@
 // traced layouts. Validated at load; a bad file fails loudly in dev/tests.
 import eventJson from '@data/events/c109/event.json'
 import venueJson from '@data/venue/tokyo-big-sight.venue.json'
-import { EventInfo, LayoutFile, TargetsFile, Venue } from './schemas'
+import { EventInfo, LayoutFile, TargetsFile, Venue, VenueContext } from './schemas'
 import { buildVenueModel } from './venueModel'
 
 export const venue = Venue.parse(venueJson)
 export const event = EventInfo.parse(eventJson)
 export const model = buildVenueModel(venue, event)
+
+/** Parse the surroundings basemap and check it shares the venue's metric frame. */
+export function parseContext(json: unknown, v: Venue = venue): VenueContext {
+  const ctx = VenueContext.parse(json)
+  const o = v.frame.origin
+  if (ctx.venue !== v.id || Math.abs(ctx.origin.lat - o.lat) > 1e-9 || Math.abs(ctx.origin.lng - o.lng) > 1e-9)
+    throw new Error(`context file is for ${ctx.venue} @ ${ctx.origin.lat},${ctx.origin.lng}, not this venue frame`)
+  return ctx
+}
+
+let contextPromise: Promise<VenueContext> | null = null
+/** The surroundings (roads, water, stations...): a separate chunk, precached like the rest. */
+export const loadContext = () =>
+  (contextPromise ??= import('@data/venue/tokyo-big-sight.context.json').then((m) => parseContext(m.default)))
 
 export type SeedInfo = { id: string; label: string; load: () => Promise<TargetsFile> }
 

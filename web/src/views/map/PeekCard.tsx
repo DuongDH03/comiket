@@ -1,7 +1,8 @@
 // Compact card for the selected marker, floating above the tab bar (DESIGN §4 "Peek card").
-// [dot] Name / code · hall · next slot, then [✓ Got it] [Details].
+// [avatar] Name / code · hall · next slot, then [✓ Got it] [Details].
 import { forwardRef, memo } from 'react'
 import type { TargetItem } from '../../data/schemas'
+import { Avatar } from '../../ui/Avatar'
 import { hallName, isDone, PRIORITY_LABEL, STATUS_LABEL } from '../../ui/format'
 import { IconCheck, IconClock, IconClose } from './icons'
 import { PRI_CLASS } from './constants'
@@ -24,8 +25,14 @@ export const PeekCard = memo(
     return (
       <div ref={ref} className="mv-peek" role="dialog" aria-label={`${t.name}, ${code}`}>
         <div className="mv-peek-head">
-          <span className={`mv-peek-dot ${done ? 'done' : PRI_CLASS[t.priority]}`} aria-hidden="true">
-            {done && <IconCheck />}
+          {/* The circle's face (X avatar or monogram), ringed in its priority colour; ✓ badge when done. */}
+          <span className={`mv-peek-av ${done ? 'done' : PRI_CLASS[t.priority]}`} aria-hidden="true">
+            <Avatar item={t} size={40} />
+            {done && (
+              <span className="mv-peek-av-done">
+                <IconCheck />
+              </span>
+            )}
           </span>
           <div className="mv-peek-text">
             <div className={`mv-peek-name${done ? ' done' : ''}`}>{t.name}</div>

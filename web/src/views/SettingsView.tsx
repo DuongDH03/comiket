@@ -7,6 +7,7 @@ import type { EventDay, HallUse } from '../data/schemas'
 import { geoPermission } from '../hooks/useGeolocation'
 import { useApp } from '../store/store'
 import { hallName } from '../ui/format'
+import { LogoMark } from '../ui/Brand'
 import { IconExternal } from '../ui/icons'
 import { IconCheck, IconChevronDown, IconInfo, Sheet } from '../ui/Sheet'
 import './ImportSettings.css'
@@ -326,8 +327,11 @@ export function SettingsSections({ onExport }: { onExport: () => void }) {
 
       <h2 className="grp-cap">About</h2>
       <div className="grp">
-        <div className="grp-block">
-          <div className="grp-title">Ariake Planner</div>
+        <div className="grp-block mo-about-head">
+          <div className="mo-about-name">
+            <LogoMark size={30} />
+            Ariake Planner
+          </div>
           <p className="mo-about">
             An offline planner for {event.name.en ?? event.name.ja}. Unofficial fan research, not from Comiket or Tokyo Big Sight: halls, hours and spaces
             can change, so recheck official announcements before the event.

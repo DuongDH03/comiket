@@ -6,21 +6,12 @@ import { seeds } from '../data/bundled'
 import type { Resolved } from '../data/resolve'
 import type { TargetItem, TargetKind, TargetStatus } from '../data/schemas'
 import { useApp } from '../store/store'
-import { FILTER_TAGS, KIND_LABEL, PRIORITY_LABEL, STATUS_LABEL, hallName, nextSlot, nowInTokyo } from '../ui/format'
+import { Avatar } from '../ui/Avatar'
+import { EmptyArt, type ArtName } from '../ui/Brand'
+import { FILTER_TAGS, KIND_LABEL, PRIORITY_LABEL, STATUS_LABEL, hallEnglish, hallName, nextSlot, nowInTokyo } from '../ui/format'
+import { HallStamp } from '../ui/HallStamp'
 import { IconPlus, IconSearch, IconStar } from '../ui/icons'
-import {
-  ActionSheet,
-  IconCheck,
-  IconChevronDown,
-  IconClock,
-  IconClose,
-  IconEllipsis,
-  IconInbox,
-  IconShare,
-  IconSliders,
-  IconSparkle,
-  Sheet,
-} from '../ui/Sheet'
+import { ActionSheet, IconCheck, IconChevronDown, IconClock, IconClose, IconEllipsis, IconShare, IconSliders, IconSparkle, Sheet } from '../ui/Sheet'
 import './ListView.css'
 import { QuickAdd } from './QuickAdd'
 
@@ -33,9 +24,8 @@ const BAR_TAGS = ['wall']
 const TAG_LABEL: Record<string, string> = { wall: 'Wall', adult: 'Adult', 'top-seller': 'Top seller', game: 'Game', cosplay: 'Cosplay', corporate: 'Corporate', timed: 'Timed', merch: 'Merch' }
 const tagLabel = (g: string) => TAG_LABEL[g] ?? g
 const WEEKDAY_EN: Record<string, string> = { 月: 'Mon', 火: 'Tue', 水: 'Wed', 木: 'Thu', 金: 'Fri', 土: 'Sat', 日: 'Sun' }
-const AREA_EN: Record<string, string> = { E: 'East', W: 'West', S: 'South' }
 /** Ignore row-button taps this soon after a scroll (momentum-scroll safety). */
-const SCROLL_GUARD_MS = 350
+const SCROLL_GUARD_MS = 150
 
 type Filters = { q: string; kinds: TargetKind[]; tags: string[]; hideDone: boolean; mustOnly: boolean }
 const NO_FILTERS: Filters = { q: '', kinds: [], tags: [], hideDone: false, mustOnly: false }
@@ -60,12 +50,6 @@ function hallRank(h: string | null | undefined): number {
   return i >= 0 ? i : 100
 }
 
-/** "東1 · EAST 1" */
-function hallHeader(h: string | null): string {
-  if (!h) return 'Hall unknown'
-  const en = AREA_EN[h[0] ?? '']
-  return en ? `${hallName(h)} · ${en} ${h.slice(1)}` : hallName(h)
-}
 
 /** Sort within a hall: block, then number; corporate booths by booth number. */
 function compareRows(a: Row, b: Row): number {
@@ -234,15 +218,17 @@ export function ListView() {
     return () => clearTimeout(id)
   }, [toast])
 
+  /** Returns true when the tap counted (not swallowed by the scroll guard). */
   const onStar = useCallback(
     (t: TargetItem) => {
-      if (scrolledRecently()) return
+      if (scrolledRecently()) return false
       patchTarget(t.id, { picked: !t.picked })
       setSticky((s) => {
         const ids = new Set(s.view === view ? s.ids : [])
         ids.add(t.id)
         return { view, ids }
       })
+      return true
     },
     [patchTarget, view, scrolledRecently],
   )
@@ -313,7 +299,7 @@ export function ListView() {
   if (state.targets.length === 0) {
     body = (
       <Empty
-        icon={<IconSparkle />}
+        art="start"
         title="No circles yet"
         text="Load the researched candidates, then ☆ the ones you want."
         action={seed ? { label: 'Load candidates', onClick: () => void loadCandidates() } : { label: 'Import a list', onClick: () => navigate('more') }}
@@ -322,7 +308,7 @@ export function ListView() {
   } else if (dayTargets.length === 0) {
     body = (
       <Empty
-        icon={<IconInbox />}
+        art="day"
         title={`Nothing for Day ${day}`}
         text="Your circles are on other days. Switch the day in More."
         action={{ label: 'Change day', onClick: () => navigate('more') }}
@@ -331,7 +317,7 @@ export function ListView() {
   } else if (view === 'mine' && counts.mine === 0 && !stickyIds?.size) {
     body = (
       <Empty
-        icon={<IconStar />}
+        art="mine"
         title="My list is empty"
         text="☆ circles in Browse, or add one by space code."
         action={{ label: `Browse ${counts.browse} candidates`, onClick: () => setSettings({ listView: 'browse' }) }}
@@ -340,7 +326,7 @@ export function ListView() {
   } else if (view === 'browse' && counts.browse === 0 && !stickyIds?.size) {
     body = (
       <Empty
-        icon={<IconCheck />}
+        art="done"
         title="Everything is in My list"
         text="Items you un-☆ in My list come back here."
         action={{ label: 'Open My list', onClick: () => setSettings({ listView: 'mine' }) }}
@@ -349,7 +335,7 @@ export function ListView() {
   } else if (shown === 0) {
     body = (
       <Empty
-        icon={<IconSearch />}
+        art="search"
         title="No matches"
         text={filtersActive ? 'Nothing fits the search and filters.' : 'Nothing to show here.'}
         action={filtersActive ? { label: 'Clear filters', onClick: clearFilters } : undefined}
@@ -362,7 +348,8 @@ export function ListView() {
           <section key={g.hall ?? '-'} className="lv-group">
             <h2 className="lv-gh">
               <span className="lv-gh-name">
-                {hallHeader(g.hall)}
+                {g.hall && <HallStamp hall={g.hall} />}
+                <span className="lv-gh-en">{hallEnglish(g.hall)}</span>
                 {floorOf(g.hall) === 4 && <span className="lv-gh-tag">4F</span>}
               </span>
               <span className="lv-gh-count">{g.rows.length}</span>
@@ -393,9 +380,7 @@ export function ListView() {
         onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 52)}
       >
         <header className="lv-titlerow">
-          <h1 className="lv-title">
-            List
-          </h1>
+          <h1 className="lv-title">List</h1>
           <span className="lv-day">
             Day {day}
             {dayDate && <span className="lv-day-date"> · {dayDate}</span>}
@@ -416,14 +401,14 @@ export function ListView() {
           </div>
 
           <div className="lv-searchrow">
-          <div className="lv-search">
+            <div className="lv-search">
             <IconSearch className="lv-search-icon" width={18} height={18} strokeWidth={2.2} />
             <input
               className="lv-search-input"
               type="search"
               inputMode="search"
               enterKeyHint="search"
-              placeholder="Name, space code, notes"
+              placeholder="Name or space code"
               aria-label="Search"
               value={filters.q}
               onChange={(e) => setFilters((f) => ({ ...f, q: e.target.value }))}
@@ -438,11 +423,11 @@ export function ListView() {
                 </span>
               </button>
             )}
-          </div>
-          {/* Add lives in the sticky row, never floating over rows (a FAB stole ☆/✓ taps). */}
-          <button type="button" className="lv-search-add" aria-label="Add a circle" onClick={() => setAddOpen(true)}>
-            <IconPlus width={22} height={22} strokeWidth={2.4} />
-          </button>
+            </div>
+            {/* Add lives in the sticky row, never floating over rows (a FAB stole ☆/✓ taps). */}
+            <button type="button" className="lv-search-add" aria-label="Add a circle" onClick={() => setAddOpen(true)}>
+              <IconPlus width={22} height={22} strokeWidth={2.6} />
+            </button>
           </div>
         </div>
 
@@ -499,17 +484,17 @@ export function ListView() {
       </div>
 
       {toast && (
-        <div className="toast lv-toast" role="status">
+        <div className="toast" role="status" key={toast.text}>
           {toast.tone === 'done' && (
-            <span className="lv-toast-check" aria-hidden>
-              <IconCheck width={14} height={14} strokeWidth={3} />
+            <span className="toast-check" aria-hidden>
+              <IconCheck width={15} height={15} strokeWidth={3.2} />
             </span>
           )}
-          <span className="lv-toast-text">{toast.text}</span>
+          <span className="toast-text">{toast.text}</span>
           {toast.undo && (
             <button
               type="button"
-              className="btn lv-toast-undo"
+              className="btn toast-btn"
               onClick={() => {
                 toast.undo?.()
                 setToast(null)
@@ -520,7 +505,6 @@ export function ListView() {
           )}
         </div>
       )}
-
 
       <ActionSheet
         open={menuOpen}
@@ -613,21 +597,19 @@ function SwitchRow({ label, checked, onChange }: { label: string; checked: boole
 }
 
 function Empty({
-  icon,
+  art,
   title,
   text,
   action,
 }: {
-  icon: ReactNode
+  art: ArtName
   title: string
   text: string
   action?: { label: string; onClick: () => void }
 }) {
   return (
     <div className="lv-empty">
-      <div className="lv-empty-icon" aria-hidden>
-        {icon}
-      </div>
+      <EmptyArt name={art} />
       <p className="lv-empty-title">{title}</p>
       <p className="lv-empty-text">{text}</p>
       {action && (
@@ -649,7 +631,7 @@ type RowProps = {
   showHall: boolean
   flash: boolean
   onOpen: (id: string) => void
-  onStar: (t: TargetItem) => void
+  onStar: (t: TargetItem) => boolean
   onCheck: (t: TargetItem) => void
 }
 
@@ -681,7 +663,9 @@ const ListRow = memo(function ListRow({ t, r, mode, now, floor4, showHall, flash
   return (
     <li className={`lv-row${isTodo ? '' : ` is-done is-${t.status}`}${flash ? ' is-flash' : ''}`} data-row-id={t.id}>
       <button type="button" className="lv-main" onClick={() => onOpen(t.id)}>
-        <span className={`dot dot-${t.priority} lv-dot`} role="img" aria-label={PRIORITY_LABEL[t.priority]} />
+        <span className={`lv-av prio-${t.picked ? t.priority : 'none'}`} role="img" aria-label={t.picked ? PRIORITY_LABEL[t.priority] : 'Not in My list'}>
+          <Avatar item={t} size={34} />
+        </span>
         <span className="lv-name">{t.name}</span>
         <span className="lv-meta">
           {display ? <span className="lv-code">{display}</span> : <span className="lv-code is-none">{KIND_LABEL[t.kind]}</span>}
@@ -703,9 +687,16 @@ const ListRow = memo(function ListRow({ t, r, mode, now, floor4, showHall, flash
           className={`lv-trail lv-star${t.picked ? ' is-on' : ''}`}
           aria-pressed={t.picked}
           aria-label={t.picked ? `Remove ${t.name} from My list` : `Add ${t.name} to My list`}
-          onClick={() => onStar(t)}
+          onClick={(e) => {
+            const el = e.currentTarget
+            // pick animation: a data attribute, so React's className updates keep it
+            if (onStar(t) && !t.picked) el.dataset.pop = ''
+          }}
+          onAnimationEnd={(e) => {
+            if (e.animationName === 'star-pop') delete e.currentTarget.dataset.pop
+          }}
         >
-          <IconStar filled={t.picked} width={26} height={26} strokeWidth={1.8} />
+          <IconStar filled={t.picked} width={26} height={26} strokeWidth={1.9} />
         </button>
       ) : (
         <button

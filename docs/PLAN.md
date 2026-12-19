@@ -182,4 +182,26 @@ One line per session: date, what changed, anything migrating.
   - Started a WebKit-based tough UI/UX review agent plus two redesign agents (Map; List/sheets/More).
 - **2026-12-19 (i):** The owner confirmed the import failure happened in Safari (not installed), which matches the toolbar-hides-tab-bar cause fixed by the dvh shell. Removed all special treatment of one cosplayer from the app: the seed now has no pre-picked or priority-1 items, and the UI copy names no one (D10 updated).
 - **2026-12-20 (j):** Redesign v2 landed (map + list/sheets/More agents). A tough WebKit re-review gave "SHIP WITH FIXES". Fixed: FAB → search-row add, tip vs peek card (map agent), Quick Add duplicate detection, iOS status bar / theme colours, AA red text, dark segmented thumb, chip hit areas, button radius, weekday-free codes, title "List". Remaining minors: import "done" sheet → toast (N8).
+- **2026-12-20 (k):** Owner feedback on v2:
+  1. The long-press "I'm here" sheet was hidden under the tab bar. Fixed: sheets are now portalled to `<body>`.
+  2. They want surroundings (roads, stations).
+  3. They want circle avatars.
+  4. They want a zone indicator when zoomed.
+  5. "No life": the font and colour need a style.
+
+  Built the avatar system myself (D12: fxtwitter/unavatar, IndexedDB + SW cache, monogram fallback, prefetch). Launched a map agent (OSM context layer, zone chip, zone colours, avatar in the peek card) and a visual-identity agent (bundled typeface, palette, motion, illustrated empty states, avatars in list and sheet, DESIGN.md identity).
+- **2026-12-20 (l):** Map agent finished: OSM surroundings basemap (`tools/venue/build_context.py`, `data/venue/tokyo-big-sight.context.json`, D13), zone chip and zone tints, zoom tiers, avatar markers and the peek-card avatar. 227 tests pass.
+- **2026-12-20 (m):** Identity "Riso Catalogue" (D14) and map harmonisation landed. Final WebKit review verdict: SHIP WITH FIXES. Fixed:
+  - avatar prefetch now writes to Cache Storage directly and adds `clientsClaim` (first-visit offline: 45/45, verified);
+  - map sheet CSS unscoped after the portal change;
+  - failed fxtwitter lookups retry after ~6 h;
+  - no blank disc while an avatar loads;
+  - scroll guard 350 → 150 ms;
+  - unpicked Browse rows carry no priority ring;
+  - chip hit area;
+  - 東京湾 label contrast;
+  - "Outdoors" wording;
+  - avatar in Quick Add's "already here" card.
+
+  227 tests pass.
 

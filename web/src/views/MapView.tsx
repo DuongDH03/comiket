@@ -2,28 +2,49 @@
 // 1F/4F switcher, target markers, hall count pills, GPS (D7) and a manual "I'm
 // here" pin. GPS never picks the floor (D9). Pan/zoom rewrites the viewBox.
 // Tapping a marker selects it and shows a peek card; "Details" opens the full sheet.
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type RefObject } from 'react'
+import { avatarsVersion, handleOf, profileFor, subscribeAvatars } from '../data/avatars'
+import { loadContext } from '../data/bundled'
 import { boundsOf, pointInPolygon } from '../data/geo'
 import type { Resolved } from '../data/resolve'
 import type { TargetItem, TargetStatus, XY } from '../data/schemas'
 import type { Floor, HallInfo } from '../data/venueModel'
 import { useGeolocation } from '../hooks/useGeolocation'
-import { usePanZoom, viewBoxOf, type PointInfo } from '../hooks/usePanZoom'
+import { screenToWorld, usePanZoom, viewBoxOf, type PointInfo } from '../hooks/usePanZoom'
 import { useApp, type Focus } from '../store/store'
 import { hallName, isDone, nextSlot, nowInTokyo, PRIORITY_LABEL, STATUS_LABEL } from '../ui/format'
 import { Sheet } from '../ui/Sheet'
 import { buildGeometry, buildIslands, nearestSpace, r1 } from './map/geometry'
 import { IconArrow, IconCheck, IconChevron, IconFit } from './map/icons'
-import { HALL_PX, hallTier, HATCH_ID, PRI_CLASS, Z } from './map/constants'
+import { AV_CLIP_ID, HALL_PX, hallTier, HATCH_ID, PRI_CLASS, Z } from './map/constants'
+import { buildContext, nearbyPlace, placeLandmarks, placeStations, type ContextGeometry } from './map/context'
 import { anchorKey, dedupeNear, edgeBoxes, hallLabelBoxes, measure, pillBox, pillW, placePills, type Box, type PillPlace } from './map/labels'
-import { BaseLayer, BlockLabelLayer, GhostLayer, GpsDot, IslandLayer, LabelLayer, MePin, NameLayer, TargetLayer, type Badge, type Marker } from './map/layers'
+import {
+  BaseLayer,
+  BlockLabelLayer,
+  ContextLabelLayer,
+  ContextLayer,
+  GhostLayer,
+  GpsDot,
+  IslandLayer,
+  LabelLayer,
+  MePin,
+  NameLayer,
+  TargetLayer,
+  type Badge,
+  type Marker,
+} from './map/layers'
 import { PeekCard } from './map/PeekCard'
 import { agoShort, makeStatus } from './map/status'
+import { whereAt, zoneOf } from './map/zone'
+import '../ui/brand.css' // .hall-stamp, shared with the list's section heads
 import './MapView.css'
 
 const FLOORS: Floor[] = [4, 1] // top to bottom, like a lift panel
 const HINT_KEY = 'ariake:map-hint-v2'
 const TOAST_MS = 5000
+/** Bottom of the top bar (status pill), px from the map's top edge. */
+const TOP_BAR_PX = 8 + 44 + 4
 
 /** ["S1","S2"] -> "南1–2" */
 function sheetHallName(halls: string[]): string {
@@ -95,6 +116,19 @@ export function MapView({ active }: { active: boolean }) {
   const islands = useMemo(() => buildIslands(state.layout, model), [state.layout, model])
   const floorBlocks = useMemo(() => islands.labels.filter((l) => l.floor === floor), [islands, floor])
   const buildingsWithShapes = useMemo(() => model.features.filter((f) => f.kind === 'building' && f.polygon), [model])
+
+  // The surroundings (roads, water, stations) load as their own chunk; the venue draws first.
+  const [ctxGeo, setCtxGeo] = useState<ContextGeometry | null>(null)
+  useEffect(() => {
+    let live = true
+    loadContext()
+      .then((c) => live && setCtxGeo(buildContext(c)))
+      .catch((e: unknown) => console.error('map surroundings failed to load', e))
+    return () => {
+      live = false
+    }
+  }, [])
+  const nearFn = useCallback((p: XY) => nearbyPlace(ctxGeo, p), [ctxGeo])
 
   const [selected, setSelected] = useState<string | null>(null)
   const focusId = state.focus?.targetId ?? null
@@ -240,7 +274,17 @@ export function MapView({ active }: { active: boolean }) {
   )
   const onLongPress = useCallback((p: PointInfo) => setPress({ xy: p.world, floor: floorRef.current }), [])
 
-  const pz = usePanZoom({ bounds: model.bounds, home: geometry.home, padding: 32, minSpan: 25, onTap, onLongPress })
+  // With the surroundings loaded, the viewport stays inside their data rectangle
+  // (no edge of the world on screen); the first view is the venue + both stations.
+  const pz = usePanZoom({
+    bounds: ctxGeo?.rect ?? model.bounds,
+    cover: !!ctxGeo,
+    home: geometry.home,
+    padding: 32,
+    minSpan: 25,
+    onTap,
+    onLongPress,
+  })
   const { flyTo, fitBounds, fitAll } = pz
 
   // Constant-size overlays: 1/k in metres per screen px, quantised (~3 % steps) so
@@ -248,8 +292,46 @@ export function MapView({ active }: { active: boolean }) {
   const s = pz.view ? 2 ** (-Math.round(Math.log2(pz.view.k) * 24) / 24) : 1
   const compact = s > Z.compact
   const selInAll = selected ? markers.find((m) => m.id === selected) : undefined
-  const shownMarkers = useMemo(() => (compact ? (selInAll ? [selInAll] : []) : markers), [compact, markers, selInAll])
-  const shownBadges = compact ? clusters : badges
+  const baseMarkers = useMemo(() => (compact ? (selInAll ? [selInAll] : []) : markers), [compact, markers, selInAll])
+
+  // Avatar markers when zoomed in to a few blocks. Only markers in (a margin around)
+  // the view are looked up; the window moves in 30 m steps so panning doesn't
+  // rebuild the marker layer every frame.
+  const avVersion = useSyncExternalStore(subscribeAvatars, avatarsVersion)
+  const targetById = useMemo(() => new Map(dayTargets.map((t) => [t.id, t])), [dayTargets])
+  const avWin =
+    pz.view && s <= Z.avatars
+      ? [Math.round(pz.view.cx / 30) * 30, Math.round(pz.view.cy / 30) * 30, Math.ceil(pz.size.w / pz.view.k / 30) * 30, Math.ceil(pz.size.h / pz.view.k / 30) * 30].join(',')
+      : ''
+  const shownMarkers = useMemo(() => {
+    void avVersion // re-read profiles when one arrives
+    if (!avWin) return baseMarkers
+    const [cx = 0, cy = 0, w = 0, h = 0] = avWin.split(',').map(Number)
+    return baseMarkers.map((m) => {
+      if (m.done || Math.abs(m.xy[0] - cx) > w || Math.abs(m.xy[1] - cy) > h) return m
+      const t = targetById.get(m.id)
+      const handle = t ? handleOf(t) : null
+      const avatar = handle ? profileFor(handle)?.avatar : null
+      return avatar ? { ...m, avatar } : m
+    })
+  }, [avWin, baseMarkers, targetById, avVersion])
+  // Zoomed far out: one pill per zone (東 / 西 / 南) beside the zone label.
+  const zoneMode = hallTier(s) === 'zones'
+  const zoneBadges = useMemo(() => {
+    if (!zoneMode) return []
+    const out = new Map<string, Badge>()
+    for (const b of clusters) {
+      const h = model.halls.get(b.halls[0] ?? '')
+      const z = h ? zoneOf(h) : null
+      const zl = geometry.zoneLabels.find((l) => l.floor === floor && l.zone === z)
+      if (!z || !zl) continue
+      const cur = out.get(z)
+      if (!cur) out.set(z, { ...b, key: `zone-${z}`, at: zl.at, label: zl.text, name: zl.text, halls: [...b.halls], approx: false, zoom: true })
+      else out.set(z, { ...cur, halls: [...cur.halls, ...b.halls], todo: cur.todo + b.todo, total: cur.total + b.total, must: cur.must || b.must })
+    }
+    return [...out.values()]
+  }, [zoneMode, clusters, model, geometry, floor])
+  const shownBadges = zoneMode ? zoneBadges : compact ? clusters : badges
 
   // Block letters, at most one per wall side: drop a letter within 40 px of the same block's.
   const shownBlocks = useMemo(
@@ -315,7 +397,12 @@ export function MapView({ active }: { active: boolean }) {
   )
   useEffect(() => {
     fitHallsRef.current = (halls: string[]) => {
-      const pts = halls.flatMap((id) => model.halls.get(id)?.polygon ?? [])
+      const pts = halls.flatMap((id): XY[] => {
+        const h = model.halls.get(id)
+        if (h?.polygon) return h.polygon
+        const a = h?.anchor
+        return a ? [[a[0] - 60, a[1] - 60], [a[0] + 60, a[1] + 60]] : []
+      })
       if (pts.length) fitBounds(boundsOf(pts), { padding: 16 })
     }
   }, [model, fitBounds])
@@ -461,8 +548,21 @@ export function MapView({ active }: { active: boolean }) {
     return { x: r1(x), y: r1(y), dx: r1(dx) }
   })()
 
+  // Zone chip: once hall names give way to block letters, say what the middle of
+  // the visible map (between the top bar and the card) is over.
+  const where = (() => {
+    if (!pz.view || s > Z.blocks || !pz.size.h) return null
+    const mid = screenToWorld(pz.view, pz.size, [pz.size.w / 2, (TOP_BAR_PX + pz.size.h - liftH) / 2])
+    return whereAt(model, mid, floor, nearFn)
+  })()
+  const onWhere = () => {
+    if (!where) return
+    if (where.fit) fitBounds(boundsOf(where.fit), { padding: 56 })
+    else fitAll()
+  }
+
   // Screen furniture as boxes in the labels' world / s px space (pan-dependent, so
-  // quantised to 4 px): the side edges, the top bar and the control stack.
+  // quantised to 4 px): the side edges, the top bar, the zone chip and the control stack.
   const v = pz.view
   const q4 = (n: number) => Math.round(n / 4) * 4
   const pxX = (sx: number) => (v ? q4((v.cx + (sx - pz.size.w / 2) / v.k) / s) : 0)
@@ -475,37 +575,59 @@ export function MapView({ active }: { active: boolean }) {
   const stackX = pxX(pz.size.w - 60)
   const stackY0 = pxY(pz.size.h - 12 - stackLift - stackH - 6)
   const stackY1 = pxY(pz.size.h - 12 - stackLift + 6)
-  const topY = pxY(8 + 44 + 4)
+  const topY = pxY(TOP_BAR_PX)
+  // The chip (and the attribution under it): 66-98 px from the top, about as wide as its text.
+  const chipW = where ? Math.min(pz.size.w - 24, Math.max(190, 52 + (measure(where.title) * 1.1 + measure(where.detail)) * (14 / 13))) : 0
+  const chipX1 = where ? pxX(12 + chipW + 6) : 0
+  const chipY1 = where ? pxY(TOP_BAR_PX + 10 + 32 + 6) : 0
   const hasView = !!v
-  const screenBoxes = useMemo<{ edges: Box[]; pillEdges: Box[]; stack: Box; top: Box } | null>(
+  const screenBoxes = useMemo<{ edges: Box[]; pillEdges: Box[]; stack: Box; top: Box[] } | null>(
     () =>
       hasView
         ? {
             edges: edgeBoxes(edgeL, edgeR),
             pillEdges: edgeBoxes(pillL, pillR),
             stack: { x0: stackX, y0: stackY0, x1: edgeR + 1e6, y1: stackY1 },
-            top: { x0: -1e7, y0: -1e7, x1: 1e7, y1: topY },
+            top: [
+              { x0: -1e7, y0: -1e7, x1: 1e7, y1: topY },
+              ...(chipX1 ? [{ x0: -1e7, y0: topY - 1, x1: chipX1, y1: chipY1 }] : []),
+            ],
           }
         : null,
-    [hasView, edgeL, edgeR, pillL, pillR, stackX, stackY0, stackY1, topY],
+    [hasView, edgeL, edgeR, pillL, pillR, stackX, stackY0, stackY1, topY, chipX1, chipY1],
   )
 
   // Name labels keep to the screen (N6): a label takes the on-screen side or is skipped.
   const showNames = s <= Z.names
-  const nameReserved = useMemo<Box[]>(() => (showNames && screenBoxes ? [...screenBoxes.edges, screenBoxes.stack] : []), [showNames, screenBoxes])
 
   // Hall count pills: beside their hall name, moved to another side when that collides
   // (E3 and the approximate E8 at whole-venue zoom) or would leave the screen. A pilled
   // hall drops its use caption (the hall tint still says Corporate / Cosplay).
   const pilled = useMemo(() => new Set(shownBadges.map((b) => anchorKey(b.at))), [shownBadges])
   const pillItems = useMemo(() => shownBadges.map((b) => ({ key: b.key, at: b.at, name: b.name, approx: b.approx, w: pillW(b) })), [shownBadges])
+  // Marker names also keep clear of the hall stamps (mid zoom) and the zone chip.
+  const nameReserved = useMemo<Box[]>(
+    () =>
+      showNames && screenBoxes
+        ? [...screenBoxes.edges, screenBoxes.stack, ...screenBoxes.top.slice(1), ...hallLabelBoxes(geometry, floor, s, pilled)]
+        : [],
+    [showNames, screenBoxes, geometry, floor, s, pilled],
+  )
+  // Station names come first (they're what you look for zoomed out); pills step around them.
+  const stationPlaced = useMemo(
+    () =>
+      ctxGeo && screenBoxes
+        ? placeStations(ctxGeo, s, [...hallLabelBoxes(geometry, floor, s, pilled), ...screenBoxes.edges, screenBoxes.stack, ...screenBoxes.top], s <= Z.entrances)
+        : null,
+    [ctxGeo, s, geometry, floor, pilled, screenBoxes],
+  )
   const placedJson = JSON.stringify([
     ...placePills(
       pillItems,
       s,
       HALL_PX[hallTier(s)],
-      hallLabelBoxes(geometry, floor, s, pilled),
-      screenBoxes ? [...screenBoxes.pillEdges, screenBoxes.stack, screenBoxes.top] : [],
+      [...hallLabelBoxes(geometry, floor, s, pilled), ...(stationPlaced?.boxes ?? [])],
+      screenBoxes ? [...screenBoxes.pillEdges, screenBoxes.stack, ...screenBoxes.top] : [],
     ),
   ])
   // Stable identity unless a pill really moved, so panning doesn't re-render the layers.
@@ -517,6 +639,14 @@ export function MapView({ active }: { active: boolean }) {
     }),
     [pillItems, pillAt, s],
   )
+
+  // Surroundings labels (stations, landmarks): constant size, clear of hall names and pills.
+  const ctxPlaced = useMemo(() => {
+    if (!ctxGeo || !screenBoxes || !stationPlaced) return null
+    const taken = [...hallLabelBoxes(geometry, floor, s, pilled), ...pillBoxes, ...stationPlaced.boxes, ...screenBoxes.edges, screenBoxes.stack, ...screenBoxes.top]
+    const labels = placeLandmarks(ctxGeo, s, taken)
+    return { stations: stationPlaced.stations, labels, boxes: [] }
+  }, [ctxGeo, s, geometry, floor, pilled, pillBoxes, stationPlaced, screenBoxes])
 
   const slot = selTarget ? nextSlot(selTarget, nowInTokyo(new Date(now))) : null
   const selResolved = selTarget ? resolved.get(selTarget.id) : undefined
@@ -538,7 +668,11 @@ export function MapView({ active }: { active: boolean }) {
           <pattern id={HATCH_ID} patternUnits="userSpaceOnUse" width={7 * s} height={7 * s} patternTransform="rotate(45)">
             <line className="mv-hatch-line" x1={3.5 * s} y1={0} x2={3.5 * s} y2={7 * s} strokeWidth={s} />
           </pattern>
+          <clipPath id={AV_CLIP_ID} clipPathUnits="objectBoundingBox">
+            <circle cx={0.5} cy={0.5} r={0.5} />
+          </clipPath>
         </defs>
+        {ctxGeo && <ContextLayer geo={ctxGeo} s={s} />}
         <BaseLayer geo={geometry} floor={floor} />
         <IslandLayer islands={islands} floor={floor} />
         <GhostLayer geo={geometry} floor={floor} s={s} />
@@ -546,6 +680,7 @@ export function MapView({ active }: { active: boolean }) {
           <circle className="mv-gps-acc" cx={r1(geo.fix.xy[0])} cy={r1(geo.fix.xy[1])} r={Math.max(1, geo.fix.accuracy)} />
         )}
         <LabelLayer geo={geometry} floor={floor} s={s} pilled={pilled} pillBoxes={pillBoxes} />
+        {ctxGeo && ctxPlaced && <ContextLabelLayer geo={ctxGeo} placed={ctxPlaced} s={s} showEntrances={s <= Z.entrances} />}
         <BlockLabelLayer labels={shownBlocks} s={s} />
         <TargetLayer markers={shownMarkers} badges={shownBadges} pillAt={pillAt} s={s} selected={selected} onMarker={onMarker} onBadge={onBadge} />
         {showNames && <NameLayer markers={shownMarkers} s={s} selected={selected} blocks={shownBlocks} reserved={nameReserved} />}
@@ -648,6 +783,24 @@ export function MapView({ active }: { active: boolean }) {
       {/* Under the top bar, out of the thumb zone: the empty-state banner, then the
           required OSM attribution (12 px link, 44 px tall hit area). */}
       <div className="mv-under-top">
+        {where && (
+          <button
+            type="button"
+            className={`mv-where${where.zone ? ` zone-${where.zone}` : ''}`}
+            onClick={onWhere}
+            aria-label={`Map centre: ${where.title}, ${where.detail}. ${where.fit ? 'Fit to it' : 'Show the whole venue'}`}
+          >
+            {where.stamp ? (
+              <span className={`hall-stamp zone-${where.zone ?? 'none'}`}>{where.title}</span>
+            ) : (
+              <>
+                <span className="mv-where-dot" aria-hidden="true" />
+                <span className="mv-where-title">{where.title}</span>
+              </>
+            )}
+            <span className="mv-where-detail">{where.detail}</span>
+          </button>
+        )}
         {nothingShown && !peekOpen && (
           <div className="mv-empty" role="status">
             <span className="mv-empty-text">{listView === 'mine' ? 'Nothing picked for this day yet' : 'Nothing with a known place'}</span>

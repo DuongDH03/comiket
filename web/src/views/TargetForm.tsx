@@ -6,7 +6,8 @@ import { useMemo, useState } from 'react'
 import { resolveTarget, type Precision } from '../data/resolve'
 import { TargetItem, TargetKind, type Priority } from '../data/schemas'
 import { useApp } from '../store/store'
-import { FILTER_TAGS, KIND_LABEL, PRIORITY_LABEL, hallLong } from '../ui/format'
+import { FILTER_TAGS, KIND_LABEL, PRIORITY_LABEL, hallEnglish } from '../ui/format'
+import { HallStamp } from '../ui/HallStamp'
 import { IconCheck, IconChevronDown, IconWarn } from '../ui/Sheet'
 import './ListView.css'
 
@@ -196,7 +197,8 @@ function WherePreview({ where, name, onUseName }: { where: string; name: string;
         {preview.display}
       </div>
       <div className="tf-pv-line">
-        <span>{preview.hall ? hallLong(preview.hall) : 'Hall unknown'}</span>
+        {preview.hall && <HallStamp hall={preview.hall} />}
+        <span>{hallEnglish(preview.hall)}</span>
         {floor4 && <span className="tf-pv-floor">4F</span>}
         <PrecisionTag precision={preview.precision} />
       </div>

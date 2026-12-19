@@ -1,0 +1,47 @@
+/* Avatar: photo over a monogram (the monogram shows offline / while loading).
+   Monograms are printed like a stamp: the ink (--av-0..5) on a tint of itself,
+   so a priority ring around the avatar stays the loudest colour in a row. */
+.avatar {
+  --av: var(--av-0);
+  position: relative;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--av);
+  background: color-mix(in srgb, var(--av) 15%, var(--surface));
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--av) 22%, transparent);
+}
+.avatar.av-1 {
+  --av: var(--av-1);
+}
+.avatar.av-2 {
+  --av: var(--av-2);
+}
+.avatar.av-3 {
+  --av: var(--av-3);
+}
+.avatar.av-4 {
+  --av: var(--av-4);
+}
+.avatar.av-5 {
+  --av: var(--av-5);
+}
+.avatar-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (prefers-color-scheme: dark) {
+  .avatar {
+    color: color-mix(in srgb, var(--av) 45%, var(--ink));
+    background: color-mix(in srgb, var(--av) 30%, var(--surface));
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--av) 40%, transparent);
+  }
+}

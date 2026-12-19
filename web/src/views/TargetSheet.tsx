@@ -7,7 +7,9 @@ import type { Resolved } from '../data/resolve'
 import { TargetItem, formatIssues, type Priority, type TargetStatus } from '../data/schemas'
 import { parseWhere } from '../data/spaceCode'
 import { useApp } from '../store/store'
-import { CONFIDENCE_LABEL, KIND_LABEL, PRIORITY_LABEL, STATUS_LABEL, hallLong, nowInTokyo } from '../ui/format'
+import { Avatar, useProfile } from '../ui/Avatar'
+import { CONFIDENCE_LABEL, KIND_LABEL, PRIORITY_LABEL, STATUS_LABEL, hallEnglish, nowInTokyo } from '../ui/format'
+import { HallStamp } from '../ui/HallStamp'
 import { IconExternal, IconLocate, IconPin, IconStar } from '../ui/icons'
 import { ActionSheet, IconCheck, IconChevronRight, IconClose, IconEllipsis, IconPencil, IconTrash, IconUndo, Sheet } from '../ui/Sheet'
 import './ListView.css'
@@ -23,6 +25,7 @@ export function TargetSheet() {
 }
 
 const PRIORITIES: Priority[] = [1, 2, 3]
+const zoneOf = (hall: string | null) => (hall ? ({ E: 'east', W: 'west', S: 'south' }[hall[0] ?? ''] ?? 'none') : 'none')
 
 function host(u: string): string {
   try {
@@ -41,6 +44,9 @@ function TargetSheetBody({ t, r, onClose }: { t: TargetItem; r: Resolved | undef
   const [form, setForm] = useState<FormValues | null>(null)
   const [formError, setFormError] = useState<string | null>(null)
   const now = nowInTokyo()
+  const profile = useProfile(t)
+  // Circles often put their space in their X display name; show it unless it's just the name.
+  const xName = profile?.xName && profile.xName.trim() !== t.name.trim() ? profile.xName.trim() : null
   // Stable: Sheet keeps onClose in a ref, but keep identities calm anyway.
   const cancelEdit = useCallback(() => setEditing(false), [])
 
@@ -136,8 +142,24 @@ function TargetSheetBody({ t, r, onClose }: { t: TargetItem; r: Resolved | undef
       open
       onClose={onClose}
       label={t.name}
-      title={t.name}
-      subtitle={[t.nameAlt, t.author && `by ${t.author}`].filter(Boolean).join(' · ') || undefined}
+      title={
+        <div className="ts-head">
+          <span className={`ts-head-av prio-${t.priority}`} role="img" aria-label={PRIORITY_LABEL[t.priority]}>
+            <Avatar item={t} size={56} />
+          </span>
+          <div className="ts-head-text">
+            <div>{t.name}</div>
+            {(t.nameAlt || t.author) && (
+              <div className="sheet-subtitle">{[t.nameAlt, t.author && `by ${t.author}`].filter(Boolean).join(' · ')}</div>
+            )}
+            {xName && (
+              <div className="ts-xname">
+                On X: <b>{xName}</b>
+              </div>
+            )}
+          </div>
+        </div>
+      }
       medium
       footer={
         <div className="ts-status" role="group" aria-label="Status">
@@ -149,7 +171,11 @@ function TargetSheetBody({ t, r, onClose }: { t: TargetItem; r: Resolved | undef
           ) : (
             <>
               <div className={`ts-state is-${t.status}`} role="status">
-                {t.status === 'got' ? <IconCheck width={18} height={18} strokeWidth={3} /> : t.status === 'soldout' ? <IconClose width={16} height={16} strokeWidth={3} /> : null}
+                {(t.status === 'got' || t.status === 'soldout') && (
+                  <span className="ts-state-mark" aria-hidden>
+                    {t.status === 'got' ? <IconCheck width={17} height={17} strokeWidth={3.2} /> : <IconClose width={14} height={14} strokeWidth={3.2} />}
+                  </span>
+                )}
                 {STATUS_LABEL[t.status]}
               </div>
               <button type="button" className="btn ts-undo" onClick={() => setStatus('todo')}>
@@ -165,17 +191,14 @@ function TargetSheetBody({ t, r, onClose }: { t: TargetItem; r: Resolved | undef
       }
     >
       <div className="ts">
-        <section className={`ts-where${r && r.precision !== 'space' ? ' is-approx' : ''}`} aria-label="Where">
+        <section className={`ts-where zone-${zoneOf(hall)}${r && r.precision !== 'space' ? ' is-approx' : ''}`} aria-label="Where">
           <div className="ts-where-code">{r?.display || t.where || 'No location'}</div>
           <div className="ts-where-line">
-            <span>{hall ? hallLong(hall) : 'Hall unknown'}</span>
+            {hall && <HallStamp hall={hall} />}
+            <span>{hallEnglish(hall)}</span>
             {hallInfo?.floor === 4 && <span className="tf-pv-floor">4F</span>}
+            {r && <PrecisionTag precision={r.precision} />}
           </div>
-          {r && (
-            <div className="ts-where-prec">
-              <PrecisionTag precision={r.precision} />
-            </div>
-          )}
           {r?.warnings.map((w) => (
             <div key={w} className="ts-where-warn">
               {w}

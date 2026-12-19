@@ -1,31 +1,60 @@
-/* Design system v2. See docs/DESIGN.md (tokens, components, layout rules).
-   Light first, tuned dark. Components use tokens only, never raw hex values.
+/* Design system v3, identity "Riso Catalogue". See docs/DESIGN.md §3 (Identity).
+   Newsprint paper, sumi ink, two riso inks (pink + blue). Light first, tuned
+   dark ("night print"). Components use tokens only, never raw hex values.
    View styles live next to each view. */
 
-:root {
-  /* surfaces + ink */
-  --bg: #f5f5f2;
-  --surface: #ffffff;
-  --surface-2: #eeeeea;
-  --surface-3: #e5e5e0;
-  --ink: #17171b;
-  --ink-2: #5b5c64;
-  --ink-3: #8c8d95;
-  --hairline: #e3e3de;
-  --accent: #3451d1;
-  --on-accent: #ffffff;
-  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
-  --scrim: rgb(10 10 14 / 0.38);
+/* Bricolage Grotesque (SIL OFL 1.1, see assets/fonts/OFL.txt): latin subset,
+   two static instances. 800 = display (opsz 36), 700 = labels/codes (opsz 14).
+   Japanese falls through to the system gothic at the same weight. */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('./assets/fonts/bricolage-grotesque-800.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./assets/fonts/bricolage-grotesque-700.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
 
-  /* meaning */
-  --must: #e5484d;
-  --must-text: #cb2f35;
-  --want: #f2a20c;
-  --maybe: #8c8d95;
-  --done: #2f9e62;
-  --warn: #c27c00;
-  --me: #d6409f;
-  --gps: #0b84f3;
+:root {
+  /* paper + ink (warm, never grey) */
+  --bg: #f3ede2;
+  --surface: #fffbf4;
+  --surface-2: #ece4d6;
+  --surface-3: #e1d7c6;
+  --ink: #1d1813;
+  --ink-2: #5c5247;
+  --ink-3: #857a6c;
+  --hairline: #e3d9c8;
+  --hairline-strong: #cfc2ad;
+  /* riso ink 1: pink, the one interactive colour */
+  --accent: #c41c62;
+  --accent-deep: #8a0f43;
+  --on-accent: #fffbf4;
+  --accent-soft: color-mix(in srgb, var(--accent) 11%, transparent);
+  /* riso ink 2: blue, information (space codes, places) */
+  --accent-2: #2f47c4;
+  --accent-2-soft: color-mix(in srgb, var(--accent-2) 10%, transparent);
+  --scrim: rgb(29 24 19 / 0.4);
+
+  /* meaning: priorities are warm, places are cool */
+  --must: #e03a2a;
+  --must-text: #c42a1c;
+  --want: #e9a400;
+  --want-text: #875a00;
+  --maybe: #b3a794;
+  --done: #1f8f55;
+  --done-text: #146b42;
+  --warn: #b86e00;
+  --me: var(--accent);
+  --gps: #1677e8;
 
   /* map */
   --map-bg: #e9e8e3;
@@ -39,60 +68,84 @@
   --map-island: #e6e5df;
   --map-label: #2b2b31;
 
+  /* zones (orientation: which building am I looking at). Cool inks, so they
+     never read as a priority. Text on a zone fill uses --on-zone. */
+  --zone-east: #2f5bd3;
+  --zone-west: #0b7570;
+  --zone-south: #7a45c8;
+  --zone-east-soft: color-mix(in srgb, var(--zone-east) 12%, var(--map-hall));
+  --zone-west-soft: color-mix(in srgb, var(--zone-west) 12%, var(--map-hall));
+  --zone-south-soft: color-mix(in srgb, var(--zone-south) 12%, var(--map-hall));
+  --on-zone: #fffbf4;
+  /* avatar monograms: the riso ink set, all >= 4.5:1 under paper-white text */
+  --av-0: #c41c62;
+  --av-1: #3a52cc;
+  --av-2: #0e7f8c;
+  --av-3: #b9531f;
+  --av-4: #7b45c9;
+  --av-5: #2e8541;
+
+  /* type: display = Bricolage (latin) + system gothic (JP); body = system */
+  --font: system-ui, -apple-system, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Segoe UI', sans-serif;
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Segoe UI', sans-serif;
+
   /* shape + depth */
   --r-card: 14px;
-  --r-ctl: 10px;
-  --r-sheet: 20px;
-  --shadow-float: 0 1px 2px rgb(0 0 0 / 0.06), 0 8px 24px rgb(0 0 0 / 0.1);
-  --shadow-thumb: 0 1px 3px rgb(0 0 0 / 0.12);
+  --r-ctl: 12px;
+  --r-tag: 6px;
+  --r-sheet: 22px;
+  --frame: 2px solid var(--ink);
+  --shadow-float: 0 1px 2px rgb(60 40 20 / 0.08), 0 10px 28px rgb(60 40 20 / 0.14);
+  --shadow-thumb: 0 1px 0 rgb(60 40 20 / 0.1), 0 1px 3px rgb(60 40 20 / 0.12);
+  /* riso misregistration: a hard offset in the second ink, no blur */
+  --shadow-print: 5px 5px 0 var(--accent-2);
   --seg-thumb: var(--surface);
   --tap: 44px;
-  --tabbar-h: 56px;
-  --font: system-ui, -apple-system, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Segoe UI', sans-serif;
+  --tabbar-h: 58px;
 
-  /* v1 aliases (keep old view CSS working while it's migrated) */
-  --text: var(--ink);
-  --text-dim: var(--ink-2);
-  --text-faint: var(--ink-3);
-  --border: var(--hairline);
-  --border-strong: var(--hairline);
-  --accent-text: var(--on-accent);
-  --ok: var(--done);
-  --bad: var(--must);
-  --radius: var(--r-ctl);
-  --hall-circles: var(--map-hall);
-  --hall-corporate: var(--map-corporate);
-  --hall-cosplay: var(--map-cosplay);
-  --hall-closed: var(--map-closed);
-  --hall-stroke: var(--map-hall-stroke);
-  --building: var(--map-building);
-  --corridor: var(--map-corridor);
+  /* motion */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-stamp: cubic-bezier(0.3, 1.5, 0.55, 1);
 
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0d0e10;
-    --surface: #17181b;
-    --surface-2: #202126;
-    --surface-3: #2a2b31;
-    --ink: #f3f3f1;
-    --ink-2: #a7a8b0;
-    --ink-3: #6e6f78;
-    --hairline: #2a2b31;
-    --accent: #7c93ff;
-    --on-accent: #0d0e10;
-    --scrim: rgb(0 0 0 / 0.55);
-    --must: #ff6369;
-    --must-text: #ff6369;
-    --seg-thumb: #33353c;
-    --want: #ffc53d;
-    --maybe: #6e6f78;
-    --done: #3dd68c;
+    /* night print: warm black paper, cream ink, inks lifted for the dark */
+    --bg: #15120f;
+    --surface: #1f1b17;
+    --surface-2: #2a251f;
+    --surface-3: #363029;
+    --ink: #f6efe3;
+    --ink-2: #bfb4a4;
+    --ink-3: #8e8374;
+    --hairline: #322c25;
+    --hairline-strong: #4a4238;
+    --accent: #ff5c9e;
+    --accent-deep: #a8285e;
+    --on-accent: #1a0b12;
+    --accent-2: #8c9dff;
+    --scrim: rgb(0 0 0 / 0.58);
+    --must: #ff6a55;
+    --must-text: #ff7a66;
+    --seg-thumb: #3d362e;
+    --want: #ffc233;
+    --want-text: #ffc233;
+    --maybe: #6f665a;
+    --done: #3ccb7f;
+    --done-text: #3ccb7f;
     --warn: #ffb224;
-    --me: #f065b8;
-    --gps: #3fa9ff;
+    --gps: #47a3ff;
+    --zone-east: #7f9bff;
+    --zone-west: #3cc7be;
+    --zone-south: #b98cff;
+    --zone-east-soft: color-mix(in srgb, var(--zone-east) 16%, var(--map-hall));
+    --zone-west-soft: color-mix(in srgb, var(--zone-west) 16%, var(--map-hall));
+    --zone-south-soft: color-mix(in srgb, var(--zone-south) 16%, var(--map-hall));
+    --on-zone: #15120f;
+    --frame: 2px solid var(--hairline-strong);
+    --shadow-print: 5px 5px 0 color-mix(in srgb, var(--accent-2) 55%, transparent);
     --map-bg: #111215;
     --map-building: #1a1b1f;
     --map-corridor: #1e1f24;
@@ -103,7 +156,8 @@
     --map-closed: #17181b;
     --map-island: #2e3037;
     --map-label: #d7d8de;
-    --shadow-float: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.45);
+    --shadow-float: 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 28px rgb(0 0 0 / 0.5);
+    --shadow-thumb: 0 1px 2px rgb(0 0 0 / 0.5);
     color-scheme: dark;
   }
 }
@@ -149,11 +203,52 @@ select,
 textarea {
   font-size: 16px;
 }
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  ::before,
+  ::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ---- type roles (DESIGN §3.2). Display = Bricolage 800, label = 700. ---- */
+.t-display,
+.view-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 34px;
+  line-height: 38px;
+  letter-spacing: -0.035em;
+}
+.t-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 27px;
+  letter-spacing: -0.02em;
+}
+.t-label,
+.caption {
+  font-family: var(--font-display);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.mono,
+.code {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: 0;
 }
 
 /* ---- shell: fixed to the dynamic viewport so the tab bar is ALWAYS on screen
@@ -182,22 +277,19 @@ textarea {
   padding: 12px 16px 32px;
 }
 .view-title {
-  font-size: 28px;
-  line-height: 34px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
   margin: 8px 0 12px;
 }
 
+/* tab bar: paper strip; the active tab gets a pink ink mark on its top edge */
 .tabbar {
   flex: none;
   display: flex;
   height: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
   padding-bottom: env(safe-area-inset-bottom);
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
-  -webkit-backdrop-filter: saturate(1.6) blur(14px);
-  backdrop-filter: saturate(1.6) blur(14px);
-  border-top: 1px solid var(--hairline);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  backdrop-filter: saturate(1.4) blur(14px);
+  border-top: 1px solid var(--hairline-strong);
   z-index: 20;
 }
 .tab {
@@ -210,35 +302,61 @@ textarea {
   border: 0;
   background: none;
   color: var(--ink-2);
+  font-family: var(--font-display);
   font-size: 12px;
-  font-weight: 600;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   position: relative;
   cursor: pointer;
 }
 .tab svg {
   width: 26px;
   height: 26px;
+  transition: transform 0.15s var(--ease-out);
+}
+.tab:active svg {
+  transform: scale(0.88);
+}
+.tab::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  width: 28px;
+  height: 3px;
+  margin-left: -14px;
+  border-radius: 0 0 3px 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 0.2s var(--ease-out);
 }
 .tab[aria-current='page'] {
   color: var(--accent);
 }
+.tab[aria-current='page']::before {
+  transform: none;
+}
 .tab .tab-badge {
   position: absolute;
-  top: 5px;
+  top: 4px;
   left: calc(50% + 8px);
-  min-width: 18px;
-  height: 18px;
+  min-width: 20px;
+  height: 20px;
   padding: 0 5px;
-  border-radius: 9px;
+  border-radius: 10px;
+  border: 2px solid var(--surface);
   background: var(--accent);
   color: var(--on-accent);
   font-size: 12px;
   font-weight: 700;
-  line-height: 18px;
+  line-height: 16px;
   text-align: center;
+  font-variant-numeric: tabular-nums;
 }
 
-/* ---- buttons (no outlined buttons: DESIGN §4) ---- */
+/* ---- buttons (DESIGN §4). Primary = pink block with a printed bottom edge
+   that presses down; secondary = paper tint; plain = pink text. ---- */
 .btn {
   min-height: var(--tap);
   padding: 0 16px;
@@ -246,18 +364,23 @@ textarea {
   border: 0;
   background: var(--surface-2);
   color: var(--ink);
-  font-size: 15px;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.005em;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 8px;
   cursor: pointer;
-  transition: transform 0.1s ease-out, opacity 0.15s;
+  transition:
+    transform 0.12s var(--ease-out),
+    box-shadow 0.12s var(--ease-out),
+    background-color 0.15s;
 }
 .btn:active {
-  transform: scale(0.97);
-  opacity: 0.85;
+  transform: translateY(1px) scale(0.985);
+  background: var(--surface-3);
 }
 .btn:disabled {
   opacity: 0.4;
@@ -267,7 +390,16 @@ textarea {
   min-height: 50px;
   background: var(--accent);
   color: var(--on-accent);
-  font-size: 16px;
+  box-shadow: 0 3px 0 var(--accent-deep);
+  margin-bottom: 3px;
+}
+.btn-primary:active {
+  background: var(--accent);
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--accent-deep);
+}
+.btn-primary:disabled {
+  box-shadow: none;
 }
 .btn-danger {
   background: color-mix(in srgb, var(--must) 12%, transparent);
@@ -277,6 +409,9 @@ textarea {
 .btn-plain {
   background: transparent;
   color: var(--accent);
+}
+.btn-plain:active {
+  background: var(--accent-soft);
 }
 .btn-block {
   width: 100%;
@@ -294,29 +429,37 @@ textarea {
   flex: 1;
 }
 
-/* ---- chips: 34 high visually, 44 hit area ---- */
+/* ---- chips: 34 high visually, 44 hit area. Selected = an ink stamp. ---- */
 .chip {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   height: 34px;
   padding: 0 14px;
   border-radius: 999px;
-  border: 1px solid var(--hairline);
+  border: 1.5px solid var(--hairline-strong);
   background: var(--surface);
   color: var(--ink);
+  font-family: var(--font-display);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
+  transition:
+    transform 0.12s var(--ease-out),
+    background-color 0.15s;
 }
 .chip::after {
   content: '';
   position: absolute;
   inset: -5px -2px;
 }
-.chip[aria-pressed='true'] {
+.chip:active {
+  transform: scale(0.95);
+}
+.chip[aria-pressed='true'],
+.chip[role='radio'][aria-checked='true'] {
   background: var(--ink);
   border-color: var(--ink);
   color: var(--bg);
@@ -337,20 +480,24 @@ textarea {
 .seg {
   display: flex;
   background: var(--surface-2);
-  border-radius: 10px;
-  padding: 2px;
-  gap: 2px;
+  border-radius: var(--r-ctl);
+  padding: 3px;
+  gap: 3px;
 }
 .seg > button {
   flex: 1;
   min-height: 36px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 9px;
   background: transparent;
-  font-size: 14px;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
   color: var(--ink-2);
   cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
 }
 .seg > button[aria-pressed='true'] {
   background: var(--seg-thumb);
@@ -364,13 +511,16 @@ textarea {
   min-height: var(--tap);
   padding: 0 12px;
   border-radius: var(--r-ctl);
-  border: 1px solid transparent;
+  border: 1.5px solid transparent;
   background: var(--surface-2);
   color: var(--ink);
   outline: none;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
 }
 .input:focus {
-  border-color: var(--accent);
+  border-color: var(--ink);
   background: var(--surface);
 }
 .input::placeholder {
@@ -380,19 +530,6 @@ textarea.input {
   padding: 10px 12px;
   min-height: 96px;
   line-height: 21px;
-}
-.field {
-  display: block;
-  margin: 12px 0;
-}
-.field > span {
-  display: block;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--ink-2);
-  margin-bottom: 6px;
 }
 
 /* ---- cards / text ---- */
@@ -405,62 +542,25 @@ textarea.input {
 .muted {
   color: var(--ink-2);
 }
-.faint {
-  color: var(--ink-3);
-}
 .small {
   font-size: 13px;
   line-height: 18px;
 }
-.mono,
-.code {
-  font-variant-numeric: tabular-nums;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-}
-.caption {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--ink-2);
-}
 
-/* ---- pills (badges) ---- */
+/* ---- pills (badges): square-ish "stamps", not lozenges ---- */
 .pill {
   display: inline-flex;
   align-items: center;
-  height: 22px;
+  height: 24px;
   padding: 0 8px;
-  border-radius: 999px;
+  border-radius: var(--r-tag);
+  font-family: var(--font-display);
   font-size: 12px;
   font-weight: 700;
+  letter-spacing: 0.02em;
   background: var(--surface-2);
   color: var(--ink-2);
   white-space: nowrap;
-}
-.pill-must {
-  background: color-mix(in srgb, var(--must) 14%, transparent);
-  color: var(--must);
-}
-.pill-want {
-  background: color-mix(in srgb, var(--want) 18%, transparent);
-  color: color-mix(in srgb, var(--want) 70%, var(--ink));
-}
-.pill-maybe {
-  color: var(--ink-2);
-}
-.pill-ok {
-  background: color-mix(in srgb, var(--done) 14%, transparent);
-  color: var(--done);
-}
-.pill-warn {
-  background: color-mix(in srgb, var(--warn) 16%, transparent);
-  color: var(--warn);
-}
-.pill-bad {
-  background: color-mix(in srgb, var(--must) 14%, transparent);
-  color: var(--must);
 }
 .dot {
   display: inline-block;
@@ -492,7 +592,7 @@ textarea.input {
   z-index: 30;
 }
 .banner .btn {
-  min-height: 36px;
+  min-height: var(--tap);
   background: var(--bg);
   color: var(--ink);
 }
@@ -504,29 +604,165 @@ textarea.input {
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 48px;
-  padding: 8px 8px 8px 16px;
-  border-radius: 14px;
+  min-height: 52px;
+  padding: 4px 4px 4px 14px;
+  border-radius: var(--r-card);
   background: var(--ink);
   color: var(--bg);
   box-shadow: var(--shadow-float);
   font-weight: 600;
   z-index: 40;
-  animation: toast-in 0.18s ease-out;
+  animation: toast-in 0.22s var(--ease-out);
 }
 .toast .btn {
-  min-height: 36px;
+  min-height: var(--tap);
   background: transparent;
   color: var(--bg);
 }
-@keyframes toast-in {
-  from {
-    transform: translateY(12px);
-    opacity: 0;
-  }
+.toast-check {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--done);
+  color: var(--bg);
+  animation: stamp 0.42s var(--ease-stamp) both;
+}
+.toast-check svg path {
+  stroke-dasharray: 24;
+  animation: draw 0.3s 0.12s ease-out both;
+}
+.toast-text {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.toast .toast-btn {
+  flex: none;
+  padding: 0 14px;
+  color: var(--bg);
+}
+.toast .toast-btn + .toast-btn,
+.toast .toast-text + .toast-btn {
+  border-left: 1px solid color-mix(in srgb, var(--bg) 22%, transparent);
+  border-radius: 0 10px 10px 0;
 }
 .empty {
   text-align: center;
   padding: 48px 24px;
   color: var(--ink-2);
 }
+
+/* ---- motion vocabulary (DESIGN §3.5) ---- */
+@keyframes toast-in {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+}
+/* a hanko stamp landing: big and tilted, then pressed flat */
+@keyframes stamp {
+  0% {
+    transform: scale(1.7) rotate(-14deg);
+    opacity: 0;
+  }
+  55% {
+    transform: scale(0.92) rotate(2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+/* the ☆ pick: a squash-and-pop with a little turn */
+@keyframes star-pop {
+  0% {
+    transform: scale(0.6) rotate(-30deg);
+  }
+  55% {
+    transform: scale(1.28) rotate(8deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+/* the ink burst ring behind a picked star */
+@keyframes burst {
+  0% {
+    transform: scale(0.3);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==== map-tokens: the map palette (owned by the map view, DESIGN §5). Every --map-*
+   token the map uses is defined here for light and dark; this block wins over any
+   older --map-* values above. Warm paper ground, muted water, riso-blue rail. ==== */
+:root {
+  --map-bg: #eae3d6;
+  --map-building: #f6f0e6;
+  --map-corridor: #efe8dc;
+  --map-hall: var(--surface);
+  --map-hall-stroke: var(--hairline-strong);
+  --map-corporate: #efe6f2;
+  --map-cosplay: #e3efe4;
+  --map-closed: #e4dccd;
+  --map-island: #e3d9c8;
+  --map-label: var(--ink);
+  --map-water: #cfdadd;
+  --map-road: #fbf6ec;
+  --map-road-major: #efdcb2;
+  --map-rail: color-mix(in srgb, var(--accent-2) 78%, var(--map-bg));
+  --map-park: #d8dfc2;
+  --map-context-building: #e1d8c8;
+  --map-context-label: #7a6e60;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --map-bg: #17130f;
+    --map-building: #201b16;
+    --map-corridor: #1d1814;
+    --map-hall: #241f1a;
+    --map-hall-stroke: var(--hairline-strong);
+    --map-corporate: #2a2230;
+    --map-cosplay: #1e2a22;
+    --map-closed: #1b1612;
+    --map-island: #3a3229;
+    --map-label: var(--ink);
+    --map-water: #141b20;
+    --map-road: #2b251f;
+    --map-road-major: #3e3323;
+    --map-rail: color-mix(in srgb, var(--accent-2) 80%, var(--map-bg));
+    --map-park: #1b2118;
+    --map-context-building: #1f1a15;
+    --map-context-label: #998e7f;
+  }
+}
+/* ==== /map-tokens ==== */

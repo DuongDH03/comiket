@@ -4,6 +4,7 @@
 // scroll; a swipe down on the header closes it. Follows the visual viewport, so
 // the iOS keyboard never covers the pinned footer or the focused input.
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode, type SVGProps } from 'react'
+import { createPortal } from 'react-dom'
 import './sheet.css'
 
 type Props = {
@@ -142,7 +143,9 @@ export function Sheet({ open, onClose, title, subtitle, actions, children, foote
   }
 
   if (!open) return null
-  return (
+  // Portal to <body>: a sheet opened inside the map (or any stacking context)
+  // must never end up under the tab bar.
+  return createPortal(
     <div className="sheet-root" role="presentation" ref={root}>
       <div className="sheet-backdrop" onClick={dismiss} />
       <div
@@ -172,7 +175,8 @@ export function Sheet({ open, onClose, title, subtitle, actions, children, foote
         </div>
         {footer && <div className="sheet-foot">{footer}</div>}
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }
 
@@ -199,7 +203,9 @@ export function ActionSheet({
 }) {
   const { dismiss, panel, root } = useModal(open, onClose)
   if (!open) return null
-  return (
+  // Portal to <body>: a sheet opened inside the map (or any stacking context)
+  // must never end up under the tab bar.
+  return createPortal(
     <div className="sheet-root" role="presentation" ref={root}>
       <div className="sheet-backdrop" onClick={dismiss} />
       <div className="asheet" role="dialog" aria-modal="true" aria-label={title ?? 'Actions'} tabIndex={-1} ref={panel}>
@@ -228,7 +234,8 @@ export function ActionSheet({
           Cancel
         </button>
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }
 

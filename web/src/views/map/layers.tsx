@@ -6,8 +6,124 @@ import type { Priority, XY } from '../../data/schemas'
 import type { Floor } from '../../data/venueModel'
 import { PRIORITY_LABEL } from '../../ui/format'
 import type { Geometry, Islands } from './geometry'
-import { at, HALL_PX, hallTier, HATCH_ID, PRI_CLASS, Z } from './constants'
-import { anchorKey, boxesHit, hallLabelBoxes, LABEL_FONT_PX, measure, pillW, PILL_H, placeLabels, type Box, type PillPlace } from './labels'
+import { roadWidth, type ContextGeometry, type ContextPlacement, type RoadClass, type StationSide } from './context'
+import { at, AV_CLIP_ID, HALL_PX, hallTier, HATCH_ID, PRI_CLASS, Z } from './constants'
+import {
+  boxesHit,
+  hallLabelBoxes,
+  LABEL_FONT_PX,
+  measure,
+  nameHalf,
+  pillW,
+  PILL_H,
+  placeLabels,
+  shownHallLabels,
+  stampLayout,
+  stampText,
+  type Box,
+  type PillPlace,
+} from './labels'
+
+// ---------------------------------------------------------------- surroundings
+
+const zc = (z: string | null) => (z ? ` zone-${z}` : '')
+
+/**
+ * The basemap under the venue: water, land, parks, buildings, roads, the elevated
+ * Yurikamome. One path per class (thousands of points, a dozen elements); only the
+ * stroke widths follow the zoom.
+ */
+export const ContextLayer = memo(function ContextLayer({ geo, s }: { geo: ContextGeometry; s: number }) {
+  const { rect: r } = geo
+  const w = (c: RoadClass | 'rail') => roadWidth(c, s)
+  // Casings: a hairline in px either side of the fill.
+  const cw = (c: RoadClass) => (w(c) + 1.6 * s).toFixed(2)
+  return (
+    <g className="mv-ctx" aria-hidden="true">
+      <rect className="cx-water" x={r.minX} y={r.minY} width={r.maxX - r.minX} height={r.maxY - r.minY} />
+      <path className="cx-land" d={geo.land} />
+      <path className="cx-green" d={geo.green} />
+      <path className="cx-water" d={geo.water} />
+      <path className="cx-plaza" d={geo.plaza} />
+      {/* Footpaths are a web of thin lines from afar: only once the streets have room. */}
+      {s <= Z.footpaths && <path className="cx-foot" d={geo.roads.foot} strokeWidth={w('foot').toFixed(2)} />}
+      <g className="cx-case">
+        <path d={geo.roads.service} strokeWidth={cw('service')} />
+        <path d={geo.roads.minor} strokeWidth={cw('minor')} />
+        <path d={geo.roads.major} strokeWidth={cw('major')} />
+      </g>
+      <path className="cx-road" d={geo.roads.service} strokeWidth={w('service').toFixed(2)} />
+      <path className="cx-road" d={geo.roads.minor} strokeWidth={w('minor').toFixed(2)} />
+      <path className="cx-road-major" d={geo.roads.major} strokeWidth={w('major').toFixed(2)} />
+      <path className="cx-building" d={geo.buildings} />
+      <path className="cx-deck-case" d={geo.roads.deck} strokeWidth={cw('deck')} />
+      <path className="cx-deck" d={geo.roads.deck} strokeWidth={w('deck').toFixed(2)} />
+      <path className="cx-rail-case" d={geo.rail} strokeWidth={(w('rail') + 3 * s).toFixed(2)} />
+      <path className="cx-rail" d={geo.rail} strokeWidth={w('rail').toFixed(2)} />
+    </g>
+  )
+})
+
+/** Train glyph for station icons, in px around (0,0). */
+const TRAIN =
+  'M-3.5 -4.5h7a1.5 1.5 0 0 1 1.5 1.5v4.5a1.5 1.5 0 0 1-1.5 1.5h-7a1.5 1.5 0 0 1-1.5-1.5v-4.5a1.5 1.5 0 0 1 1.5-1.5ZM-5 -0.8h10M-2.6 3l-1.6 2.6M2.6 3l1.6 2.6'
+
+/** Name baseline (x, y) and anchor per label side; the line name sits 13.5 px below. */
+const STATION_TEXT: Record<StationSide, [number, number, 'start' | 'end' | 'middle']> = {
+  r: [14, -2.5, 'start'],
+  l: [-14, -2.5, 'end'],
+  b: [0, 25, 'middle'],
+  t: [0, -27, 'middle'],
+}
+
+/** Stations (icon, name, line) and landmark names: constant size, placed by placeContextLabels. */
+export const ContextLabelLayer = memo(function ContextLabelLayer(props: {
+  placed: ContextPlacement
+  geo: ContextGeometry
+  s: number
+  showEntrances: boolean
+}) {
+  const { placed, geo, s, showEntrances } = props
+  return (
+    <g className="mv-ctx-labels" aria-hidden="true">
+      {placed.labels.map(({ l, text }) => (
+        <g key={l.id} transform={at(l.at, s)}>
+          <text className={`cx-lbl cx-lbl-${l.kind}`} textAnchor="middle" dy="0.35em">
+            {text}
+          </text>
+        </g>
+      ))}
+      {showEntrances &&
+        geo.stations.flatMap((st) =>
+          st.entrances.map((e, i) => (
+            <g key={`${st.id}-e${i}`} transform={at(e, s)}>
+              <circle className="cx-exit" r={3.5} />
+            </g>
+          )),
+        )}
+      {geo.stations.map((st) => {
+        const p = placed.stations.find((x) => x.st.id === st.id)
+        const [x, y, anchor] = p ? STATION_TEXT[p.side] : STATION_TEXT.r
+        return (
+          <g key={st.id} transform={at(st.at, s)} className="cx-stn">
+            <rect className="cx-stn-ic" x={-9} y={-9} width={18} height={18} rx={5} />
+            <path className="cx-stn-glyph" d={TRAIN} />
+            {p && (
+              <text className="cx-stn-lbl" textAnchor={anchor}>
+                <tspan className="cx-stn-name" x={x} y={y}>
+                  {st.name.ja}
+                </tspan>
+                <tspan className="cx-stn-sub" x={x} y={y + 13.5}>
+                  {p.sub}
+                </tspan>
+              </text>
+            )}
+          </g>
+        )
+      })}
+    </g>
+  )
+})
 
 // ---------------------------------------------------------------- static
 
@@ -15,7 +131,7 @@ export const BaseLayer = memo(function BaseLayer({ geo, floor }: { geo: Geometry
   return (
     <g aria-hidden="true">
       {geo.buildings.map((b) => (
-        <path key={b.id} d={b.d} className="mv-building" />
+        <path key={b.id} d={b.d} className={`mv-building${zc(b.zone)}`} />
       ))}
       {geo.corridors.map((c) => (
         <path key={c.id} d={c.d} className="mv-corridor" />
@@ -29,7 +145,7 @@ export const BaseLayer = memo(function BaseLayer({ geo, floor }: { geo: Geometry
         .filter((h) => h.floor === floor)
         .map((h) => (
           <g key={h.id}>
-            <path d={h.d} className={`mv-hall hall-${h.kind}`} />
+            <path d={h.d} className={`mv-hall hall-${h.kind}${zc(h.zone)}`} />
             {h.kind === 'closed' && <path d={h.d} className="mv-hatch" fill={`url(#${HATCH_ID})`} />}
           </g>
         ))}
@@ -92,6 +208,7 @@ export const LabelLayer = memo(function LabelLayer(props: {
   // Bigger hall names as you zoom in; once inside a hall they become a quiet watermark.
   const tier = hallTier(s)
   const px = HALL_PX[tier]
+  const shown = useMemo(() => shownHallLabels(geo, floor, tier, pilled), [geo, floor, tier, pilled])
   const areas = useMemo(() => {
     // Area labels are the least important text: drop one that would touch a hall label or a pill.
     const taken = [...hallLabelBoxes(geo, floor, s, pilled), ...pillBoxes]
@@ -113,33 +230,29 @@ export const LabelLayer = memo(function LabelLayer(props: {
           </text>
         </g>
       ))}
-      {geo.labels
-        // Inside a hall, block letters and markers take over (the status pill names the hall).
-        .filter((l) => l.floor === floor && tier !== 'near')
-        .map((l) => {
-          const sub = pilled.has(anchorKey(l.at)) ? null : l.sub
-          return (
-            <g key={l.key} transform={at(l.at, s)} className={`mv-hl hl-${l.kind}${l.approx ? ' approx' : ''}`}>
-              <text className="mv-hl-name" textAnchor="middle" y={sub ? -px * 0.3 : 0} dy="0.35em" fontSize={px}>
-                {l.text}
+      {/* Inside a hall, block letters and markers take over (the zone chip names the hall). */}
+      {/* Hall stamps: 東1 printed on its zone ink (dashed plate: approximate, no outline). */}
+      {shown.map((l) => {
+        const { h, cy, subY } = stampLayout(px, !!l.sub)
+        const half = nameHalf(l.text, px)
+        return (
+          <g
+            key={l.key}
+            transform={at(l.at, s)}
+            className={`mv-hl hl-${l.kind}${l.approx ? ' approx' : ''}${zc(l.zone)}${tier === 'zones' ? ' is-zone' : ''}`}
+          >
+            <rect className="mv-hl-plate" x={-half} y={cy - h / 2} width={2 * half} height={h} rx={Math.min(6, h / 4)} />
+            <text className="mv-hl-name" textAnchor="middle" y={cy} dy="0.36em" fontSize={px}>
+              {stampText(l.text)}
+            </text>
+            {l.sub && (
+              <text className="mv-hl-sub" textAnchor="middle" y={subY} dy="0.35em">
+                {l.sub}
               </text>
-              {sub && (
-                <text className="mv-hl-sub" textAnchor="middle" y={px * 0.45 + 6} dy="0.35em">
-                  {sub}
-                </text>
-              )}
-            </g>
-          )
-        })}
-      {tier !== 'far' && geo.stations.map((st) => (
-        <g key={st.id} transform={at(st.at, s)} className="mv-stn">
-          <rect x={-7} y={-7} width={14} height={14} rx={4} className="mv-stn-ic" />
-          <path d="M-3 -3.5h6M-3 0.5h6M-2.5 4.5l-1 1.5M2.5 4.5l1 1.5" className="mv-stn-glyph" />
-          <text className="mv-stn-lbl" x={12} dy="0.35em">
-            {st.label}
-          </text>
-        </g>
-      ))}
+            )}
+          </g>
+        )
+      })}
     </g>
   )
 })
@@ -162,7 +275,18 @@ export const BlockLabelLayer = memo(function BlockLabelLayer({ labels, s }: { la
 
 // ---------------------------------------------------------------- targets
 
-export type Marker = { id: string; xy: XY; pri: Priority; done: boolean; approx: boolean; name: string; code: string; hall: string | null }
+export type Marker = {
+  id: string
+  xy: XY
+  pri: Priority
+  done: boolean
+  approx: boolean
+  name: string
+  code: string
+  hall: string | null
+  /** Profile picture URL, set only when zoomed in far enough for avatar markers. */
+  avatar?: string | null
+}
 /** A hall count pill. zoom: tapping zooms into the hall (it holds exact markers) instead of opening the list sheet. */
 export type Badge = {
   key: string
@@ -202,6 +326,30 @@ function MarkerDot({ m, size }: { m: Marker; size: 'compact' | 'normal' | 'selec
   }
   const R = size === 'compact' ? 4.5 : size === 'selected' ? 11 : 8
   const ring = size === 'compact' ? 1.5 : size === 'selected' ? 3 : 2.5
+  if (m.avatar && size !== 'compact') {
+    // Photo inside a priority-coloured ring (22 px; 28 selected) with a white keyline
+    // outside, so it lifts off any hall tint. The fill under the photo shows if it fails.
+    const P = size === 'selected' ? 11 : 8.5
+    return (
+      <>
+        <circle className="mv-sh2" r={P + 6} cy={2} />
+        <circle className="mv-sh1" r={P + 4} cy={1} />
+        <circle className="mv-ring" r={P + 4} />
+        <circle className="mv-fill" r={P + 2.5} />
+        <circle className="mv-av-bg" r={P} />
+        <image
+          className="mv-av"
+          href={m.avatar}
+          x={-P}
+          y={-P}
+          width={2 * P}
+          height={2 * P}
+          preserveAspectRatio="xMidYMid slice"
+          clipPath={`url(#${AV_CLIP_ID})`}
+        />
+      </>
+    )
+  }
   return (
     <>
       {size !== 'compact' && <circle className="mv-sh2" r={R + ring + 2.5} cy={2} />}
@@ -340,6 +488,7 @@ export function MePin({ xy, s, faint, label }: { xy: XY; s: number; faint?: bool
   return (
     <g transform={at(xy, s)} className={`mv-me${faint ? ' faint' : ''}`} aria-hidden="true">
       <ellipse className="mv-me-shadow" rx={5} ry={2} />
+      <path d={PIN} className="mv-me-key" />
       <path d={PIN} className="mv-me-pin" />
       <circle cy={-19} r={3.8} className="mv-me-eye" />
       {label && (

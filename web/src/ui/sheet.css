@@ -32,8 +32,8 @@
   background: var(--surface);
   color: var(--ink);
   border-radius: var(--r-sheet) var(--r-sheet) 0 0;
-  box-shadow: 0 -1px 2px rgb(0 0 0 / 0.04), 0 -10px 40px rgb(0 0 0 / 0.16);
-  animation: sheet-up 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow: var(--shadow-float);
+  animation: sheet-up 0.24s var(--ease-out);
   outline: none;
   will-change: transform;
 }
@@ -48,10 +48,10 @@
   -webkit-touch-callout: none;
 }
 .sheet-handle {
-  width: 36px;
+  width: 40px;
   height: 5px;
   border-radius: 3px;
-  background: var(--surface-3);
+  background: var(--hairline-strong);
   margin: 0 auto 8px;
 }
 .sheet-title-row {
@@ -66,10 +66,11 @@
   padding: 7px 0 6px;
 }
 .sheet-title {
-  font-size: 20px;
-  line-height: 26px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 27px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }
 .sheet-subtitle {
@@ -147,10 +148,7 @@
 
 /* ---- sections inside a sheet: caption + hairline between ---- */
 .sh-sec {
-  padding: 16px 0;
-}
-.sh-sec + .sh-sec {
-  border-top: 1px solid var(--hairline);
+  padding: 14px 0;
 }
 .sh-sec:first-child {
   padding-top: 8px;
@@ -158,18 +156,28 @@
 .sh-sec:last-child {
   padding-bottom: 4px;
 }
-.sh-cap {
+.sh-cap,
+.grp-cap {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
   margin: 0 0 10px;
+  font-family: var(--font-display);
   font-size: 12px;
   line-height: 16px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-2);
+}
+/* the rule after a caption: a printed section line */
+.sh-cap::after,
+.grp-cap::after {
+  content: '';
+  flex: 1;
+  min-width: 12px;
+  height: 1px;
+  background: var(--hairline-strong);
 }
 .sh-text {
   margin: 0;
@@ -219,7 +227,7 @@
   overflow: hidden;
 }
 .asheet-title {
-  padding: 14px 16px 10px;
+  padding: 14px 16px 12px;
   font-size: 13px;
   line-height: 18px;
   font-weight: 600;
@@ -268,7 +276,7 @@
 .asheet-label {
   font-size: 17px;
   line-height: 22px;
-  font-weight: 500;
+  font-weight: 600;
 }
 .asheet-detail {
   font-size: 13px;
@@ -282,8 +290,9 @@
 .asheet-cancel {
   min-height: 56px;
   border: 0;
+  font-family: var(--font-display);
   font-size: 17px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--accent);
   cursor: pointer;
 }
@@ -293,17 +302,11 @@
 
 /* ---- grouped list (iOS inset-grouped): More screen and sheets ---- */
 .grp-cap {
-  margin: 28px 16px 8px;
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--ink-2);
+  margin: 30px 4px 10px;
 }
 .grp {
   background: var(--surface);
-  border: 1px solid var(--hairline);
+  border: 1px solid var(--hairline-strong);
   border-radius: var(--r-card);
   overflow: hidden;
 }
@@ -348,7 +351,7 @@
   padding: 12px 16px;
 }
 .grp.has-icons {
-  --sep-inset: 58px;
+  --sep-inset: 60px;
 }
 button.grp-row,
 a.grp-row,
@@ -362,9 +365,9 @@ label.grp-row:active {
 }
 .grp-icon {
   flex: none;
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-tag);
   display: grid;
   place-items: center;
   background: var(--accent-soft);
@@ -394,7 +397,9 @@ label.grp-row:active {
   flex: none;
   max-width: 60%;
   text-align: right;
+  font-family: var(--font-display);
   font-size: 15px;
+  font-weight: 700;
   color: var(--ink-2);
 }
 .grp-chev {
@@ -406,7 +411,8 @@ label.grp-row:active {
 .grp-row.is-destructive {
   justify-content: center;
   color: var(--must-text);
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-weight: 700;
 }
 
 /* radio rows (merge modes): check mark on the right */
@@ -440,8 +446,8 @@ label.grp-row:active {
   height: 27px;
   border-radius: 50%;
   background: var(--surface);
-  box-shadow: 0 2px 4px rgb(0 0 0 / 0.18);
-  transition: transform 0.18s ease-out;
+  box-shadow: var(--shadow-thumb);
+  transition: transform 0.2s var(--ease-stamp);
 }
 [aria-checked='true'] > .switch {
   background: var(--done);

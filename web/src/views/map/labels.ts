@@ -3,8 +3,8 @@
 // depends on zoom, never on pan. O(n²) on at most ~100 markers.
 import type { Priority, XY } from '../../data/schemas'
 import type { Floor } from '../../data/venueModel'
-import { HALL_PX, hallTier } from './constants'
-import type { Geometry } from './geometry'
+import { HALL_PX, hallTier, type HallTier } from './constants'
+import type { Geometry, HallLabel } from './geometry'
 
 export type LabelInput = { id: string; xy: XY; pri: Priority; done: boolean; name: string }
 export type PlacedLabel = { id: string; side: 'r' | 'l'; text: string; w: number }
@@ -100,8 +100,22 @@ export type PillInput = { key: string; at: XY; name: string; approx: boolean; w:
 /** Pill rect in px relative to its anchor: left edge x0, vertical centre cy. */
 export type PillPlace = { x0: number; cy: number }
 
-/** Half width of a hall name drawn at `px` font size. */
-export const nameHalf = (name: string, px: number) => (measure(name) * px) / LABEL_FONT_PX / 2
+/**
+ * Hall names are printed as hall stamps (東1 on its zone ink, like the list's
+ * section heads): a plate `stampH` tall around display-face text at `px`.
+ * The leading "~" of an approximate hall is dropped (its plate is dashed instead).
+ */
+export const stampH = (px: number) => Math.round(px * 1.6)
+const stampPad = (px: number) => Math.round(px * 0.47)
+export const stampText = (name: string) => name.replace(/^~/, '')
+/** Half width of a hall stamp at `px` font size (display digits run a little wider than measure()). */
+export const nameHalf = (name: string, px: number) => ((measure(stampText(name)) * px * 1.05) / LABEL_FONT_PX + 2 * stampPad(px)) / 2
+/** Vertical layout of a stamp and its caption, px from the anchor. */
+export function stampLayout(px: number, hasSub: boolean) {
+  const h = stampH(px)
+  const cy = hasSub ? -7 : 0
+  return { h, cy, subY: cy + h / 2 + 9 }
+}
 
 /** The pill's screen box (world / s px space) for a placement. */
 export function pillBox(p: PillInput, at: PillPlace, s: number, pad = 0): Box {
@@ -127,7 +141,7 @@ export function placePills(items: PillInput[], s: number, px: number, obstacles:
   const order = [...items].sort((a, b) => Number(a.approx) - Number(b.approx) || a.key.localeCompare(b.key))
   for (const p of order) {
     const half = nameHalf(p.name, px)
-    const off = px / 2 + 4 + PILL_H / 2
+    const off = stampH(px) / 2 + 4 + PILL_H / 2
     const right = { x0: half + 6, cy: 0 }
     const left = { x0: -half - 6 - p.w, cy: 0 }
     const below = { x0: -p.w / 2, cy: off }
@@ -159,25 +173,37 @@ export const pillW = (b: { todo: number; must: boolean }) => {
 /** Anchor key shared by hall labels and the pills that sit beside them. */
 export const anchorKey = (p: XY) => `${p[0]},${p[1]}`
 
+/**
+ * The hall-name labels drawn at a tier, with the caption each one keeps: zone labels
+ * when zoomed far out, no captions and no closed halls when zoomed out, none inside
+ * a hall. A pilled hall drops its use caption (zone captions stay: they are the name).
+ */
+export function shownHallLabels(geo: Geometry, floor: Floor, tier: HallTier, pilled: Set<string>): HallLabel[] {
+  if (tier === 'near') return []
+  if (tier === 'zones') return geo.zoneLabels.filter((l) => l.floor === floor)
+  return geo.labels.flatMap((l) => {
+    if (l.floor !== floor || (tier === 'out' && l.kind === 'closed')) return []
+    const sub = tier === 'out' || pilled.has(anchorKey(l.at)) ? null : l.sub
+    return [sub === l.sub ? l : { ...l, sub }]
+  })
+}
+
 /** Screen boxes (world / s px) of the hall names on this floor, for pill and area-label placement. */
 export function hallLabelBoxes(geo: Geometry, floor: Floor, s: number, pilled: Set<string>): Box[] {
   const tier = hallTier(s)
   const px = HALL_PX[tier]
   if (!px) return []
   const out: Box[] = []
-  for (const l of geo.labels) {
-    if (l.floor !== floor) continue
-    const sub = !!l.sub && !pilled.has(anchorKey(l.at))
+  for (const l of shownHallLabels(geo, floor, tier, pilled)) {
+    const sub = !!l.sub
     const ax = l.at[0] / s
     const ay = l.at[1] / s
-    const ny = sub ? -px * 0.3 : 0
+    const { h, cy, subY } = stampLayout(px, sub)
     const nh = nameHalf(l.text, px)
-    // Glyph ink (≈0.8em), not the line box, so a pill may sit snug under a neighbour's name.
-    out.push({ x0: ax - nh, y0: ay + ny - px * 0.4, x1: ax + nh, y1: ay + ny + px * 0.4 })
+    out.push({ x0: ax - nh, y0: ay + cy - h / 2, x1: ax + nh, y1: ay + cy + h / 2 })
     if (sub && l.sub) {
       const sh = subHalf(l.sub)
-      const sy = px * 0.45 + 6
-      out.push({ x0: ax - sh, y0: ay + sy - 5, x1: ax + sh, y1: ay + sy + 5 })
+      out.push({ x0: ax - sh, y0: ay + subY - 5, x1: ax + sh, y1: ay + subY + 5 })
     }
   }
   return out

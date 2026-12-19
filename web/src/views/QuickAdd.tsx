@@ -7,6 +7,7 @@ import { TargetItem, formatIssues } from '../data/schemas'
 import { parseWhere } from '../data/spaceCode'
 import { useApp } from '../store/store'
 import { IconStar } from '../ui/icons'
+import { Avatar } from '../ui/Avatar'
 import { Sheet } from '../ui/Sheet'
 import './ListView.css'
 import { TargetForm, type FormValues } from './TargetForm'
@@ -125,9 +126,12 @@ export function QuickAdd({ onClose, onSaved }: Props) {
     >
       {useExisting && (
         <div className="qadd-existing" role="status">
-          <div>
+          <div className="qadd-existing-head">
+            <Avatar item={existing} size={34} />
+            <div>
             <strong>{existing.name}</strong> is already at this spot
             <span className="qadd-existing-sub">{existing.picked ? ' · in My list' : ' · in Browse'}</span>
+            </div>
           </div>
           <button type="button" className="btn btn-plain qadd-existing-new" onClick={() => setForceNew(true)}>
             Add as a new item anyway

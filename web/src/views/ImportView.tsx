@@ -4,6 +4,7 @@
 // clipboard, file reading) is feature-detected and wrapped: iOS Safari and
 // Android Chrome differ a lot.
 import { useEffect, useMemo, useState, type ChangeEvent } from 'react'
+import { handleOf, prefetchAvatars } from '../data/avatars'
 import { seeds, type SeedInfo } from '../data/bundled'
 import {
   buildTargetsFile,
@@ -200,6 +201,22 @@ export function DataSection({ exportOpen, setExportOpen }: DataProps) {
 
   const total = state.targets.length
   const mine = useMemo(() => state.targets.filter((t) => t.picked).length, [state.targets])
+  const handles = useMemo(() => new Set(state.targets.map(handleOf).filter(Boolean)).size, [state.targets])
+  const [av, setAv] = useState<{ done: number; total: number; phase: 'idle' | 'run' | 'done' | 'error' }>({ done: 0, total: 0, phase: 'idle' })
+
+  async function downloadAvatars() {
+    if (!navigator.onLine) {
+      setAv({ done: 0, total: handles, phase: 'error' })
+      return
+    }
+    setAv({ done: 0, total: handles, phase: 'run' })
+    try {
+      const n = await prefetchAvatars(state.targets, (done, total) => setAv({ done, total, phase: 'run' }))
+      setAv({ done: n, total: handles, phase: 'done' })
+    } catch {
+      setAv((a) => ({ ...a, phase: 'error' }))
+    }
+  }
 
   useEffect(() => {
     if (!toast) return
@@ -365,6 +382,35 @@ export function DataSection({ exportOpen, setExportOpen }: DataProps) {
             </button>
           </div>
         ))}
+        {total > 0 && (
+          <div className="grp-row mo-seed">
+            <span className="grp-icon">
+              <IconDownload />
+            </span>
+            <span className="grp-main">
+              <span className="grp-title">Avatars for offline</span>
+              <span className="grp-sub" role="status">
+                {av.phase === 'run'
+                  ? `Saving ${av.done} of ${av.total}…`
+                  : av.phase === 'done'
+                    ? `${av.done} of ${av.total} pictures saved for offline.${av.done < av.total ? ' Try again later for the rest.' : ''}`
+                    : av.phase === 'error'
+                      ? 'No connection. Try again at home on Wi-Fi.'
+                      : handles
+                        ? `X pictures for ${handles} circles. Needs a connection: do it at home.`
+                        : 'None of your items has an X link yet.'}
+              </span>
+              {av.phase === 'run' && (
+                <span className="mo-bar" aria-hidden>
+                  <span style={{ width: `${av.total ? Math.round((av.done / av.total) * 100) : 0}%` }} />
+                </span>
+              )}
+            </span>
+            <button type="button" className="btn mo-load" onClick={() => void downloadAvatars()} disabled={!handles || av.phase === 'run'}>
+              {av.phase === 'run' ? `${av.total ? Math.round((av.done / av.total) * 100) : 0}%` : av.phase === 'done' ? 'Again' : 'Get'}
+            </button>
+          </div>
+        )}
       </div>
       <p className="grp-foot">New candidates arrive in Browse. ☆ the ones you want. Loading never un-ticks or un-picks anything.</p>
 
@@ -405,21 +451,19 @@ export function DataSection({ exportOpen, setExportOpen }: DataProps) {
 
       {total > 0 && (
         <>
-      <h2 className="grp-cap">Back up & share</h2>
-      <div className="grp has-icons">
-        <button type="button" className="grp-row" onClick={() => setExportOpen(true)}>
-          <span className="grp-icon">
-            <IconShare />
-          </span>
-          <span className="grp-main">
-            <span className="grp-title">Export / share</span>
-            <span className="grp-sub">
-              Send your list to a friend, or keep a backup
-            </span>
-          </span>
-          <IconChevronRight className="grp-chev" />
-        </button>
-      </div>
+          <h2 className="grp-cap">Back up & share</h2>
+          <div className="grp has-icons">
+            <button type="button" className="grp-row" onClick={() => setExportOpen(true)}>
+              <span className="grp-icon">
+                <IconShare />
+              </span>
+              <span className="grp-main">
+                <span className="grp-title">Export / share</span>
+                <span className="grp-sub">Send your list to a friend, or keep a backup</span>
+              </span>
+              <IconChevronRight className="grp-chev" />
+            </button>
+          </div>
         </>
       )}
 
@@ -515,15 +559,15 @@ export function DataSection({ exportOpen, setExportOpen }: DataProps) {
       </Sheet>
 
       {toast && (
-        <div className="toast mo-toast" role="status">
-          <span className="mo-toast-check" aria-hidden>
-            <IconCheck width={14} height={14} strokeWidth={3} />
+        <div className="toast" role="status" key={toast.text}>
+          <span className="toast-check" aria-hidden>
+            <IconCheck width={15} height={15} strokeWidth={3.2} />
           </span>
-          <span className="mo-toast-text">{toast.text}</span>
+          <span className="toast-text">{toast.text}</span>
           {toast.undo && (
             <button
               type="button"
-              className="btn mo-toast-btn"
+              className="btn toast-btn"
               onClick={() => {
                 toast.undo?.()
                 setToast(null)
@@ -534,7 +578,7 @@ export function DataSection({ exportOpen, setExportOpen }: DataProps) {
           )}
           <button
             type="button"
-            className="btn mo-toast-btn"
+            className="btn toast-btn"
             onClick={() => {
               setToast(null)
               goList('browse')

@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { seeds } from '../data/bundled'
 import { useApp } from '../store/store'
-import { IconPin } from './icons'
+import { Stamp, Wordmark } from './Brand'
 import './onboarding.css'
 import { IconFile, IconSparkle } from './Sheet'
 
@@ -33,12 +33,12 @@ export function Onboarding({ onImport }: { onImport: () => void }) {
   return (
     <div className="onb">
       <div className="onb-card">
-        <div className="onb-badge" aria-hidden>
-          <IconPin width={30} height={30} />
-        </div>
-        <div className="onb-kicker">
-          {event.name.ja}
-          {day && ` · ${day.day}日目 · ${day.date.slice(5).replace('-', '/')} (${day.weekdayJa})`}
+        <div className="onb-head">
+          <Wordmark size="lg" />
+          <Stamp>
+            {event.id.toUpperCase()}
+            {day && ` · ${day.day}日目 · ${Number(day.date.slice(5, 7))}/${Number(day.date.slice(8, 10))} (${day.weekdayJa})`}
+          </Stamp>
         </div>
         <h2 className="onb-title">Plan your day at Big Sight</h2>
         <p className="onb-text">Start from the researched circles, booths and cosplayers, then ☆ the ones you want. Works offline once loaded.</p>

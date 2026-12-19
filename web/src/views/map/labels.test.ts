@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { boxesHit, dedupeNear, edgeBoxes, fitText, measure, pillBox, placeLabels, placePills, type LabelInput } from './labels'
+import { boxesHit, dedupeNear, edgeBoxes, fitText, measure, nameHalf, pillBox, placeLabels, placePills, stampH, type LabelInput } from './labels'
 
 const m = (id: string, x: number, y: number, pri: 1 | 2 | 3 = 2, name = id, done = false): LabelInput => ({ id, xy: [x, y], pri, done, name })
 
@@ -67,11 +67,11 @@ describe('placePills', () => {
     const a = { key: 'E3', at: [0, 0] as [number, number], name: '東3', approx: false, w: 30 }
     const b = { key: 'E8', at: [30, -36] as [number, number], name: '東8', approx: true, w: 30 }
     const out = placePills([b, a], 1, 15)
-    expect(out.get('E3')).toEqual({ x0: measure('東3') * 15 / 13 / 2 + 6, cy: 0 })
+    expect(out.get('E3')).toEqual({ x0: nameHalf('東3', 15) + 6, cy: 0 })
     const pa = pillBox(a, out.get('E3')!, 1)
     const pb = pillBox(b, out.get('E8')!, 1)
     expect(boxesHit(pa, pb)).toBe(false)
-    expect(out.get('E8')?.cy).not.toBe(15 / 2 + 4 + 13) // not "below", which hits E3's pill
+    expect(out.get('E8')?.cy).not.toBe(stampH(15) / 2 + 4 + 13) // not "below", which hits E3's pill
   })
 
   it('keeps a pill on screen: right of the name would cross the edge, so it goes left', () => {
