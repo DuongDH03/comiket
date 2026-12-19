@@ -1,0 +1,302 @@
+/* Import/Export (.importview) and Settings (.settingsview). Phone-first (375px),
+   tap targets >= 44px, colours only from the shared tokens in index.css. */
+
+.importview h2,
+.settingsview h2 {
+  font-size: 1.05rem;
+  font-weight: 750;
+  margin: 0 0 6px;
+}
+.importview p,
+.settingsview p {
+  margin: 6px 0;
+  line-height: 1.45;
+}
+.importview .seg > button,
+.settingsview .seg > button {
+  min-height: var(--tap);
+}
+
+/* ---------------- Import / Export ---------------- */
+.importview .ie-section {
+  margin: 0 0 28px;
+}
+.importview .ie-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+.importview .ie-seed {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.importview .ie-seed-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.importview .ie-seed .btn {
+  flex: none;
+  min-width: 88px;
+}
+.importview .ie-gap {
+  margin-top: 10px;
+}
+
+/* File picker: the real input covers the button so iOS opens it reliably. */
+.importview .ie-filebtn {
+  position: relative;
+  overflow: hidden;
+  margin-top: 10px;
+}
+.importview .ie-filebtn input[type='file'] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  font-size: 16px; /* no iOS zoom */
+}
+.importview .ie-paste {
+  min-height: 110px;
+  font-size: 16px; /* below 16px iOS zooms the page on focus */
+  resize: vertical;
+}
+.importview .ie-manual {
+  margin-top: 8px;
+  min-height: 140px;
+  font-size: 16px;
+}
+
+.importview .ie-error {
+  margin-top: 12px;
+  border-color: var(--bad);
+  background: color-mix(in srgb, var(--bad) 10%, var(--surface));
+}
+.importview .ie-error-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+.importview .ie-issues {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  overflow-wrap: anywhere;
+}
+.importview .ie-issues li {
+  margin: 2px 0;
+}
+.importview .ie-warn {
+  color: var(--warn);
+  font-weight: 600;
+}
+.importview .ie-msg {
+  color: var(--text-dim);
+}
+.importview .ie-meta {
+  overflow-wrap: anywhere;
+}
+
+/* Preview (inside the bottom sheet, which renders within .importview) */
+.importview .ie-preview p {
+  overflow-wrap: anywhere;
+}
+.importview .ie-stats {
+  list-style: none;
+  margin: 10px 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.importview .ie-stats li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+.importview .ie-stats li:last-child {
+  border-bottom: 0;
+}
+.importview .ie-num {
+  flex: none;
+  min-width: 2.6em;
+  text-align: right;
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+.importview .ie-modes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 10px 0;
+}
+.importview .ie-mode {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 56px;
+  width: 100%;
+  padding: 10px 12px;
+  text-align: left;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+}
+.importview .ie-mode[aria-checked='true'] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface-2));
+}
+.importview .ie-skipped summary {
+  min-height: var(--tap);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--warn);
+}
+
+/* ---------------- Settings ---------------- */
+.settingsview .st-section {
+  margin: 0 0 28px;
+}
+.settingsview .st-gap {
+  margin-top: 8px;
+}
+.settingsview .st-checks {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 4px 14px;
+}
+.settingsview .st-check {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.settingsview .st-check:last-child {
+  border-bottom: 0;
+}
+.settingsview .st-check-body {
+  flex: 1;
+  min-width: 0;
+}
+.settingsview .st-check-title {
+  font-weight: 650;
+  min-height: 26px;
+  display: flex;
+  align-items: center;
+}
+.settingsview .st-mark {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 800;
+  background: var(--surface-3);
+  color: var(--text-dim);
+}
+.settingsview .st-mark-ok {
+  background: color-mix(in srgb, var(--ok) 22%, transparent);
+  color: var(--ok);
+}
+.settingsview .st-mark-bad {
+  background: color-mix(in srgb, var(--bad) 22%, transparent);
+  color: var(--bad);
+}
+.settingsview .st-mark-warn {
+  background: color-mix(in srgb, var(--warn) 22%, transparent);
+  color: var(--warn);
+}
+.settingsview .st-mark-info {
+  font-style: italic;
+  font-family: Georgia, serif;
+}
+.settingsview .st-hl {
+  color: var(--text);
+}
+
+.settingsview .st-days > button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.2;
+  padding: 4px 2px;
+  min-height: 52px;
+}
+.settingsview .st-day-sub {
+  font-size: 0.75rem;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+.settingsview .st-hours {
+  width: 100%;
+  border-collapse: collapse;
+}
+.settingsview .st-hours th,
+.settingsview .st-hours td {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.settingsview .st-hours th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+.settingsview .st-hours td {
+  text-align: right;
+  white-space: nowrap;
+}
+.settingsview .st-halls {
+  margin: 10px 0 0;
+}
+.settingsview .st-halls > div {
+  display: flex;
+  gap: 10px;
+  padding: 4px 0;
+}
+.settingsview .st-halls dt {
+  flex: none;
+  width: 6.5em;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+.settingsview .st-halls dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.settingsview .st-closed dd {
+  color: var(--text-faint);
+}
+
+.settingsview .st-about a.btn {
+  text-decoration: none;
+  color: var(--text);
+}
+.settingsview .st-about p {
+  overflow-wrap: anywhere;
+}
+.settingsview .st-danger h2 {
+  color: var(--bad);
+}
+.settingsview .st-confirm {
+  border-color: var(--bad);
+}

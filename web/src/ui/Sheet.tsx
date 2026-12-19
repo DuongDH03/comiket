@@ -13,13 +13,17 @@ type Props = {
 
 export function Sheet({ open, onClose, title, children, footer }: Props) {
   const panel = useRef<HTMLDivElement>(null)
+  // Keep onClose in a ref so a new callback identity never re-runs the focus
+  // effect (that would yank focus out of an input inside the sheet).
+  const closeRef = useRef(onClose)
+  closeRef.current = onClose
   useEffect(() => {
     if (!open) return
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && closeRef.current()
     addEventListener('keydown', onKey)
-    panel.current?.focus()
+    panel.current?.focus({ preventScroll: true })
     return () => removeEventListener('keydown', onKey)
-  }, [open, onClose])
+  }, [open])
 
   // Swipe down on the handle/header to close.
   const startY = useRef<number | null>(null)

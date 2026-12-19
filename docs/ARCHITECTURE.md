@@ -17,8 +17,8 @@ converted from lat/lng at the edge (D7). There is no server until P4 (D8).
 | Build | Vite 8, `@vitejs/plugin-react` | Fast. Node 20.19 is supported. |
 | PWA | `vite-plugin-pwa` (Workbox, `generateSW`, `registerType: 'prompt'`) | Offline precache and installability. Prompt-to-update so nothing reloads mid-event. |
 | Validation | `zod` 4 | Every imported file is untrusted input. |
-| Map pan/zoom | `react-zoom-pan-pinch` over an `<svg>` | Pinch works on iOS without a map engine. No tiles are needed, because the venue is a few polygons. |
-| Storage | IndexedDB, via a ~50-line wrapper or `idb-keyval` | Survives restarts. Persistent for installed PWAs. Use `navigator.storage.persist()`. |
+| Map pan/zoom | In-house `usePanZoom` hook that drives the SVG **viewBox** (pointer events: pan, pinch, double-tap, wheel; tap and long-press routing; ghost-click guard) | CSS-transform libraries blur SVG on iOS. No dependency. No tiles needed: the venue is a few polygons. |
+| Storage | IndexedDB via `idb-keyval` (~600 B) | Survives restarts. Persistent for installed PWAs. Use `navigator.storage.persist()`. |
 | Tests | Vitest 4.1.x | Vitest 5 needs Node 22. |
 | LAN phone testing | `@vitejs/plugin-basic-ssl` + `vite --host` | iOS only allows geolocation and service workers over https. |
 | Lint | oxlint (from the template) | Already set up. |

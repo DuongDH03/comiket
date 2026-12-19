@@ -44,6 +44,12 @@ const initial: State = {
 type Action =
   | { type: 'loaded'; patch: Partial<State> }
   | { type: 'targets'; targets: TargetItem[] }
+  // Item-level updates are applied by the reducer against the *latest* state, so
+  // rapid taps (several ☆ before a re-render) never overwrite each other.
+  | { type: 'patch'; id: string; patch: Partial<TargetItem> }
+  | { type: 'upsert'; item: TargetItem }
+  | { type: 'delete'; id: string }
+  | { type: 'merge'; incoming: TargetItem[]; mode?: MergeMode; report: { current: MergeReport | null } }
   | { type: 'layout'; layout: LayoutFile | null; source: string | null }
   | { type: 'settings'; patch: Partial<Settings> }
   | { type: 'manualPos'; pos: ManualPos | null }
@@ -57,6 +63,23 @@ function reducer(s: State, a: Action): State {
       return { ...s, ...a.patch, ready: true }
     case 'targets':
       return { ...s, targets: a.targets }
+    case 'patch':
+      return { ...s, targets: s.targets.map((t) => (t.id === a.id ? { ...t, ...a.patch } : t)) }
+    case 'upsert': {
+      const i = s.targets.findIndex((t) => t.id === a.item.id)
+      return { ...s, targets: i < 0 ? [...s.targets, a.item] : s.targets.map((t) => (t.id === a.item.id ? a.item : t)) }
+    }
+    case 'delete':
+      return {
+        ...s,
+        targets: s.targets.filter((t) => t.id !== a.id),
+        openTargetId: s.openTargetId === a.id ? null : s.openTargetId,
+      }
+    case 'merge': {
+      const report = mergeTargets(s.targets, a.incoming, a.mode)
+      a.report.current = report
+      return { ...s, targets: report.result }
+    }
     case 'layout':
       return { ...s, layout: a.layout, layoutSource: a.source }
     case 'settings':
@@ -178,22 +201,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
   )
 
   const setTargets = useCallback((targets: TargetItem[]) => dispatch({ type: 'targets', targets }), [])
-  const patchTarget = useCallback((id: string, patch: Partial<TargetItem>) => {
-    dispatch({ type: 'targets', targets: stateRef.current.targets.map((t) => (t.id === id ? { ...t, ...patch } : t)) })
-  }, [])
-  const upsertTarget = useCallback((item: TargetItem) => {
-    const cur = stateRef.current.targets
-    const i = cur.findIndex((t) => t.id === item.id)
-    dispatch({ type: 'targets', targets: i < 0 ? [...cur, item] : cur.map((t) => (t.id === item.id ? item : t)) })
-  }, [])
-  const deleteTarget = useCallback((id: string) => {
-    dispatch({ type: 'targets', targets: stateRef.current.targets.filter((t) => t.id !== id) })
-    if (stateRef.current.openTargetId === id) dispatch({ type: 'open', id: null })
-  }, [])
+  const patchTarget = useCallback((id: string, patch: Partial<TargetItem>) => dispatch({ type: 'patch', id, patch }), [])
+  const upsertTarget = useCallback((item: TargetItem) => dispatch({ type: 'upsert', item }), [])
+  const deleteTarget = useCallback((id: string) => dispatch({ type: 'delete', id }), [])
   const mergeIn = useCallback((incoming: TargetItem[], mode?: MergeMode) => {
-    const report = mergeTargets(stateRef.current.targets, incoming, mode)
-    dispatch({ type: 'targets', targets: report.result })
-    return report
+    // The report is for the preview/summary UI; compute it from the latest state
+    // the reducer sees. (StrictMode may run the reducer twice; same result.)
+    const report = { current: null as MergeReport | null }
+    dispatch({ type: 'merge', incoming, mode, report })
+    return report.current ?? mergeTargets(stateRef.current.targets, incoming, mode)
   }, [])
   const setLayout = useCallback((layout: LayoutFile | null, source: string | null) => dispatch({ type: 'layout', layout, source }), [])
   const setSettings = useCallback((patch: Partial<Settings>) => dispatch({ type: 'settings', patch }), [])
@@ -203,6 +219,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const resetAll = useCallback(async () => {
     await Promise.all(Object.values(KEY).map((k) => del(k, db))).catch(() => {})
     dispatch({ type: 'reset' })
+    // Bundled layout is app data, not personal data: bring it straight back.
+    const last = bundledLayouts[bundledLayouts.length - 1]
+    if (last) {
+      try {
+        dispatch({ type: 'layout', layout: await last.load(), source: `bundled:${last.id}` })
+      } catch {
+        /* run without a layout */
+      }
+    }
   }, [])
 
   const api: AppApi = {

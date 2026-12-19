@@ -1,0 +1,479 @@
+/* Map tab. Everything is scoped under .mapview. Colours come from index.css tokens. */
+.mapview {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: var(--map-bg);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.mapview .mv-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+  outline: none;
+}
+.mapview .mv-svg:active {
+  cursor: grabbing;
+}
+/* Strokes stay in screen px at every zoom (the hatch pattern is sized from 1/k instead). */
+.mapview .mv-svg :is(path, circle, rect):not(.mv-hatch, .mv-ghost) {
+  vector-effect: non-scaling-stroke;
+}
+
+/* ---- base shapes ---- */
+.mapview .mv-building {
+  fill: var(--building);
+  stroke: var(--border-strong);
+  stroke-width: 1;
+}
+.mapview .mv-corridor {
+  fill: var(--corridor);
+  stroke: var(--border);
+  stroke-width: 1;
+}
+.mapview .mv-area {
+  fill: var(--corridor);
+  stroke: var(--hall-stroke);
+  stroke-width: 1.25;
+}
+.mapview .mv-hall {
+  stroke: var(--hall-stroke);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.mapview .hall-circles {
+  fill: var(--hall-circles);
+}
+.mapview .hall-corporate {
+  fill: var(--hall-corporate);
+}
+.mapview .hall-cosplay {
+  fill: var(--hall-cosplay);
+}
+.mapview .hall-closed {
+  fill: var(--hall-closed);
+}
+.mapview .hall-unused {
+  fill: var(--hall-closed);
+  opacity: 0.55;
+}
+.mapview .mv-hatch {
+  stroke: none;
+  pointer-events: none;
+}
+.mapview .mv-hatch-line {
+  stroke: var(--hall-stroke);
+  opacity: 0.55;
+}
+/* Halls on the other floor: faint dashed outline, no fill, no label. */
+.mapview .mv-ghost {
+  fill: none;
+  stroke: var(--hall-stroke);
+  opacity: 0.5;
+}
+.mapview .mv-ghosts {
+  pointer-events: none;
+}
+
+/* ---- labels (px inside scale(1/k) groups) ---- */
+.mapview .mv-labels {
+  pointer-events: none;
+}
+.mapview .mv-lbl,
+.mapview .mv-lbl-sub,
+.mapview .mv-badge-txt {
+  paint-order: stroke;
+  stroke: var(--map-bg);
+  stroke-linejoin: round;
+  font-family: var(--font);
+}
+.mapview .mv-lbl {
+  font-size: 14px;
+  font-weight: 800;
+  fill: var(--text);
+  stroke-width: 3.5px;
+}
+.mapview .mv-lbl-sub {
+  font-size: 11px;
+  font-weight: 650;
+  fill: var(--text-dim);
+  stroke-width: 3px;
+}
+.mapview .mv-station {
+  fill: var(--surface-3);
+  stroke: var(--text-dim);
+  stroke-width: 1.5;
+}
+
+/* ---- markers ---- */
+.mapview .mv-hit {
+  fill: transparent;
+  stroke: none;
+}
+.mapview .mv-mk,
+.mapview .mv-badge {
+  cursor: pointer;
+  outline: none;
+}
+.mapview .mv-dot {
+  stroke: var(--map-bg);
+  stroke-width: 2;
+}
+.mapview .mk-must .mv-dot {
+  fill: var(--must);
+}
+.mapview .mk-want .mv-dot {
+  fill: var(--want);
+}
+.mapview .mk-maybe .mv-dot {
+  fill: var(--maybe);
+}
+.mapview .mv-mk.approx .mv-dot {
+  stroke: var(--text);
+  stroke-dasharray: 3 2;
+  stroke-width: 1.5;
+}
+.mapview .mv-mk.done {
+  opacity: 0.38;
+}
+.mapview .mv-ring {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  animation: mv-pulse 1.1s ease-in-out infinite;
+}
+.mapview .mv-mk:focus-visible .mv-dot,
+.mapview .mv-badge:focus-visible .mv-badge-bg {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.mapview .mv-badge-bg {
+  fill: var(--surface);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.mapview .mv-badge.approx .mv-badge-bg {
+  stroke-dasharray: 4 3;
+}
+.mapview .mv-badge-txt {
+  font-size: 14px;
+  font-weight: 800;
+  fill: var(--text);
+  stroke: var(--surface);
+  stroke-width: 0;
+}
+.mapview .mv-badge.done {
+  opacity: 0.55;
+}
+
+/* ---- you ---- */
+.mapview .mv-gps-acc {
+  fill: var(--gps);
+  fill-opacity: 0.14;
+  stroke: var(--gps);
+  stroke-opacity: 0.55;
+  stroke-width: 1.25;
+  pointer-events: none;
+}
+.mapview .mv-gps {
+  pointer-events: none;
+}
+.mapview .mv-gps-dot {
+  fill: var(--gps);
+  stroke: #fff;
+  stroke-width: 2.5;
+}
+.mapview .mv-gps.stale .mv-gps-dot {
+  fill: var(--text-faint);
+}
+.mapview .mv-me {
+  pointer-events: none;
+}
+.mapview .mv-me-pin {
+  fill: var(--me);
+  stroke: #fff;
+  stroke-width: 2;
+}
+.mapview .mv-me-eye {
+  fill: #fff;
+}
+.mapview .mv-me.faint {
+  opacity: 0.4;
+}
+.mapview .mv-me-txt {
+  fill: var(--text);
+}
+
+@keyframes mv-pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* ---- overlays ---- */
+.mapview .mv-top {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 8px);
+  left: calc(env(safe-area-inset-left) + 8px);
+  right: calc(env(safe-area-inset-right) + 8px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  pointer-events: none;
+}
+.mapview .mv-top > * {
+  pointer-events: auto;
+}
+
+.mapview .mv-chip {
+  display: flex;
+  align-items: stretch;
+  max-width: 100%;
+  min-height: var(--tap);
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.3);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.mapview .mv-chip-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: var(--tap);
+  padding: 6px 14px;
+  border: 0;
+  background: none;
+  text-align: left;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+.mapview .mv-chip-main:disabled {
+  cursor: default;
+}
+.mapview .mv-chip-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--text-faint);
+}
+.mapview .tone-gps .mv-chip-dot {
+  background: var(--gps);
+}
+.mapview .tone-me .mv-chip-dot {
+  background: var(--me);
+}
+.mapview .tone-bad .mv-chip-dot {
+  background: var(--bad);
+}
+.mapview .mv-chip-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.mapview .mv-chip-line {
+  line-height: 1.3;
+}
+.mapview .mv-chip-hint {
+  font-size: 0.75rem;
+  font-weight: 550;
+  color: var(--text-dim);
+  line-height: 1.3;
+}
+.mapview .mv-chip-x {
+  flex: none;
+  width: var(--tap);
+  border: 0;
+  border-left: 1px solid var(--border);
+  background: none;
+  color: var(--text-dim);
+  border-radius: 0 22px 22px 0;
+  cursor: pointer;
+}
+
+.mapview .mv-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mapview .mv-seg {
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.3);
+  border: 1px solid var(--border);
+}
+.mapview .mv-seg > button {
+  min-height: 38px;
+  padding: 0 14px;
+}
+.mapview .mv-note {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border-radius: 8px;
+  padding: 4px 10px;
+}
+
+.mapview .mv-round {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.35);
+  cursor: pointer;
+  padding: 0;
+}
+.mapview .mv-round svg {
+  width: 24px;
+  height: 24px;
+}
+.mapview .mv-round:active {
+  transform: scale(0.95);
+}
+.mapview .mv-small {
+  width: var(--tap);
+  height: var(--tap);
+}
+.mapview .mv-small svg {
+  width: 20px;
+  height: 20px;
+}
+
+.mapview .mv-br {
+  position: absolute;
+  right: calc(env(safe-area-inset-right) + 12px);
+  bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.mapview .mv-floors {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.35);
+}
+.mapview .mv-floors > button {
+  position: relative;
+  width: 52px;
+  height: 46px;
+  border: 0;
+  background: none;
+  color: var(--text-dim);
+  font-weight: 800;
+  cursor: pointer;
+}
+.mapview .mv-floors > button + button {
+  border-top: 1px solid var(--border);
+}
+.mapview .mv-floors > button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+.mapview .mv-floor-count {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: var(--must);
+  color: #fff;
+  font-size: 0.65rem;
+  line-height: 17px;
+  font-weight: 800;
+}
+.mapview .mv-locate.gps-watching,
+.mapview .mv-locate.gps-locating {
+  color: var(--gps);
+  border-color: var(--gps);
+}
+.mapview .mv-locate.gps-locating svg {
+  animation: mv-pulse 1s ease-in-out infinite;
+}
+.mapview .mv-locate.gps-denied,
+.mapview .mv-locate.gps-unavailable {
+  color: var(--bad);
+}
+.mapview .mv-locate.gps-error {
+  color: var(--warn);
+}
+
+.mapview .mv-attr {
+  position: absolute;
+  left: calc(env(safe-area-inset-left) + 4px);
+  bottom: 2px;
+  font-size: 10px;
+  line-height: 1.4;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--map-bg) 75%, transparent);
+}
+.mapview .mv-attr a {
+  color: var(--text-dim);
+  text-decoration: none;
+}
+
+/* ---- sheets (rendered inside .mapview) ---- */
+.mapview .mv-press-where {
+  font-size: 1.1rem;
+  margin: 4px 0 6px;
+}
+.mapview .mv-rows {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.mapview .mv-row-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 4px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.mapview .mv-row-btn.done {
+  opacity: 0.5;
+}
+.mapview .mv-row-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.mapview .mv-row-name {
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mapview .mv-ring,
+  .mapview .mv-locate.gps-locating svg {
+    animation: none;
+  }
+}

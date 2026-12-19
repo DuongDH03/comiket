@@ -2,12 +2,10 @@
 
 ## Status
 - **Updated:** 2026-12-19
-- **Phase:** P0 (plan, docs, data schema) is done and **waiting for the owner's review**. No feature code has been written; `web/` is the untouched Vite template.
-- **Next:** P1.1 (app shell), once the owner OKs the plan.
+- **Phase:** P1 is feature-complete and browser-verified, live at https://duongdh03.github.io/comiket/. A P2 auto-extractor for the East-hall layout from the vector map PDF is running.
+- **Next:** the owner tests on a real iPhone and Android, then the extracted East layout goes in (booth-level dots), then P3-lite visit order.
 - **Deadline pressure:** C109 Day 3 is **Thu 12/31**, 12 days away. Phones need the app installed and data imported by **Mon 12/28**. See "Timeline".
 - **Blockers / owner input needed:**
-  - Review this plan and the docs.
-  - D3 is settled: GitHub Pages from this public repo. Before the first push, decide whether to switch the commit email to GitHub's noreply address ([DEPLOY.md](DEPLOY.md) step 1).
   - D8: pick the group-tracking approach (not urgent).
   - Recheck items in [research/C109.md](research/C109.md) → "Recheck before the event".
 
@@ -35,50 +33,54 @@ Being honest about the timeline: P1 and P2-lite are realistic by 12/28. Full rou
 - [x] C109 event facts (days, hours, hall use, block index, genres, booths) → `data/events/c109/event.json`
 - [x] Seed wishlist of 75 Day 3 items, validated against the schema; every space code resolves to exactly one hall → `data/events/c109/targets.seed-day3.json`
 - [x] Repo init: git, CLAUDE.md, README, .gitignore
-- [ ] **Owner review of P0**
+- [x] **Owner review of P0** (go-ahead 2026-12-19)
 
 ## P1: Core app (phone-first, offline)
 Acceptance for the whole phase: on an iPhone in airplane mode, the installed app opens, shows the map with all 75 seed targets at hall level, filters and ticks them, and the ticks survive closing the app.
-- [ ] **P1.1 Shell:**
-  - [ ] Replace the template. Set strict TS, the bottom tab bar (Map / List / Import / Settings), CSS tokens, dark mode and safe areas.
-  - [ ] Add `vite-plugin-pwa` (manifest, icons, `registerType: 'prompt'`).
-  - [ ] Add `basic-ssl` + `--host` so phones can test on the LAN.
-- [ ] **P1.2 Data core** (`web/src/data/`):
-  - [ ] zod schemas mirroring `schemas/`.
-  - [ ] Loaders for venue, event and the seed; they are copied into `web/public/data/` at build time. Bundle only what the D4 table allows: our data yes, reference PDFs/images never.
-  - [ ] Space-code parser per DATA_FORMAT §4, with **unit tests over every example in that section and all 75 seed `where`s**.
-  - [ ] `resolve(target)` → `{hall, xy, precision}`.
-  - [ ] GPS → local conversion, with a test fixture shared with `build_venue.py`.
-- [ ] **P1.3 Storage:** IndexedDB for targets, status, settings and layout. Call `navigator.storage.persist()`. Merge-on-import rules per DATA_FORMAT §5.
-- [ ] **P1.4 Map:**
-  - [ ] SVG venue: halls styled by use (circles, corporate, cosplay, closed hatched), labels, buildings and corridors.
-  - [ ] **Floor switcher (1F / 4F).** W3/W4 sit above W1/W2, and S3/S4 above S1/S2, so a flat 2D map would draw them on top of each other. Show the active floor solid and other floors as faint outlines. Markers on another floor show a "4F" badge.
-  - [ ] Pinch-zoom.
-  - [ ] Hall badges with target counts.
-  - [ ] Markers by priority and status.
-  - [ ] Tap → detail bottom sheet with status buttons, links, times and notes.
-- [ ] **P1.5 My list** (the "booths I want to go to"; **P3 routing depends on it**, D10):
-  - [ ] Two views:
+- [x] **P1.1 Shell:**
+  - [x] Replace the template. Set strict TS (+ noUncheckedIndexedAccess), the bottom tab bar (Map / My list / Import / Settings), CSS tokens, dark/light mode and safe areas.
+  - [x] Add `vite-plugin-pwa` (manifest, icons from `tools/icons/make_icons.py`, `registerType: 'prompt'` with an update banner).
+  - [x] Add `basic-ssl` + `host: true` so phones can test on the LAN (`NO_SSL=1` disables it).
+- [x] **P1.2 Data core** (`web/src/data/`):
+  - [x] zod schemas mirroring `schemas/`.
+  - [x] Loaders: venue and event are imported as JSON; seeds and layouts are lazy `import.meta.glob` chunks, still precached. (This replaced "copy into public/".) Nothing third-party is bundled.
+  - [x] Space-code parser per DATA_FORMAT §4. Unit tests cover every example plus 12/31, 31日, full-width, Day N, booth and hall forms. All 75 seed `where`s resolve with no warnings.
+  - [x] `resolveTarget` → `{hall, xy, precision, display, warnings}`, using the block index (split ア/a blocks by number) and layout runs.
+  - [x] GPS → local conversion, tested against every OSM vertex from `build_venue.py` (< 2 cm).
+  - [x] L-shaped halls (W1/W2 wrap around the atrium): badges use an interior label point, not the centroid.
+- [x] **P1.3 Storage:** IndexedDB via idb-keyval for targets, layout, settings and manual position. Calls `navigator.storage.persist()`. Merge keeps personal fields (picked, priority, status, assignee, budget); a "restore backup" mode lets the file win.
+- [x] **P1.4 Map:**
+  - [x] SVG venue: halls styled by use (circles, corporate, cosplay, closed hatched), labels, buildings and corridors.
+  - [x] **Floor switcher (1F / 4F).** W3/W4 sit above W1/W2, and S3/S4 above S1/S2, so a flat 2D map would draw them on top of each other. Show the active floor solid and other floors as faint outlines. Markers on another floor show a "4F" badge.
+  - [x] Pinch-zoom.
+  - [x] Hall badges with target counts.
+  - [x] Markers by priority and status.
+  - [x] Tap → detail bottom sheet with status buttons, links, times and notes.
+- [x] **P1.5 My list** (the "booths I want to go to"; **P3 routing depends on it**, D10):
+  - [x] Two views:
     - **Browse:** every known item, i.e. the research seed ("Load C109 Day 3 candidates" button, bundled per D4) plus anything imported.
     - **My list:** items with `picked: true`.
     - One tap (☆) moves an item between them.
-  - [ ] Quick add in the app:
+  - [x] Quick add in the app:
     - Type a space code (`木東コ-60b`) or booth number with a live parse preview ("→ East 1, block コ").
-    - Or tap a hall or block on the map → "add here".
+    - Or tap a hall or block on the map → "add here". **(not done yet: QuickAdd needs a prefilled "Where" prop)**
     - Name, priority and tags are optional at first and can be filled in later.
-  - [ ] Edit and delete items. Set priority (must, want, maybe) with one tap.
-  - [ ] Grouped by hall → block. Filters for kind, tag, priority, status and confidence. Search.
-  - [ ] Big status buttons (got / sold out / skip).
-  - [ ] "Timed" items show their next time slot.
-- [ ] **P1.6 Import/Export:**
-  - [ ] Import `targets/1` JSON and the simple CSV, with a diff preview.
-  - [ ] Export one JSON file.
-  - [ ] Webカタログ CSV (best-effort, behind a "beta" label).
-- [ ] **P1.7 Location:**
-  - [ ] `watchPosition` while the Map tab is visible.
-  - [ ] Dot + accuracy circle, and a "probably in E2" chip.
-  - [ ] Manual "I'm here" (tap the map, or "I'm at this target").
-- [ ] **P1.8 Settings/About:** install checklist (standalone, persisted, data imported, location allowed), data versions, OSM attribution, update banner.
+  - [x] Edit and delete items. Set priority (must, want, maybe) with one tap.
+  - [x] Grouped by hall → block. Filters for kind, tag, priority, status and confidence. Search.
+  - [x] Big status buttons (got / sold out / skip).
+  - [x] "Timed" items show their next time slot.
+- [x] **P1.6 Import/Export:**
+  - [x] Import `targets/1` JSON and the simple CSV, with a diff preview.
+  - [x] Export one JSON file.
+  - [x] Webカタログ CSV (best-effort, behind a "beta" label; field order unverified against a real export).
+- [x] **P1.7 Location:**
+  - [x] `watchPosition` while the Map tab is visible.
+  - [x] Dot + accuracy circle, and a "probably in E2" chip.
+  - [x] Manual "I'm here" (tap the map, or "I'm at this target").
+- [x] **P1.8 Settings/About:** install checklist (standalone, persisted, data imported, location allowed), data versions, OSM attribution, update banner.
+- [x] **P1.9 Deploy (pipeline):** the Actions workflow runs tests and builds with `BASE_PATH`; first deploy is green.
+- [x] **P1.10 Browser E2E:** headless Edge at a 390×844 touch viewport drove the built app through import → preview → apply, star in Browse, My list, target sheet, quick add parse, map 1F/4F, hall badge sheet, settings, reload persistence and offline reload (service worker). Found and fixed two bugs: (1) rapid ☆ taps lost updates (now applied in the reducer); (2) a ghost click after a map tap opened the wrong item (a capture-phase guard now swallows it).
+- [ ] **P1.11 Real-device check** by the owner: iPhone Safari (installed) and Android Chrome.
 - [ ] **P1.9 Deploy:** GitHub Pages via the `.github/workflows/deploy.yml` Actions workflow, with Vite `base` and PWA scope set from `BASE_PATH`. Follow [DEPLOY.md](DEPLOY.md) (D3). Test on iPhone Safari and Android Chrome.
 
 ## P2: Layout tracing (reuse across years)
@@ -136,3 +138,10 @@ One line per session: date, what changed, anything migrating.
   - Floor switcher added to the 2D map (P1.4), because the stacked 4F halls overlap.
 - **2026-12-19 (c):** The owner made the repo **public**. D3 → GitHub Pages via Actions (Cloudflare becomes the fallback). D4 rewritten as a public/private table: the research seed is now bundled behind "Load candidates"; traced layouts are gitignored (`*.layout.json`) because they derive from private-use maps; personal state stays on the phones. DEPLOY.md rewritten. Flagged that the commit email becomes public on push.
 - **2026-12-19 (d):** The owner challenged the layout caution. D4 revised: traced layouts (our coordinates) are committed and bundled, and only third-party reference PDFs/screenshots stay out of git (`*.pdf`, `data/raw/`, images under `data/`). Phone install no longer needs any file transfer.
+- **2026-12-19 (e):** P1 started.
+  - Shell, data core (180 tests), IndexedDB store, GPS hook, icons and the Pages workflow are done. Live at https://duongdh03.github.io/comiket/.
+  - The views went to parallel agents.
+  - Finding: the official map PDFs are vector with regular islands, so P2 layout can be **extracted automatically** instead of hand-traced. An East-hall extractor (`tools/layout/extract_c109_east.py`) is in progress.
+  - Also noticed: block ヨ isn't on the E1–E3 map (the official range says ヒ〜ヨ), and the map notes that block イ doesn't exist on Day 3.
+- **2026-12-19 (f):** P1 views integrated (Map + usePanZoom, List/QuickAdd/TargetSheet/TargetForm, Import/Export + Settings + exportFile). 199 tests pass. Headless Edge E2E found and fixed the lost-☆ race and the map ghost click. Sheet focus no longer jumps on re-render; chips are 40 px; reset reloads the bundled layout.
+
