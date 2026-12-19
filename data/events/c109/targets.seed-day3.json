@@ -2,7 +2,7 @@
  "schema": "targets/1",
  "event": "c109",
  "exportedAt": null,
- "note": "SEED from research on 2026-12-19. Private: import on the phone, never bundle into web/ (D4). Check 'likely'/'unverified' entries against the Webカタログ before the event.",
+ "note": "SEED from research on 2026-12-19. Public candidates, bundled behind Load candidates (D4). Check 'likely'/'unverified' entries against the Webカタログ before the event.",
  "items": [
   {
    "id": "circle-kedama-gyuunyuu",
@@ -14,6 +14,7 @@
    "where": "東ア01ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "wall"
@@ -45,6 +46,7 @@
    "where": "東ア02ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "wall"
@@ -75,6 +77,7 @@
    "where": "東ア03ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "wall"
@@ -106,6 +109,7 @@
    "where": "東ア04ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "wall"
@@ -136,6 +140,7 @@
    "where": "東ア05ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "wall"
@@ -167,6 +172,7 @@
    "where": "東ア07ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "wall"
@@ -198,6 +204,7 @@
    "where": "東ア09ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "wall"
@@ -228,6 +235,7 @@
    "where": "東ア19ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "wall"
@@ -259,6 +267,7 @@
    "where": "東ア21ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "wall"
@@ -290,6 +299,7 @@
    "where": "東ア25ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "wall"
@@ -321,6 +331,7 @@
    "where": "東ア26ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "wall"
@@ -351,6 +362,7 @@
    "where": "東ア27ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "wall"
@@ -381,6 +393,7 @@
    "where": "東ア30b",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "wall"
@@ -411,6 +424,7 @@
    "where": "東ア31ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "wall"
@@ -442,6 +456,7 @@
    "where": "東ア32ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "wall"
@@ -473,6 +488,7 @@
    "where": "東ア34ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "wall"
@@ -504,6 +520,7 @@
    "where": "東ア35ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "wall"
@@ -535,6 +552,7 @@
    "where": "東ア37ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "wall"
@@ -566,6 +584,7 @@
    "where": "東ア40ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "wall"
@@ -597,6 +616,7 @@
    "where": "東ア46ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "wall"
@@ -627,6 +647,7 @@
    "where": "東ア51ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "wall"
@@ -658,6 +679,7 @@
    "where": "東ア52a",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "wall"
@@ -689,6 +711,7 @@
    "where": "東ア53ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "wall"
@@ -720,6 +743,7 @@
    "where": "東ア57ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "wall"
@@ -751,6 +775,7 @@
    "where": "東ア59ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "wall"
@@ -781,6 +806,7 @@
    "where": "東A11ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "wall"
@@ -812,6 +838,7 @@
    "where": "東A15ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "wall"
@@ -843,6 +870,7 @@
    "where": "東A21ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "wall"
@@ -874,6 +902,7 @@
    "where": "東A22ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "wall"
@@ -904,6 +933,7 @@
    "where": "東A41ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "wall"
@@ -935,6 +965,7 @@
    "where": "東A42ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "wall"
@@ -966,6 +997,7 @@
    "where": "東A45ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "wall"
@@ -996,6 +1028,7 @@
    "where": "東A48ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "wall"
@@ -1027,6 +1060,7 @@
    "where": "東ツ53b",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "top-seller"
@@ -1058,6 +1092,7 @@
    "where": "東テ01ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "top-seller"
@@ -1089,6 +1124,7 @@
    "where": "東ナ02ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "top-seller"
@@ -1119,6 +1155,7 @@
    "where": "東オ03a",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "top-seller"
@@ -1150,6 +1187,7 @@
    "where": "東ス23ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "top-seller"
@@ -1181,6 +1219,7 @@
    "where": "東ウ46ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "top-seller"
@@ -1212,6 +1251,7 @@
    "where": "東ヌ02a",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "top-seller"
@@ -1243,6 +1283,7 @@
    "where": "東ウ07ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "top-seller"
@@ -1274,6 +1315,7 @@
    "where": "東ウ49ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "top-seller"
@@ -1305,6 +1347,7 @@
    "where": "東ス32b",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "top-seller"
@@ -1336,6 +1379,7 @@
    "where": "東ウ09ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult"
    ],
@@ -1366,6 +1410,7 @@
    "where": "東オ17ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "game"
@@ -1399,6 +1444,7 @@
    "where": "木東コ-60b",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult"
    ],
@@ -1430,6 +1476,7 @@
    "where": "東ス09ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult"
    ],
@@ -1459,6 +1506,7 @@
    "where": "木東A-05ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "wall",
@@ -1491,6 +1539,7 @@
    "where": "木東H-12ab",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "adult",
     "game"
@@ -1521,6 +1570,7 @@
    "where": "企業2621",
    "hall": "S4",
    "priority": 2,
+   "picked": false,
    "tags": [
     "corporate",
     "game",
@@ -1554,6 +1604,7 @@
    "where": "企業2511",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "corporate",
     "game",
@@ -1585,6 +1636,7 @@
    "where": "企業2641",
    "hall": "S4",
    "priority": 2,
+   "picked": false,
    "tags": [
     "corporate",
     "game",
@@ -1617,6 +1669,7 @@
    "where": "企業1111",
    "hall": "W3",
    "priority": 2,
+   "picked": false,
    "tags": [
     "corporate",
     "game",
@@ -1650,6 +1703,7 @@
    "where": "企業1151",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "corporate",
     "game",
@@ -1682,6 +1736,7 @@
    "where": "企業1171",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "corporate",
     "game",
@@ -1714,6 +1769,7 @@
    "where": "企業1322",
    "hall": "W4",
    "priority": 2,
+   "picked": false,
    "tags": [
     "corporate",
     "game",
@@ -1746,6 +1802,7 @@
    "where": "企業122",
    "hall": "S3",
    "priority": 2,
+   "picked": false,
    "tags": [
     "corporate",
     "game",
@@ -1778,6 +1835,7 @@
    "where": "企業2313",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "corporate",
     "game",
@@ -1810,6 +1868,7 @@
    "where": "企業2411",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "corporate",
     "game"
@@ -1840,6 +1899,7 @@
    "where": "企業1241",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "corporate",
     "game",
@@ -1872,6 +1932,7 @@
    "where": "企業2541",
    "hall": "S4",
    "priority": 2,
+   "picked": false,
    "tags": [
     "corporate",
     "game",
@@ -1911,6 +1972,7 @@
    "where": "企業2531",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "corporate",
     "game",
@@ -1942,6 +2004,7 @@
    "where": "企業2522",
    "hall": null,
    "priority": 2,
+   "picked": false,
    "tags": [
     "corporate",
     "game",
@@ -1974,6 +2037,7 @@
    "where": "企業1461",
    "hall": "W4",
    "priority": 2,
+   "picked": false,
    "tags": [
     "corporate",
     "game",
@@ -2006,6 +2070,7 @@
    "where": "企業1461",
    "hall": "W4",
    "priority": 1,
+   "picked": true,
    "tags": [
     "cosplay",
     "corporate"
@@ -2039,6 +2104,7 @@
    "where": "企業1111",
    "hall": "W3",
    "priority": 2,
+   "picked": false,
    "tags": [
     "cosplay",
     "corporate",
@@ -2071,6 +2137,7 @@
    "where": "企業2541",
    "hall": "S4",
    "priority": 2,
+   "picked": false,
    "tags": [
     "cosplay",
     "corporate",
@@ -2109,6 +2176,7 @@
    "where": "企業1461",
    "hall": "W4",
    "priority": 2,
+   "picked": false,
    "tags": [
     "cosplay",
     "corporate"
@@ -2139,6 +2207,7 @@
    "where": "企業1111",
    "hall": "W3",
    "priority": 2,
+   "picked": false,
    "tags": [
     "cosplay",
     "corporate"
@@ -2170,6 +2239,7 @@
    "where": "企業1161",
    "hall": "W4",
    "priority": 2,
+   "picked": false,
    "tags": [
     "cosplay",
     "corporate",
@@ -2218,6 +2288,7 @@
    "where": "企業1422",
    "hall": "W4",
    "priority": 2,
+   "picked": false,
    "tags": [
     "cosplay",
     "corporate",
@@ -2261,6 +2332,7 @@
    "where": "企業1333",
    "hall": "W4",
    "priority": 2,
+   "picked": false,
    "tags": [
     "cosplay",
     "corporate",
@@ -2325,6 +2397,7 @@
    "where": "企業2423",
    "hall": "S3",
    "priority": 2,
+   "picked": false,
    "tags": [
     "cosplay",
     "corporate",
@@ -2361,6 +2434,7 @@
    "where": "企業2621",
    "hall": "S4",
    "priority": 2,
+   "picked": false,
    "tags": [
     "cosplay",
     "corporate"
@@ -2392,6 +2466,7 @@
    "where": null,
    "hall": "E8",
    "priority": 3,
+   "picked": false,
    "tags": [
     "cosplay"
    ],

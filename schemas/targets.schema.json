@@ -3,58 +3,201 @@
   "$id": "targets.schema.json",
   "title": "targets/1: wishlist of circles, booths and cosplayers",
   "type": "object",
-  "required": ["schema", "event", "items"],
+  "required": [
+    "schema",
+    "event",
+    "items"
+  ],
   "additionalProperties": false,
   "properties": {
-    "$schema": { "type": "string" },
-    "schema": { "const": "targets/1" },
-    "event": { "type": "string", "pattern": "^[a-z0-9-]+$" },
-    "exportedAt": { "type": ["string", "null"] },
-    "note": { "type": "string" },
-    "items": { "type": "array", "items": { "$ref": "#/$defs/item" } }
+    "$schema": {
+      "type": "string"
+    },
+    "schema": {
+      "const": "targets/1"
+    },
+    "event": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "exportedAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "note": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    }
   },
   "$defs": {
     "item": {
       "type": "object",
-      "required": ["id", "kind", "name"],
+      "required": [
+        "id",
+        "kind",
+        "name"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
-        "kind": { "enum": ["circle", "corporate", "cosplayer", "area", "other"] },
-        "name": { "type": "string", "minLength": 1 },
-        "nameAlt": { "type": ["string", "null"] },
-        "author": { "type": ["string", "null"] },
-        "day": { "type": ["integer", "null"], "minimum": 1 },
-        "where": { "type": ["string", "null"] },
-        "hall": { "type": ["string", "null"], "pattern": "^[EWS][0-9]$" },
-        "priority": { "enum": [1, 2, 3], "default": 2 },
-        "tags": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "kind": {
+          "enum": [
+            "circle",
+            "corporate",
+            "cosplayer",
+            "area",
+            "other"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nameAlt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "author": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "day": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "where": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "hall": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[EWS][0-9]$"
+        },
+        "priority": {
+          "enum": [
+            1,
+            2,
+            3
+          ],
+          "default": 2
+        },
+        "picked": {
+          "type": "boolean",
+          "default": false,
+          "description": "true = in 'My list' (the route input); false = browse-only candidate (D10)"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
         "times": {
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["start"],
+            "required": [
+              "start"
+            ],
             "additionalProperties": false,
             "properties": {
-              "start": { "type": "string", "pattern": "^[0-2][0-9]:[0-5][0-9]$" },
-              "end": { "type": ["string", "null"], "pattern": "^[0-2][0-9]:[0-5][0-9]$" },
-              "label": { "type": "string" }
+              "start": {
+                "type": "string",
+                "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+              },
+              "end": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+              },
+              "label": {
+                "type": "string"
+              }
             }
           }
         },
-        "notes": { "type": "string" },
-        "links": { "type": "array", "items": { "type": "string", "format": "uri" } },
-        "budgetYen": { "type": ["integer", "null"], "minimum": 0 },
-        "status": { "enum": ["todo", "got", "soldout", "skipped"], "default": "todo" },
-        "assignee": { "type": ["string", "null"] },
+        "notes": {
+          "type": "string"
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "budgetYen": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "status": {
+          "enum": [
+            "todo",
+            "got",
+            "soldout",
+            "skipped"
+          ],
+          "default": "todo"
+        },
+        "assignee": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "source": {
           "type": "object",
-          "required": ["confidence"],
+          "required": [
+            "confidence"
+          ],
           "additionalProperties": false,
           "properties": {
-            "confidence": { "enum": ["confirmed", "likely", "reported", "unverified"] },
-            "checkedOn": { "type": "string", "format": "date" },
-            "urls": { "type": "array", "items": { "type": "string" } }
+            "confidence": {
+              "enum": [
+                "confirmed",
+                "likely",
+                "reported",
+                "unverified"
+              ]
+            },
+            "checkedOn": {
+              "type": "string",
+              "format": "date"
+            },
+            "urls": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
           }
         }
       }

@@ -20,31 +20,44 @@ Format: context → decision → consequences. Newest at the bottom. Status is
 - **Consequences:**
   - Rust is reconsidered **only** for P4 (group tracking), which needs an always-on relay. That choice stays open; see D8.
 
-## D3: Static hosting on Cloudflare Pages (proposed, 2026-12-19)
+## D3: Static hosting on GitHub Pages from this (public) repo (accepted, 2026-12-19)
 - **Context:**
   - The PWA needs HTTPS for the service worker and geolocation.
   - The PC can't serve the app at the event.
-  - GitHub Pages' free tier needs a public repo, and this repo contains personal research data.
-- **Decision:** Deploy `web/dist` to Cloudflare Pages from a private GitHub repo, or with direct upload through `wrangler`. LAN https dev with basic-ssl is for testing only.
+  - The owner decided the repo will be **public**, which makes free GitHub Pages available with no extra account.
+  - The app is fully static; everything dynamic runs on the phone.
+  - Earlier proposal (Cloudflare Workers static assets) superseded; it stays the fallback.
+- **Decision:**
+  - A GitHub Actions workflow (`.github/workflows/deploy.yml`, added in P1.9) builds `web/` and publishes `web/dist` with the official `actions/deploy-pages`.
+  - The site is served at `https://<user>.github.io/<repo>/`, so the Vite `base` and the PWA `scope`/`start_url` use that sub-path, configured from one env var.
+  - LAN https dev with basic-ssl is for testing only.
+  - Step-by-step guide: [DEPLOY.md](DEPLOY.md).
 - **Consequences:**
-  - Free and fast.
-  - The owner must create a Cloudflare account. Any static host with HTTPS works as a fallback.
+  - Costs $0. One repo, and every push to `main` redeploys.
+  - The GitHub username appears in the URL.
+  - Neither GitHub Pages nor any other static host can run the P4 live relay. That needs a separate service (D8); a Cloudflare account may come back then.
 
-## D4: Wishlist and traced layouts are imported on-device, never bundled (accepted, 2026-12-19)
+## D4: What may be public (revised 2026-12-19, twice)
 - **Context:**
-  - The deployed URL is public.
-  - Wishlists are personal and include adult circles.
-  - Traced block layouts derive from Comiket's catalogue map PDFs, whose terms allow only private use.
-  - Big Sight's own floor maps likewise forbid reuse beyond private use.
-- **Decision:** The app bundles only:
-  - venue geometry from OpenStreetMap (ODbL, with attribution);
-  - event facts: dates, hours, which genre sits in which hall, and block→hall ranges.
+  - The repo and the site are public.
+  - The research seed holds public information.
+  - Traced layouts are **our own coordinates** for where blocks and booths sit. Facts about placement are weakly protected, if at all, and fan sites already publish full C109 placement data.
+  - The reference material is a different matter: Comiket's map PDFs and Big Sight's floor maps are copyrighted artwork, and their terms limit them to private use.
+  - The first revision gitignored traced layouts too. The owner pushed back ("the data is public"), and the realistic risk of publishing coordinates is at most a takedown request, so that was over-cautious.
+- **Decision:**
 
-  `targets` and `layout` files are imported per phone (file picker or share sheet) and kept in IndexedDB.
+  | Data | Repo | Bundled into site | On phone |
+  |---|---|---|---|
+  | Venue geometry (OSM, ODbL, attributed) | ✅ | ✅ | cached |
+  | Event facts (`event.json`) | ✅ | ✅ | cached |
+  | Research seed (`targets.seed-*.json`) | ✅ | ✅ as a "Load candidates" button | copied into IndexedDB |
+  | Traced layouts (`*.layout.json`, our coordinates) | ✅ | ✅ | cached; can also be imported or edited |
+  | Reference PDFs and screenshots of official maps | ❌ gitignored (`data/raw/`, `*.pdf`) | ❌ | – |
+  | Picks, status, check-ins, positions | ❌ | ❌ | IndexedDB only, shared by export file |
+
 - **Consequences:**
-  - Each member does a one-time import.
-  - Export and import must be painless, ideally a single file.
-  - Alternative if this gets annoying: put the site behind Cloudflare Access (free for ≤50 users) and bundle everything. Not chosen yet, because it adds a login step that could fail on a dead network.
+  - Install is "open URL → Add to Home Screen → Load candidates". There are no files to send around.
+  - If Comiket or Big Sight ever object, remove the layout files. The app falls back to hall-level markers (D5).
 
 ## D5: Booth layout comes from tracing the public map PDF in an in-app editor (accepted, 2026-12-19)
 - **Context:**
@@ -87,3 +100,29 @@ Format: context → decision → consequences. Newest at the bottom. Status is
   - iOS PWAs report location only while open.
   - Mobile data at the venue is congested, so messages must be tiny, queued and retried.
   - Manual check-ins are worth more than GPS (D7).
+
+## D9: The 3D map is a later, lazy-loaded view; GPS gives position, not floor (accepted, 2026-12-19)
+- **Context:**
+  - The owner wants a 3D map after the 2D one.
+  - Big Sight has stacked halls: W3/W4 sit above W1/W2, and S3/S4 above S1/S2, on 4F.
+  - A phone's GPS gives latitude/longitude well outdoors and poorly indoors (D7). Its altitude is far worse: it often errs by 10–30 m or more, enough to confuse 1F with 4F.
+  - Browsers don't expose the phone's barometer, which is what native apps use for floor detection.
+- **Decision:**
+  - The 3D map (P5) comes after 2D. It uses three.js through react-three-fiber, lazy-loaded so the 2D app stays light, and is built from the same `venue.json` polygons.
+  - In 3D, *your position* is the horizontal GPS position.
+  - The floor is taken from your last check-in or a manual pick. When it's unknown, a vertical marker spans the floors.
+  - The 2D map gets a floor switcher in P1 anyway, because stacked halls would otherwise overlap.
+- **Consequences:**
+  - 3D is a "where is that relative to everything else" overview. Walking navigation stays 2D-first.
+  - Raw GPS altitude may later be shown as a hint, but it's never trusted.
+
+## D10: "My list" is the set of picked items; everything else is browse-only (accepted, 2026-12-19)
+- **Context:** Routing (P3) needs the list of booths you actually intend to visit. The research seed holds 75 *candidates*, not decisions.
+- **Decision:**
+  - Add `picked: boolean` to target items (targets/1; no data is in the wild yet, so there's no version bump).
+  - Routing and "My list" use `picked && status == 'todo'`.
+  - Seed imports default to `picked: false`, except items the owner explicitly asked for (えなこ).
+  - Items added by hand default to `picked: true`.
+  - Lists can be built in the app (quick add from a space code or a map tap), not only from imported files.
+- **Consequences:**
+  - Each member can pick a different subset from the same seed, which also prepares P4.1 (splitting the list among members).

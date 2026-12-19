@@ -10,4 +10,8 @@ __pycache__/
 # Raw downloads (OSM extracts, PDFs) stay outside the repo or here:
 data/raw/
 # Personal exports you do not want versioned: name them *.private.json
+# Third-party map PDFs/screenshots used as tracing references: never commit (D4)
+*.pdf
+data/**/*.png
+data/**/*.jpg
 *.private.json

@@ -7,7 +7,9 @@ items = []
 def add(id, kind, name, where, *, nameAlt=None, author=None, hall=None, priority=2, tags=(), times=(), notes="", links=(), conf="likely", src=()):
     items.append({
         "id": id, "kind": kind, "name": name, "nameAlt": nameAlt, "author": author,
-        "day": 3, "where": where, "hall": hall, "priority": priority, "tags": list(tags),
+        "day": 3, "where": where, "hall": hall, "priority": priority,
+        # D10: seed items are browse-only candidates; only explicit owner requests start picked
+        "picked": id == "cos-enako", "tags": list(tags),
         "times": list(times), "notes": notes, "links": list(links), "budgetYen": None,
         "status": "todo", "assignee": None,
         "source": {"confidence": conf, "checkedOn": CHK, "urls": list(src) or list(links)[:1]},
@@ -167,7 +169,7 @@ add("area-cosplay-east8", "area", "コスプレエリア 東8ホール (内+外)
 ids = [i["id"] for i in items]
 assert len(ids) == len(set(ids)), "duplicate ids"
 out = {"schema": "targets/1", "event": "c109", "exportedAt": None,
-       "note": "SEED from research on 2026-12-19. Private: import on the phone, never bundle into web/ (D4). Check 'likely'/'unverified' entries against the Webカタログ before the event.",
+       "note": "SEED from research on 2026-12-19. Public candidates, bundled behind Load candidates (D4). Check 'likely'/'unverified' entries against the Webカタログ before the event.",
        "items": items}
 with open(sys.argv[1], "w", encoding="utf-8", newline="\n") as fh:
     json.dump(out, fh, ensure_ascii=False, indent=1)

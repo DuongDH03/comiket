@@ -12,13 +12,14 @@ tracking. The first target is **C109 Day 3, Thu 2026-12-31**.
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Why things are the way they are (D-numbered). Don't re-litigate without a reason. |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Stack, data flow, offline model, location, deploy. |
 | [docs/DATA_FORMAT.md](docs/DATA_FORMAT.md) | The 4 data files, the space-code grammar, CSV import. |
+| [docs/DEPLOY.md](docs/DEPLOY.md) | GitHub Pages hosting, installing on phones, offline test. |
 | [docs/VENUE.md](docs/VENUE.md) | Big Sight geography, C109 hall usage, block→hall map. |
 | [docs/research/C109.md](docs/research/C109.md) | C109 target research with sources and confidence. |
 
 ## Hard rules
 1. **Offline-first.** Nothing on the event-day path may need the network. Mobile data inside Big Sight on event day is effectively dead.
 2. **Phone-first.** Design for one-handed use on a ~375px-wide iPhone in portrait. Tap targets ≥ 44px. Desktop is secondary.
-3. **No personal or copyrighted data in the public build.** Wishlists (`targets`) and traced layouts (`layout`) are imported on-device from files; they are never bundled into `web/` or committed under `web/public/`. Only venue geometry (OSM, ODbL) and event facts are bundled. See D4/D5.
+3. **The repo and the site are public.** Everything we author is public and may be bundled: code, venue geometry (OSM, attributed), event facts, research seeds and traced layout coordinates. Never commit **third-party map files** (Comiket/Big Sight PDFs, or screenshots of them; keep them in gitignored `data/raw/`) or anyone's **personal state** (picks, ticks, locations). See the table in D4.
 4. **Never invent event data.** Space codes, booth numbers, times and days must come from a source. Record the source URL and a confidence (`confirmed` / `likely` / `reported` / `unverified`) in the data. If it's unknown, it's `null`.
 5. **Data drives event specifics.** Block→hall maps, hall usage, hours and genre placement live in `data/events/<id>/event.json`, not in code. Code must work for a future event by swapping data files only.
 6. **Keep docs in sync.** See "Progress tracking" below. A change isn't done until the docs say so.

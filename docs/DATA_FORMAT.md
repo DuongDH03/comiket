@@ -1,14 +1,17 @@
 # Data formats
 
-There are four kinds of file. The first two are bundled into the app. The last
-two are **imported on each phone** and never bundled (D4).
+There are four kinds of file. What may be public is decided in the D4 table:
+- venue and event files are bundled into the app;
+- research seeds (`targets.seed-*.json`) are bundled behind a "Load candidates" button;
+- traced layouts (our own coordinates) are committed and bundled, but the reference PDFs are not;
+- personal lists are imported and exported as files.
 
 | File | Schema id | Changes | Bundled? | JSON Schema |
 |---|---|---|---|---|
 | `data/venue/<venue>.venue.json` | `venue/1` | Rarely (venue rebuilds) | yes | [schemas/venue.schema.json](../schemas/venue.schema.json) |
 | `data/events/<id>/event.json` | `event/1` | Once per event | yes | [schemas/event.schema.json](../schemas/event.schema.json) |
 | `*.layout.json` | `layout/1` | Once per event (traced, P2) | **no** | [schemas/layout.schema.json](../schemas/layout.schema.json) |
-| `*.targets.json` / `.csv` | `targets/1` | Constantly (the wishlist) | **no** | [schemas/targets.schema.json](../schemas/targets.schema.json) |
+| `*.targets.json` / `.csv` | `targets/1` | Constantly (the wishlist) | seeds yes, personal lists no | [schemas/targets.schema.json](../schemas/targets.schema.json) |
 
 Every JSON file starts with `"schema": "<kind>/<major>"`. A breaking change
 bumps the major version, and the app keeps a migration for the previous major.
@@ -45,7 +48,7 @@ Facts about one event, all sourced. Read [data/events/c109/event.json](../data/e
 | `corporateBooths[]` | `{no, name, hall\|null, hallHint?, days\|null, confidence, source}` |
 | `sources` | Short keys (`A`, `G`, …) → URLs, used by `source` fields. |
 
-## 3. `layout/1` (P2, traced; private)
+## 3. `layout/1` (P2, traced; bundled)
 ```jsonc
 {
   "schema": "layout/1",
@@ -107,7 +110,7 @@ People write the same place many ways: `木東A-01a`, `3日目 東2 テ-09b`,
 The canonical display form is `<weekday><area><block>-<number 2 digits><half>`, e.g. `木東コ-60b`.
 **Unit-test the parser against every example above** (P1 acceptance).
 
-## 5. `targets/1`: the wishlist (private, imported)
+## 5. `targets/1`: candidates and the wishlist
 ```jsonc
 {
   "schema": "targets/1",
@@ -124,6 +127,7 @@ The canonical display form is `<weekday><area><block>-<number 2 digits><half>`, 
       "where": "木東コ-60b",           // free text in any format §4 understands
       "hall": null,                   // optional override, e.g. "W4" when only the hall is known
       "priority": 2,                  // 1 must, 2 want, 3 maybe
+      "picked": true,                 // in "My list" (route input); false = browse-only candidate (D10)
       "tags": ["adult"],              // conventions: adult, wall, shutter, game, cosplay, corporate, timed, top-seller
       "times": [                      // optional timed events (stages, photo sessions)
         { "start": "14:00", "end": "15:00", "label": "stage" }
