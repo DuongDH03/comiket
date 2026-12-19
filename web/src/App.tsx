@@ -1,122 +1,58 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useMemo } from 'react'
+import { useApp, type Tab } from './store/store'
+import { IconImport, IconList, IconMap, IconSettings } from './ui/icons'
+import { UpdateBanner } from './ui/UpdateBanner'
+import { ImportView } from './views/ImportView'
+import { ListView } from './views/ListView'
+import { MapView } from './views/MapView'
+import { SettingsView } from './views/SettingsView'
+import { TargetSheet } from './views/TargetSheet'
 
-function App() {
-  const [count, setCount] = useState(0)
+const TAB_META: { id: Tab; label: string; Icon: typeof IconMap }[] = [
+  { id: 'map', label: 'Map', Icon: IconMap },
+  { id: 'list', label: 'My list', Icon: IconList },
+  { id: 'import', label: 'Import', Icon: IconImport },
+  { id: 'settings', label: 'Settings', Icon: IconSettings },
+]
+
+export default function App() {
+  const { state, navigate, dayTargets } = useApp()
+  const todo = useMemo(() => dayTargets.filter((t) => t.picked && t.status === 'todo').length, [dayTargets])
+
+  if (!state.ready) return <div className="empty">Loading…</div>
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <div className="app">
+      <UpdateBanner />
+      {/* Map stays mounted so pan/zoom survives tab switches; others mount on demand. */}
+      <div className="view" style={{ display: state.tab === 'map' ? undefined : 'none', paddingTop: 0 }}>
+        <MapView active={state.tab === 'map'} />
+      </div>
+      {state.tab === 'list' && (
+        <div className="view">
+          <ListView />
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
+      )}
+      {state.tab === 'import' && (
+        <div className="view">
+          <ImportView />
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+      )}
+      {state.tab === 'settings' && (
+        <div className="view">
+          <SettingsView />
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+      )}
+      <nav className="tabbar" aria-label="Main">
+        {TAB_META.map(({ id, label, Icon }) => (
+          <button key={id} className="tab" aria-current={state.tab === id ? 'page' : undefined} onClick={() => navigate(id)}>
+            <Icon />
+            {label}
+            {id === 'list' && todo > 0 && <span className="tab-badge">{todo}</span>}
+          </button>
+        ))}
+      </nav>
+      <TargetSheet />
+    </div>
   )
 }
-
-export default App

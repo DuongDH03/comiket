@@ -1,0 +1,233 @@
+// App state: targets (with personal status), layout, settings, manual position,
+// UI navigation. Persisted to IndexedDB on every change (iOS may kill us anytime).
+import { createStore, del, get, set } from 'idb-keyval'
+import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, type ReactNode } from 'react'
+import { bundledLayouts, event, model } from '../data/bundled'
+import { mergeTargets, type MergeMode, type MergeReport } from '../data/merge'
+import { resolveTarget, type Resolved } from '../data/resolve'
+import { LayoutFile, TargetItem, type XY } from '../data/schemas'
+import type { Floor } from '../data/venueModel'
+
+export type Tab = 'map' | 'list' | 'import' | 'settings'
+export const TABS: Tab[] = ['map', 'list', 'import', 'settings']
+
+export type Settings = { day: number; floor: Floor; listView: 'mine' | 'browse' }
+export type ManualPos = { xy: XY; floor: Floor; hall: string | null; label: string; ts: number }
+/** One-shot navigation hints (map focus, list filter). */
+export type Focus = { targetId?: string; hall?: string; halls?: string[] } | null
+
+type State = {
+  ready: boolean
+  targets: TargetItem[]
+  layout: LayoutFile | null
+  layoutSource: string | null
+  settings: Settings
+  manualPos: ManualPos | null
+  tab: Tab
+  focus: Focus
+  openTargetId: string | null
+}
+
+const defaultDay = event.days.at(-1)?.day ?? 1 // C109: we care about Day 3
+const initial: State = {
+  ready: false,
+  targets: [],
+  layout: null,
+  layoutSource: null,
+  settings: { day: defaultDay, floor: 1, listView: 'mine' },
+  manualPos: null,
+  tab: 'map',
+  focus: null,
+  openTargetId: null,
+}
+
+type Action =
+  | { type: 'loaded'; patch: Partial<State> }
+  | { type: 'targets'; targets: TargetItem[] }
+  | { type: 'layout'; layout: LayoutFile | null; source: string | null }
+  | { type: 'settings'; patch: Partial<Settings> }
+  | { type: 'manualPos'; pos: ManualPos | null }
+  | { type: 'nav'; tab: Tab; focus?: Focus }
+  | { type: 'open'; id: string | null }
+  | { type: 'reset' }
+
+function reducer(s: State, a: Action): State {
+  switch (a.type) {
+    case 'loaded':
+      return { ...s, ...a.patch, ready: true }
+    case 'targets':
+      return { ...s, targets: a.targets }
+    case 'layout':
+      return { ...s, layout: a.layout, layoutSource: a.source }
+    case 'settings':
+      return { ...s, settings: { ...s.settings, ...a.patch } }
+    case 'manualPos':
+      return { ...s, manualPos: a.pos }
+    case 'nav':
+      return { ...s, tab: a.tab, focus: a.focus ?? null }
+    case 'open':
+      return { ...s, openTargetId: a.id }
+    case 'reset':
+      return { ...initial, ready: true, tab: s.tab }
+  }
+}
+
+const db = createStore('ariake-planner', 'kv')
+const KEY = { targets: `targets:${event.id}`, layout: `layout:${event.id}`, settings: 'settings', manualPos: `manualPos:${event.id}` }
+
+export type AppApi = {
+  state: State
+  model: typeof model
+  event: typeof event
+  /** Resolved location for every target, keyed by id. */
+  resolved: Map<string, Resolved>
+  /** Targets for the selected day (items without a day count for every day). */
+  dayTargets: TargetItem[]
+  setTargets: (t: TargetItem[]) => void
+  patchTarget: (id: string, patch: Partial<TargetItem>) => void
+  upsertTarget: (t: TargetItem) => void
+  deleteTarget: (id: string) => void
+  mergeIn: (incoming: TargetItem[], mode?: MergeMode) => MergeReport
+  setLayout: (l: LayoutFile | null, source: string | null) => void
+  setSettings: (p: Partial<Settings>) => void
+  setManualPos: (p: ManualPos | null) => void
+  navigate: (tab: Tab, focus?: Focus) => void
+  openTarget: (id: string | null) => void
+  resetAll: () => Promise<void>
+}
+
+const Ctx = createContext<AppApi | null>(null)
+
+export function AppProvider({ children }: { children: ReactNode }) {
+  const [state, dispatch] = useReducer(reducer, initial)
+  const stateRef = useRef(state)
+  stateRef.current = state
+
+  // Load persisted state once.
+  useEffect(() => {
+    let alive = true
+    ;(async () => {
+      const [t, l, s, m] = await Promise.all([get(KEY.targets, db), get(KEY.layout, db), get(KEY.settings, db), get(KEY.manualPos, db)]).catch(
+        () => [undefined, undefined, undefined, undefined],
+      )
+      const patch: Partial<State> = {}
+      const tp = TargetItem.array().safeParse(t)
+      if (tp.success) patch.targets = tp.data
+      const lp = l && typeof l === 'object' && 'layout' in l ? LayoutFile.safeParse((l as { layout: unknown }).layout) : null
+      if (lp?.success) {
+        patch.layout = lp.data
+        patch.layoutSource = String((l as { source?: unknown }).source ?? 'stored')
+      } else if (bundledLayouts.length) {
+        const last = bundledLayouts[bundledLayouts.length - 1]!
+        try {
+          patch.layout = await last.load()
+          patch.layoutSource = `bundled:${last.id}`
+        } catch {
+          /* bad bundled layout: tests catch this; run without one */
+        }
+      }
+      if (s && typeof s === 'object') patch.settings = { ...initial.settings, ...(s as Partial<Settings>) }
+      if (m && typeof m === 'object') patch.manualPos = m as ManualPos
+      const tab = location.hash.slice(1) as Tab
+      if (TABS.includes(tab)) patch.tab = tab
+      if (alive) dispatch({ type: 'loaded', patch })
+      // Ask the browser not to evict our data (installed PWAs usually get it).
+      navigator.storage?.persist?.().catch(() => {})
+    })()
+    return () => {
+      alive = false
+    }
+  }, [])
+
+  // Persist.
+  useEffect(() => {
+    if (state.ready) set(KEY.targets, state.targets, db).catch(() => {})
+  }, [state.ready, state.targets])
+  useEffect(() => {
+    if (state.ready) set(KEY.layout, { layout: state.layout, source: state.layoutSource }, db).catch(() => {})
+  }, [state.ready, state.layout, state.layoutSource])
+  useEffect(() => {
+    if (state.ready) set(KEY.settings, state.settings, db).catch(() => {})
+  }, [state.ready, state.settings])
+  useEffect(() => {
+    if (state.ready) (state.manualPos ? set(KEY.manualPos, state.manualPos, db) : del(KEY.manualPos, db)).catch(() => {})
+  }, [state.ready, state.manualPos])
+
+  // Tab <-> URL hash (back button / deep links).
+  useEffect(() => {
+    if (state.ready && location.hash.slice(1) !== state.tab) history.replaceState(null, '', `#${state.tab}`)
+  }, [state.ready, state.tab])
+  useEffect(() => {
+    const on = () => {
+      const tab = location.hash.slice(1) as Tab
+      if (TABS.includes(tab) && tab !== stateRef.current.tab) dispatch({ type: 'nav', tab })
+    }
+    addEventListener('hashchange', on)
+    return () => removeEventListener('hashchange', on)
+  }, [])
+
+  const resolved = useMemo(() => {
+    const m = new Map<string, Resolved>()
+    for (const t of state.targets) m.set(t.id, resolveTarget(t, model, state.layout))
+    return m
+  }, [state.targets, state.layout])
+
+  const dayTargets = useMemo(
+    () => state.targets.filter((t) => t.day == null || t.day === state.settings.day),
+    [state.targets, state.settings.day],
+  )
+
+  const setTargets = useCallback((targets: TargetItem[]) => dispatch({ type: 'targets', targets }), [])
+  const patchTarget = useCallback((id: string, patch: Partial<TargetItem>) => {
+    dispatch({ type: 'targets', targets: stateRef.current.targets.map((t) => (t.id === id ? { ...t, ...patch } : t)) })
+  }, [])
+  const upsertTarget = useCallback((item: TargetItem) => {
+    const cur = stateRef.current.targets
+    const i = cur.findIndex((t) => t.id === item.id)
+    dispatch({ type: 'targets', targets: i < 0 ? [...cur, item] : cur.map((t) => (t.id === item.id ? item : t)) })
+  }, [])
+  const deleteTarget = useCallback((id: string) => {
+    dispatch({ type: 'targets', targets: stateRef.current.targets.filter((t) => t.id !== id) })
+    if (stateRef.current.openTargetId === id) dispatch({ type: 'open', id: null })
+  }, [])
+  const mergeIn = useCallback((incoming: TargetItem[], mode?: MergeMode) => {
+    const report = mergeTargets(stateRef.current.targets, incoming, mode)
+    dispatch({ type: 'targets', targets: report.result })
+    return report
+  }, [])
+  const setLayout = useCallback((layout: LayoutFile | null, source: string | null) => dispatch({ type: 'layout', layout, source }), [])
+  const setSettings = useCallback((patch: Partial<Settings>) => dispatch({ type: 'settings', patch }), [])
+  const setManualPos = useCallback((pos: ManualPos | null) => dispatch({ type: 'manualPos', pos }), [])
+  const navigate = useCallback((tab: Tab, focus?: Focus) => dispatch({ type: 'nav', tab, focus }), [])
+  const openTarget = useCallback((id: string | null) => dispatch({ type: 'open', id }), [])
+  const resetAll = useCallback(async () => {
+    await Promise.all(Object.values(KEY).map((k) => del(k, db))).catch(() => {})
+    dispatch({ type: 'reset' })
+  }, [])
+
+  const api: AppApi = {
+    state,
+    model,
+    event,
+    resolved,
+    dayTargets,
+    setTargets,
+    patchTarget,
+    upsertTarget,
+    deleteTarget,
+    mergeIn,
+    setLayout,
+    setSettings,
+    setManualPos,
+    navigate,
+    openTarget,
+    resetAll,
+  }
+  return <Ctx.Provider value={api}>{children}</Ctx.Provider>
+}
+
+export function useApp(): AppApi {
+  const v = useContext(Ctx)
+  if (!v) throw new Error('useApp outside AppProvider')
+  return v
+}

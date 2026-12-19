@@ -1,0 +1,210 @@
+// zod mirrors of /schemas/*.schema.json (docs/DATA_FORMAT.md). Every file that
+// enters the app goes through these at the boundary; inside, trust the types.
+import { z } from 'zod'
+
+export const XY = z.tuple([z.number(), z.number()])
+export type XY = z.infer<typeof XY>
+
+export const Frame = z.object({
+  origin: XY,
+  angleDeg: z.number(),
+  w: z.number().positive(),
+  h: z.number().positive(),
+})
+export type Frame = z.infer<typeof Frame>
+
+const Names = z.object({ ja: z.string(), en: z.string() })
+
+export const VenueFeature = z.object({
+  id: z.string(),
+  kind: z.enum(['hall', 'building', 'corridor', 'area', 'station']),
+  name: Names,
+  zone: z.enum(['east', 'west-south', 'other']).optional(),
+  level: z.number().int().nullable().optional(),
+  osm: z.string().nullable().optional(),
+  polygon: z.array(XY).nullable().optional(),
+  centroid: XY.nullable().optional(),
+  areaM2: z.number().nullable().optional(),
+  frame: Frame.nullable().optional(),
+  point: XY.optional(),
+  note: z.string().optional(),
+})
+export type VenueFeature = z.infer<typeof VenueFeature>
+
+export const Venue = z.object({
+  schema: z.literal('venue/1'),
+  id: z.string(),
+  name: Names,
+  attribution: z.string(),
+  frame: z.object({
+    origin: z.object({ lat: z.number(), lng: z.number() }),
+    mPerDegLat: z.number(),
+    mPerDegLng: z.number(),
+  }),
+  features: z.array(VenueFeature),
+})
+export type Venue = z.infer<typeof Venue>
+
+export const Confidence = z.enum(['confirmed', 'likely', 'reported', 'unverified'])
+export type Confidence = z.infer<typeof Confidence>
+
+export const BlockIndexEntry = z.union([
+  z.object({ hall: z.string(), area: z.string(), blocks: z.string().min(1) }),
+  z.object({
+    hall: z.string(),
+    area: z.string(),
+    block: z.string().length(1),
+    from: z.number().int().min(1),
+    to: z.number().int().min(1),
+  }),
+])
+export type BlockIndexEntry = z.infer<typeof BlockIndexEntry>
+
+export const HallUse = z.enum(['circles', 'corporate', 'cosplay', 'closed'])
+export type HallUse = z.infer<typeof HallUse>
+
+export const EventDay = z.object({
+  day: z.number().int().min(1),
+  date: z.string(),
+  weekdayJa: z.enum(['月', '火', '水', '木', '金', '土', '日']),
+})
+export type EventDay = z.infer<typeof EventDay>
+
+export const CorporateBooth = z.object({
+  no: z.string(),
+  name: z.string(),
+  hall: z.string().nullable(),
+  hallHint: z.string().optional(),
+  days: z.array(z.number().int()).nullable().optional(),
+  confidence: Confidence,
+  source: z.string(),
+  note: z.string().optional(),
+})
+export type CorporateBooth = z.infer<typeof CorporateBooth>
+
+export const EventInfo = z.object({
+  schema: z.literal('event/1'),
+  id: z.string(),
+  name: z.object({ ja: z.string(), en: z.string().optional() }),
+  venue: z.string(),
+  timezone: z.string(),
+  checkedOn: z.string().optional(),
+  days: z.array(EventDay).min(1),
+  hours: z
+    .array(
+      z.object({
+        what: z.string(),
+        days: z.array(z.number().int()),
+        open: z.string().nullable().optional(),
+        close: z.string(),
+        source: z.string().optional(),
+        note: z.string().optional(),
+      }),
+    )
+    .default([]),
+  halls: z.array(z.object({ hall: z.string(), use: z.array(HallUse), note: z.string().optional() })),
+  blockIndex: z.array(BlockIndexEntry),
+  genres: z.record(z.string(), z.object({ ja: z.string(), note: z.string().optional() })).default({}),
+  genrePlacement: z
+    .array(z.object({ day: z.number().int(), hall: z.string(), genres: z.array(z.string()) }))
+    .default([]),
+  corporateBooths: z.array(CorporateBooth).default([]),
+  sources: z.record(z.string(), z.string()).default({}),
+})
+export type EventInfo = z.infer<typeof EventInfo>
+
+const HHMM = z.string().regex(/^[0-2][0-9]:[0-5][0-9]$/)
+
+export const TargetKind = z.enum(['circle', 'corporate', 'cosplayer', 'area', 'other'])
+export type TargetKind = z.infer<typeof TargetKind>
+export const TargetStatus = z.enum(['todo', 'got', 'soldout', 'skipped'])
+export type TargetStatus = z.infer<typeof TargetStatus>
+export const Priority = z.union([z.literal(1), z.literal(2), z.literal(3)])
+export type Priority = z.infer<typeof Priority>
+
+export const TargetItem = z.object({
+  id: z.string().regex(/^[a-z0-9][a-z0-9-]*$/),
+  kind: TargetKind,
+  name: z.string().min(1),
+  nameAlt: z.string().nullable().default(null),
+  author: z.string().nullable().default(null),
+  day: z.number().int().min(1).nullable().default(null),
+  where: z.string().nullable().default(null),
+  hall: z.string().regex(/^[EWS][0-9]$/).nullable().default(null),
+  priority: Priority.default(2),
+  picked: z.boolean().default(false),
+  tags: z.array(z.string()).default([]),
+  times: z
+    .array(z.object({ start: HHMM, end: HHMM.nullable().optional(), label: z.string().optional() }))
+    .default([]),
+  notes: z.string().default(''),
+  links: z.array(z.string()).default([]),
+  budgetYen: z.number().int().min(0).nullable().default(null),
+  status: TargetStatus.default('todo'),
+  assignee: z.string().nullable().default(null),
+  source: z
+    .object({
+      confidence: Confidence,
+      checkedOn: z.string().optional(),
+      urls: z.array(z.string()).default([]),
+    })
+    .optional(),
+})
+export type TargetItem = z.infer<typeof TargetItem>
+export type TargetItemInput = z.input<typeof TargetItem>
+
+export const TargetsFile = z.object({
+  $schema: z.string().optional(),
+  schema: z.literal('targets/1'),
+  event: z.string().regex(/^[a-z0-9-]+$/),
+  exportedAt: z.string().nullable().optional(),
+  note: z.string().optional(),
+  items: z.array(TargetItem),
+})
+export type TargetsFile = z.infer<typeof TargetsFile>
+
+const UV = z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)])
+
+export const LayoutFile = z.object({
+  $schema: z.string().optional(),
+  schema: z.literal('layout/1'),
+  event: z.string(),
+  venue: z.string(),
+  basedOn: z.string().nullable().optional(),
+  hallFrames: z.record(z.string(), Frame).default({}),
+  blocks: z.array(
+    z.object({
+      hall: z.string(),
+      block: z.string().length(1),
+      runs: z
+        .array(z.object({ from: z.number().int().min(1), to: z.number().int().min(1), a: UV, b: UV }))
+        .min(1),
+    }),
+  ),
+  booths: z
+    .array(
+      z.object({
+        no: z.string(),
+        hall: z.string(),
+        rect: z.tuple([z.number(), z.number(), z.number(), z.number()]),
+      }),
+    )
+    .default([]),
+  pois: z
+    .array(
+      z.object({
+        id: z.string(),
+        kind: z.enum(['toilet', 'exit', 'entrance', 'stairs', 'meeting', 'info', 'other']),
+        label: z.string().optional(),
+        hall: z.string(),
+        at: UV,
+      }),
+    )
+    .default([]),
+})
+export type LayoutFile = z.infer<typeof LayoutFile>
+
+/** Human-readable list of zod issues, for import previews. */
+export function formatIssues(err: z.ZodError, max = 8): string[] {
+  return err.issues.slice(0, max).map((i) => `${i.path.join('.') || '(root)'}: ${i.message}`)
+}
