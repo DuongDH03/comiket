@@ -84,6 +84,16 @@ Acceptance for the whole phase: on an iPhone in airplane mode, the installed app
 - [x] **P1.9 Deploy (pipeline):** the Actions workflow runs tests and builds with `BASE_PATH`; first deploy is green.
 - [x] **P1.10 Browser E2E:** headless Edge at a 390×844 touch viewport drove the built app through import → preview → apply, star in Browse, My list, target sheet, quick add parse, map 1F/4F, hall badge sheet, settings, reload persistence and offline reload (service worker). Found and fixed two bugs: (1) rapid ☆ taps lost updates (now applied in the reducer); (2) a ghost click after a map tap opened the wrong item (a capture-phase guard now swallows it).
 - [ ] **P1.11 Real-device check** by the owner: iPhone Safari (installed) and Android Chrome.
+- [ ] **P1.12 Redesign v2** ([DESIGN.md](DESIGN.md)). The owner found v1 hard to use, ugly and lacking taste, and couldn't import on iPhone.
+  - [x] Design direction, tokens, components and IA written down.
+  - [x] Shell:
+    - fixed to `100dvh`, so the tab bar is always visible (suspected iPhone import blocker);
+    - 3 tabs: Map / List / More;
+    - first-run onboarding with one-tap "Load researched candidates";
+    - v2 tokens with v1 aliases.
+  - [x] Map redesign: light paper map, merged island bars, per-hall count pills at venue zoom, ringed markers with collision-avoiding name labels, peek card with Got it + undo, one-line status pill, control stack, fit to buildings. WebKit-verified in light and dark at 390 and 375 (`web/src/views/map/*`).
+  - [x] List, sheets, Quick Add and More redesign: two-line rows, sticky segment and search, a 62 % item sheet with a pinned Got it, iOS action sheets, a grouped More screen with big Choose file / Paste tiles, and Quick Add where the code alone is enough.
+  - [x] Tough UI/UX review in WebKit. Baseline v1 had 2 blockers. The v2 review verdict was SHIP WITH FIXES: 21 of the v1 issues fixed, plus 4 new majors (FAB stealing taps, tip covering Got it, Quick Add duplicate, navy status bar), all now fixed.
 - [ ] **P1.9 Deploy:** GitHub Pages via the `.github/workflows/deploy.yml` Actions workflow, with Vite `base` and PWA scope set from `BASE_PATH`. Follow [DEPLOY.md](DEPLOY.md) (D3). Test on iPhone Safari and Android Chrome.
 
 ## P2: Layout (reuse across years)
@@ -166,4 +176,10 @@ One line per session: date, what changed, anything migrating.
 - **2026-12-19 (g):** P2 East via PDF extraction.
   - Generated `data/events/c109/c109.layout.json` (3,201 spaces). The map shows block islands and letters. event.json gained `closedBlocks` (イ, N, O on Day 3), and ヨ was dropped. Added layout tests (203 total).
   - Headless E2E: "Show on map" flies to CLIMBCROWN at 東コ-60 (precision: exact spot).
+- **2026-12-19 (h):** The owner reported v1 as hard to use, ugly and lacking taste, and couldn't import on iPhone.
+  - Wrote DESIGN.md (light-first system, 3-tab IA, onboarding, map spec).
+  - Rebuilt the shell: dvh-fixed root, More tab, onboarding.
+  - Started a WebKit-based tough UI/UX review agent plus two redesign agents (Map; List/sheets/More).
+- **2026-12-19 (i):** The owner confirmed the import failure happened in Safari (not installed), which matches the toolbar-hides-tab-bar cause fixed by the dvh shell. Removed all special treatment of one cosplayer from the app: the seed now has no pre-picked or priority-1 items, and the UI copy names no one (D10 updated).
+- **2026-12-20 (j):** Redesign v2 landed (map + list/sheets/More agents). A tough WebKit re-review gave "SHIP WITH FIXES". Fixed: FAB → search-row add, tip vs peek card (map agent), Quick Add duplicate detection, iOS status bar / theme colours, AA red text, dark segmented thumb, chip hit areas, button radius, weekday-free codes, title "List". Remaining minors: import "done" sheet → toast (N8).
 

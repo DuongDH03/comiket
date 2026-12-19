@@ -25,7 +25,7 @@ Checked 2026-12-19. Tags: **[official]** = comiket.co.jp or bigsight.jp,
 | W1 | 1F | Circles | 112 創作(少女), 111 創作(少年) |
 | W2 | 1F | Circles | 111 創作(少年), 115 学漫, **211 ギャルゲー (adult games)** |
 | W3 | 4F | Corporate booths | e.g. Yostar 1111 |
-| W4 | 4F | Corporate booths, info desk. Not a cosplay area | e.g. Aquaplus 1322, MIRESI 1461 (えなこ) |
+| W4 | 4F | Corporate booths, info desk. Not a cosplay area | e.g. Aquaplus 1322, MIRESI 1461 |
 | S1 | 1F | Circles. Not a cosplay area | 114 歴史・創作(文芸), 600 評論・情報 |
 | S2 | 1F | Circles | 600 評論・情報 |
 | S3 | 4F | Corporate booths, info desk | e.g. ラストオリジン 2423 |

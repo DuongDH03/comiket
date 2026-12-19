@@ -1,6 +1,13 @@
+/* Sheets (DESIGN §4): bottom sheet, action sheet, and the shared section /
+   grouped-list pieces used inside sheets and on the More screen. Tokens only. */
+
 .sheet-root {
   position: fixed;
-  inset: 0;
+  left: 0;
+  right: 0;
+  /* follows the visual viewport (the iOS keyboard shrinks it) */
+  top: var(--vv-top, 0px);
+  height: var(--vv-h, 100dvh);
   z-index: 50;
   display: flex;
   flex-direction: column;
@@ -10,64 +17,476 @@
   position: absolute;
   inset: 0;
   background: var(--scrim);
-  animation: fade-in 0.15s ease-out;
+  animation: sheet-fade 0.18s ease-out;
+  touch-action: none;
+  transition: opacity 0.17s ease-in;
+}
+.sheet-root.is-closing .sheet-backdrop {
+  opacity: 0;
 }
 .sheet {
   position: relative;
-  max-height: 88dvh;
+  max-height: min(88dvh, calc(var(--vv-h, 100dvh) - 12px));
   display: flex;
   flex-direction: column;
   background: var(--surface);
-  color: var(--text);
-  border-radius: 18px 18px 0 0;
-  box-shadow: 0 -8px 32px rgb(0 0 0 / 0.35);
-  padding-bottom: env(safe-area-inset-bottom);
-  animation: slide-up 0.18s ease-out;
+  color: var(--ink);
+  border-radius: var(--r-sheet) var(--r-sheet) 0 0;
+  box-shadow: 0 -1px 2px rgb(0 0 0 / 0.04), 0 -10px 40px rgb(0 0 0 / 0.16);
+  animation: sheet-up 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
   outline: none;
+  will-change: transform;
 }
 .sheet-head {
-  padding: 8px 16px 4px;
+  flex: none;
+  padding: 6px 12px 6px 20px;
   touch-action: none;
+  cursor: grab;
+  /* a drag must never start a text selection / native drag */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 .sheet-handle {
-  width: 40px;
+  width: 36px;
   height: 5px;
   border-radius: 3px;
-  background: var(--border-strong);
+  background: var(--surface-3);
   margin: 0 auto 8px;
 }
 .sheet-title-row {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
+  gap: 4px;
+  min-height: 44px;
+}
+.sheet-titles {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 0 6px;
 }
 .sheet-title {
-  flex: 1;
-  font-size: 1.1rem;
+  font-size: 20px;
+  line-height: 26px;
   font-weight: 700;
-  line-height: 1.3;
-  min-width: 0;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+.sheet-subtitle {
+  margin-top: 2px;
+  text-wrap: pretty;
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+/* round ✕: 30 visible, 44 hit area */
+.sheet-x,
+.sheet-iconbtn {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--ink-2);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.sheet-x::before,
+.sheet-iconbtn::before {
+  content: '';
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--surface-2);
+}
+.sheet-x svg,
+.sheet-iconbtn svg {
+  position: relative;
+}
+.sheet-x:active::before,
+.sheet-iconbtn:active::before {
+  background: var(--surface-3);
 }
 .sheet-body {
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 4px 16px 16px;
   -webkit-overflow-scrolling: touch;
+  padding: 4px 20px 20px;
 }
 .sheet-foot {
+  flex: none;
   display: flex;
   gap: 8px;
-  padding: 10px 16px;
-  border-top: 1px solid var(--border);
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--hairline);
+  background: var(--surface);
 }
-@keyframes slide-up {
+.sheet-root.has-kb .sheet-foot {
+  padding-bottom: 12px;
+}
+.sheet-foot > .btn {
+  flex: 1;
+}
+@keyframes sheet-up {
   from {
-    transform: translateY(40px);
-    opacity: 0.6;
+    transform: translateY(100%);
   }
 }
-@keyframes fade-in {
+@keyframes sheet-fade {
   from {
     opacity: 0;
   }
+}
+
+/* ---- sections inside a sheet: caption + hairline between ---- */
+.sh-sec {
+  padding: 16px 0;
+}
+.sh-sec + .sh-sec {
+  border-top: 1px solid var(--hairline);
+}
+.sh-sec:first-child {
+  padding-top: 8px;
+}
+.sh-sec:last-child {
+  padding-bottom: 4px;
+}
+.sh-cap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.sh-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 21px;
+  color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.sh-note {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-2);
+}
+.sh-foot-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.sh-foot-row {
+  display: flex;
+  gap: 8px;
+}
+.sh-foot-row > .btn {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---- action sheet ---- */
+.asheet {
+  position: relative;
+  margin: 0 8px calc(8px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  outline: none;
+  animation: sheet-up 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.asheet-group,
+.asheet-cancel {
+  background: var(--surface);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-float);
+  overflow: hidden;
+}
+.asheet-title {
+  padding: 14px 16px 10px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--ink-2);
+  text-align: center;
+  border-bottom: 1px solid var(--hairline);
+}
+.asheet-item {
+  width: 100%;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 18px;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink);
+}
+.asheet-item + .asheet-item {
+  border-top: 1px solid var(--hairline);
+}
+.asheet-item:active {
+  background: var(--surface-2);
+}
+.asheet-item:disabled {
+  opacity: 0.45;
+}
+.asheet-icon {
+  flex: none;
+  width: 24px;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+}
+.asheet-icon svg {
+  width: 22px;
+  height: 22px;
+}
+.asheet-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.asheet-label {
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 500;
+}
+.asheet-detail {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-2);
+}
+.asheet-item.is-destructive,
+.asheet-item.is-destructive .asheet-icon {
+  color: var(--must-text);
+}
+.asheet-cancel {
+  min-height: 56px;
+  border: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+}
+.asheet-cancel:active {
+  background: var(--surface-2);
+}
+
+/* ---- grouped list (iOS inset-grouped): More screen and sheets ---- */
+.grp-cap {
+  margin: 28px 16px 8px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.grp {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-card);
+  overflow: hidden;
+}
+.grp + .grp {
+  margin-top: 12px;
+}
+.grp-foot {
+  margin: 8px 16px 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-2);
+}
+.grp-row {
+  position: relative;
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  font-size: 16px;
+  line-height: 21px;
+}
+/* inset hairline between rows (starts at the text, iOS style) */
+.grp-row + .grp-row::before,
+.grp-row + .grp-block::before,
+.grp-block + .grp-row::before,
+.grp-block + .grp-block::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: var(--sep-inset, 16px);
+  border-top: 1px solid var(--hairline);
+}
+.grp-block {
+  position: relative;
+  padding: 12px 16px;
+}
+.grp.has-icons {
+  --sep-inset: 58px;
+}
+button.grp-row,
+a.grp-row,
+label.grp-row {
+  cursor: pointer;
+}
+button.grp-row:active,
+a.grp-row:active,
+label.grp-row:active {
+  background: var(--surface-2);
+}
+.grp-icon {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.grp-icon svg {
+  width: 18px;
+  height: 18px;
+}
+.grp-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.grp-title {
+  font-size: 16px;
+  line-height: 21px;
+  font-weight: 600;
+}
+.grp-sub {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-2);
+}
+.grp-value {
+  flex: none;
+  max-width: 60%;
+  text-align: right;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.grp-chev {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--ink-3);
+}
+.grp-row.is-destructive {
+  justify-content: center;
+  color: var(--must-text);
+  font-weight: 600;
+}
+
+/* radio rows (merge modes): check mark on the right */
+.grp-radio[aria-checked='true'] .grp-tick {
+  opacity: 1;
+}
+.grp-tick {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--accent);
+  opacity: 0;
+}
+
+/* iOS-style switch */
+.switch {
+  position: relative;
+  flex: none;
+  width: 51px;
+  height: 31px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  transition: background 0.18s ease-out;
+}
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.18);
+  transition: transform 0.18s ease-out;
+}
+[aria-checked='true'] > .switch {
+  background: var(--done);
+}
+[aria-checked='true'] > .switch::after {
+  transform: translateX(20px);
+}
+
+/* notice lines (warnings inside sheets / cards) */
+.notice {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: var(--r-ctl);
+  font-size: 14px;
+  line-height: 19px;
+  background: color-mix(in srgb, var(--warn) 12%, transparent);
+  color: var(--ink);
+}
+.notice > svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  color: var(--warn);
+}
+.notice.is-bad {
+  background: color-mix(in srgb, var(--must) 10%, transparent);
+}
+.notice.is-bad > svg {
+  color: var(--must-text);
+}
+.notice.is-ok {
+  background: color-mix(in srgb, var(--done) 12%, transparent);
+}
+.notice.is-ok > svg {
+  color: var(--done);
+}
+
+/* medium detent (~60%): expands to full height on scroll / drag up */
+.sheet {
+  transition: max-height 0.22s ease-out;
+}
+.sheet.is-medium {
+  max-height: min(62dvh, calc(var(--vv-h, 100dvh) - 12px));
 }

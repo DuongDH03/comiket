@@ -1,8 +1,9 @@
-// Import / Export (ARCHITECTURE "Screens" 3): bundled candidate lists, files and
-// pasted text in (preview -> apply), and the list/layout out as a file or text.
-// Every browser API here (share, clipboard, file reading) is feature-detected
-// and wrapped: iOS Safari and Android Chrome differ a lot.
-import { useMemo, useState, type ChangeEvent } from 'react'
+// More → Data (DESIGN §2): bundled candidate lists, files and pasted text in
+// (preview -> apply; on an empty phone it applies straight away with Undo), and
+// the list/layout out as a file or text. Every browser API here (share,
+// clipboard, file reading) is feature-detected and wrapped: iOS Safari and
+// Android Chrome differ a lot.
+import { useEffect, useMemo, useState, type ChangeEvent } from 'react'
 import { seeds, type SeedInfo } from '../data/bundled'
 import {
   buildTargetsFile,
@@ -19,7 +20,19 @@ import { mergeTargets, personalFields, type MergeMode, type MergeReport } from '
 import type { LayoutFile, TargetItem } from '../data/schemas'
 import { useApp } from '../store/store'
 import { hallName } from '../ui/format'
-import { Sheet } from '../ui/Sheet'
+import {
+  IconCheck,
+  IconChevronRight,
+  IconClipboard,
+  IconClose,
+  IconCopy,
+  IconDownload,
+  IconFile,
+  IconShare,
+  IconSparkle,
+  IconWarn,
+  Sheet,
+} from '../ui/Sheet'
 import './ImportSettings.css'
 
 type Origin = 'seed' | 'file' | 'csv-simple' | 'csv-webcatalog'
@@ -44,10 +57,10 @@ const FIELD_LABEL: Partial<Record<keyof TargetItem, string>> = {
 const fieldLabel = (f: string) => FIELD_LABEL[f as keyof TargetItem] ?? f
 
 const ORIGIN_LABEL: Record<Origin, string> = {
-  seed: 'Bundled candidate list',
-  file: 'targets/1 file',
-  'csv-simple': 'CSV (simple)',
-  'csv-webcatalog': 'Webカタログ CSV, beta (field order unverified)',
+  seed: 'Researched candidates',
+  file: 'List file',
+  'csv-simple': 'CSV',
+  'csv-webcatalog': 'Webカタログ CSV (beta)',
 }
 
 // ---------------------------------------------------------------------------
@@ -157,24 +170,61 @@ const shareMessage = (r: ShareResult, filename: string) =>
       ? 'Share cancelled.'
       : r === 'downloaded'
         ? `Downloaded ${filename}. Check your Downloads / Files app.`
-        : 'This browser could not save the file. Use "Copy as text" instead.'
+        : 'This browser could not save the file. Use "Copy text" instead.'
+
+
+const seedDay = (id: string) => {
+  const d = id.match(/day(\d)/)?.[1]
+  return d ? `Day ${d} · ` : ''
+}
+const sourceLabel = (label: string) => (label === 'pasted text' ? 'Pasted text' : label)
+const layoutSourceLabel = (src: string | null) =>
+  !src ? 'Loaded' : src.startsWith('bundled:') ? 'Bundled with the app' : src.startsWith('file:') ? `Imported from ${src.slice(5)}` : src
 
 // ---------------------------------------------------------------------------
+// The "Data" part of the More screen: candidates, import (file / paste), export.
 
-export function ImportView() {
-  const { state, event, model, mergeIn, setLayout, setSettings, navigate } = useApp()
+type DataProps = { exportOpen: boolean; setExportOpen: (open: boolean) => void }
+
+export function DataSection({ exportOpen, setExportOpen }: DataProps) {
+  const { state, event, model, mergeIn, setLayout, setSettings, setTargets, navigate } = useApp()
   const [pending, setPending] = useState<Pending | null>(null)
+  const [toast, setToast] = useState<{ text: string; undo?: () => void } | null>(null)
   const [done, setDone] = useState<Done | null>(null)
   const [mode, setMode] = useState<MergeMode>('keep-mine')
-  const [error, setError] = useState<ImportError | null>(null)
+  const [error, setError] = useState<(ImportError & { from: 'paste' | 'main' }) | null>(null)
   const [busySeed, setBusySeed] = useState<string | null>(null)
+  const [pasteOpen, setPasteOpen] = useState(false)
   const [paste, setPaste] = useState('')
   const [pasteHint, setPasteHint] = useState<string | null>(null)
+
+  const total = state.targets.length
+  const mine = useMemo(() => state.targets.filter((t) => t.picked).length, [state.targets])
+
+  useEffect(() => {
+    if (!toast) return
+    const id = setTimeout(() => setToast(null), 7000)
+    return () => clearTimeout(id)
+  }, [toast])
 
   const open = (p: Pending) => {
     setError(null)
     setDone(null)
     setMode('keep-mine')
+    // Empty phone and a clean list: nothing to merge into, so skip the preview
+    // and apply straight away (with Undo). Warnings still get a preview.
+    if (p.kind === 'targets' && state.targets.length === 0 && !p.warnings.length && !p.errors.length) {
+      const before = state.targets
+      const report = mergeIn(p.items, 'keep-mine')
+      if (p.label === 'pasted text') setPaste('')
+      const browse = report.added.filter((t) => !t.picked).length
+      setToast({
+        text: `${report.added.length} added${browse && browse < report.added.length ? `, ${browse} to Browse` : ''}`,
+        undo: () => setTargets(before),
+      })
+      setPending(null)
+      return
+    }
     setPending(p)
   }
 
@@ -191,22 +241,23 @@ export function ImportView() {
         warnings: f.event !== event.id ? [`This list is for event "${f.event}", but the app is set up for "${event.id}".`] : [],
       })
     } catch (e) {
-      setError({ label: s.label, message: 'Could not load this bundled list.', issues: [e instanceof Error ? e.message : String(e)] })
+      setError({ from: 'main', label: s.label, message: 'Could not load this bundled list.', issues: [e instanceof Error ? e.message : String(e)] })
     } finally {
       setBusySeed(null)
     }
   }
 
-  function handleText(text: string, label: string, sourceName: string) {
+  /** Returns true when a preview opened. */
+  function handleText(text: string, label: string, sourceName: string, from: 'paste' | 'main'): boolean {
     const d = detectImport(text, event.id)
     switch (d.kind) {
       case 'error':
         setPending(null)
-        setError({ label, message: d.message, issues: d.issues })
-        return
+        setError({ from, label, message: d.message, issues: d.issues })
+        return false
       case 'targets':
         open({ kind: 'targets', origin: 'file', label, items: d.file.items, warnings: d.warnings, errors: [], exportedAt: d.file.exportedAt })
-        return
+        return true
       case 'csv':
         open({
           kind: 'targets',
@@ -216,10 +267,10 @@ export function ImportView() {
           warnings: d.warnings,
           errors: d.errors,
         })
-        return
+        return true
       case 'layout':
         open({ kind: 'layout', label, source: `file:${sourceName}`, layout: d.file, warnings: d.warnings })
-        return
+        return true
     }
   }
 
@@ -229,12 +280,12 @@ export function ImportView() {
     if (!f) return
     try {
       if (f.size > MAX_FILE_BYTES) {
-        setError({ label: f.name, message: 'This file is too big to be a list or layout (over 10 MB).', issues: [] })
+        setError({ from: 'main', label: f.name, message: 'This file is too big to be a list or layout (over 10 MB).', issues: [] })
         return
       }
-      handleText(await readFileText(f), f.name, f.name)
+      handleText(await readFileText(f), f.name, f.name, 'main')
     } catch (err) {
-      setError({ label: f.name, message: 'Could not read this file.', issues: [err instanceof Error ? err.message : String(err)] })
+      setError({ from: 'main', label: f.name, message: 'Could not read this file.', issues: [err instanceof Error ? err.message : String(err)] })
     } finally {
       input.value = '' // allow picking the same file again
     }
@@ -253,6 +304,10 @@ export function ImportView() {
     } catch {
       setPasteHint('Could not read the clipboard here. Long-press the box and choose Paste.')
     }
+  }
+
+  function checkPaste() {
+    if (handleText(paste, 'pasted text', 'pasted', 'paste')) setPasteOpen(false)
   }
 
   function apply() {
@@ -279,125 +334,166 @@ export function ImportView() {
   }
 
   return (
-    <div className="view-pad importview">
-      <h1 className="view-title">Import / Export</h1>
+    <>
+      <h2 className="grp-cap" id="more-cand">
+        Data
+      </h2>
+      <div className="grp has-icons">
+        {seeds.length === 0 && (
+          <div className="grp-row">
+            <span className="grp-sub">No candidate lists are bundled in this version.</span>
+          </div>
+        )}
+        {seeds.map((s) => (
+          <div key={s.id} className="grp-row mo-seed">
+            <span className="grp-icon">
+              <IconSparkle />
+            </span>
+            <span className="grp-main">
+              <span className="grp-title">Researched candidates</span>
+              <span className="grp-sub">
+                {total > 0 ? `${total} in the app · ${mine} in My list` : `${seedDay(s.id)}circles, booths, cosplayers`}
+              </span>
+            </span>
+            <button
+              type="button"
+              className={`btn mo-load${total === 0 ? ' btn-primary' : ''}`}
+              onClick={() => void loadSeed(s)}
+              disabled={busySeed != null}
+            >
+              {busySeed === s.id ? 'Loading…' : total > 0 ? 'Update' : 'Load'}
+            </button>
+          </div>
+        ))}
+      </div>
+      <p className="grp-foot">New candidates arrive in Browse. ☆ the ones you want. Loading never un-ticks or un-picks anything.</p>
 
-      <section className="ie-section" aria-labelledby="ie-cand">
-        <h2 id="ie-cand">Candidate lists</h2>
-        <p className="muted small">
-          Researched lists bundled with the app. Loading never un-ticks or un-picks anything. New candidates arrive in{' '}
-          <b>Browse</b>, not in My list (except the few the list marks as picked, e.g. えなこ). ☆ the ones you want.
-        </p>
-        {seeds.length === 0 && <p className="faint small">No lists are bundled in this version.</p>}
-        <div className="ie-stack">
-          {seeds.map((s) => (
-            <div key={s.id} className="card ie-seed">
-              <div className="ie-seed-text">
-                <strong>{s.label}</strong>
-                <div className="faint small mono">{s.id}</div>
-              </div>
-              <button className="btn btn-primary" onClick={() => void loadSeed(s)} disabled={busySeed != null}>
-                {busySeed === s.id ? 'Loading…' : 'Load'}
-              </button>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="ie-section" aria-labelledby="ie-file">
-        <h2 id="ie-file">Import a file</h2>
-        <p className="muted small">
-          A <span className="mono">.targets.json</span> list or backup, a <span className="mono">.layout.json</span>, or a CSV. You'll see a
-          preview before anything changes.
-        </p>
-        <label className="btn btn-block ie-filebtn">
-          Choose a file…
-          <input type="file" accept=".json,.csv,application/json,text/csv,text/plain" onChange={(e) => void onFile(e)} />
-        </label>
-
-        <label className="field">
-          <span>Or paste text (e.g. a list shared in LINE)</span>
-          <textarea
-            className="input mono ie-paste"
-            value={paste}
-            onChange={(e) => setPaste(e.target.value)}
-            placeholder={'{"schema":"targets/1", …'}
-            spellCheck={false}
-            autoCapitalize="off"
-            autoCorrect="off"
-            autoComplete="off"
+      <h2 className="grp-cap">Import a list</h2>
+      <div className="mo-tiles">
+        <label className="mo-tile">
+          <span className="mo-tile-icon">
+            <IconFile />
+          </span>
+          <span className="mo-tile-title">Choose file</span>
+          <span className="mo-tile-sub">.json or .csv</span>
+          <input
+            className="mo-file"
+            type="file"
+            accept=".json,.csv,application/json,text/csv,text/plain"
+            aria-label="Choose a list file to import"
+            onChange={(e) => void onFile(e)}
           />
         </label>
-        <div className="btn-row">
-          <button className="btn" onClick={() => void pasteFromClipboard()}>
-            Paste
+        <button
+          type="button"
+          className="mo-tile"
+          onClick={() => {
+            setPasteHint(null)
+            if (error?.from === 'paste') setError(null)
+            setPasteOpen(true)
+          }}
+        >
+          <span className="mo-tile-icon">
+            <IconClipboard />
+          </span>
+          <span className="mo-tile-title">Paste text</span>
+          <span className="mo-tile-sub">From LINE or notes</span>
+        </button>
+      </div>
+      {error?.from === 'main' && <ErrorCard error={error} onDismiss={() => setError(null)} />}
+      <p className="grp-foot">A list file, a backup, a layout or a CSV. You'll see a preview before anything changes.</p>
+
+      {total > 0 && (
+        <>
+      <h2 className="grp-cap">Back up & share</h2>
+      <div className="grp has-icons">
+        <button type="button" className="grp-row" onClick={() => setExportOpen(true)}>
+          <span className="grp-icon">
+            <IconShare />
+          </span>
+          <span className="grp-main">
+            <span className="grp-title">Export / share</span>
+            <span className="grp-sub">
+              Send your list to a friend, or keep a backup
+            </span>
+          </span>
+          <IconChevronRight className="grp-chev" />
+        </button>
+      </div>
+        </>
+      )}
+
+      <ExportSheet open={exportOpen} onClose={() => setExportOpen(false)} />
+
+      <Sheet
+        open={pasteOpen}
+        onClose={() => setPasteOpen(false)}
+        title="Paste a list"
+        footer={
+          <button type="button" className="btn btn-primary" disabled={!paste.trim()} onClick={checkPaste}>
+            Preview import
+          </button>
+        }
+      >
+        <p className="sh-note mo-paste-note">Paste a list someone shared with you (in LINE, Notes…), your own backup, or CSV rows.</p>
+        <textarea
+          className="input mo-paste"
+          value={paste}
+          onChange={(e) => {
+            setPaste(e.target.value)
+            if (error?.from === 'paste') setError(null)
+          }}
+          placeholder="Paste here"
+          aria-label="Text to import"
+          spellCheck={false}
+          autoCapitalize="off"
+          autoCorrect="off"
+          autoComplete="off"
+        />
+        <div className="mo-paste-actions">
+          <button type="button" className="btn" onClick={() => void pasteFromClipboard()}>
+            <IconClipboard width={18} height={18} />
+            Paste from clipboard
           </button>
           {paste && (
-            <button className="btn btn-ghost" onClick={() => setPaste('')}>
+            <button type="button" className="btn btn-plain" onClick={() => setPaste('')}>
               Clear
             </button>
           )}
-          <button className="btn btn-primary" disabled={!paste.trim()} onClick={() => handleText(paste, 'pasted text', 'pasted')}>
-            Check
-          </button>
         </div>
-        {pasteHint && <p className="small muted">{pasteHint}</p>}
-
-        {error && (
-          <div className="card ie-error" role="alert">
-            <div className="ie-error-head">
-              <strong>Can't import {error.label}</strong>
-              <button className="btn btn-ghost icon-btn" onClick={() => setError(null)} aria-label="Dismiss">
-                ✕
-              </button>
-            </div>
-            <p className="small">{error.message}</p>
-            {error.issues.length > 0 && (
-              <ul className="ie-issues mono small">
-                {error.issues.map((i, k) => (
-                  <li key={k}>{i}</li>
-                ))}
-              </ul>
-            )}
-          </div>
-        )}
-      </section>
-
-      <ExportSection />
+        {pasteHint && <p className="sh-note">{pasteHint}</p>}
+        {error?.from === 'paste' && <ErrorCard error={error} onDismiss={() => setError(null)} />}
+      </Sheet>
 
       <Sheet
         open={pending != null || done != null}
         onClose={closeSheet}
-        title={done ? 'Done' : pending?.kind === 'layout' ? 'Load layout?' : 'Import preview'}
+        title={done ? (done.kind === 'layout' ? 'Layout loaded' : 'Imported') : pending?.kind === 'layout' ? 'Load this layout?' : 'Import preview'}
         footer={
           pending ? (
             <PreviewFooter pending={pending} mode={mode} targets={state.targets} onCancel={closeSheet} onApply={apply} />
           ) : done ? (
-            <div className="btn-row">
-              {done.kind === 'targets' ? (
-                <>
-                  <button className="btn btn-primary" onClick={() => goList('browse')}>
-                    Go to Browse
-                  </button>
-                  <button className="btn" onClick={() => goList('mine')}>
-                    My list
-                  </button>
-                </>
-              ) : (
-                <button
-                  className="btn btn-primary"
-                  onClick={() => {
-                    closeSheet()
-                    navigate('map')
-                  }}
-                >
-                  Open map
+            done.kind === 'targets' ? (
+              <>
+                <button type="button" className="btn" onClick={() => goList('mine')}>
+                  My list
                 </button>
-              )}
-              <button className="btn btn-ghost" onClick={closeSheet}>
-                Close
+                <button type="button" className="btn btn-primary" onClick={() => goList('browse')}>
+                  Go to Browse
+                </button>
+              </>
+            ) : (
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => {
+                  closeSheet()
+                  navigate('map')
+                }}
+              >
+                Open map
               </button>
-            </div>
+            )
           ) : null
         }
       >
@@ -407,11 +503,69 @@ export function ImportView() {
         )}
         {done?.kind === 'targets' && <DoneTargets report={done.report} />}
         {done?.kind === 'layout' && (
-          <p>
-            Layout from <b>{done.label}</b> is loaded. Markers now sit on their blocks where the layout covers them.
-          </p>
+          <div className="mo-done">
+            <span className="mo-done-icon">
+              <IconCheck strokeWidth={3} />
+            </span>
+            <p className="sh-text">
+              Layout from <b>{done.label}</b> is loaded. Markers now sit on their blocks where the layout covers them.
+            </p>
+          </div>
         )}
       </Sheet>
+
+      {toast && (
+        <div className="toast mo-toast" role="status">
+          <span className="mo-toast-check" aria-hidden>
+            <IconCheck width={14} height={14} strokeWidth={3} />
+          </span>
+          <span className="mo-toast-text">{toast.text}</span>
+          {toast.undo && (
+            <button
+              type="button"
+              className="btn mo-toast-btn"
+              onClick={() => {
+                toast.undo?.()
+                setToast(null)
+              }}
+            >
+              Undo
+            </button>
+          )}
+          <button
+            type="button"
+            className="btn mo-toast-btn"
+            onClick={() => {
+              setToast(null)
+              goList('browse')
+            }}
+          >
+            View
+          </button>
+        </div>
+      )}
+    </>
+  )
+}
+
+function ErrorCard({ error, onDismiss }: { error: ImportError; onDismiss: () => void }) {
+  return (
+    <div className="mo-error" role="alert">
+      <IconWarn className="mo-error-icon" />
+      <div className="mo-error-body">
+        <div className="mo-error-title">Can't import {error.label}</div>
+        <p className="mo-error-msg">{error.message}</p>
+        {error.issues.length > 0 && (
+          <ul className="mo-issues">
+            {error.issues.map((i, k) => (
+              <li key={k}>{i}</li>
+            ))}
+          </ul>
+        )}
+      </div>
+      <button type="button" className="sheet-iconbtn mo-error-x" onClick={onDismiss} aria-label="Dismiss">
+        <IconClose width={14} height={14} strokeWidth={2.6} />
+      </button>
     </div>
   )
 }
@@ -427,38 +581,51 @@ function examples(names: string[], max = 3) {
 
 function MergeStats({ r }: { r: MergeReport }) {
   return (
-    <ul className="ie-stats">
-      <li>
-        <b className="ie-num">{r.added.length}</b>
-        <div>
-          <div>new</div>
-          {r.added.length > 0 && <div className="faint small">{examples(r.added.map((t) => t.name))}</div>}
+    <>
+      <div className="mo-stats">
+        <div className={`mo-stat${r.added.length ? ' is-hot' : ''}`}>
+          <b>{r.added.length}</b>
+          <span>new</span>
         </div>
-      </li>
-      <li>
-        <b className="ie-num">{r.changed.length}</b>
-        <div>
-          <div>updated</div>
+        <div className={`mo-stat${r.changed.length ? ' is-hot' : ''}`}>
+          <b>{r.changed.length}</b>
+          <span>updated</span>
+        </div>
+        <div className="mo-stat">
+          <b>{r.unchanged}</b>
+          <span>unchanged</span>
+        </div>
+        <div className="mo-stat">
+          <b>{r.localOnly.length}</b>
+          <span>only here, kept</span>
+        </div>
+      </div>
+      {(r.added.length > 0 || r.changed.length > 0) && (
+        <ul className="mo-examples">
+          {r.added.length > 0 && (
+            <li>
+              <span className="mo-ex-k">New</span>
+              <span>{examples(r.added.map((t) => t.name))}</span>
+            </li>
+          )}
           {r.changed.slice(0, 3).map((c) => (
-            <div key={c.after.id} className="faint small">
-              {c.after.name}: {c.fields.map(fieldLabel).join(', ')}
-            </div>
+            <li key={c.after.id}>
+              <span className="mo-ex-k">Updated</span>
+              <span>
+                {c.after.name}: {c.fields.map(fieldLabel).join(', ')}
+              </span>
+            </li>
           ))}
-          {r.changed.length > 3 && <div className="faint small">… and {r.changed.length - 3} more</div>}
-        </div>
-      </li>
-      <li>
-        <b className="ie-num">{r.unchanged}</b>
-        <div>unchanged</div>
-      </li>
-      <li>
-        <b className="ie-num">{r.localOnly.length}</b>
-        <div>
-          <div>only on this phone, kept</div>
-          {r.localOnly.length > 0 && <div className="faint small">Items not in this file are never deleted.</div>}
-        </div>
-      </li>
-    </ul>
+          {r.changed.length > 3 && (
+            <li>
+              <span className="mo-ex-k" />
+              <span>… and {r.changed.length - 3} more</span>
+            </li>
+          )}
+        </ul>
+      )}
+      {r.localOnly.length > 0 && <p className="sh-note">Items not in this file are never deleted.</p>}
+    </>
   )
 }
 
@@ -475,67 +642,82 @@ function TargetsPreview({
 }) {
   const effective: MergeMode = pending.origin === 'file' ? mode : 'keep-mine'
   const r = useMemo(() => mergeTargets(targets, pending.items, effective), [targets, pending.items, effective])
-  const pickedNew = r.added.filter((t) => t.picked)
+  const pickedNew = r.added.filter((t) => t.picked).length
   const personal = r.changed.filter((c) => c.fields.some((f) => (personalFields as readonly string[]).includes(f)))
 
   return (
-    <div className="ie-preview">
-      <p className="small muted">
-        {ORIGIN_LABEL[pending.origin]} · <b>{pending.label}</b> · {pending.items.length} items
-        {pending.exportedAt ? ` · exported ${pending.exportedAt.replace('T', ' ').slice(0, 16)}` : ''}
-      </p>
-      {pending.warnings.map((w, i) => (
-        <p key={i} className="ie-warn small" role="note">
-          ⚠ {w}
-        </p>
-      ))}
-      {pending.errors.length > 0 && (
-        <details className="ie-skipped">
-          <summary className="small">{pending.errors.length} rows skipped</summary>
-          <ul className="ie-issues mono small">
-            {pending.errors.slice(0, 20).map((e, i) => (
-              <li key={i}>{e}</li>
-            ))}
-          </ul>
-        </details>
-      )}
+    <div className="mo-preview">
+      <section className="sh-sec">
+        <div className="mo-source">
+          <span className="mo-source-label">{sourceLabel(pending.label)}</span>
+          <span className="mo-source-meta">
+            {ORIGIN_LABEL[pending.origin]} · {pending.items.length} items
+            {pending.exportedAt ? ` · exported ${pending.exportedAt.replace('T', ' ').slice(0, 16)}` : ''}
+          </span>
+        </div>
+        {pending.warnings.map((w, i) => (
+          <p key={i} className="notice" role="note">
+            <IconWarn />
+            <span>{w}</span>
+          </p>
+        ))}
+        {pending.errors.length > 0 && (
+          <details className="mo-skipped">
+            <summary>{pending.errors.length} rows skipped</summary>
+            <ul className="mo-issues">
+              {pending.errors.slice(0, 20).map((e, i) => (
+                <li key={i}>{e}</li>
+              ))}
+            </ul>
+          </details>
+        )}
+      </section>
 
       {pending.origin === 'file' && (
-        <div className="ie-modes" role="radiogroup" aria-label="How to merge">
-          <button className="ie-mode" role="radio" aria-checked={mode === 'keep-mine'} onClick={() => setMode('keep-mine')}>
-            <b>Merge, keep my picks and ticks</b>
-            <span className="small muted">Takes names, places and notes from the file. My list, priorities and ticks on this phone stay.</span>
-          </button>
-          <button className="ie-mode" role="radio" aria-checked={mode === 'take-theirs'} onClick={() => setMode('take-theirs')}>
-            <b>Restore my backup, the file wins</b>
-            <span className="small muted">For your own export: picks, priorities and ticks are set to what the file says.</span>
-          </button>
-        </div>
+        <section className="sh-sec">
+          <h3 className="sh-cap">How to merge</h3>
+          <div className="grp" role="radiogroup" aria-label="How to merge">
+            <button type="button" className="grp-row grp-radio" role="radio" aria-checked={mode === 'keep-mine'} onClick={() => setMode('keep-mine')}>
+              <span className="grp-main">
+                <span className="grp-title">Merge, keep my picks and ticks</span>
+                <span className="grp-sub">Names, places and notes come from the file. My list, priorities and ticks on this phone stay.</span>
+              </span>
+              <IconCheck className="grp-tick" strokeWidth={2.6} />
+            </button>
+            <button type="button" className="grp-row grp-radio" role="radio" aria-checked={mode === 'take-theirs'} onClick={() => setMode('take-theirs')}>
+              <span className="grp-main">
+                <span className="grp-title">Restore my backup, the file wins</span>
+                <span className="grp-sub">For your own export: picks, priorities and ticks are set to what the file says.</span>
+              </span>
+              <IconCheck className="grp-tick" strokeWidth={2.6} />
+            </button>
+          </div>
+        </section>
       )}
 
-      <MergeStats r={r} />
-
-      {r.added.length > 0 && (
-        <p className="small muted">
-          {pickedNew.length === 0
-            ? 'New items arrive in Browse (not in My list).'
-            : pickedNew.length === r.added.length
-              ? 'New items go straight to My list.'
-              : `New items arrive in Browse, except ${examples(
-                  pickedNew.map((t) => t.name),
-                  5,
-                )}, which ${pickedNew.length === 1 ? 'goes' : 'go'} straight to My list.`}
-        </p>
-      )}
-      {effective === 'keep-mine' ? (
-        <p className="small muted">Nothing gets un-ticked or un-picked.</p>
-      ) : (
-        personal.length > 0 && (
-          <p className="ie-warn small" role="note">
-            ⚠ {personal.length} item{personal.length === 1 ? '' : 's'} will change My list, priority or ticks to match the file.
+      <section className="sh-sec">
+        <h3 className="sh-cap">What changes</h3>
+        <MergeStats r={r} />
+        {r.added.length > 0 && (
+          <p className="sh-note">
+            {pickedNew === 0
+              ? 'New items arrive in Browse. ☆ the ones you want.'
+              : `New items arrive in Browse; the ${pickedNew === 1 ? 'one' : pickedNew} the file marks as picked ${pickedNew === 1 ? 'goes' : 'go'} to My list.`}
           </p>
-        )
-      )}
+        )}
+        {effective === 'keep-mine' ? (
+          <p className="sh-note">Nothing gets un-ticked or un-picked.</p>
+        ) : (
+          personal.length > 0 && (
+            <p className="notice" role="note">
+              <IconWarn />
+              <span>
+                {personal.length} item{personal.length === 1 ? '' : 's'} will change My list, priority or ticks to match the file.
+              </span>
+            </p>
+          )
+        )}
+      </section>
     </div>
   )
 }
@@ -558,15 +740,16 @@ function PreviewFooter({
     [pending, mode, targets],
   )
   const n = r ? r.added.length + r.changed.length : 1
+  if (n === 0)
+    return (
+      <button type="button" className="btn" onClick={onCancel}>
+        Nothing to change · Close
+      </button>
+    )
   return (
-    <div className="btn-row">
-      <button className="btn" onClick={onCancel}>
-        Cancel
-      </button>
-      <button className="btn btn-primary" onClick={onApply} disabled={n === 0}>
-        {pending.kind === 'layout' ? 'Load layout' : n === 0 ? 'Nothing to change' : `Apply (${r!.added.length} new, ${r!.changed.length} updated)`}
-      </button>
-    </div>
+    <button type="button" className="btn btn-primary" onClick={onApply}>
+      {pending.kind === 'layout' ? 'Load layout' : 'Apply changes'}
+    </button>
   )
 }
 
@@ -581,37 +764,45 @@ function LayoutPreview({
 }) {
   const s = layoutSummary(pending.layout, isKnownHall)
   return (
-    <div className="ie-preview">
-      <p className="small muted">
-        layout/1 · <b>{pending.label}</b>
-        {pending.layout.basedOn ? ` · based on ${pending.layout.basedOn}` : ''}
-      </p>
-      {pending.warnings.map((w, i) => (
-        <p key={i} className="ie-warn small" role="note">
-          ⚠ {w}
-        </p>
-      ))}
-      <ul className="ie-stats">
-        <li>
-          <b className="ie-num">{s.blocks}</b>
-          <div>blocks</div>
-        </li>
-        <li>
-          <b className="ie-num">{s.booths}</b>
-          <div>corporate booths</div>
-        </li>
-        <li>
-          <b className="ie-num">{s.pois}</b>
-          <div>points (toilets, exits…)</div>
-        </li>
-      </ul>
-      {s.halls.length > 0 && <p className="small muted">Halls: {s.halls.map(hallName).join(' ')}</p>}
-      {s.unknownHalls.length > 0 && (
-        <p className="ie-warn small" role="note">
-          ⚠ Not halls of this venue: {s.unknownHalls.join(', ')}. Those parts won't show on the map.
-        </p>
-      )}
-      <p className="small muted">{currentSource ? `Replaces the current layout (${currentSource}).` : 'No layout is loaded yet.'}</p>
+    <div className="mo-preview">
+      <section className="sh-sec">
+        <div className="mo-source">
+          <span className="mo-source-label">{sourceLabel(pending.label)}</span>
+          <span className="mo-source-meta">
+            Booth layout{pending.layout.basedOn ? ` · based on ${pending.layout.basedOn}` : ''}
+          </span>
+        </div>
+        {pending.warnings.map((w, i) => (
+          <p key={i} className="notice" role="note">
+            <IconWarn />
+            <span>{w}</span>
+          </p>
+        ))}
+      </section>
+      <section className="sh-sec">
+        <div className="mo-stats is-3">
+          <div className="mo-stat">
+            <b>{s.blocks}</b>
+            <span>blocks</span>
+          </div>
+          <div className="mo-stat">
+            <b>{s.booths}</b>
+            <span>booths</span>
+          </div>
+          <div className="mo-stat">
+            <b>{s.pois}</b>
+            <span>points</span>
+          </div>
+        </div>
+        {s.halls.length > 0 && <p className="sh-note">Halls: {s.halls.map(hallName).join(' ')}</p>}
+        {s.unknownHalls.length > 0 && (
+          <p className="notice" role="note">
+            <IconWarn />
+            <span>Not halls of this venue: {s.unknownHalls.join(', ')}. Those parts won't show on the map.</span>
+          </p>
+        )}
+        <p className="sh-note">{currentSource ? `Replaces the current layout (${layoutSourceLabel(currentSource).toLowerCase()}).` : 'No layout is loaded yet.'}</p>
+      </section>
     </div>
   )
 }
@@ -619,14 +810,17 @@ function LayoutPreview({
 function DoneTargets({ report }: { report: MergeReport }) {
   const browseOnly = report.added.filter((t) => !t.picked).length
   return (
-    <div className="ie-preview">
-      <p>
-        Added <b>{report.added.length}</b>, updated <b>{report.changed.length}</b>.
-        {report.localOnly.length > 0 && ` Kept ${report.localOnly.length} items that are only on this phone.`}
+    <div className="mo-done">
+      <span className="mo-done-icon">
+        <IconCheck strokeWidth={3} />
+      </span>
+      <p className="mo-done-title">
+        {report.added.length} added · {report.changed.length} updated
       </p>
+      {report.localOnly.length > 0 && <p className="sh-note">Kept {report.localOnly.length} items that are only on this phone.</p>}
       {browseOnly > 0 && (
-        <p className="small muted">
-          {browseOnly} new candidate{browseOnly === 1 ? ' is' : 's are'} in Browse. Tap ☆ on the ones you want to add them to My list.
+        <p className="sh-note">
+          {browseOnly} new candidate{browseOnly === 1 ? ' is' : 's are'} in Browse. ☆ the ones you want.
         </p>
       )}
     </div>
@@ -636,10 +830,10 @@ function DoneTargets({ report }: { report: MergeReport }) {
 // ---------------------------------------------------------------------------
 // Export.
 
-function ExportSection() {
+function ExportSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { state, event } = useApp()
   const [scope, setScope] = useState<ExportScope>('all')
-  const [msg, setMsg] = useState<string | null>(null)
+  const [msg, setMsg] = useState<{ text: string; ok: boolean } | null>(null)
   const [manual, setManual] = useState<string | null>(null)
 
   const mineCount = useMemo(() => state.targets.filter((t) => t.picked).length, [state.targets])
@@ -655,90 +849,128 @@ function ExportSection() {
 
   async function share(text: string, name: string) {
     setManual(null)
-    setMsg(shareMessage(await shareOrDownload(text, name), name))
+    const r = await shareOrDownload(text, name)
+    setMsg({ text: shareMessage(r, name), ok: r === 'shared' || r === 'downloaded' })
   }
   function download(text: string, name: string) {
     setManual(null)
-    setMsg(downloadText(text, name) ? shareMessage('downloaded', name) : shareMessage('failed', name))
+    const ok = downloadText(text, name)
+    setMsg({ text: ok ? shareMessage('downloaded', name) : shareMessage('failed', name), ok })
   }
   async function copy(text: string) {
     if (await copyText(text)) {
       setManual(null)
-      setMsg(`Copied ${text.length.toLocaleString()} characters. Paste it into LINE or a note.`)
+      setMsg({ text: `Copied ${text.length.toLocaleString()} characters. Paste it into LINE or a note.`, ok: true })
     } else {
-      setMsg('Copying was blocked. Select the text below and copy it by hand.')
+      setMsg({ text: 'Copying was blocked. Select the text below and copy it by hand.', ok: false })
       setManual(text)
     }
   }
 
   const tooLong = preview.length > LINE_TEXT_LIMIT
+  const close = () => {
+    setMsg(null)
+    setManual(null)
+    onClose()
+  }
 
   return (
-    <section className="ie-section" aria-labelledby="ie-export">
-      <h2 id="ie-export">Export / share</h2>
-      <p className="muted small">
-        Back up this phone's list or send it to a friend. Picks, priorities and ticks are included; they import with "Restore my backup".
-      </p>
-      <div className="seg ie-seg" role="group" aria-label="What to export">
-        <button aria-pressed={scope === 'all'} onClick={() => setScope('all')}>
-          Everything ({state.targets.length})
-        </button>
-        <button aria-pressed={scope === 'mine'} onClick={() => setScope('mine')}>
-          My list ({mineCount})
-        </button>
-      </div>
-      <button className="btn btn-primary btn-block ie-gap" disabled={!items.length} onClick={() => void share(fresh(), freshName())}>
-        Share file…
-      </button>
-      <div className="btn-row ie-gap">
-        <button className="btn" disabled={!items.length} onClick={() => download(fresh(), freshName())}>
-          Download
-        </button>
-        <button className="btn" disabled={!items.length} onClick={() => void copy(fresh())}>
-          Copy as text
-        </button>
-      </div>
-      <p className="faint small ie-meta">
-        <span className="mono">{filename}</span> · {preview.length.toLocaleString()} characters
-      </p>
-      {tooLong && items.length > 0 && (
-        <p className="ie-warn small" role="note">
-          ⚠ Longer than LINE's ~{LINE_TEXT_LIMIT.toLocaleString()}-character message limit. Share the file instead
-          {scope === 'all' ? ', or export My list only' : ''}.
-        </p>
-      )}
-
-      {state.layout && (
-        <div className="card ie-gap">
-          <strong>Layout</strong>
-          <p className="faint small">
-            {state.layoutSource ?? 'loaded'} · {state.layout.blocks.length} blocks
-          </p>
-          <div className="btn-row">
-            <button className="btn" onClick={() => state.layout && void share(serializeLayout(state.layout), exportFilename(event.id, 'layout'))}>
-              Share layout…
+    <Sheet
+      open={open}
+      onClose={close}
+      title="Export / share"
+      footer={
+        <div className="sh-foot-col">
+          {msg && (
+            <p className={`mo-msg${msg.ok ? ' is-ok' : ''}`} role="status">
+              {msg.ok && <IconCheck width={16} height={16} strokeWidth={3} />}
+              {msg.text}
+            </p>
+          )}
+          <button type="button" className="btn btn-primary" disabled={!items.length} onClick={() => void share(fresh(), freshName())}>
+            <IconShare width={20} height={20} />
+            Share file…
+          </button>
+          <div className="sh-foot-row">
+            <button type="button" className="btn" disabled={!items.length} onClick={() => download(fresh(), freshName())}>
+              <IconDownload width={18} height={18} />
+              Download
             </button>
-            <button className="btn" onClick={() => state.layout && void copy(serializeLayout(state.layout))}>
-              Copy
+            <button type="button" className="btn" disabled={!items.length} onClick={() => void copy(fresh())}>
+              <IconCopy width={18} height={18} />
+              Copy text
             </button>
           </div>
         </div>
-      )}
-
-      {msg && (
-        <p className="small ie-msg" role="status">
-          {msg}
+      }
+    >
+      <section className="sh-sec">
+        <h3 className="sh-cap">What to export</h3>
+        <div className="seg mo-seg" role="group" aria-label="What to export">
+          <button type="button" aria-pressed={scope === 'all'} onClick={() => setScope('all')}>
+            Everything · {state.targets.length}
+          </button>
+          <button type="button" aria-pressed={scope === 'mine'} onClick={() => setScope('mine')}>
+            My list · {mineCount}
+          </button>
+        </div>
+        <p className="sh-note">
+          Picks, priorities and ticks are included. On another phone, import it with “Restore my backup” to get exactly this list.
         </p>
+        <p className="mo-file-meta">
+          <span className="mo-file-name">{filename}</span>
+          <span>{preview.length.toLocaleString()} characters</span>
+        </p>
+        {tooLong && items.length > 0 && (
+          <p className="notice" role="note">
+            <IconWarn />
+            <span>
+              Longer than LINE's ~{LINE_TEXT_LIMIT.toLocaleString()}-character message limit. Share the file instead
+              {scope === 'all' ? ', or export My list only' : ''}.
+            </span>
+          </p>
+        )}
+        {manual && (
+          <textarea
+            className="input mo-manual"
+            readOnly
+            value={manual}
+            onFocus={(e) => e.currentTarget.select()}
+            aria-label="Exported text to copy"
+          />
+        )}
+      </section>
+
+      {state.layout && (
+        <section className="sh-sec">
+          <h3 className="sh-cap">Booth layout</h3>
+          <div className="grp has-icons">
+            <button
+              type="button"
+              className="grp-row"
+              onClick={() => state.layout && void share(serializeLayout(state.layout), exportFilename(event.id, 'layout'))}
+            >
+              <span className="grp-icon">
+                <IconShare />
+              </span>
+              <span className="grp-main">
+                <span className="grp-title">Share layout file…</span>
+                <span className="grp-sub">
+                  {layoutSourceLabel(state.layoutSource)} · {state.layout.blocks.length} blocks
+                </span>
+              </span>
+            </button>
+            <button type="button" className="grp-row" onClick={() => state.layout && void copy(serializeLayout(state.layout))}>
+              <span className="grp-icon">
+                <IconCopy />
+              </span>
+              <span className="grp-main">
+                <span className="grp-title">Copy layout as text</span>
+              </span>
+            </button>
+          </div>
+        </section>
       )}
-      {manual && (
-        <textarea
-          className="input mono ie-manual"
-          readOnly
-          value={manual}
-          onFocus={(e) => e.currentTarget.select()}
-          aria-label="Exported text to copy"
-        />
-      )}
-    </section>
+    </Sheet>
   )
 }

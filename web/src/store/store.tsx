@@ -8,8 +8,11 @@ import { resolveTarget, type Resolved } from '../data/resolve'
 import { LayoutFile, TargetItem, type XY } from '../data/schemas'
 import type { Floor } from '../data/venueModel'
 
-export type Tab = 'map' | 'list' | 'import' | 'settings'
-export const TABS: Tab[] = ['map', 'list', 'import', 'settings']
+export type Tab = 'map' | 'list' | 'more'
+export const TABS: Tab[] = ['map', 'list', 'more']
+/** v1 hashes still work (bookmarks, muscle memory). */
+const TAB_ALIAS: Record<string, Tab> = { import: 'more', settings: 'more' }
+const tabFromHash = (h: string): Tab | null => (TABS.includes(h as Tab) ? (h as Tab) : (TAB_ALIAS[h] ?? null))
 
 export type Settings = { day: number; floor: Floor; listView: 'mine' | 'browse' }
 export type ManualPos = { xy: XY; floor: Floor; hall: string | null; label: string; ts: number }
@@ -151,8 +154,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       }
       if (s && typeof s === 'object') patch.settings = { ...initial.settings, ...(s as Partial<Settings>) }
       if (m && typeof m === 'object') patch.manualPos = m as ManualPos
-      const tab = location.hash.slice(1) as Tab
-      if (TABS.includes(tab)) patch.tab = tab
+      const tab = tabFromHash(location.hash.slice(1))
+      if (tab) patch.tab = tab
       if (alive) dispatch({ type: 'loaded', patch })
       // Ask the browser not to evict our data (installed PWAs usually get it).
       navigator.storage?.persist?.().catch(() => {})
@@ -182,8 +185,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [state.ready, state.tab])
   useEffect(() => {
     const on = () => {
-      const tab = location.hash.slice(1) as Tab
-      if (TABS.includes(tab) && tab !== stateRef.current.tab) dispatch({ type: 'nav', tab })
+      const tab = tabFromHash(location.hash.slice(1))
+      if (tab && tab !== stateRef.current.tab) dispatch({ type: 'nav', tab })
     }
     addEventListener('hashchange', on)
     return () => removeEventListener('hashchange', on)

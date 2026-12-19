@@ -1,0 +1,91 @@
+.onb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: 24px 16px;
+}
+.onb-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 24px;
+  padding: 28px 20px 20px;
+  box-shadow: var(--shadow-float);
+  text-align: center;
+}
+.onb-badge {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.onb-kicker {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.onb-title {
+  text-wrap: balance;
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0 0 8px;
+}
+.onb-text {
+  color: var(--ink-2);
+  margin: 0 auto 24px;
+  max-width: 320px;
+}
+.onb-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.onb-secondary {
+  min-height: 50px;
+  font-size: 16px;
+}
+.onb-err {
+  margin: 12px 0 0;
+  color: var(--must);
+  font-size: 13px;
+}
+.onb-foot {
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 18px;
+  margin: 16px 0 0;
+}
+.onb-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  overflow-y: auto;
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  padding-top: env(safe-area-inset-top);
+}
+@media (max-width: 359px) {
+  .onb {
+    padding: 16px 12px;
+  }
+  .onb-card {
+    padding: 24px 14px 16px;
+  }
+  .onb-actions .btn {
+    font-size: 15px;
+    padding: 0 10px;
+  }
+}

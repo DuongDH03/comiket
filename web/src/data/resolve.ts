@@ -11,7 +11,7 @@ export type Resolved = {
   hall: string | null
   xy: XY | null
   precision: Precision
-  /** Canonical where, e.g. 木東コ-60b; falls back to the raw text. */
+  /** Canonical where without the weekday (the app already filters by day), e.g. 東コ-60b; falls back to the raw text. */
   display: string
   /** Block for grouping/sorting ('' if none). */
   block: string
@@ -91,7 +91,7 @@ export function resolveTarget(item: TargetItem, model: VenueModel, layout?: Layo
     const r = hallForSpace(model, parsed)
     warnings.push(...r.warnings)
     hall = r.hall
-    display = formatWhere(parsed, r.area)
+    display = formatWhere({ ...parsed, weekday: undefined }, r.area)
     block = parsed.block
     number = parsed.number
     const day = parsed.day ?? item.day
@@ -105,7 +105,7 @@ export function resolveTarget(item: TargetItem, model: VenueModel, layout?: Layo
       if (pos) ({ xy, precision } = pos)
     }
   } else if (parsed?.kind === 'booth') {
-    display = formatWhere(parsed)
+    display = formatWhere({ ...parsed, weekday: undefined })
     const lb = layout?.booths.find((b) => b.no === parsed.no)
     const eb = model.event.corporateBooths.find((b) => b.no === parsed.no)
     hall = lb?.hall ?? eb?.hall ?? null
@@ -119,7 +119,7 @@ export function resolveTarget(item: TargetItem, model: VenueModel, layout?: Layo
     if (!eb && !lb) warnings.push(`Booth ${parsed.no} is not in the event booth list`)
   } else if (parsed?.kind === 'hall') {
     hall = parsed.hall
-    display = formatWhere(parsed)
+    display = formatWhere({ ...parsed, weekday: undefined })
   }
 
   // item.hall fills in when the code alone doesn't give one (e.g. booth with unknown hall).

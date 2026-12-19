@@ -1,23 +1,24 @@
 import { useMemo } from 'react'
 import { useApp, type Tab } from './store/store'
-import { IconImport, IconList, IconMap, IconSettings } from './ui/icons'
+import { IconList, IconMap } from './ui/icons'
+import { IconMore } from './ui/icons-extra'
+import { Onboarding } from './ui/Onboarding'
 import { UpdateBanner } from './ui/UpdateBanner'
-import { ImportView } from './views/ImportView'
 import { ListView } from './views/ListView'
 import { MapView } from './views/MapView'
-import { SettingsView } from './views/SettingsView'
+import { MoreView } from './views/MoreView'
 import { TargetSheet } from './views/TargetSheet'
 
 const TAB_META: { id: Tab; label: string; Icon: typeof IconMap }[] = [
   { id: 'map', label: 'Map', Icon: IconMap },
-  { id: 'list', label: 'My list', Icon: IconList },
-  { id: 'import', label: 'Import', Icon: IconImport },
-  { id: 'settings', label: 'Settings', Icon: IconSettings },
+  { id: 'list', label: 'List', Icon: IconList },
+  { id: 'more', label: 'More', Icon: IconMore },
 ]
 
 export default function App() {
   const { state, navigate, dayTargets } = useApp()
   const todo = useMemo(() => dayTargets.filter((t) => t.picked && t.status === 'todo').length, [dayTargets])
+  const firstRun = state.ready && state.targets.length === 0
 
   if (!state.ready) return <div className="empty">Loading…</div>
 
@@ -25,22 +26,20 @@ export default function App() {
     <div className="app">
       <UpdateBanner />
       {/* Map stays mounted so pan/zoom survives tab switches; others mount on demand. */}
-      <div className="view" style={{ display: state.tab === 'map' ? undefined : 'none', paddingTop: 0 }}>
+      <div className="view view-map" style={{ display: state.tab === 'map' ? undefined : 'none', paddingTop: 0, position: 'relative' }}>
         <MapView active={state.tab === 'map'} />
+        {firstRun && (
+          <div className="onb-overlay">
+            <Onboarding onImport={() => navigate('more')} />
+          </div>
+        )}
       </div>
       {state.tab === 'list' && (
-        <div className="view">
-          <ListView />
-        </div>
+        <div className="view">{firstRun ? <Onboarding onImport={() => navigate('more')} /> : <ListView />}</div>
       )}
-      {state.tab === 'import' && (
+      {state.tab === 'more' && (
         <div className="view">
-          <ImportView />
-        </div>
-      )}
-      {state.tab === 'settings' && (
-        <div className="view">
-          <SettingsView />
+          <MoreView />
         </div>
       )}
       <nav className="tabbar" aria-label="Main">

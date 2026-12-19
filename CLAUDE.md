@@ -10,6 +10,7 @@ tracking. The first target is **C109 Day 3, Thu 2026-12-31**.
 |---|---|
 | [docs/PLAN.md](docs/PLAN.md) | Phases, checklists, current status. **Source of truth for progress.** |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Why things are the way they are (D-numbered). Don't re-litigate without a reason. |
+| [docs/DESIGN.md](docs/DESIGN.md) | **UI contract:** tokens, components, IA, map look, iOS layout rules and the review bar. Every UI change follows it. |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Stack, data flow, offline model, location, deploy. |
 | [docs/DATA_FORMAT.md](docs/DATA_FORMAT.md) | The 4 data files, the space-code grammar, CSV import. |
 | [docs/DEPLOY.md](docs/DEPLOY.md) | GitHub Pages hosting, installing on phones, offline test. |
@@ -18,7 +19,7 @@ tracking. The first target is **C109 Day 3, Thu 2026-12-31**.
 
 ## Hard rules
 1. **Offline-first.** Nothing on the event-day path may need the network. Mobile data inside Big Sight on event day is effectively dead.
-2. **Phone-first.** Design for one-handed use on a ~375px-wide iPhone in portrait. Tap targets ≥ 44px. Desktop is secondary.
+2. **Phone-first, with taste.** Design for one-handed use on a ~375px-wide iPhone in portrait. Tap targets ≥ 44px. Follow [docs/DESIGN.md](docs/DESIGN.md), and use tokens only, never raw hex. UI changes are verified in **WebKit** (Playwright, iPhone 13 emulation, light and dark); a desktop Chromium check isn't enough.
 3. **The repo and the site are public.** Everything we author is public and may be bundled: code, venue geometry (OSM, attributed), event facts, research seeds and traced layout coordinates. Never commit **third-party map files** (Comiket/Big Sight PDFs, or screenshots of them; keep them in gitignored `data/raw/`) or anyone's **personal state** (picks, ticks, locations). See the table in D4.
 4. **Never invent event data.** Space codes, booth numbers, times and days must come from a source. Record the source URL and a confidence (`confirmed` / `likely` / `reported` / `unverified`) in the data. If it's unknown, it's `null`.
 5. **Data drives event specifics.** Block→hall maps, hall usage, hours and genre placement live in `data/events/<id>/event.json`, not in code. Code must work for a future event by swapping data files only.

@@ -1,21 +1,39 @@
-// List screen (P1.5, D10): "My list" (picked) vs "Browse" (candidates), grouped
-// by hall then block/number, with search, filter chips, quick add and a
-// one-tap "got it" on picked rows.
+// List screen (P1.5, D10; DESIGN §4): "My list" (picked) vs "Browse" (candidates),
+// grouped by hall then block/number, with search, filter chips, quick add, a
+// one-tap ✓ on My list rows and ☆ on Browse rows.
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { seeds } from '../data/bundled'
 import type { Resolved } from '../data/resolve'
 import type { TargetItem, TargetKind, TargetStatus } from '../data/schemas'
 import { useApp } from '../store/store'
-import { FILTER_TAGS, KIND_LABEL, PRIORITY_LABEL, STATUS_LABEL, hallLong, hallName, nextSlot, nowInTokyo } from '../ui/format'
+import { FILTER_TAGS, KIND_LABEL, PRIORITY_LABEL, STATUS_LABEL, hallName, nextSlot, nowInTokyo } from '../ui/format'
 import { IconPlus, IconSearch, IconStar } from '../ui/icons'
+import {
+  ActionSheet,
+  IconCheck,
+  IconChevronDown,
+  IconClock,
+  IconClose,
+  IconEllipsis,
+  IconInbox,
+  IconShare,
+  IconSliders,
+  IconSparkle,
+  Sheet,
+} from '../ui/Sheet'
 import './ListView.css'
 import { QuickAdd } from './QuickAdd'
 
 /** Venue order for hall groups; anything else follows, then "Hall unknown". */
 const HALL_ORDER = ['E1', 'E2', 'E3', 'E7', 'E8', 'W1', 'W2', 'W3', 'W4', 'S1', 'S2', 'S3', 'S4']
 const KIND_ORDER: TargetKind[] = ['circle', 'corporate', 'cosplayer', 'area', 'other']
+const KIND_CHIP: Record<TargetKind, string> = { circle: 'Circles', corporate: 'Corporate', cosplayer: 'Cosplayers', area: 'Areas', other: 'Other' }
+/** Tags that get their own chip in the bar; everything else lives in the Filters sheet. */
+const BAR_TAGS = ['wall']
+const TAG_LABEL: Record<string, string> = { wall: 'Wall', adult: 'Adult', 'top-seller': 'Top seller', game: 'Game', cosplay: 'Cosplay', corporate: 'Corporate', timed: 'Timed', merch: 'Merch' }
+const tagLabel = (g: string) => TAG_LABEL[g] ?? g
 const WEEKDAY_EN: Record<string, string> = { 月: 'Mon', 火: 'Tue', 水: 'Wed', 木: 'Thu', 金: 'Fri', 土: 'Sat', 日: 'Sun' }
-const PRIORITY_PILL = { 1: 'pill pill-must', 2: 'pill pill-want', 3: 'pill pill-maybe' } as const
-const STATUS_PILL: Record<TargetStatus, string> = { todo: 'pill', got: 'pill pill-ok', soldout: 'pill pill-bad', skipped: 'pill' }
+const AREA_EN: Record<string, string> = { E: 'East', W: 'West', S: 'South' }
 /** Ignore row-button taps this soon after a scroll (momentum-scroll safety). */
 const SCROLL_GUARD_MS = 350
 
@@ -34,11 +52,19 @@ function fold(s: string): string {
 
 type Row = { t: TargetItem; r: Resolved | undefined }
 type Group = { hall: string | null; rows: Row[] }
+type Toast = { text: string; tone?: 'done'; undo?: () => void }
 
 function hallRank(h: string | null | undefined): number {
   if (!h) return 1000
   const i = HALL_ORDER.indexOf(h)
   return i >= 0 ? i : 100
+}
+
+/** "東1 · EAST 1" */
+function hallHeader(h: string | null): string {
+  if (!h) return 'Hall unknown'
+  const en = AREA_EN[h[0] ?? '']
+  return en ? `${hallName(h)} · ${en} ${h.slice(1)}` : hallName(h)
 }
 
 /** Sort within a hall: block, then number; corporate booths by booth number. */
@@ -69,8 +95,10 @@ function useNowHHMM(enabled: boolean): string {
   return now
 }
 
+const toggleIn = <T,>(arr: T[], v: T) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v])
+
 export function ListView() {
-  const { state, event, model, dayTargets, resolved, patchTarget, setSettings, navigate, openTarget } = useApp()
+  const { state, event, model, dayTargets, resolved, patchTarget, setSettings, navigate, openTarget, mergeIn } = useApp()
   const view = state.settings.listView
   const day = state.settings.day
 
@@ -84,8 +112,11 @@ export function ListView() {
   }, [])
   const [doneOpen, setDoneOpen] = useState(false)
   const [addOpen, setAddOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [filtersOpen, setFiltersOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const [flashId, setFlashId] = useState<string | null>(() => state.focus?.targetId ?? null)
-  const [toast, setToast] = useState<{ id: string; text: string; prev: TargetStatus } | null>(null)
+  const [toast, setToast] = useState<Toast | null>(null)
   // Items toggled with ☆ stay visible in the current view until you switch views,
   // so a mis-tap can be undone in place instead of the row vanishing.
   const [sticky, setSticky] = useState<{ view: string; ids: ReadonlySet<string> }>({ view, ids: new Set() })
@@ -134,6 +165,11 @@ export function ListView() {
     const s = new Set(dayTargets.flatMap((t) => t.tags))
     return FILTER_TAGS.filter((t) => s.has(t) || filters.tags.includes(t))
   }, [dayTargets, filters.tags])
+  const barKinds: TargetKind[] = kindsPresent.filter((k) => k === 'circle' || k === 'corporate' || k === 'cosplayer')
+  const barTags: string[] = tagsPresent.filter((g) => BAR_TAGS.includes(g))
+  /** Active filters that have no chip in the bar (badge on "Filters"). */
+  const hiddenActive =
+    filters.kinds.filter((k) => !(barKinds.length > 1 && barKinds.includes(k))).length + filters.tags.filter((g) => !barTags.includes(g)).length
 
   // Filter + sort + group (memoised; ~100 items).
   const { groups, done, shown } = useMemo(() => {
@@ -174,6 +210,10 @@ export function ListView() {
 
   const filtersActive =
     !!filters.q.trim() || filters.kinds.length > 0 || filters.tags.length > 0 || filters.hideDone || filters.mustOnly || !!focusHalls
+  const clearFilters = () => {
+    setFilters(NO_FILTERS)
+    if (focusHalls) navigate('list')
+  }
 
   // Flash + scroll to a row (new item, or a map "show in list" focus).
   useEffect(() => {
@@ -206,11 +246,16 @@ export function ListView() {
     },
     [patchTarget, view, scrolledRecently],
   )
-  const onGot = useCallback(
+  const onCheck = useCallback(
     (t: TargetItem) => {
       if (scrolledRecently()) return
+      if (t.status !== 'todo') {
+        patchTarget(t.id, { status: 'todo' })
+        setToast(null)
+        return
+      }
       patchTarget(t.id, { status: 'got' })
-      setToast({ id: t.id, text: `Got it: ${t.name}`, prev: t.status })
+      setToast({ text: `Got ${t.name}`, tone: 'done', undo: () => patchTarget(t.id, { status: t.status }) })
     },
     [patchTarget, scrolledRecently],
   )
@@ -225,80 +270,90 @@ export function ListView() {
     [view, setSettings, setFilters],
   )
 
+  const seed = seeds.find((s) => s.id.includes(`day${day}`)) ?? seeds[0]
+  const loadCandidates = async () => {
+    if (!seed) return
+    try {
+      const file = await seed.load()
+      const r = mergeIn(file.items, 'keep-mine')
+      setToast({
+        text:
+          r.added.length || r.changed.length
+            ? `Candidates: ${r.added.length} new, ${r.changed.length} updated`
+            : 'Candidates are already up to date',
+      })
+      if (r.added.length) setSettings({ listView: 'browse' })
+    } catch {
+      setToast({ text: 'Could not load the candidates' })
+    }
+  }
+
   const dayInfo = event.days.find((d) => d.day === day)
-  const dayLabel = dayInfo
-    ? `Day ${day} · ${WEEKDAY_EN[dayInfo.weekdayJa] ?? ''} ${dayInfo.date.slice(5).replace('-', '/')} (${dayInfo.weekdayJa})`
-    : `Day ${day}`
+  const dayDate = dayInfo ? `${WEEKDAY_EN[dayInfo.weekdayJa] ?? ''} ${Number(dayInfo.date.slice(5, 7))}/${Number(dayInfo.date.slice(8, 10))}` : ''
   const floorOf = (h: string | null | undefined) => (h ? model.halls.get(h)?.floor : undefined)
 
-  const toggleIn = <T,>(arr: T[], v: T) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v])
-
-  const renderRow = (x: Row) => (
+  const renderRow = (x: Row, showHall = false) => (
     <ListRow
       key={x.t.id}
       t={x.t}
       r={x.r}
+      mode={view}
       now={now}
       floor4={floorOf(x.r?.hall) === 4}
+      showHall={showHall}
       flash={flashId === x.t.id}
       onOpen={onOpen}
       onStar={onStar}
-      onGot={onGot}
+      onCheck={onCheck}
     />
   )
 
   let body: ReactNode
+
   if (state.targets.length === 0) {
     body = (
-      <div className="empty lv-empty">
-        <p className="lv-empty-title">No targets yet</p>
-        <p>Load the researched candidates for C109 Day 3, then ☆ the ones you want to visit. Or add your own with +.</p>
-        <button type="button" className="btn btn-primary" onClick={() => navigate('import')}>
-          Load C109 Day 3 candidates
-        </button>
-      </div>
+      <Empty
+        icon={<IconSparkle />}
+        title="No circles yet"
+        text="Load the researched candidates, then ☆ the ones you want."
+        action={seed ? { label: 'Load candidates', onClick: () => void loadCandidates() } : { label: 'Import a list', onClick: () => navigate('more') }}
+      />
     )
   } else if (dayTargets.length === 0) {
     body = (
-      <div className="empty lv-empty">
-        <p className="lv-empty-title">Nothing for Day {day}</p>
-        <p>Your targets are on other days. Change the day in Settings, or add one with +.</p>
-      </div>
+      <Empty
+        icon={<IconInbox />}
+        title={`Nothing for Day ${day}`}
+        text="Your circles are on other days. Switch the day in More."
+        action={{ label: 'Change day', onClick: () => navigate('more') }}
+      />
     )
   } else if (view === 'mine' && counts.mine === 0 && !stickyIds?.size) {
     body = (
-      <div className="empty lv-empty">
-        <p className="lv-empty-title">My list is empty</p>
-        <p>Tap ☆ on items in Browse to add the booths you want to visit, or type a space code with +.</p>
-        <button type="button" className="btn btn-primary" onClick={() => setSettings({ listView: 'browse' })}>
-          Browse {counts.browse} candidates
-        </button>
-      </div>
+      <Empty
+        icon={<IconStar />}
+        title="My list is empty"
+        text="☆ circles in Browse, or add one by space code."
+        action={{ label: `Browse ${counts.browse} candidates`, onClick: () => setSettings({ listView: 'browse' }) }}
+      />
     )
   } else if (view === 'browse' && counts.browse === 0 && !stickyIds?.size) {
     body = (
-      <div className="empty lv-empty">
-        <p className="lv-empty-title">Everything is in My list</p>
-        <p>Items you un-☆ in My list come back here.</p>
-      </div>
+      <Empty
+        icon={<IconCheck />}
+        title="Everything is in My list"
+        text="Items you un-☆ in My list come back here."
+        action={{ label: 'Open My list', onClick: () => setSettings({ listView: 'mine' }) }}
+      />
     )
   } else if (shown === 0) {
     body = (
-      <div className="empty lv-empty">
-        <p className="lv-empty-title">No matches</p>
-        {filtersActive && (
-          <button
-            type="button"
-            className="btn"
-            onClick={() => {
-              setFilters(NO_FILTERS)
-              if (focusHalls) navigate('list')
-            }}
-          >
-            Clear filters
-          </button>
-        )}
-      </div>
+      <Empty
+        icon={<IconSearch />}
+        title="No matches"
+        text={filtersActive ? 'Nothing fits the search and filters.' : 'Nothing to show here.'}
+        action={filtersActive ? { label: 'Clear filters', onClick: clearFilters } : undefined}
+      />
     )
   } else {
     body = (
@@ -307,25 +362,24 @@ export function ListView() {
           <section key={g.hall ?? '-'} className="lv-group">
             <h2 className="lv-gh">
               <span className="lv-gh-name">
-                {g.hall ? hallLong(g.hall) : 'Hall unknown'}
-                {floorOf(g.hall) === 4 && <span className="pill">4F</span>}
+                {hallHeader(g.hall)}
+                {floorOf(g.hall) === 4 && <span className="lv-gh-tag">4F</span>}
               </span>
               <span className="lv-gh-count">{g.rows.length}</span>
             </h2>
-            <ul className="lv-rows">{g.rows.map(renderRow)}</ul>
+            <ul className="lv-rows">{g.rows.map((x) => renderRow(x))}</ul>
           </section>
         ))}
         {done.length > 0 && (
           <section className="lv-group lv-done">
             <h2 className="lv-gh">
               <button type="button" className="lv-done-toggle" aria-expanded={doneShown} onClick={() => setDoneOpen(!doneShown)}>
-                <span className="lv-caret" aria-hidden>
-                  {doneShown ? '▾' : '▸'}
-                </span>
-                Done ({done.length})
+                <span>Done</span>
+                <span className="lv-gh-count">{done.length}</span>
+                <IconChevronDown className="lv-caret" width={16} height={16} strokeWidth={2.4} />
               </button>
             </h2>
-            {doneShown && <ul className="lv-rows">{done.map(renderRow)}</ul>}
+            {doneShown && <ul className="lv-rows">{done.map((x) => renderRow(x, true))}</ul>}
           </section>
         )}
       </>
@@ -334,47 +388,87 @@ export function ListView() {
 
   return (
     <div className="listview">
-      <header className="lv-head">
-        <div className="lv-top">
-          <span className="lv-day small">{dayLabel}</span>
-        </div>
-        <div className="seg" role="group" aria-label="List view">
-          <button type="button" aria-pressed={view === 'mine'} onClick={() => setSettings({ listView: 'mine' })}>
-            ★ My list ({counts.mine})
+      <div
+        className={`lv-scroll${scrolled ? ' is-scrolled' : ''}`}
+        onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 52)}
+      >
+        <header className="lv-titlerow">
+          <h1 className="lv-title">
+            List
+          </h1>
+          <span className="lv-day">
+            Day {day}
+            {dayDate && <span className="lv-day-date"> · {dayDate}</span>}
+          </span>
+          <button type="button" className="lv-navbtn" aria-label="List actions" aria-haspopup="dialog" onClick={() => setMenuOpen(true)}>
+            <IconEllipsis width={22} height={22} />
           </button>
-          <button type="button" aria-pressed={view === 'browse'} onClick={() => setSettings({ listView: 'browse' })}>
-            Browse ({counts.browse})
-          </button>
-        </div>
-        <div className="lv-search">
-          <IconSearch className="lv-search-icon" width={18} height={18} />
-          <input
-            className="input"
-            type="search"
-            inputMode="search"
-            enterKeyHint="search"
-            placeholder="Search name, author, space, notes"
-            aria-label="Search"
-            value={filters.q}
-            onChange={(e) => setFilters((f) => ({ ...f, q: e.target.value }))}
-            autoComplete="off"
-            autoCorrect="off"
-            spellCheck={false}
-          />
-          {filters.q && (
-            <button type="button" className="lv-search-clear" aria-label="Clear search" onClick={() => setFilters((f) => ({ ...f, q: '' }))}>
-              ✕
+        </header>
+
+        <div className="lv-sticky">
+          <div className="seg lv-seg" role="group" aria-label="List view">
+            <button type="button" aria-pressed={view === 'mine'} onClick={() => setSettings({ listView: 'mine' })}>
+              My list <span className="lv-seg-n">{counts.mine}</span>
             </button>
-          )}
+            <button type="button" aria-pressed={view === 'browse'} onClick={() => setSettings({ listView: 'browse' })}>
+              Browse <span className="lv-seg-n">{counts.browse}</span>
+            </button>
+          </div>
+
+          <div className="lv-searchrow">
+          <div className="lv-search">
+            <IconSearch className="lv-search-icon" width={18} height={18} strokeWidth={2.2} />
+            <input
+              className="lv-search-input"
+              type="search"
+              inputMode="search"
+              enterKeyHint="search"
+              placeholder="Name, space code, notes"
+              aria-label="Search"
+              value={filters.q}
+              onChange={(e) => setFilters((f) => ({ ...f, q: e.target.value }))}
+              autoComplete="off"
+              autoCorrect="off"
+              spellCheck={false}
+            />
+            {filters.q && (
+              <button type="button" className="lv-search-clear" aria-label="Clear search" onClick={() => setFilters((f) => ({ ...f, q: '' }))}>
+                <span>
+                  <IconClose width={12} height={12} strokeWidth={3} />
+                </span>
+              </button>
+            )}
+          </div>
+          {/* Add lives in the sticky row, never floating over rows (a FAB stole ☆/✓ taps). */}
+          <button type="button" className="lv-search-add" aria-label="Add a circle" onClick={() => setAddOpen(true)}>
+            <IconPlus width={22} height={22} strokeWidth={2.4} />
+          </button>
+          </div>
         </div>
+
         <div className="chips lv-chips" role="toolbar" aria-label="Filters">
+          <button
+            type="button"
+            className={`chip lv-chip-filters${hiddenActive ? ' is-active' : ''}`}
+            aria-haspopup="dialog"
+            onClick={() => setFiltersOpen(true)}
+          >
+            <IconSliders width={16} height={16} strokeWidth={2.2} />
+            Filters
+            {hiddenActive > 0 && <span className="lv-chip-n">{hiddenActive}</span>}
+          </button>
           {focusHalls && (
-            <button type="button" className="chip lv-chip-focus" aria-pressed="true" onClick={() => navigate('list')} aria-label="Remove hall filter">
-              {[...focusHalls].map(hallName).join(' ')} ✕
+            <button type="button" className="chip" aria-pressed="true" onClick={() => navigate('list')} aria-label="Remove hall filter">
+              {[...focusHalls].map(hallName).join(' ')}
+              <IconClose width={12} height={12} strokeWidth={3} />
             </button>
           )}
-          {kindsPresent.length > 1 &&
-            kindsPresent.map((k) => (
+          <button type="button" className="chip" aria-pressed={filters.mustOnly} onClick={() => setFilters((f) => ({ ...f, mustOnly: !f.mustOnly }))}>
+            <span className="dot dot-1 lv-chip-dot" aria-hidden />
+            Must
+          </button>
+          {barKinds.length > 1 &&
+            barKinds.map((k) => (
               <button
                 key={k}
                 type="button"
@@ -382,10 +476,10 @@ export function ListView() {
                 aria-pressed={filters.kinds.includes(k)}
                 onClick={() => setFilters((f) => ({ ...f, kinds: toggleIn(f.kinds, k) }))}
               >
-                {KIND_LABEL[k]}
+                {KIND_CHIP[k]}
               </button>
             ))}
-          {tagsPresent.map((g) => (
+          {barTags.map((g) => (
             <button
               key={g}
               type="button"
@@ -393,41 +487,154 @@ export function ListView() {
               aria-pressed={filters.tags.includes(g)}
               onClick={() => setFilters((f) => ({ ...f, tags: toggleIn(f.tags, g) }))}
             >
-              {g}
+              {tagLabel(g)}
             </button>
           ))}
           <button type="button" className="chip" aria-pressed={filters.hideDone} onClick={() => setFilters((f) => ({ ...f, hideDone: !f.hideDone }))}>
             Hide done
           </button>
-          <button type="button" className="chip" aria-pressed={filters.mustOnly} onClick={() => setFilters((f) => ({ ...f, mustOnly: !f.mustOnly }))}>
-            Must only
-          </button>
         </div>
-      </header>
 
-      <div className="lv-body">{body}</div>
+        <div className="lv-body">{body}</div>
+      </div>
 
       {toast && (
-        <div className="lv-toast" role="status">
+        <div className="toast lv-toast" role="status">
+          {toast.tone === 'done' && (
+            <span className="lv-toast-check" aria-hidden>
+              <IconCheck width={14} height={14} strokeWidth={3} />
+            </span>
+          )}
           <span className="lv-toast-text">{toast.text}</span>
-          <button
-            type="button"
-            className="btn"
-            onClick={() => {
-              patchTarget(toast.id, { status: toast.prev })
-              setToast(null)
-            }}
-          >
-            Undo
-          </button>
+          {toast.undo && (
+            <button
+              type="button"
+              className="btn lv-toast-undo"
+              onClick={() => {
+                toast.undo?.()
+                setToast(null)
+              }}
+            >
+              Undo
+            </button>
+          )}
         </div>
       )}
 
-      <button type="button" className="lv-fab" aria-label="Add a target" onClick={() => setAddOpen(true)}>
-        <IconPlus width={28} height={28} />
-      </button>
+
+      <ActionSheet
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        actions={[
+          { label: 'Add circle', detail: 'By space code, into My list', icon: <IconPlus />, onSelect: () => setAddOpen(true) },
+          {
+            label: 'Load candidates',
+            detail: seed ? 'New ones arrive in Browse' : 'None bundled in this version',
+            icon: <IconSparkle />,
+            disabled: !seed,
+            onSelect: () => void loadCandidates(),
+          },
+          { label: 'Import / Export', detail: 'Files, paste, share, backup', icon: <IconShare />, onSelect: () => navigate('more') },
+        ]}
+      />
+
+      <Sheet
+        open={filtersOpen}
+        onClose={() => setFiltersOpen(false)}
+        title="Filters"
+        footer={
+          <>
+            <button type="button" className="btn" disabled={!filtersActive} onClick={clearFilters}>
+              Clear all
+            </button>
+            <button type="button" className="btn btn-primary" onClick={() => setFiltersOpen(false)}>
+              Show {shown} {shown === 1 ? 'item' : 'items'}
+            </button>
+          </>
+        }
+      >
+        <section className="sh-sec">
+          <h3 className="sh-cap">Show</h3>
+          <div className="grp">
+            <SwitchRow label="Must only" checked={filters.mustOnly} onChange={() => setFilters((f) => ({ ...f, mustOnly: !f.mustOnly }))} />
+            <SwitchRow label="Hide done" checked={filters.hideDone} onChange={() => setFilters((f) => ({ ...f, hideDone: !f.hideDone }))} />
+          </div>
+        </section>
+        {kindsPresent.length > 1 && (
+          <section className="sh-sec">
+            <h3 className="sh-cap">Kind</h3>
+            <div className="lv-chipwrap">
+              {kindsPresent.map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  className="chip"
+                  aria-pressed={filters.kinds.includes(k)}
+                  onClick={() => setFilters((f) => ({ ...f, kinds: toggleIn(f.kinds, k) }))}
+                >
+                  {KIND_CHIP[k]}
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
+        {tagsPresent.length > 0 && (
+          <section className="sh-sec">
+            <h3 className="sh-cap">Tags (all must match)</h3>
+            <div className="lv-chipwrap">
+              {tagsPresent.map((g) => (
+                <button
+                  key={g}
+                  type="button"
+                  className="chip"
+                  aria-pressed={filters.tags.includes(g)}
+                  onClick={() => setFilters((f) => ({ ...f, tags: toggleIn(f.tags, g) }))}
+                >
+                  {tagLabel(g)}
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
+      </Sheet>
 
       {addOpen && <QuickAdd onClose={closeAdd} onSaved={onAdded} />}
+    </div>
+  )
+}
+
+function SwitchRow({ label, checked, onChange }: { label: string; checked: boolean; onChange: () => void }) {
+  return (
+    <button type="button" className="grp-row" role="switch" aria-checked={checked} onClick={onChange}>
+      <span className="grp-main">{label}</span>
+      <span className="switch" aria-hidden />
+    </button>
+  )
+}
+
+function Empty({
+  icon,
+  title,
+  text,
+  action,
+}: {
+  icon: ReactNode
+  title: string
+  text: string
+  action?: { label: string; onClick: () => void }
+}) {
+  return (
+    <div className="lv-empty">
+      <div className="lv-empty-icon" aria-hidden>
+        {icon}
+      </div>
+      <p className="lv-empty-title">{title}</p>
+      <p className="lv-empty-text">{text}</p>
+      {action && (
+        <button type="button" className="btn btn-primary lv-empty-btn" onClick={action.onClick}>
+          {action.label}
+        </button>
+      )}
     </div>
   )
 }
@@ -435,61 +642,80 @@ export function ListView() {
 type RowProps = {
   t: TargetItem
   r: Resolved | undefined
+  mode: 'mine' | 'browse'
   now: string
   floor4: boolean
+  /** Hall is already in the section header except in "Done". */
+  showHall: boolean
   flash: boolean
   onOpen: (id: string) => void
   onStar: (t: TargetItem) => void
-  onGot: (t: TargetItem) => void
+  onCheck: (t: TargetItem) => void
 }
 
-const ListRow = memo(function ListRow({ t, r, now, floor4, flash, onOpen, onStar, onGot }: RowProps) {
+const STATUS_GLYPH: Record<TargetStatus, ReactNode> = {
+  todo: null,
+  got: <IconCheck width={16} height={16} strokeWidth={3} />,
+  soldout: <IconClose width={14} height={14} strokeWidth={3} />,
+  skipped: <span className="lv-check-dash" />,
+}
+
+const ListRow = memo(function ListRow({ t, r, mode, now, floor4, showHall, flash, onOpen, onStar, onCheck }: RowProps) {
   const slot = t.times.length ? nextSlot(t, now) : null
   const isTodo = t.status === 'todo'
   const display = r?.display || t.where
+  const hall = showHall && r?.hall ? `${hallName(r.hall)}${floor4 ? ' 4F' : ''}` : null
+  // At most two tiny badges: wall, then timed (with the next time).
+  const badges: ReactNode[] = []
+  if (isTodo) {
+    if (t.tags.includes('wall')) badges.push(<span key="w" className="lv-badge">Wall</span>)
+    if (slot)
+      badges.push(
+        <span key="t" className="lv-badge lv-badge-time">
+          <IconClock width={12} height={12} strokeWidth={2.4} />
+          {slot.split(' ')[0]}
+        </span>,
+      )
+    else if (t.tags.includes('timed')) badges.push(<span key="t" className="lv-badge">Timed</span>)
+  }
   return (
-    <li className={`lv-row${isTodo ? '' : ' is-done'}${flash ? ' is-flash' : ''}`} data-row-id={t.id}>
-      <button
-        type="button"
-        className={`lv-star${t.picked ? ' is-on' : ''}`}
-        aria-pressed={t.picked}
-        aria-label={t.picked ? `Remove ${t.name} from My list` : `Add ${t.name} to My list`}
-        onClick={() => onStar(t)}
-      >
-        <IconStar filled={t.picked} width={26} height={26} />
-      </button>
+    <li className={`lv-row${isTodo ? '' : ` is-done is-${t.status}`}${flash ? ' is-flash' : ''}`} data-row-id={t.id}>
       <button type="button" className="lv-main" onClick={() => onOpen(t.id)}>
+        <span className={`dot dot-${t.priority} lv-dot`} role="img" aria-label={PRIORITY_LABEL[t.priority]} />
         <span className="lv-name">{t.name}</span>
-        {t.nameAlt && <span className="lv-alt">{t.nameAlt}</span>}
         <span className="lv-meta">
-          {display && <span className="lv-code mono">{display}</span>}
-          {r?.hall && (
-            <span className="pill">
-              {hallName(r.hall)}
-              {floor4 ? ' 4F' : ''}
-            </span>
-          )}
-          <span className={PRIORITY_PILL[t.priority]}>{PRIORITY_LABEL[t.priority]}</span>
-          {!isTodo && <span className={STATUS_PILL[t.status]}>{STATUS_LABEL[t.status]}</span>}
-          {t.source?.confidence === 'unverified' && <span className="pill pill-warn">unverified</span>}
-        </span>
-        {(t.tags.length > 0 || slot) && (
-          <span className="lv-meta lv-meta2">
-            {slot && <span className="lv-slot">⏰ {slot}</span>}
-            {t.tags.slice(0, 3).map((g) => (
-              <span key={g} className="lv-tag">
-                {g}
+          {display ? <span className="lv-code">{display}</span> : <span className="lv-code is-none">{KIND_LABEL[t.kind]}</span>}
+          {hall && (
+            <>
+              <span className="lv-sep" aria-hidden>
+                ·
               </span>
-            ))}
-          </span>
-        )}
+              <span className="lv-hall">{hall}</span>
+            </>
+          )}
+          {!isTodo && <span className="lv-status">{STATUS_LABEL[t.status]}</span>}
+          {badges.slice(0, 2)}
+        </span>
       </button>
-      {t.picked && isTodo && (
-        <button type="button" className="lv-got" aria-label={`Got it: ${t.name}`} onClick={() => onGot(t)}>
-          <span className="lv-got-check" aria-hidden>
-            ✓
-          </span>
-          <span className="lv-got-label">Got it</span>
+      {mode === 'browse' ? (
+        <button
+          type="button"
+          className={`lv-trail lv-star${t.picked ? ' is-on' : ''}`}
+          aria-pressed={t.picked}
+          aria-label={t.picked ? `Remove ${t.name} from My list` : `Add ${t.name} to My list`}
+          onClick={() => onStar(t)}
+        >
+          <IconStar filled={t.picked} width={26} height={26} strokeWidth={1.8} />
+        </button>
+      ) : (
+        <button
+          type="button"
+          className="lv-trail lv-check"
+          aria-pressed={!isTodo}
+          aria-label={isTodo ? `Got it: ${t.name}` : `Mark ${t.name} as to do`}
+          onClick={() => onCheck(t)}
+        >
+          <span className="lv-check-ring">{STATUS_GLYPH[t.status]}</span>
         </button>
       )}
     </li>

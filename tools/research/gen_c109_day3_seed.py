@@ -8,8 +8,8 @@ def add(id, kind, name, where, *, nameAlt=None, author=None, hall=None, priority
     items.append({
         "id": id, "kind": kind, "name": name, "nameAlt": nameAlt, "author": author,
         "day": 3, "where": where, "hall": hall, "priority": priority,
-        # D10: seed items are browse-only candidates; only explicit owner requests start picked
-        "picked": id == "cos-enako", "tags": list(tags),
+        # D10: seed items are browse-only candidates; users pick their own
+        "picked": False, "tags": list(tags),
         "times": list(times), "notes": notes, "links": list(links), "budgetYen": None,
         "status": "todo", "assignee": None,
         "source": {"confidence": conf, "checkedOn": CHK, "urls": list(src) or list(links)[:1]},
@@ -128,8 +128,8 @@ add("corp-miresi", "corporate", "MIRESI：視えない未来 (Smilegate)", "企�
     links=["https://prtimes.com/main/html/rd/p/000000248.000137745.html", "https://miresi.onstove.com/ja/comiket109"], conf="confirmed")
 
 # ---- cosplayers ----
-add("cos-enako", "cosplayer", "えなこ", "企業1461", nameAlt="Enako", hall="W4", priority=1, tags=["cosplay", "corporate"],
-    notes="CONFIRMED guest at MIRESI (Smilegate) booth No.1461, but her DAY and TIMES are NOT announced (as of 12/19), and her character is still '???'. No C109 circle space found for えなこみゅ; if one appears it would likely be Day 2 (コスプレ genre). Recheck @enako_cos and @Miresi_jp before 12/29",
+add("cos-enako", "cosplayer", "えなこ", "企業1461", nameAlt="Enako", hall="W4", tags=["cosplay", "corporate"],
+    notes="Special guest at the MIRESI (Smilegate) booth No.1461. Appearance days and times not announced yet (as of 12/19). No C109 circle space found",
     links=["https://prtimes.com/main/html/rd/p/000000248.000137745.html", "https://www.chunichi.co.jp/article/1351553", "https://miresi.onstove.com/ja/comiket109", "https://x.com/enako_cos/status/2130577732543389941"],
     conf="unverified")
 add("cos-iori-moe", "cosplayer", "伊織もえ", "企業1111", nameAlt="Iori Moe", hall="W3", tags=["cosplay", "corporate", "timed"],

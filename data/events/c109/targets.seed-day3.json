@@ -2069,14 +2069,14 @@
    "day": 3,
    "where": "企業1461",
    "hall": "W4",
-   "priority": 1,
-   "picked": true,
+   "priority": 2,
+   "picked": false,
    "tags": [
     "cosplay",
     "corporate"
    ],
    "times": [],
-   "notes": "CONFIRMED guest at MIRESI (Smilegate) booth No.1461, but her DAY and TIMES are NOT announced (as of 12/19), and her character is still '???'. No C109 circle space found for えなこみゅ; if one appears it would likely be Day 2 (コスプレ genre). Recheck @enako_cos and @Miresi_jp before 12/29",
+   "notes": "Special guest at the MIRESI (Smilegate) booth No.1461. Appearance days and times not announced yet (as of 12/19). No C109 circle space found",
    "links": [
     "https://prtimes.com/main/html/rd/p/000000248.000137745.html",
     "https://www.chunichi.co.jp/article/1351553",

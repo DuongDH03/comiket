@@ -121,7 +121,7 @@ Format: context → decision → consequences. Newest at the bottom. Status is
 - **Decision:**
   - Add `picked: boolean` to target items (targets/1; no data is in the wild yet, so there's no version bump).
   - Routing and "My list" use `picked && status == 'todo'`.
-  - Seed imports default to `picked: false`, except items the owner explicitly asked for (えなこ).
+  - Seed items are all `picked: false` with default priority. Every user picks and ranks their own; the app gives no item special treatment.
   - Items added by hand default to `picked: true`.
   - Lists can be built in the app (quick add from a space code or a map tap), not only from imported files.
 - **Consequences:**

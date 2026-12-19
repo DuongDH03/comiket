@@ -1,302 +1,544 @@
-/* Import/Export (.importview) and Settings (.settingsview). Phone-first (375px),
-   tap targets >= 44px, colours only from the shared tokens in index.css. */
+/* More screen (MoreView = DataSection + SettingsSections) and its sheets.
+   iOS inset-grouped look; the group/row primitives live in ui/sheet.css. */
 
-.importview h2,
-.settingsview h2 {
-  font-size: 1.05rem;
-  font-weight: 750;
-  margin: 0 0 6px;
+.more {
+  padding: 15px 16px 40px;
+  max-width: 640px;
+  margin: 0 auto;
 }
-.importview p,
-.settingsview p {
-  margin: 6px 0;
-  line-height: 1.45;
+.more-title {
+  margin: 0;
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
-.importview .seg > button,
-.settingsview .seg > button {
-  min-height: var(--tap);
+.more > .grp-cap:first-of-type {
+  margin-top: 16px;
+}
+.more .grp-cap {
+  margin-left: 4px;
+  margin-right: 4px;
+}
+.more .grp-foot {
+  margin-left: 4px;
+  margin-right: 4px;
 }
 
-/* ---------------- Import / Export ---------------- */
-.importview .ie-section {
-  margin: 0 0 28px;
+/* candidates row */
+.mo-seed {
+  min-height: 68px;
 }
-.importview .ie-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 10px;
+.mo-load {
+  flex: none;
+  min-width: 84px;
+  min-height: 44px;
+  border-radius: var(--r-ctl);
+  padding: 0 18px;
 }
-.importview .ie-seed {
-  display: flex;
-  align-items: center;
+.mo-load:not(.btn-primary) {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* import tiles: big, side by side, impossible to miss */
+.mo-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
-.importview .ie-seed-text {
-  flex: 1;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-.importview .ie-seed .btn {
-  flex: none;
-  min-width: 88px;
-}
-.importview .ie-gap {
-  margin-top: 10px;
-}
-
-/* File picker: the real input covers the button so iOS opens it reliably. */
-.importview .ie-filebtn {
+.mo-tile {
   position: relative;
+  min-height: 112px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 2px;
+  padding: 14px;
+  border-radius: var(--r-card);
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
   overflow: hidden;
-  margin-top: 10px;
+  transition: transform 0.1s ease-out;
 }
-.importview .ie-filebtn input[type='file'] {
+.mo-tile:active {
+  transform: scale(0.98);
+  background: var(--surface-2);
+}
+.mo-tile:focus-within {
+  border-color: var(--accent);
+}
+.mo-tile-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--on-accent);
+  margin-bottom: auto;
+}
+.mo-tile-icon svg {
+  width: 22px;
+  height: 22px;
+}
+.mo-tile-title {
+  margin-top: 12px;
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 600;
+}
+.mo-tile-sub {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-2);
+}
+/* the real file input covers the tile, so the tap lands on it (iOS) */
+.mo-file {
   position: absolute;
   inset: 0;
-  opacity: 0;
   width: 100%;
   height: 100%;
+  opacity: 0;
   cursor: pointer;
-  font-size: 16px; /* no iOS zoom */
-}
-.importview .ie-paste {
-  min-height: 110px;
-  font-size: 16px; /* below 16px iOS zooms the page on focus */
-  resize: vertical;
-}
-.importview .ie-manual {
-  margin-top: 8px;
-  min-height: 140px;
   font-size: 16px;
 }
 
-.importview .ie-error {
+/* error card */
+.mo-error {
+  position: relative;
+  display: flex;
+  gap: 10px;
   margin-top: 12px;
-  border-color: var(--bad);
-  background: color-mix(in srgb, var(--bad) 10%, var(--surface));
+  padding: 12px 4px 12px 14px;
+  border-radius: var(--r-card);
+  background: color-mix(in srgb, var(--must) 9%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--must) 28%, transparent);
 }
-.importview .ie-error-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  overflow-wrap: anywhere;
-}
-.importview .ie-issues {
-  margin: 6px 0 0;
-  padding-left: 18px;
-  overflow-wrap: anywhere;
-}
-.importview .ie-issues li {
-  margin: 2px 0;
-}
-.importview .ie-warn {
-  color: var(--warn);
-  font-weight: 600;
-}
-.importview .ie-msg {
-  color: var(--text-dim);
-}
-.importview .ie-meta {
-  overflow-wrap: anywhere;
-}
-
-/* Preview (inside the bottom sheet, which renders within .importview) */
-.importview .ie-preview p {
-  overflow-wrap: anywhere;
-}
-.importview .ie-stats {
-  list-style: none;
-  margin: 10px 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.importview .ie-stats li {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--border);
-  overflow-wrap: anywhere;
-}
-.importview .ie-stats li:last-child {
-  border-bottom: 0;
-}
-.importview .ie-num {
+.mo-error-icon {
   flex: none;
-  min-width: 2.6em;
-  text-align: right;
-  font-size: 1.15rem;
-  font-variant-numeric: tabular-nums;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  color: var(--must-text);
 }
-.importview .ie-modes {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin: 10px 0;
-}
-.importview .ie-mode {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  min-height: 56px;
-  width: 100%;
-  padding: 10px 12px;
-  text-align: left;
-  border-radius: var(--radius);
-  border: 1px solid var(--border-strong);
-  background: var(--surface-2);
-  color: var(--text);
-  cursor: pointer;
-}
-.importview .ie-mode[aria-checked='true'] {
-  border-color: var(--accent);
-  box-shadow: inset 0 0 0 1px var(--accent);
-  background: color-mix(in srgb, var(--accent) 14%, var(--surface-2));
-}
-.importview .ie-skipped summary {
-  min-height: var(--tap);
-  display: flex;
-  align-items: center;
-  cursor: pointer;
-  color: var(--warn);
-}
-
-/* ---------------- Settings ---------------- */
-.settingsview .st-section {
-  margin: 0 0 28px;
-}
-.settingsview .st-gap {
-  margin-top: 8px;
-}
-.settingsview .st-checks {
-  list-style: none;
-  margin: 10px 0 0;
-  padding: 4px 14px;
-}
-.settingsview .st-check {
-  display: flex;
-  gap: 12px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--border);
-}
-.settingsview .st-check:last-child {
-  border-bottom: 0;
-}
-.settingsview .st-check-body {
+.mo-error-body {
   flex: 1;
   min-width: 0;
 }
-.settingsview .st-check-title {
-  font-weight: 650;
-  min-height: 26px;
-  display: flex;
-  align-items: center;
+.mo-error-title {
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }
-.settingsview .st-mark {
-  flex: none;
-  width: 26px;
-  height: 26px;
-  border-radius: 13px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.85rem;
-  font-weight: 800;
-  background: var(--surface-3);
-  color: var(--text-dim);
+.mo-error-msg {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 19px;
+  color: var(--ink-2);
 }
-.settingsview .st-mark-ok {
-  background: color-mix(in srgb, var(--ok) 22%, transparent);
-  color: var(--ok);
+.mo-error-x {
+  margin-top: -10px;
 }
-.settingsview .st-mark-bad {
-  background: color-mix(in srgb, var(--bad) 22%, transparent);
-  color: var(--bad);
-}
-.settingsview .st-mark-warn {
-  background: color-mix(in srgb, var(--warn) 22%, transparent);
-  color: var(--warn);
-}
-.settingsview .st-mark-info {
-  font-style: italic;
-  font-family: Georgia, serif;
-}
-.settingsview .st-hl {
-  color: var(--text);
+.mo-issues {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
 }
 
-.settingsview .st-days > button {
+/* paste sheet */
+.mo-paste-note {
+  margin: 0 0 12px;
+}
+.mo-paste {
+  min-height: 150px;
+  font-size: 14px;
+  line-height: 20px;
+  font-family: var(--font);
+  resize: vertical;
+}
+.mo-paste-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.mo-paste-actions .btn:first-child {
+  flex: 1;
+}
+
+/* previews */
+.mo-source {
+  display: flex;
+  flex-direction: column;
+}
+.mo-source-label {
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.mo-source-meta {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-2);
+}
+.mo-skipped {
+  margin-top: 10px;
+  font-size: 14px;
+}
+.mo-skipped summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+.mo-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.mo-stats.is-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.mo-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 10px 10px 9px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  min-width: 0;
+}
+.mo-stat b {
+  font-size: 24px;
+  line-height: 28px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.mo-stat span {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.mo-stat.is-hot {
+  background: var(--accent-soft);
+}
+.mo-stat.is-hot b {
+  color: var(--accent);
+}
+.mo-examples {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  font-size: 14px;
+  line-height: 19px;
+  color: var(--ink);
+}
+.mo-examples li {
+  display: flex;
+  gap: 10px;
+  padding: 4px 0;
+}
+.mo-ex-k {
+  flex: none;
+  width: 64px;
+  font-size: 12px;
+  line-height: 19px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.mo-done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 12px 0 8px;
+}
+.mo-done-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+  background: color-mix(in srgb, var(--done) 16%, transparent);
+  color: var(--done);
+}
+.mo-done-icon svg {
+  width: 28px;
+  height: 28px;
+}
+.mo-done-title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 700;
+}
+
+/* export sheet */
+.mo-seg > button {
+  position: relative;
+  font-variant-numeric: tabular-nums;
+}
+.mo-seg > button::after {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
+}
+.mo-file-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-2);
+}
+.mo-file-name {
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.mo-manual {
+  margin-top: 12px;
+  min-height: 120px;
+  font-size: 13px;
+  line-height: 18px;
+}
+.mo-msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0 0 2px;
+  font-size: 14px;
+  line-height: 19px;
+  color: var(--ink-2);
+}
+.mo-msg.is-ok svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--done);
+}
+
+/* toast */
+.mo-toast {
+  min-height: 52px;
+  padding: 4px 4px 4px 14px;
+  gap: 6px;
+}
+.mo-toast-check {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--done);
+  color: var(--bg);
+}
+.mo-toast-text {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.toast .mo-toast-btn {
+  flex: none;
+  min-height: 44px;
+  padding: 0 12px;
+  text-decoration: none;
+  font-weight: 700;
+  color: var(--bg);
+}
+.toast .mo-toast-btn + .mo-toast-btn {
+  border-left: 1px solid color-mix(in srgb, var(--bg) 22%, transparent);
+  border-radius: 0 10px 10px 0;
+}
+
+/* day */
+.mo-days > button {
+  min-height: 52px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   line-height: 1.2;
-  padding: 4px 2px;
-  min-height: 52px;
 }
-.settingsview .st-day-sub {
-  font-size: 0.75rem;
+.mo-day-top {
+  font-size: 15px;
+  font-weight: 700;
+}
+.mo-day-sub {
+  font-size: 12px;
   font-weight: 600;
-  opacity: 0.8;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.mo-days > button[aria-pressed='true'] .mo-day-sub {
+  color: var(--ink-2);
+}
+.mo-kv {
+  min-height: 46px;
+}
+.mo-kv .grp-main {
+  font-size: 15px;
+}
+.mo-time {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--ink);
 }
 
-.settingsview .st-hours {
-  width: 100%;
-  border-collapse: collapse;
+/* checklist */
+.mo-checks {
+  --sep-inset: 52px;
 }
-.settingsview .st-hours th,
-.settingsview .st-hours td {
-  padding: 6px 0;
-  border-bottom: 1px solid var(--border);
-  vertical-align: top;
+.mo-checks-head {
+  min-height: 64px;
 }
-.settingsview .st-hours th {
-  text-align: left;
-  font-weight: 600;
-  color: var(--text-dim);
-}
-.settingsview .st-hours td {
-  text-align: right;
-  white-space: nowrap;
-}
-.settingsview .st-halls {
-  margin: 10px 0 0;
-}
-.settingsview .st-halls > div {
-  display: flex;
-  gap: 10px;
-  padding: 4px 0;
-}
-.settingsview .st-halls dt {
+.mo-progress {
   flex: none;
-  width: 6.5em;
-  font-weight: 600;
-  color: var(--text-dim);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
-.settingsview .st-halls dd {
-  margin: 0;
+.mo-progress.is-ok {
+  background: var(--done);
+  color: var(--bg);
+}
+.mo-chev {
+  transform: rotate(-90deg);
+  transition: transform 0.18s ease-out;
+}
+[aria-expanded='true'] > .mo-chev {
+  transform: none;
+}
+.mo-check {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 12px 16px 12px 22px;
+}
+.mo-mark {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--ink-3);
+  color: var(--bg);
+}
+.mo-mark.is-ok {
+  background: var(--done);
+  border-color: var(--done);
+}
+.mo-mark.is-info {
+  border: 0;
+  color: var(--ink-2);
+}
+.mo-check-body {
+  flex: 1;
   min-width: 0;
-  overflow-wrap: anywhere;
 }
-.settingsview .st-closed dd {
-  color: var(--text-faint);
+.mo-check-title {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+}
+.mo-check-text {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 19px;
+  color: var(--ink-2);
+}
+.mo-check-act {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mo-check-act .mo-check-text {
+  flex: 1;
+}
+.mo-small {
+  flex: none;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--r-ctl);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 15px;
+}
+.mo-steps {
+  margin-top: 2px;
+}
+.mo-steps summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+  list-style: none;
+}
+.mo-steps summary::-webkit-details-marker {
+  display: none;
+}
+.mo-steps .mo-check-text {
+  margin-top: -6px;
 }
 
-.settingsview .st-about a.btn {
-  text-decoration: none;
-  color: var(--text);
+/* about */
+.mo-about {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 19px;
+  color: var(--ink-2);
 }
-.settingsview .st-about p {
-  overflow-wrap: anywhere;
+.mo-attrib {
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
 }
-.settingsview .st-danger h2 {
-  color: var(--bad);
+.mo-link {
+  color: var(--accent);
+  font-weight: 500;
 }
-.settingsview .st-confirm {
-  border-color: var(--bad);
+.mo-reset-done {
+  color: var(--ink);
+  font-weight: 600;
+}
+.mo-big {
+  min-height: 50px;
+}
+.mo-destroy {
+  min-height: 50px;
+  font-size: 16px;
+  background: color-mix(in srgb, var(--must) 85%, var(--ink));
+  color: var(--bg);
+}
+@media (prefers-color-scheme: dark) {
+  .mo-destroy {
+    background: var(--must);
+  }
 }

@@ -1,19 +1,20 @@
-// Settings / About (ARCHITECTURE "Screens" 4, "Offline and update model"):
-// install checklist, event day, event facts, attribution, reset.
-// Browser capability checks are feature-detected: iOS lacks some of them.
+// More → Day, install & offline checklist, About, Reset (ARCHITECTURE "Screens"
+// 4, "Offline and update model"). Browser capability checks are feature-detected:
+// iOS lacks some of them.
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { venue } from '../data/bundled'
 import type { EventDay, HallUse } from '../data/schemas'
 import { geoPermission } from '../hooks/useGeolocation'
 import { useApp } from '../store/store'
 import { hallName } from '../ui/format'
+import { IconExternal } from '../ui/icons'
+import { IconCheck, IconChevronDown, IconInfo, Sheet } from '../ui/Sheet'
 import './ImportSettings.css'
 
 const REPO_URL = 'https://github.com/DuongDH03/comiket'
 
-type Mark = 'ok' | 'bad' | 'warn' | 'unknown' | 'info'
-const MARK_GLYPH: Record<Mark, string> = { ok: '✓', bad: '✕', warn: '!', unknown: '?', info: 'i' }
-const MARK_LABEL: Record<Mark, string> = { ok: 'Done', bad: 'Not done', warn: 'Check', unknown: 'Unknown', info: 'Tip' }
+type Mark = 'ok' | 'todo' | 'info'
+const MARK_LABEL: Record<Mark, string> = { ok: 'Done', todo: 'Not done yet', info: 'Tip' }
 
 function isStandalone(): boolean {
   try {
@@ -45,10 +46,10 @@ async function probe(): Promise<{ persisted: boolean | null; geo: string }> {
   return { persisted, geo: await geoPermission() }
 }
 
-/** "1日目 12/29(火)" */
+/** "1日目" / "12/29 (火)" */
 function dayLabel(d: EventDay): { top: string; bottom: string } {
   const [, m, dd] = d.date.split('-')
-  return { top: `${d.day}日目`, bottom: `${Number(m)}/${Number(dd)}(${d.weekdayJa})` }
+  return { top: `${d.day}日目`, bottom: `${Number(m)}/${Number(dd)} (${d.weekdayJa})` }
 }
 
 const HOURS_LABEL: Record<string, string> = {
@@ -58,34 +59,34 @@ const HOURS_LABEL: Record<string, string> = {
   'cosplay-registration': 'Cosplay registration',
 }
 const USE_LABEL: Record<HallUse, string> = {
-  circles: 'Circles',
+  circles: 'Circle halls',
   corporate: 'Corporate',
   cosplay: 'Cosplay',
   closed: 'Closed',
 }
 
 function layoutLabel(source: string | null): string {
-  if (!source) return 'loaded'
-  if (source.startsWith('bundled:')) return `bundled with the app (${source.slice(8)})`
-  if (source.startsWith('file:')) return `imported from ${source.slice(5)}`
+  if (!source) return 'Loaded.'
+  if (source.startsWith('bundled:')) return 'Bundled with the app.'
+  if (source.startsWith('file:')) return `Imported from ${source.slice(5)}.`
   return source
 }
 
 function Check({ mark, title, children }: { mark: Mark; title: ReactNode; children?: ReactNode }) {
   return (
-    <li className="st-check">
-      <span className={`st-mark st-mark-${mark}`} role="img" aria-label={MARK_LABEL[mark]}>
-        {MARK_GLYPH[mark]}
+    <div className="grp-block mo-check">
+      <span className={`mo-mark is-${mark}`} role="img" aria-label={MARK_LABEL[mark]}>
+        {mark === 'ok' ? <IconCheck width={14} height={14} strokeWidth={3.2} /> : mark === 'info' ? <IconInfo width={16} height={16} /> : null}
       </span>
-      <div className="st-check-body">
-        <div className="st-check-title">{title}</div>
+      <div className="mo-check-body">
+        <div className="mo-check-title">{title}</div>
         {children}
       </div>
-    </li>
+    </div>
   )
 }
 
-export function SettingsView() {
+export function SettingsSections({ onExport }: { onExport: () => void }) {
   const { state, event, setSettings, navigate, resetAll } = useApp()
   const day = state.settings.day
 
@@ -124,10 +125,7 @@ export function SettingsView() {
       if (typeof navigator.storage?.persist !== 'function') throw new Error('unsupported')
       const ok = await navigator.storage.persist()
       setPersisted(ok)
-      if (!ok)
-        setPersistMsg(
-          'The browser said no. Installing to the Home Screen is what usually protects the data; open the app from its icon and try again.',
-        )
+      if (!ok) setPersistMsg('The browser said no. Opening the app from its Home Screen icon usually protects the data anyway.')
     } catch {
       setPersistMsg("This browser can't do that. An app opened from the Home Screen keeps its data anyway.")
     }
@@ -147,7 +145,7 @@ export function SettingsView() {
         },
         (e) => {
           if (e.code === e.PERMISSION_DENIED) setGeo('denied')
-          setGeoMsg(e.code === e.PERMISSION_DENIED ? 'Location is blocked. See the steps above.' : 'No fix yet (that is fine indoors); permission is what matters.')
+          setGeoMsg(e.code === e.PERMISSION_DENIED ? 'Location is blocked. See the steps.' : 'No fix yet (fine indoors). Permission is what matters.')
         },
         { enableHighAccuracy: false, timeout: 15000, maximumAge: 600000 },
       )
@@ -159,6 +157,10 @@ export function SettingsView() {
   const total = state.targets.length
   const mine = useMemo(() => state.targets.filter((t) => t.picked).length, [state.targets])
 
+  const marks: Mark[] = [installed ? 'ok' : 'todo', persisted === true ? 'ok' : 'todo', total > 0 && mine > 0 ? 'ok' : 'todo', state.layout ? 'ok' : 'todo', geo === 'granted' ? 'ok' : 'todo']
+  const left = marks.filter((m) => m !== 'ok').length
+  const [checksOpen, setChecksOpen] = useState(() => !isStandalone())
+
   // --- event info ----------------------------------------------------------
   const hours = event.hours.filter((h) => h.days.includes(day))
   const hallGroups = useMemo(() => {
@@ -167,225 +169,233 @@ export function SettingsView() {
     return g
   }, [event.halls])
   const closedNotes = [...new Set(event.halls.filter((h) => h.use.includes('closed') && h.note).map((h) => h.note!))]
-  const curDay = event.days.find((d) => d.day === day)
 
-  // --- danger zone ---------------------------------------------------------
-  const [resetStep, setResetStep] = useState<0 | 1 | 2>(0) // 0 idle, 1 confirm, 2 working
+  // --- reset ---------------------------------------------------------------
+  const [resetOpen, setResetOpen] = useState(false)
+  const [resetBusy, setResetBusy] = useState(false)
   const [resetDone, setResetDone] = useState(false)
   async function doReset() {
-    setResetStep(2)
+    setResetBusy(true)
     try {
       await resetAll()
       setResetDone(true)
+      setResetOpen(false)
     } finally {
-      setResetStep(0)
+      setResetBusy(false)
     }
   }
 
   return (
-    <div className="view-pad settingsview">
-      <h1 className="view-title">Settings</h1>
-
-      <section className="st-section" aria-labelledby="st-check">
-        <h2 id="st-check">Install checklist</h2>
-        <p className="muted small">Do this at home on Wi-Fi before the event. There is no usable signal inside Big Sight.</p>
-        <ul className="st-checks card">
-          <Check mark={installed ? 'ok' : 'bad'} title={installed ? 'Installed as an app' : 'Not installed yet'}>
-            {installed ? (
-              <p className="small muted">Running from the Home Screen icon.</p>
-            ) : (
-              <div className="small muted">
-                <p className={ios ? 'st-hl' : undefined}>
-                  <b>iPhone:</b> open this page in <b>Safari</b> → Share → <b>Add to Home Screen</b> → Add. Then open it from the icon.
-                </p>
-                <p className={!ios ? 'st-hl' : undefined}>
-                  <b>Android:</b> in Chrome, ⋮ → <b>Install app</b> (or Add to Home screen).
-                </p>
-              </div>
-            )}
-          </Check>
-
-          <Check
-            mark={persisted === true ? 'ok' : persisted === false ? 'bad' : 'unknown'}
-            title={persisted === true ? 'Storage protected' : persisted === false ? 'Storage not protected' : 'Storage protection unknown'}
-          >
-            {persisted !== true && (
-              <>
-                <p className="small muted">Protected storage won't be cleared when the phone is low on space.</p>
-                <button className="btn st-gap" onClick={() => void protect()}>
-                  Protect
+    <>
+      <h2 className="grp-cap">Event day</h2>
+      <div className="grp">
+        <div className="grp-block">
+          <div className="seg mo-days" role="group" aria-label="Event day">
+            {event.days.map((d) => {
+              const l = dayLabel(d)
+              return (
+                <button key={d.day} type="button" aria-pressed={d.day === day} onClick={() => setSettings({ day: d.day })}>
+                  <span className="mo-day-top">{l.top}</span>
+                  <span className="mo-day-sub">{l.bottom}</span>
                 </button>
-              </>
-            )}
-            {persistMsg && <p className="small muted">{persistMsg}</p>}
-          </Check>
+              )
+            })}
+          </div>
+        </div>
+        {hours.map((h, i) => (
+          <div key={i} className="grp-row mo-kv">
+            <span className="grp-main">{HOURS_LABEL[h.what] ?? h.what.replace(/-/g, ' ')}</span>
+            <span className="grp-value mo-time">{h.open ? `${h.open}–${h.close}` : `until ${h.close}`}</span>
+          </div>
+        ))}
+        {(['circles', 'corporate', 'cosplay', 'closed'] as const).map((u) =>
+          hallGroups[u].length ? (
+            <div key={u} className="grp-row mo-kv">
+              <span className="grp-main">{USE_LABEL[u]}</span>
+              <span className="grp-value">{hallGroups[u].map(hallName).join(' ')}</span>
+            </div>
+          ) : null,
+        )}
+      </div>
+      {closedNotes.length > 0 && <p className="grp-foot">Closed: {closedNotes.join('; ')}</p>}
 
-          <Check mark={total > 0 ? (mine > 0 ? 'ok' : 'warn') : 'bad'} title={total > 0 ? `${total} candidates loaded, ${mine} in My list` : 'No candidates loaded'}>
-            {total === 0 ? (
-              <button className="btn btn-primary st-gap" onClick={() => navigate('import')}>
-                Go to Import
-              </button>
-            ) : mine === 0 ? (
-              <>
-                <p className="small muted">My list is empty. ☆ the ones you want in Browse.</p>
-                <button
-                  className="btn st-gap"
-                  onClick={() => {
-                    setSettings({ listView: 'browse' })
-                    navigate('list')
-                  }}
-                >
-                  Open Browse
-                </button>
-              </>
-            ) : null}
-          </Check>
-
-          <Check mark={state.layout ? 'ok' : 'warn'} title={state.layout ? 'Booth layout loaded' : 'No booth layout yet'}>
-            <p className="small muted">
-              {state.layout ? layoutLabel(state.layoutSource) : 'None yet, so markers are hall-level (approx.).'}
-            </p>
-          </Check>
-
-          <Check
-            mark={geo === 'granted' ? 'ok' : geo === 'denied' ? 'bad' : 'unknown'}
-            title={geo === 'granted' ? 'Location allowed' : geo === 'denied' ? 'Location blocked' : 'Location not confirmed'}
-          >
-            {geo !== 'granted' && (
-              <>
-                <p className="small muted">
+      <h2 className="grp-cap">Install & offline</h2>
+      <div className="grp mo-checks">
+        <button type="button" className="grp-row mo-checks-head" aria-expanded={checksOpen} onClick={() => setChecksOpen((o) => !o)}>
+          <span className={`mo-progress${left === 0 ? ' is-ok' : ''}`} aria-hidden>
+            {left === 0 ? <IconCheck width={16} height={16} strokeWidth={3} /> : `${marks.length - left}/${marks.length}`}
+          </span>
+          <span className="grp-main">
+            <span className="grp-title">{left === 0 ? 'Ready for event day' : `${left} thing${left === 1 ? '' : 's'} to do before the event`}</span>
+            <span className="grp-sub">Do this at home on Wi-Fi. There's no signal inside Big Sight.</span>
+          </span>
+          <IconChevronDown className="grp-chev mo-chev" />
+        </button>
+        {checksOpen && (
+          <>
+            <Check mark={installed ? 'ok' : 'todo'} title={installed ? 'Installed as an app' : 'Add to Home Screen'}>
+              {!installed && (
+                <p className="mo-check-text">
                   {ios ? (
                     <>
-                      iPhone: Settings → Privacy & Security → Location Services → <b>Safari Websites</b> → <b>While Using the App</b>. Then
-                      Settings → Safari (Apps → Safari on newer iOS) → Location → <b>Ask</b> or <b>Allow</b>, and tap below.
+                      In <b>Safari</b>: Share <span aria-hidden>→</span> <b>Add to Home Screen</b>, then open it from the icon.
                     </>
                   ) : (
-                    <>Android: tap below and choose Allow. If blocked, Chrome → ⋮ → Settings → Site settings → Location.</>
+                    <>
+                      In Chrome: ⋮ <span aria-hidden>→</span> <b>Install app</b>, then open it from the icon.
+                    </>
                   )}
                 </p>
-                <button className="btn st-gap" onClick={askLocation}>
-                  Ask for location
-                </button>
-              </>
-            )}
-            {geoMsg && <p className="small muted">{geoMsg}</p>}
-          </Check>
+              )}
+            </Check>
 
-          <Check mark="info" title="Test offline once">
-            <p className="small muted">Airplane mode on → force-close the app → reopen it. The map, list and your ticks must all be there.</p>
-          </Check>
-        </ul>
-      </section>
-
-      <section className="st-section" aria-labelledby="st-day">
-        <h2 id="st-day">Event day</h2>
-        <div className="seg st-days" role="group" aria-label="Event day">
-          {event.days.map((d) => {
-            const l = dayLabel(d)
-            return (
-              <button key={d.day} aria-pressed={d.day === day} onClick={() => setSettings({ day: d.day })}>
-                <span>{l.top}</span>
-                <span className="st-day-sub">{l.bottom}</span>
-              </button>
-            )
-          })}
-        </div>
-      </section>
-
-      <section className="st-section" aria-labelledby="st-info">
-        <h2 id="st-info">
-          {event.name.ja}
-          {curDay ? ` · ${dayLabel(curDay).top}` : ''}
-        </h2>
-        <div className="card">
-          {hours.length > 0 ? (
-            <table className="st-hours">
-              <tbody>
-                {hours.map((h, i) => (
-                  <tr key={i}>
-                    <th scope="row">{HOURS_LABEL[h.what] ?? h.what.replace(/-/g, ' ')}</th>
-                    <td className="mono">{h.open ? `${h.open}–${h.close}` : `until ${h.close}`}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          ) : (
-            <p className="small muted">No hours recorded for this day.</p>
-          )}
-          <dl className="st-halls">
-            {(['circles', 'corporate', 'cosplay', 'closed'] as const).map((u) =>
-              hallGroups[u].length ? (
-                <div key={u} className={u === 'closed' ? 'st-closed' : undefined}>
-                  <dt>{USE_LABEL[u]}</dt>
-                  <dd>
-                    {hallGroups[u].map(hallName).join(' ')}
-                    {u === 'closed' && closedNotes.length > 0 && <span className="faint small"> ({closedNotes.join('; ')})</span>}
-                  </dd>
+            <Check mark={persisted === true ? 'ok' : 'todo'} title={persisted === true ? 'Storage protected' : 'Protect storage'}>
+              {persisted !== true && (
+                <div className="mo-check-act">
+                  <p className="mo-check-text">So the phone never clears it when space runs low.</p>
+                  <button type="button" className="btn mo-small" onClick={() => void protect()}>
+                    Protect
+                  </button>
                 </div>
-              ) : null,
-            )}
-          </dl>
-        </div>
-      </section>
+              )}
+              {persistMsg && <p className="mo-check-text">{persistMsg}</p>}
+            </Check>
 
-      <section className="st-section" aria-labelledby="st-about">
-        <h2 id="st-about">About</h2>
-        <div className="card st-about">
-          <p>
-            <b>Ariake Planner</b> · an offline planner for {event.name.en ?? event.name.ja}.
-          </p>
-          {event.checkedOn && <p className="small muted">Event data checked on {event.checkedOn}.</p>}
-          <p className="small muted">
-            Unofficial fan research, not from Comiket or Tokyo Big Sight. Halls, hours and spaces can change: recheck official
-            announcements before the event.
-          </p>
-          <p className="small muted">{venue.attribution}</p>
-          <a className="btn st-gap" href={REPO_URL} target="_blank" rel="noopener noreferrer">
-            Source on GitHub
-          </a>
-        </div>
-      </section>
+            <Check mark={total > 0 && mine > 0 ? 'ok' : 'todo'} title={total === 0 ? 'Load candidates' : mine === 0 ? 'Pick your circles' : `${mine} circles in My list`}>
+              {total === 0 ? (
+                <div className="mo-check-act">
+                  <p className="mo-check-text">Nothing loaded yet.</p>
+                  <button
+                    type="button"
+                    className="btn mo-small"
+                    onClick={() => document.getElementById('more-cand')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                  >
+                    Go to Load
+                  </button>
+                </div>
+              ) : mine === 0 ? (
+                <div className="mo-check-act">
+                  <p className="mo-check-text">{total} loaded. ☆ the ones you want.</p>
+                  <button
+                    type="button"
+                    className="btn mo-small"
+                    onClick={() => {
+                      setSettings({ listView: 'browse' })
+                      navigate('list')
+                    }}
+                  >
+                    Browse
+                  </button>
+                </div>
+              ) : null}
+            </Check>
 
-      <section className="st-section st-danger" aria-labelledby="st-danger">
-        <h2 id="st-danger">Danger zone</h2>
-        {resetDone && (
-          <p className="small" role="status">
-            All data on this phone was reset.
-          </p>
+            <Check mark={state.layout ? 'ok' : 'todo'} title={state.layout ? 'Booth layout loaded' : 'No booth layout yet'}>
+              <p className="mo-check-text">{state.layout ? layoutLabel(state.layoutSource) : 'Markers show per hall (approx.) until a layout is loaded.'}</p>
+            </Check>
+
+            <Check mark={geo === 'granted' ? 'ok' : 'todo'} title={geo === 'granted' ? 'Location allowed' : geo === 'denied' ? 'Location is blocked' : 'Allow location'}>
+              {geo !== 'granted' && (
+                <>
+                  <div className="mo-check-act">
+                    <p className="mo-check-text">Tap Ask and choose Allow.</p>
+                    <button type="button" className="btn mo-small" onClick={askLocation}>
+                      Ask
+                    </button>
+                  </div>
+                  <details className="mo-steps">
+                    <summary>If it's blocked</summary>
+                    <p className="mo-check-text">
+                      {ios
+                        ? 'iPhone Settings → Privacy & Security → Location Services → Safari Websites → While Using the App. Then Settings → Apps → Safari → Location → Ask.'
+                        : 'Chrome → ⋮ → Settings → Site settings → Location → allow this site.'}
+                    </p>
+                  </details>
+                </>
+              )}
+              {geoMsg && <p className="mo-check-text">{geoMsg}</p>}
+            </Check>
+
+            <Check mark="info" title="Test offline once">
+              <p className="mo-check-text">Airplane mode on, close the app, reopen it. The map, list and ticks must all be there.</p>
+            </Check>
+          </>
         )}
-        {resetStep === 0 ? (
-          <button
-            className="btn btn-danger btn-block"
-            onClick={() => {
-              setResetDone(false)
-              setResetStep(1)
-            }}
-          >
-            Reset all data on this phone
-          </button>
-        ) : (
-          <div className="card st-confirm" role="alertdialog" aria-labelledby="st-confirm-t">
-            <p id="st-confirm-t">
-              <b>Delete everything on this phone?</b>
-            </p>
-            <p className="small muted">
-              {total} items, your picks and ticks, the layout and settings. This can't be undone. Export a backup first if you might want it
-              back.
-            </p>
-            <div className="btn-row st-gap">
-              <button className="btn" onClick={() => setResetStep(0)} disabled={resetStep === 2}>
-                Cancel
-              </button>
-              <button className="btn btn-danger" onClick={() => void doReset()} disabled={resetStep === 2}>
-                {resetStep === 2 ? 'Deleting…' : 'Yes, delete all'}
-              </button>
-            </div>
-            <button className="btn btn-ghost btn-block st-gap" onClick={() => navigate('import')} disabled={resetStep === 2}>
+      </div>
+      <p className="grp-foot">The Home Screen app keeps its own data, separate from Safari. Load or import again after installing.</p>
+
+      <h2 className="grp-cap">About</h2>
+      <div className="grp">
+        <div className="grp-block">
+          <div className="grp-title">Ariake Planner</div>
+          <p className="mo-about">
+            An offline planner for {event.name.en ?? event.name.ja}. Unofficial fan research, not from Comiket or Tokyo Big Sight: halls, hours and spaces
+            can change, so recheck official announcements before the event.
+          </p>
+        </div>
+        {event.checkedOn && (
+          <div className="grp-row mo-kv">
+            <span className="grp-main">Event data checked</span>
+            <span className="grp-value mo-time">{event.checkedOn}</span>
+          </div>
+        )}
+        <div className="grp-block">
+          <p className="mo-about mo-attrib">{venue.attribution}</p>
+        </div>
+        <a className="grp-row mo-link" href={REPO_URL} target="_blank" rel="noopener noreferrer">
+          <span className="grp-main">Source on GitHub</span>
+          <IconExternal className="grp-chev" />
+        </a>
+      </div>
+
+      <h2 className="grp-cap">Reset</h2>
+      <div className="grp">
+        <button
+          type="button"
+          className="grp-row is-destructive"
+          onClick={() => {
+            setResetDone(false)
+            setResetOpen(true)
+          }}
+        >
+          Reset all data on this phone…
+        </button>
+      </div>
+      {resetDone ? (
+        <p className="grp-foot mo-reset-done" role="status">
+          All data on this phone was reset.
+        </p>
+      ) : (
+        <p className="grp-foot">Deletes your list, ticks, imported layout and settings.</p>
+      )}
+
+      <Sheet
+        open={resetOpen}
+        onClose={() => !resetBusy && setResetOpen(false)}
+        title="Reset this phone?"
+        footer={
+          <div className="sh-foot-col">
+            <button type="button" className="btn mo-destroy" onClick={() => void doReset()} disabled={resetBusy}>
+              {resetBusy ? 'Deleting…' : 'Delete everything'}
+            </button>
+            <button
+              type="button"
+              className="btn"
+              disabled={resetBusy || total === 0}
+              onClick={() => {
+                setResetOpen(false)
+                onExport()
+              }}
+            >
               Export a backup first
             </button>
           </div>
-        )}
-      </section>
-    </div>
+        }
+      >
+        <p className="sh-text">
+          This deletes {total} item{total === 1 ? '' : 's'}, your picks and ticks, any imported layout and your settings. It can't be undone.
+        </p>
+      </Sheet>
+    </>
   )
 }

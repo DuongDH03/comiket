@@ -1,16 +1,17 @@
 // Target detail sheet, rendered once at app level; shown while state.openTargetId
-// is set (from the list or a map marker). Big status buttons sit in the pinned
-// footer so they stay under the thumb.
+// is set (from the list or a map marker). Hierarchy: name → where card → times,
+// notes, links → source (quiet). Status and tools sit in the pinned footer, under
+// the thumb.
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { Resolved } from '../data/resolve'
-import { TargetItem, formatIssues, type Confidence, type Priority, type TargetStatus } from '../data/schemas'
+import { TargetItem, formatIssues, type Priority, type TargetStatus } from '../data/schemas'
 import { parseWhere } from '../data/spaceCode'
 import { useApp } from '../store/store'
-import { CONFIDENCE_LABEL, KIND_LABEL, PRECISION_LABEL, PRIORITY_LABEL, STATUS_LABEL, hallLong, nowInTokyo } from '../ui/format'
+import { CONFIDENCE_LABEL, KIND_LABEL, PRIORITY_LABEL, STATUS_LABEL, hallLong, nowInTokyo } from '../ui/format'
 import { IconExternal, IconLocate, IconPin, IconStar } from '../ui/icons'
-import { Sheet } from '../ui/Sheet'
+import { ActionSheet, IconCheck, IconChevronRight, IconClose, IconEllipsis, IconPencil, IconTrash, IconUndo, Sheet } from '../ui/Sheet'
 import './ListView.css'
-import { TargetForm, type FormValues } from './TargetForm'
+import { PrecisionTag, TargetForm, type FormValues } from './TargetForm'
 
 export function TargetSheet() {
   const { state, resolved, openTarget } = useApp()
@@ -22,24 +23,6 @@ export function TargetSheet() {
 }
 
 const PRIORITIES: Priority[] = [1, 2, 3]
-const STATUSES: { s: TargetStatus; label: string }[] = [
-  { s: 'got', label: 'Got it' },
-  { s: 'soldout', label: 'Sold out' },
-  { s: 'skipped', label: 'Skip' },
-  { s: 'todo', label: 'To do' },
-]
-const CONF_PILL: Record<Confidence, string> = {
-  confirmed: 'pill pill-ok',
-  likely: 'pill',
-  reported: 'pill pill-warn',
-  unverified: 'pill pill-bad',
-}
-const STATUS_PILL: Record<TargetStatus, string> = {
-  todo: 'pill',
-  got: 'pill pill-ok',
-  soldout: 'pill pill-bad',
-  skipped: 'pill',
-}
 
 function host(u: string): string {
   try {
@@ -53,11 +36,12 @@ function TargetSheetBody({ t, r, onClose }: { t: TargetItem; r: Resolved | undef
   const { model, event, patchTarget, upsertTarget, deleteTarget, navigate, setManualPos } = useApp()
   const [editing, setEditing] = useState(false)
   const [confirmDel, setConfirmDel] = useState(false)
+  const [menu, setMenu] = useState(false)
   const [hereSet, setHereSet] = useState(false)
   const [form, setForm] = useState<FormValues | null>(null)
   const [formError, setFormError] = useState<string | null>(null)
   const now = nowInTokyo()
-  // Stable: Sheet re-focuses its panel whenever onClose changes identity.
+  // Stable: Sheet keeps onClose in a ref, but keep identities calm anyway.
   const cancelEdit = useCallback(() => setEditing(false), [])
 
   useEffect(() => {
@@ -110,29 +94,29 @@ function TargetSheetBody({ t, r, onClose }: { t: TargetItem; r: Resolved | undef
         open
         onClose={cancelEdit}
         title="Edit"
+        subtitle={t.name}
         footer={
-          <div className="tsheet tsheet-foot-row">
+          <>
             <button type="button" className="btn" onClick={cancelEdit}>
               Cancel
             </button>
             <button type="submit" form={formId} className="btn btn-primary">
               Save
             </button>
-          </div>
+          </>
         }
       >
-        <div className="tsheet">
-          <TargetForm
-            formId={formId}
-            values={form}
-            onChange={(v) => {
-              setFormError(null)
-              setForm(v)
-            }}
-            onSubmit={saveEdit}
-            error={formError}
-          />
-        </div>
+        <TargetForm
+          formId={formId}
+          values={form}
+          onChange={(v) => {
+            setFormError(null)
+            setForm(v)
+          }}
+          onSubmit={saveEdit}
+          error={formError}
+          mode="edit"
+        />
       </Sheet>
     )
   }
@@ -143,116 +127,113 @@ function TargetSheetBody({ t, r, onClose }: { t: TargetItem; r: Resolved | undef
     setManualPos({ xy: r.xy, floor: hallInfo?.floor ?? 1, hall, label: r.display || t.name, ts: Date.now() })
     setHereSet(true)
   }
+  const setStatus = (s: TargetStatus) => patchTarget(t.id, { status: s })
+  const isTodo = t.status === 'todo'
 
   return (
+    <>
     <Sheet
       open
       onClose={onClose}
-      title={
-        <div className="tsheet tsheet-title">
-          <div className="tsheet-name">{t.name}</div>
-          {t.nameAlt && <div className="tsheet-alt">{t.nameAlt}</div>}
-        </div>
-      }
+      label={t.name}
+      title={t.name}
+      subtitle={[t.nameAlt, t.author && `by ${t.author}`].filter(Boolean).join(' · ') || undefined}
+      medium
       footer={
-        <div className="tsheet tsheet-foot">
-          <div className="tsheet-status" role="group" aria-label="Status">
-            {STATUSES.map(({ s, label }) => (
-              <button
-                key={s}
-                type="button"
-                className={`btn tsheet-st tsheet-st-${s}`}
-                aria-pressed={t.status === s}
-                onClick={() => patchTarget(t.id, { status: s })}
-              >
-                {s === 'got' && '✓ '}
-                {label}
+        <div className="ts-status" role="group" aria-label="Status">
+          {isTodo ? (
+            <button type="button" className="btn btn-primary ts-got" onClick={() => setStatus('got')}>
+              <IconCheck width={20} height={20} strokeWidth={2.8} />
+              Got it
+            </button>
+          ) : (
+            <>
+              <div className={`ts-state is-${t.status}`} role="status">
+                {t.status === 'got' ? <IconCheck width={18} height={18} strokeWidth={3} /> : t.status === 'soldout' ? <IconClose width={16} height={16} strokeWidth={3} /> : null}
+                {STATUS_LABEL[t.status]}
+              </div>
+              <button type="button" className="btn ts-undo" onClick={() => setStatus('todo')}>
+                <IconUndo width={18} height={18} />
+                Undo
               </button>
-            ))}
-          </div>
-          <div className="tsheet-actions">
-            <button
-              type="button"
-              className={`btn tsheet-pick${t.picked ? ' is-on' : ''}`}
-              aria-pressed={t.picked}
-              onClick={() => patchTarget(t.id, { picked: !t.picked })}
-            >
-              <IconStar filled={t.picked} width={20} height={20} />
-              {t.picked ? 'In My list' : 'My list'}
-            </button>
-            <button
-              type="button"
-              className="btn"
-              onClick={() => {
-                navigate('map', { targetId: t.id })
-                onClose()
-              }}
-            >
-              <IconPin width={20} height={20} />
-              Map
-            </button>
-            <button type="button" className="btn" disabled={!canHere} onClick={imHere} title={canHere ? undefined : 'Location unknown'}>
-              <IconLocate width={20} height={20} />
-              {hereSet ? 'Set ✓' : "I'm here"}
-            </button>
-          </div>
+            </>
+          )}
+          <button type="button" className="btn ts-more" aria-label="More actions" aria-haspopup="dialog" onClick={() => setMenu(true)}>
+            <IconEllipsis width={22} height={22} />
+          </button>
         </div>
       }
     >
-      <div className="tsheet">
-        <div className="tsheet-meta small">
-          <span className="pill">{KIND_LABEL[t.kind]}</span>
-          <span className={STATUS_PILL[t.status]}>{STATUS_LABEL[t.status]}</span>
-          {t.author && <span className="muted">by {t.author}</span>}
-        </div>
-
-        <section className="tsheet-where card">
-          <div className="tsheet-code mono">{r?.display || t.where || 'No location'}</div>
-          <div className="small">
-            {hall ? hallLong(hall) : 'Hall unknown'}
-            {hallInfo?.floor === 4 && <span className="pill tsheet-floor">4F</span>}
-            {r && <span className="muted"> · {PRECISION_LABEL[r.precision]}</span>}
+      <div className="ts">
+        <section className={`ts-where${r && r.precision !== 'space' ? ' is-approx' : ''}`} aria-label="Where">
+          <div className="ts-where-code">{r?.display || t.where || 'No location'}</div>
+          <div className="ts-where-line">
+            <span>{hall ? hallLong(hall) : 'Hall unknown'}</span>
+            {hallInfo?.floor === 4 && <span className="tf-pv-floor">4F</span>}
           </div>
+          {r && (
+            <div className="ts-where-prec">
+              <PrecisionTag precision={r.precision} />
+            </div>
+          )}
           {r?.warnings.map((w) => (
-            <div key={w} className="tsheet-warn small">
-              ⚠ {w}
+            <div key={w} className="ts-where-warn">
+              {w}
             </div>
           ))}
         </section>
 
-        <div className="field">
-          <span>Priority</span>
-          <div className="seg" role="group" aria-label="Priority">
+        <div className="ts-tools">
+          <button
+            type="button"
+            className={`ts-tool${t.picked ? ' is-on' : ''}`}
+            aria-pressed={t.picked}
+            onClick={() => patchTarget(t.id, { picked: !t.picked })}
+          >
+            <IconStar filled={t.picked} width={22} height={22} />
+            <span>{t.picked ? 'In My list' : 'Add to list'}</span>
+          </button>
+          <button
+            type="button"
+            className="ts-tool"
+            onClick={() => {
+              navigate('map', { targetId: t.id })
+              onClose()
+            }}
+          >
+            <IconPin width={22} height={22} />
+            <span>Map</span>
+          </button>
+          <button type="button" className={`ts-tool${hereSet ? ' is-on' : ''}`} disabled={!canHere} onClick={imHere}>
+            {hereSet ? <IconCheck width={22} height={22} strokeWidth={2.6} /> : <IconLocate width={22} height={22} />}
+            <span>{hereSet ? 'Position set' : canHere ? "I'm here" : 'No position'}</span>
+          </button>
+        </div>
+
+        <section className="sh-sec">
+          <h3 className="sh-cap">Priority</h3>
+          <div className="seg tf-seg" role="group" aria-label="Priority">
             {PRIORITIES.map((p) => (
               <button key={p} type="button" aria-pressed={t.priority === p} onClick={() => patchTarget(t.id, { priority: p })}>
+                <span className={`dot dot-${p}`} aria-hidden />
                 {PRIORITY_LABEL[p]}
               </button>
             ))}
           </div>
-        </div>
-
-        {t.tags.length > 0 && (
-          <div className="tsheet-tags">
-            {t.tags.map((tag) => (
-              <span key={tag} className="pill">
-                {tag}
-              </span>
-            ))}
-          </div>
-        )}
+        </section>
 
         {times.length > 0 && (
-          <section className="tsheet-sec">
-            <h3>Times (JST)</h3>
-            <ul className="tsheet-times">
+          <section className="sh-sec">
+            <h3 className="sh-cap">Times · JST</h3>
+            <ul className="ts-times">
               {times.map((x, i) => (
                 <li key={`${x.start}-${i}`} className={i === nextIdx ? 'is-next' : i < nextIdx || nextIdx < 0 ? 'is-past' : undefined}>
-                  <span className="mono">
+                  <span className="ts-time">
                     {x.start}
                     {x.end ? `–${x.end}` : ''}
                   </span>
-                  {x.label && <span className="tsheet-tlabel">{x.label}</span>}
-                  {i === nextIdx && <span className="pill pill-warn">next</span>}
+                  <span className="ts-tlabel">{x.label}</span>
+                  {i === nextIdx && <span className="pill ts-next">Next</span>}
                 </li>
               ))}
             </ul>
@@ -260,75 +241,84 @@ function TargetSheetBody({ t, r, onClose }: { t: TargetItem; r: Resolved | undef
         )}
 
         {t.notes && (
-          <section className="tsheet-sec">
-            <h3>Notes</h3>
-            <p className="tsheet-notes">{t.notes}</p>
+          <section className="sh-sec">
+            <h3 className="sh-cap">Notes</h3>
+            <p className="sh-text">{t.notes}</p>
           </section>
         )}
 
+        <section className="sh-sec">
+          <h3 className="sh-cap">Details</h3>
+          <div className="ts-pills">
+            <span className="pill">{KIND_LABEL[t.kind]}</span>
+            {t.tags.map((tag) => (
+              <span key={tag} className="pill">
+                {tag}
+              </span>
+            ))}
+          </div>
+        </section>
+
         {t.links.length > 0 && (
-          <section className="tsheet-sec">
-            <h3>Links</h3>
-            <ul className="tsheet-links">
+          <section className="sh-sec">
+            <h3 className="sh-cap">Links</h3>
+            <div className="grp">
               {t.links.map((u) => (
-                <li key={u}>
-                  <a href={u} target="_blank" rel="noopener noreferrer">
-                    {host(u)}
-                    <IconExternal width={14} height={14} />
-                  </a>
-                </li>
+                <a key={u} className="grp-row ts-link" href={u} target="_blank" rel="noopener noreferrer">
+                  <span className="grp-main">{host(u)}</span>
+                  <IconExternal className="grp-chev" />
+                </a>
               ))}
-            </ul>
+            </div>
           </section>
         )}
 
         {t.source && (
-          <section className="tsheet-sec">
-            <h3>Source</h3>
-            <div className="tsheet-meta small">
-              <span className={CONF_PILL[t.source.confidence]}>{CONFIDENCE_LABEL[t.source.confidence]}</span>
-              {t.source.checkedOn && <span className="muted">checked {t.source.checkedOn}</span>}
+          <section className="sh-sec ts-source">
+            <h3 className="sh-cap">Source</h3>
+            <div className="ts-source-line">
+              <span className={`ts-conf is-${t.source.confidence}`}>
+                <span className="dot" aria-hidden />
+                {CONFIDENCE_LABEL[t.source.confidence]}
+              </span>
+              {t.source.checkedOn && <span>checked {t.source.checkedOn}</span>}
             </div>
             {t.source.urls.length > 0 && (
-              <ul className="tsheet-links small">
+              <div className="ts-source-links">
                 {t.source.urls.map((u) => (
-                  <li key={u}>
-                    <a href={u} target="_blank" rel="noopener noreferrer">
-                      {host(u)}
-                      <IconExternal width={12} height={12} />
-                    </a>
-                  </li>
+                  <a key={u} href={u} target="_blank" rel="noopener noreferrer">
+                    {host(u)}
+                    <IconExternal width={12} height={12} />
+                  </a>
                 ))}
-              </ul>
+              </div>
             )}
           </section>
         )}
 
-        <div className="tsheet-manage">
-          {confirmDel ? (
-            <div className="tsheet-confirm">
-              <p>Delete “{t.name}”? This can't be undone (re-importing a list brings seed items back).</p>
-              <div className="btn-row">
-                <button type="button" className="btn" onClick={() => setConfirmDel(false)}>
-                  Cancel
-                </button>
-                <button type="button" className="btn btn-danger" onClick={() => deleteTarget(t.id)}>
-                  Delete
-                </button>
-              </div>
-            </div>
-          ) : (
-            <div className="btn-row">
-              <button type="button" className="btn" onClick={startEdit}>
-                Edit
-              </button>
-              <button type="button" className="btn btn-danger" onClick={() => setConfirmDel(true)}>
-                Delete…
-              </button>
-            </div>
-          )}
-        </div>
       </div>
     </Sheet>
+
+      <ActionSheet
+        open={menu}
+        onClose={() => setMenu(false)}
+        title={t.name}
+        actions={[
+          ...(t.status !== 'soldout'
+            ? [{ label: 'Sold out', detail: 'Moves it to Done', icon: <IconClose />, onSelect: () => setStatus('soldout') }]
+            : []),
+          ...(t.status !== 'skipped' ? [{ label: 'Skip', detail: 'Moves it to Done', icon: <IconChevronRight />, onSelect: () => setStatus('skipped') }] : []),
+          ...(t.status !== 'todo' ? [{ label: 'Back to to-do', icon: <IconUndo />, onSelect: () => setStatus('todo') }] : []),
+          { label: 'Edit details', icon: <IconPencil />, onSelect: startEdit },
+          { label: 'Delete…', icon: <IconTrash />, destructive: true, onSelect: () => setConfirmDel(true) },
+        ]}
+      />
+      <ActionSheet
+        open={confirmDel}
+        onClose={() => setConfirmDel(false)}
+        title={`Delete “${t.name}”? This can't be undone. Re-importing a list brings seed items back.`}
+        actions={[{ label: 'Delete', icon: <IconTrash />, destructive: true, onSelect: () => deleteTarget(t.id) }]}
+      />
+    </>
   )
 }

@@ -15,6 +15,8 @@ export type PointInfo = { world: XY; screen: XY; target: Element | null }
 export type PanZoomOptions = {
   /** Content bounds: the initial fit and the pan/zoom-out limits. */
   bounds: Bounds
+  /** The initial view and the "fit all" frame (default: bounds). Pan/zoom limits still use bounds. */
+  home?: Bounds
   /** Screen px kept free around the bounds when fitting (default 16). */
   padding?: number
   /** Narrowest span in metres the short side may show (max zoom, default 25). */
@@ -185,7 +187,7 @@ export function usePanZoom(opts: PanZoomOptions) {
     [animateTo, whenSized],
   )
 
-  const fitAll = useCallback(() => fitBounds(optsRef.current.bounds), [fitBounds])
+  const fitAll = useCallback(() => fitBounds(optsRef.current.home ?? optsRef.current.bounds), [fitBounds])
 
   // Size tracking. A hidden tab (display:none) reports 0x0: keep the last size.
   useEffect(() => {
@@ -196,7 +198,7 @@ export function usePanZoom(opts: PanZoomOptions) {
       setSize(sizeRef.current)
       if (!viewRef.current) {
         const o = optsRef.current
-        commit(fitView(o.bounds, sizeRef.current, o.padding ?? 16))
+        commit(fitView(o.home ?? o.bounds, sizeRef.current, o.padding ?? 16))
       } else commit(viewRef.current) // re-clamp for the new size
       const fn = pending.current
       pending.current = null

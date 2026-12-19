@@ -105,7 +105,8 @@ describe('the C109 Day 3 seed', () => {
     expect(res.hall).toMatch(/^[EWS]\d$/)
     expect(res.xy).not.toBeNull()
   })
-  it('only えなこ starts picked (D10)', () => {
-    expect(seed.items.filter((i) => i.picked).map((i) => i.id)).toEqual(['cos-enako'])
+  it('nothing starts picked and nothing is pre-ranked "must" (D10: users pick their own)', () => {
+    expect(seed.items.filter((i) => i.picked)).toEqual([])
+    expect(seed.items.filter((i) => i.priority === 1)).toEqual([])
   })
 })
