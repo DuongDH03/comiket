@@ -126,3 +126,16 @@ Format: context → decision → consequences. Newest at the bottom. Status is
   - Lists can be built in the app (quick add from a space code or a map tap), not only from imported files.
 - **Consequences:**
   - Each member can pick a different subset from the same seed, which also prepares P4.1 (splitting the list among members).
+
+## D11: Layouts are extracted from the vector map PDFs, not hand-traced (accepted, 2026-12-19; amends D5)
+- **Context:** Comiket's catalogue map PDFs are vector. Islands are drawn as two-column cell stacks with row separators, and numbering follows a fixed pattern: the right column counts up from the bottom, the left column continues from the top. Digits and letters are outlined glyphs, so the hand-read facts are encoded as checked constants: island order, wall path order and page→frame orientation.
+- **Decision:**
+  - Generate `layout/1` per event with a script (`tools/layout/extract_c109_east.py` for C109 East).
+  - The script fails loudly if any cell count disagrees with the constants, and validates against the venue polygons.
+  - The PDFs stay out of git. The output (our coordinates) is committed and bundled (D4).
+  - The P2 editor becomes a fallback.
+- **Consequences:**
+  - A new year means re-running the script with updated constants (block order, wall ranges) and re-checking the overlays.
+  - Accuracy is "right column, right row, a few metres absolute", because the PDF is schematic.
+  - Each new hall group, such as W12 and S12, needs its own orientation check.
+

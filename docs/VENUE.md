@@ -92,6 +92,8 @@ Walking distance is longer than these: maybe 1.3–1.6× for routing around buil
 | **E8** polygon | ❌ not in OSM. It is the part of 東新展示棟 outside E7. Trace in P2 |
 | **S1–S4** polygons | ❌ not in OSM. Trace in P2 inside `south-building` (S1/S2 on 1F, S3/S4 on 4F) |
 | W3 polygon | ⚠️ looks small (3,734 m² against 6,644 m² for W4). It may be partial in OSM. Check while tracing |
+| Block layout E1/E2/E3/E7 | ✅ extracted from the official map PDF (D11): 3,201 spaces |
+| Block layout W1/W2/S1/S2, corporate booths | ❌ P2.0b/c |
 | Walking graph (doors, corridors) | ❌ P3 |
 
 ## Map sources and licences

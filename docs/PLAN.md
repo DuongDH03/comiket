@@ -2,8 +2,11 @@
 
 ## Status
 - **Updated:** 2026-12-19
-- **Phase:** P1 is feature-complete and browser-verified, live at https://duongdh03.github.io/comiket/. A P2 auto-extractor for the East-hall layout from the vector map PDF is running.
-- **Next:** the owner tests on a real iPhone and Android, then the extracted East layout goes in (booth-level dots), then P3-lite visit order.
+- **Phase:** P1 is feature-complete and browser-verified. **P2 for the East halls is done**: all 3,201 spaces in E1/E2/E3/E7 were extracted from the official vector map, and every seed circle shows as an exact dot. Live at https://duongdh03.github.io/comiket/.
+- **Next:**
+  - The owner tests on a real iPhone and Android.
+  - P2 for West 1/2 (adult games, ギャルゲー) and the corporate booths on 4F, if wanted.
+  - Then P3-lite visit order.
 - **Deadline pressure:** C109 Day 3 is **Thu 12/31**, 12 days away. Phones need the app installed and data imported by **Mon 12/28**. See "Timeline".
 - **Blockers / owner input needed:**
   - D8: pick the group-tracking approach (not urgent).
@@ -83,14 +86,30 @@ Acceptance for the whole phase: on an iPhone in airplane mode, the installed app
 - [ ] **P1.11 Real-device check** by the owner: iPhone Safari (installed) and Android Chrome.
 - [ ] **P1.9 Deploy:** GitHub Pages via the `.github/workflows/deploy.yml` Actions workflow, with Vite `base` and PWA scope set from `BASE_PATH`. Follow [DEPLOY.md](DEPLOY.md) (D3). Test on iPhone Safari and Android Chrome.
 
-## P2: Layout tracing (reuse across years)
+## P2: Layout (reuse across years)
+**Change of approach (2026-12-19):** the official map PDFs are vector, so layouts are **extracted programmatically** (`tools/layout/extract_c109_east.py`). The hand-tracing editor (P2.2) is now only a fallback, e.g. for halls whose PDF isn't regular.
+- [x] **P2.0 East halls auto-extracted:**
+  - Coverage: E1 (739 spaces), E2 (761), E3 (687), E7 (1014).
+  - Every island has one run per column per section; wall blocks ア/A have one run per drawn group.
+  - Checks:
+    - every space falls inside its OSM hall polygon;
+    - 13 spot checks pass;
+    - unit tests (`web/src/data/layout.test.ts`) put all 49 seed circles at an exact spot.
+  - The map draws islands and block letters.
+  - Findings, now recorded in `event.json`:
+    - ヨ doesn't exist (removed from the block index);
+    - イ (E1) and N/O (E7) don't exist on Day 3 (`closedBlocks`, so the app warns);
+    - ア89–92 aren't drawn.
+  - Known accuracy: the order, side and adjacency of spaces are exact. Absolute position is within a few metres, because the hall shell is drawn near to scale but rows are slightly stretched. ハ sits on the E2/E3 boundary.
+- [ ] **P2.0b West 1/2 and South 1/2** (needs `w12.pdf`/`s12.pdf`; S halls also need hall frames, since OSM has no per-hall polygons).
+- [ ] **P2.0c Corporate booth rectangles** for W3/W4/S3/S4 (from the corporate booth map).
 - [ ] **P2.1 Hall frames for the missing halls:** E8, S1–S4. Trace them over the Big Sight floor PDF inside the OSM building outlines, and store them in `layout.hallFrames`. Check the W3 polygon.
 - [ ] **P2.2 Editor:**
   - [ ] Load a reference image or PDF page of one hall, and fit it to the hall frame with 2 corner drags.
   - [ ] Draw runs (tap start, tap end, enter the from/to numbers).
   - [ ] Draw booth rectangles and POIs (toilets, exits).
   - [ ] Export `layout/1`.
-- [ ] **P2.3 Trace C109 Day 3:** E1, E2, E3, E7 blocks; corporate booths in W3, W4, S3, S4; POIs.
+- [~] **P2.3 Trace C109 Day 3:** East done via P2.0; booths and POIs remain. E1, E2, E3, E7 blocks; corporate booths in W3, W4, S3, S4; POIs.
   - Not for Days 1–2 unless asked; their halls are the same, and only the circles differ.
 - [ ] **P2.4 "New event from previous":** copy the layout with `basedOn`, then edit. Document the per-year workflow in DATA_FORMAT.
 
@@ -144,4 +163,7 @@ One line per session: date, what changed, anything migrating.
   - Finding: the official map PDFs are vector with regular islands, so P2 layout can be **extracted automatically** instead of hand-traced. An East-hall extractor (`tools/layout/extract_c109_east.py`) is in progress.
   - Also noticed: block ヨ isn't on the E1–E3 map (the official range says ヒ〜ヨ), and the map notes that block イ doesn't exist on Day 3.
 - **2026-12-19 (f):** P1 views integrated (Map + usePanZoom, List/QuickAdd/TargetSheet/TargetForm, Import/Export + Settings + exportFile). 199 tests pass. Headless Edge E2E found and fixed the lost-☆ race and the map ghost click. Sheet focus no longer jumps on re-render; chips are 40 px; reset reloads the bundled layout.
+- **2026-12-19 (g):** P2 East via PDF extraction.
+  - Generated `data/events/c109/c109.layout.json` (3,201 spaces). The map shows block islands and letters. event.json gained `closedBlocks` (イ, N, O on Day 3), and ヨ was dropped. Added layout tests (203 total).
+  - Headless E2E: "Show on map" flies to CLIMBCROWN at 東コ-60 (precision: exact spot).
 

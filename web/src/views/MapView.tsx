@@ -2,9 +2,9 @@
 // 1F/4F switcher, target markers and hall badges, GPS (D7) and a manual "I'm
 // here" pin. GPS never picks the floor (D9). Pan/zoom rewrites the viewBox.
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
-import { boundsOf, pointInPolygon } from '../data/geo'
+import { boundsOf, pointInPolygon, uvToXY } from '../data/geo'
 import type { Resolved } from '../data/resolve'
-import type { Priority, TargetItem, XY } from '../data/schemas'
+import type { LayoutFile, Priority, TargetItem, XY } from '../data/schemas'
 import { labelPoint, type Floor, type HallInfo, type VenueModel } from '../data/venueModel'
 import { useGeolocation, type GeoFix } from '../hooks/useGeolocation'
 import { usePanZoom, viewBoxOf, type PointInfo } from '../hooks/usePanZoom'
@@ -171,6 +171,79 @@ const LabelLayer = memo(function LabelLayer({ geo, floor, s }: { geo: Geometry; 
           </text>
         </g>
       ))}
+    </g>
+  )
+})
+
+// ---------------------------------------------------------------- layout (islands)
+
+type IslandGeo = { key: string; floor: Floor; d: string; label: string; at: XY }
+
+/** Each run of spaces -> a thick world-width line (an island column); block letter at the block centre. */
+function buildIslands(layout: LayoutFile | null, model: VenueModel): IslandGeo[] {
+  if (!layout) return []
+  const out: IslandGeo[] = []
+  for (const b of layout.blocks) {
+    const frame = model.frameOf(b.hall, layout)
+    const hall = model.halls.get(b.hall)
+    if (!frame || !hall) continue
+    let d = ''
+    let cx = 0
+    let cy = 0
+    const mids: XY[] = []
+    for (const r of b.runs) {
+      const A = uvToXY(frame, r.a[0], r.a[1])
+      const B = uvToXY(frame, r.b[0], r.b[1])
+      // extend half a cell beyond the first/last cell centre
+      const n = Math.abs(r.to - r.from)
+      const ex = n > 0 ? (B[0] - A[0]) / n / 2 : 0
+      const ey = n > 0 ? (B[1] - A[1]) / n / 2 : 0
+      d += `M${r1(A[0] - ex)} ${r1(A[1] - ey)}L${r1(B[0] + ex)} ${r1(B[1] + ey)}`
+      cx += (A[0] + B[0]) / 2
+      cy += (A[1] + B[1]) / 2
+      mids.push([(A[0] + B[0]) / 2, (A[1] + B[1]) / 2])
+    }
+    const centre: XY = [cx / b.runs.length, cy / b.runs.length]
+    const near = mids.some((m) => Math.hypot(m[0] - centre[0], m[1] - centre[1]) < 15)
+    if (near) {
+      out.push({ key: `${b.hall}-${b.block}`, floor: hall.floor, d, label: b.block, at: centre })
+    } else {
+      // Wall block (ア/A) runs around the perimeter: its centre is mid-hall, so
+      // draw the shape once and label each wall group instead.
+      out.push({ key: `${b.hall}-${b.block}`, floor: hall.floor, d, label: '', at: centre })
+      mids.forEach((m, i) => out.push({ key: `${b.hall}-${b.block}-${i}`, floor: hall.floor, d: '', label: b.block, at: m }))
+    }
+  }
+  return out
+}
+
+/** Islands are world-sized (≈2 m wide), so they only re-render on floor/layout change. */
+const IslandLayer = memo(function IslandLayer({ islands, floor }: { islands: IslandGeo[]; floor: Floor }) {
+  return (
+    <g className="mv-islands" aria-hidden="true">
+      {islands
+        .filter((i) => i.floor === floor && i.d)
+        .map((i) => (
+          <path key={i.key} d={i.d} className="mv-island" />
+        ))}
+    </g>
+  )
+})
+
+/** Block letters, constant screen size; only when zoomed in enough to read them. */
+const IslandLabelLayer = memo(function IslandLabelLayer({ islands, floor, s }: { islands: IslandGeo[]; floor: Floor; s: number }) {
+  if (s > 0.6) return null // < ~1.7 px per metre: too crowded
+  return (
+    <g className="mv-island-labels" aria-hidden="true">
+      {islands
+        .filter((i) => i.floor === floor && i.label)
+        .map((i) => (
+          <g key={i.key} transform={at(i.at, s)}>
+            <text className="mv-blk" textAnchor="middle" dy="0.35em">
+              {i.label}
+            </text>
+          </g>
+        ))}
     </g>
   )
 })
@@ -355,6 +428,7 @@ export function MapView({ active }: { active: boolean }) {
   const [now, setNow] = useNow(active, 30_000)
 
   const geometry = useMemo(() => buildGeometry(model), [model])
+  const islands = useMemo(() => buildIslands(state.layout, model), [state.layout, model])
   const buildingsWithShapes = useMemo(
     () => model.features.filter((f) => f.kind === 'building' && f.polygon),
     [model],
@@ -542,11 +616,13 @@ export function MapView({ active }: { active: boolean }) {
           </pattern>
         </defs>
         <BaseLayer geo={geometry} floor={floor} />
+        <IslandLayer islands={islands} floor={floor} />
         <GhostLayer geo={geometry} floor={floor} s={s} />
         {showFix && geo.fix && (
           <circle className="mv-gps-acc" cx={r1(geo.fix.xy[0])} cy={r1(geo.fix.xy[1])} r={Math.max(1, geo.fix.accuracy)} />
         )}
         <LabelLayer geo={geometry} floor={floor} s={s} />
+        <IslandLabelLayer islands={islands} floor={floor} s={s} />
         <TargetLayer markers={markers} badges={badges} s={s} highlight={highlight} onMarker={onMarker} onBadge={onBadge} />
         {manual && (
           <MePin xy={manual.xy} s={s} faint={manual.floor !== floor} label={manual.floor === floor ? ago(manual.ts, now) : `${manual.floor}F · ${ago(manual.ts, now)}`} />
@@ -678,7 +754,7 @@ export function MapView({ active }: { active: boolean }) {
           </button>
         }
       >
-        <p className="muted small">The exact spot isn't known yet (no traced layout), so these sit on the hall.</p>
+        <p className="muted small">The exact spot isn't known for these (no layout for this hall yet), so they sit on the hall.</p>
         <ul className="mv-rows">
           {sheetRows.map(({ t, r }) => (
             <li key={t.id}>

@@ -94,6 +94,12 @@ export function resolveTarget(item: TargetItem, model: VenueModel, layout?: Layo
     display = formatWhere(parsed, r.area)
     block = parsed.block
     number = parsed.number
+    const day = parsed.day ?? item.day
+    const closed =
+      hall && day != null
+        ? model.event.closedBlocks.find((c) => c.hall === hall && c.days.includes(day) && c.blocks.includes(parsed.block))
+        : undefined
+    if (closed) warnings.push(`Block ${parsed.block} doesn't exist on day ${day} (official map)`)
     if (hall) {
       const pos = spacePosition(model, layout, hall, parsed)
       if (pos) ({ xy, precision } = pos)

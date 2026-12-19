@@ -3,94 +3,337 @@
   "$id": "event.schema.json",
   "title": "event/1: sourced facts about one event",
   "type": "object",
-  "required": ["schema", "id", "name", "venue", "timezone", "days", "halls", "blockIndex"],
+  "required": [
+    "schema",
+    "id",
+    "name",
+    "venue",
+    "timezone",
+    "days",
+    "halls",
+    "blockIndex"
+  ],
   "properties": {
-    "schema": { "const": "event/1" },
-    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
-    "name": { "type": "object", "required": ["ja"], "properties": { "ja": { "type": "string" }, "en": { "type": "string" } } },
-    "venue": { "type": "string" },
-    "timezone": { "type": "string" },
-    "checkedOn": { "type": "string", "format": "date" },
+    "schema": {
+      "const": "event/1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "name": {
+      "type": "object",
+      "required": [
+        "ja"
+      ],
+      "properties": {
+        "ja": {
+          "type": "string"
+        },
+        "en": {
+          "type": "string"
+        }
+      }
+    },
+    "venue": {
+      "type": "string"
+    },
+    "timezone": {
+      "type": "string"
+    },
+    "checkedOn": {
+      "type": "string",
+      "format": "date"
+    },
     "days": {
-      "type": "array", "minItems": 1,
+      "type": "array",
+      "minItems": 1,
       "items": {
-        "type": "object", "required": ["day", "date", "weekdayJa"], "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "day",
+          "date",
+          "weekdayJa"
+        ],
+        "additionalProperties": false,
         "properties": {
-          "day": { "type": "integer", "minimum": 1 },
-          "date": { "type": "string", "format": "date" },
-          "weekdayJa": { "enum": ["月", "火", "水", "木", "金", "土", "日"] }
+          "day": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "weekdayJa": {
+            "enum": [
+              "月",
+              "火",
+              "水",
+              "木",
+              "金",
+              "土",
+              "日"
+            ]
+          }
         }
       }
     },
     "hours": {
       "type": "array",
       "items": {
-        "type": "object", "required": ["what", "days", "close"],
+        "type": "object",
+        "required": [
+          "what",
+          "days",
+          "close"
+        ],
         "properties": {
-          "what": { "type": "string" },
-          "days": { "type": "array", "items": { "type": "integer" } },
-          "open": { "type": ["string", "null"] },
-          "close": { "type": "string" },
-          "source": { "type": "string" },
-          "note": { "type": "string" }
+          "what": {
+            "type": "string"
+          },
+          "days": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "open": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "close": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
         }
       }
     },
     "halls": {
       "type": "array",
       "items": {
-        "type": "object", "required": ["hall", "use"],
+        "type": "object",
+        "required": [
+          "hall",
+          "use"
+        ],
         "properties": {
-          "hall": { "type": "string" },
-          "use": { "type": "array", "items": { "enum": ["circles", "corporate", "cosplay", "closed"] } },
-          "note": { "type": "string" }
+          "hall": {
+            "type": "string"
+          },
+          "use": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "circles",
+                "corporate",
+                "cosplay",
+                "closed"
+              ]
+            }
+          },
+          "note": {
+            "type": "string"
+          }
         }
       }
     },
-    "otherAreas": { "type": "array" },
+    "otherAreas": {
+      "type": "array"
+    },
     "blockIndex": {
       "type": "array",
       "items": {
         "oneOf": [
           {
-            "type": "object", "required": ["hall", "area", "blocks"], "additionalProperties": false,
-            "properties": { "hall": { "type": "string" }, "area": { "type": "string" }, "blocks": { "type": "string", "minLength": 1 } }
+            "type": "object",
+            "required": [
+              "hall",
+              "area",
+              "blocks"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "hall": {
+                "type": "string"
+              },
+              "area": {
+                "type": "string"
+              },
+              "blocks": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
           },
           {
-            "type": "object", "required": ["hall", "area", "block", "from", "to"], "additionalProperties": false,
+            "type": "object",
+            "required": [
+              "hall",
+              "area",
+              "block",
+              "from",
+              "to"
+            ],
+            "additionalProperties": false,
             "properties": {
-              "hall": { "type": "string" }, "area": { "type": "string" },
-              "block": { "type": "string", "minLength": 1, "maxLength": 1 },
-              "from": { "type": "integer", "minimum": 1 }, "to": { "type": "integer", "minimum": 1 }
+              "hall": {
+                "type": "string"
+              },
+              "area": {
+                "type": "string"
+              },
+              "block": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1
+              },
+              "from": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "to": {
+                "type": "integer",
+                "minimum": 1
+              }
             }
           }
         ]
       }
     },
-    "genres": { "type": "object" },
+    "genres": {
+      "type": "object"
+    },
     "genrePlacement": {
       "type": "array",
       "items": {
-        "type": "object", "required": ["day", "hall", "genres"],
-        "properties": { "day": { "type": "integer" }, "hall": { "type": "string" }, "genres": { "type": "array", "items": { "type": "string" } } }
+        "type": "object",
+        "required": [
+          "day",
+          "hall",
+          "genres"
+        ],
+        "properties": {
+          "day": {
+            "type": "integer"
+          },
+          "hall": {
+            "type": "string"
+          },
+          "genres": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
       }
     },
     "corporateBooths": {
       "type": "array",
       "items": {
-        "type": "object", "required": ["no", "name", "hall", "confidence", "source"],
+        "type": "object",
+        "required": [
+          "no",
+          "name",
+          "hall",
+          "confidence",
+          "source"
+        ],
         "properties": {
-          "no": { "type": "string" },
-          "name": { "type": "string" },
-          "hall": { "type": ["string", "null"] },
-          "hallHint": { "type": "string" },
-          "days": { "type": ["array", "null"], "items": { "type": "integer" } },
-          "confidence": { "enum": ["confirmed", "likely", "reported", "unverified"] },
-          "source": { "type": "string" },
-          "note": { "type": "string" }
+          "no": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "hall": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "hallHint": {
+            "type": "string"
+          },
+          "days": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "integer"
+            }
+          },
+          "confidence": {
+            "enum": [
+              "confirmed",
+              "likely",
+              "reported",
+              "unverified"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
         }
       }
     },
-    "sources": { "type": "object", "additionalProperties": { "type": "string" } }
+    "sources": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "closedBlocks": {
+      "type": "array",
+      "description": "Blocks that do not exist on some days (no circles there).",
+      "items": {
+        "type": "object",
+        "required": [
+          "days",
+          "hall",
+          "area",
+          "blocks"
+        ],
+        "properties": {
+          "days": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "hall": {
+            "type": "string"
+          },
+          "area": {
+            "type": "string"
+          },
+          "blocks": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "blockIndexNote": {
+      "type": "string"
+    }
   }
 }

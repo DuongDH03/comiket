@@ -477,3 +477,22 @@
     animation: none;
   }
 }
+
+/* layout islands (block columns), world-sized */
+.mapview .mv-island {
+  fill: none;
+  stroke: var(--hall-stroke);
+  stroke-opacity: 0.35;
+  stroke-width: 2.2;
+  stroke-linecap: butt;
+}
+.mapview .mv-blk {
+  font-size: 12px;
+  font-weight: 800;
+  fill: var(--text);
+  fill-opacity: 0.85;
+  stroke: var(--map-bg);
+  stroke-width: 3px;
+  paint-order: stroke;
+}
+

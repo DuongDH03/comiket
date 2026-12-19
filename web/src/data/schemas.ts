@@ -104,6 +104,19 @@ export const EventInfo = z.object({
     .default([]),
   halls: z.array(z.object({ hall: z.string(), use: z.array(HallUse), note: z.string().optional() })),
   blockIndex: z.array(BlockIndexEntry),
+  /** Blocks that don't exist on some days (e.g. C109 Day 3: E1 イ, E7 N/O). */
+  closedBlocks: z
+    .array(
+      z.object({
+        days: z.array(z.number().int()),
+        hall: z.string(),
+        area: z.string(),
+        blocks: z.string().min(1),
+        source: z.string().optional(),
+        note: z.string().optional(),
+      }),
+    )
+    .default([]),
   genres: z.record(z.string(), z.object({ ja: z.string(), note: z.string().optional() })).default({}),
   genrePlacement: z
     .array(z.object({ day: z.number().int(), hall: z.string(), genres: z.array(z.string()) }))
