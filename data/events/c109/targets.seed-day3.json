@@ -1,0 +1,2415 @@
+{
+ "schema": "targets/1",
+ "event": "c109",
+ "exportedAt": null,
+ "note": "SEED from research on 2026-12-19. Private: import on the phone, never bundle into web/ (D4). Check 'likely'/'unverified' entries against the Webカタログ before the event.",
+ "items": [
+  {
+   "id": "circle-kedama-gyuunyuu",
+   "kind": "circle",
+   "name": "毛玉牛乳",
+   "nameAlt": "Kedama Gyuunyuu",
+   "author": "玉之けだま",
+   "day": 3,
+   "where": "東ア01ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "wall"
+   ],
+   "times": [],
+   "notes": "",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24007878/",
+    "https://x.com/kedamaa"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24007878/"
+    ]
+   }
+  },
+  {
+   "id": "circle-anmitsu-yomogitei",
+   "kind": "circle",
+   "name": "あんみつよもぎ亭",
+   "nameAlt": "Anmitsu Yomogitei",
+   "author": "みちきんぐ",
+   "day": 3,
+   "where": "東ア02ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "wall"
+   ],
+   "times": [],
+   "notes": "Aggregator has no R18 flag for this circle; adult inferred from the artist",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24005695/"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24005695/"
+    ]
+   }
+  },
+  {
+   "id": "circle-calm-white",
+   "kind": "circle",
+   "name": "カームホワイト",
+   "nameAlt": "Calm White",
+   "author": "真白しらこ",
+   "day": 3,
+   "where": "東ア03ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "wall"
+   ],
+   "times": [],
+   "notes": "",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24010082/",
+    "https://x.com/calmwhite_r18"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24010082/"
+    ]
+   }
+  },
+  {
+   "id": "circle-danimaru-studio",
+   "kind": "circle",
+   "name": "だにまるstudio",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東ア04ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "wall"
+   ],
+   "times": [],
+   "notes": "",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24002701/"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24002701/"
+    ]
+   }
+  },
+  {
+   "id": "circle-mignon-works",
+   "kind": "circle",
+   "name": "MIGNON WORKS",
+   "nameAlt": null,
+   "author": "mignon",
+   "day": 3,
+   "where": "東ア05ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "wall"
+   ],
+   "times": [],
+   "notes": "",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24010203/",
+    "https://x.com/mignon"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24010203/"
+    ]
+   }
+  },
+  {
+   "id": "circle-moco-chouchou",
+   "kind": "circle",
+   "name": "moco chouchou",
+   "nameAlt": null,
+   "author": "ひさまくまこ",
+   "day": 3,
+   "where": "東ア07ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "wall"
+   ],
+   "times": [],
+   "notes": "",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24011646/",
+    "https://x.com/hisama_kumako"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24011646/"
+    ]
+   }
+  },
+  {
+   "id": "circle-pink-chuchu",
+   "kind": "circle",
+   "name": "PINK CHUCHU",
+   "nameAlt": null,
+   "author": "みけおう",
+   "day": 3,
+   "where": "東ア09ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "wall"
+   ],
+   "times": [],
+   "notes": "",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24002796/"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24002796/"
+    ]
+   }
+  },
+  {
+   "id": "circle-kinokonomi",
+   "kind": "circle",
+   "name": "きのこのみ",
+   "nameAlt": "Kinokonomi",
+   "author": "kinokonomi",
+   "day": 3,
+   "where": "東ア19ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "wall"
+   ],
+   "times": [],
+   "notes": "Day 3 sales rank #35 (aggregator)",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24003160/",
+    "https://x.com/konominoco"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24003160/"
+    ]
+   }
+  },
+  {
+   "id": "circle-twinbox",
+   "kind": "circle",
+   "name": "TwinBox",
+   "nameAlt": null,
+   "author": "TwinBox",
+   "day": 3,
+   "where": "東ア21ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "wall"
+   ],
+   "times": [],
+   "notes": "",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24012010/",
+    "https://x.com/twinbox_tb"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24012010/"
+    ]
+   }
+  },
+  {
+   "id": "circle-imomuya",
+   "kind": "circle",
+   "name": "いもむや - Singleton",
+   "nameAlt": "Imomuya",
+   "author": "あずまゆき",
+   "day": 3,
+   "where": "東ア25ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "wall"
+   ],
+   "times": [],
+   "notes": "",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24002039/",
+    "https://x.com/yuki_azuma"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24002039/"
+    ]
+   }
+  },
+  {
+   "id": "circle-cresta",
+   "kind": "circle",
+   "name": "クレスタ",
+   "nameAlt": "Cresta",
+   "author": "呉マサヒロ",
+   "day": 3,
+   "where": "東ア26ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "wall"
+   ],
+   "times": [],
+   "notes": "Day 3 sales rank #93 (aggregator)",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24007280/"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24007280/"
+    ]
+   }
+  },
+  {
+   "id": "circle-234do",
+   "kind": "circle",
+   "name": "23.4ド",
+   "nameAlt": "23.4do",
+   "author": "イチリ",
+   "day": 3,
+   "where": "東ア27ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "wall"
+   ],
+   "times": [],
+   "notes": "Day 3 sales rank #63 (aggregator)",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24008065/"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24008065/"
+    ]
+   }
+  },
+  {
+   "id": "circle-50on",
+   "kind": "circle",
+   "name": "50on!",
+   "nameAlt": null,
+   "author": "愛上陸",
+   "day": 3,
+   "where": "東ア30b",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "wall"
+   ],
+   "times": [],
+   "notes": "",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24031235/"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24031235/"
+    ]
+   }
+  },
+  {
+   "id": "circle-ringoya",
+   "kind": "circle",
+   "name": "リンゴヤ",
+   "nameAlt": "Ringoya",
+   "author": "あるぷ",
+   "day": 3,
+   "where": "東ア31ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "wall"
+   ],
+   "times": [],
+   "notes": "Day 3 sales rank #30 (aggregator)",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24032527/",
+    "https://x.com/alp315"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24032527/"
+    ]
+   }
+  },
+  {
+   "id": "circle-fatalpulse",
+   "kind": "circle",
+   "name": "Fatalpulse",
+   "nameAlt": null,
+   "author": "朝凪",
+   "day": 3,
+   "where": "東ア32ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "wall"
+   ],
+   "times": [],
+   "notes": "VictimGirls series",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24026392/",
+    "https://x.com/Victim_Girls"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24026392/"
+    ]
+   }
+  },
+  {
+   "id": "circle-digital-lover",
+   "kind": "circle",
+   "name": "Digital Lover",
+   "nameAlt": null,
+   "author": "なかじまゆか",
+   "day": 3,
+   "where": "東ア34ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "wall"
+   ],
+   "times": [],
+   "notes": "Day 3 sales rank #18 (aggregator)",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24007845/",
+    "https://x.com/yuka_nakajima"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24007845/"
+    ]
+   }
+  },
+  {
+   "id": "circle-aquadrop",
+   "kind": "circle",
+   "name": "アクアドロップ",
+   "nameAlt": "Aquadrop",
+   "author": "三上ミカ",
+   "day": 3,
+   "where": "東ア35ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "wall"
+   ],
+   "times": [],
+   "notes": "Day 3 sales rank #11 (aggregator)",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24005937/",
+    "https://x.com/mika_mikami"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24005937/"
+    ]
+   }
+  },
+  {
+   "id": "circle-drop-dead",
+   "kind": "circle",
+   "name": "DROP DEAD!!",
+   "nameAlt": null,
+   "author": "水瀬 修",
+   "day": 3,
+   "where": "東ア37ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "wall"
+   ],
+   "times": [],
+   "notes": "",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24001196/",
+    "https://x.com/sslake"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24001196/"
+    ]
+   }
+  },
+  {
+   "id": "circle-amagami-honpo",
+   "kind": "circle",
+   "name": "甘噛本舗",
+   "nameAlt": "Amagami Honpo",
+   "author": "まんの",
+   "day": 3,
+   "where": "東ア40ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "wall"
+   ],
+   "times": [],
+   "notes": "Day 3 sales rank #24. Not the same circle as 甘噛み (@amagami_ya)",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24003494/",
+    "https://x.com/manno555555"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24003494/"
+    ]
+   }
+  },
+  {
+   "id": "circle-kamishiki",
+   "kind": "circle",
+   "name": "かみしき",
+   "nameAlt": "Kamishiki",
+   "author": "守月史貴",
+   "day": 3,
+   "where": "東ア46ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "wall"
+   ],
+   "times": [],
+   "notes": "Day 3 sales rank #8 (aggregator)",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24022770/"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24022770/"
+    ]
+   }
+  },
+  {
+   "id": "circle-mosquito-on",
+   "kind": "circle",
+   "name": "もすきーと音。",
+   "nameAlt": "Mosquito-on.",
+   "author": "ぐれもす",
+   "day": 3,
+   "where": "東ア51ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "wall"
+   ],
+   "times": [],
+   "notes": "Day 3 sales rank #31 (aggregator)",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24006933/",
+    "https://x.com/mosu_g"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24006933/"
+    ]
+   }
+  },
+  {
+   "id": "circle-da-hootch",
+   "kind": "circle",
+   "name": "Da Hootch",
+   "nameAlt": null,
+   "author": "新堂エル (ShindoL)",
+   "day": 3,
+   "where": "東ア52a",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "wall"
+   ],
+   "times": [],
+   "notes": "",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24021261/",
+    "https://x.com/Shindo_L"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24021261/"
+    ]
+   }
+  },
+  {
+   "id": "circle-laminaria",
+   "kind": "circle",
+   "name": "LAMINARIA",
+   "nameAlt": null,
+   "author": "しおこんぶ",
+   "day": 3,
+   "where": "東ア53ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "wall"
+   ],
+   "times": [],
+   "notes": "",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24013279/",
+    "https://x.com/siokonbu_lam"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24013279/"
+    ]
+   }
+  },
+  {
+   "id": "circle-riku-no-kotoutei",
+   "kind": "circle",
+   "name": "陸の孤島亭",
+   "nameAlt": "Riku no Kotoutei",
+   "author": "しゃよー",
+   "day": 3,
+   "where": "東ア57ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "wall"
+   ],
+   "times": [],
+   "notes": "Day 3 sales rank #39 (aggregator)",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24008551/",
+    "https://x.com/shayo510"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24008551/"
+    ]
+   }
+  },
+  {
+   "id": "circle-oving",
+   "kind": "circle",
+   "name": "OVing",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東ア59ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "wall"
+   ],
+   "times": [],
+   "notes": "",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24011638/"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24011638/"
+    ]
+   }
+  },
+  {
+   "id": "circle-aruha-to-yukai",
+   "kind": "circle",
+   "name": "有葉と愉快な仲間たち.",
+   "nameAlt": "Aruha to Yukai na Nakamatachi",
+   "author": "有葉",
+   "day": 3,
+   "where": "東A11ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "wall"
+   ],
+   "times": [],
+   "notes": "East 7",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24019505/",
+    "https://x.com/alpha64cat"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24019505/"
+    ]
+   }
+  },
+  {
+   "id": "circle-ohoshisamadou",
+   "kind": "circle",
+   "name": "おほしさま堂",
+   "nameAlt": "Ohoshisamadou",
+   "author": "GEKO",
+   "day": 3,
+   "where": "東A15ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "wall"
+   ],
+   "times": [],
+   "notes": "East 7. Day 3 sales rank #59 (aggregator)",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24018053/",
+    "https://x.com/geko_ohoshisama"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24018053/"
+    ]
+   }
+  },
+  {
+   "id": "circle-frenchletter",
+   "kind": "circle",
+   "name": "Frenchletter",
+   "nameAlt": null,
+   "author": "藤崎ひかり",
+   "day": 3,
+   "where": "東A21ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "wall"
+   ],
+   "times": [],
+   "notes": "East 7. Day 3 sales rank #21 (aggregator)",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24012320/",
+    "https://x.com/pedori3"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24012320/"
+    ]
+   }
+  },
+  {
+   "id": "circle-horizontal-world",
+   "kind": "circle",
+   "name": "Horizontal World",
+   "nameAlt": null,
+   "author": "またのんき▼",
+   "day": 3,
+   "where": "東A22ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "wall"
+   ],
+   "times": [],
+   "notes": "East 7",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24002197/"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24002197/"
+    ]
+   }
+  },
+  {
+   "id": "circle-zip",
+   "kind": "circle",
+   "name": "ZiP",
+   "nameAlt": null,
+   "author": "萌木原ふみたけ",
+   "day": 3,
+   "where": "東A41ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "wall"
+   ],
+   "times": [],
+   "notes": "East 7",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24025880/",
+    "https://x.com/moetake"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24025880/"
+    ]
+   }
+  },
+  {
+   "id": "circle-nise-midi-doronokai",
+   "kind": "circle",
+   "name": "偽MIDI泥の会",
+   "nameAlt": "Nise MIDI Doronokai",
+   "author": "石恵",
+   "day": 3,
+   "where": "東A42ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "wall"
+   ],
+   "times": [],
+   "notes": "East 7",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24014758/",
+    "https://x.com/ishi_kei"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24014758/"
+    ]
+   }
+  },
+  {
+   "id": "circle-second-color",
+   "kind": "circle",
+   "name": "セカンドカラー",
+   "nameAlt": "Second Color",
+   "author": "たいぷはてな",
+   "day": 3,
+   "where": "東A45ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "wall"
+   ],
+   "times": [],
+   "notes": "East 7",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24011549/"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24011549/"
+    ]
+   }
+  },
+  {
+   "id": "circle-tenkirin",
+   "kind": "circle",
+   "name": "天気輪",
+   "nameAlt": "Tenkirin",
+   "author": "甘露アメ",
+   "day": 3,
+   "where": "東A48ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "wall"
+   ],
+   "times": [],
+   "notes": "East 7. Day 3 sales rank #54 (aggregator)",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24008724/",
+    "https://x.com/xxtenkirinxx"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24008724/"
+    ]
+   }
+  },
+  {
+   "id": "circle-seika-kairaku-shoten",
+   "kind": "circle",
+   "name": "聖華快楽書店",
+   "nameAlt": "Seika Kairaku Shoten",
+   "author": "エルトリア",
+   "day": 3,
+   "where": "東ツ53b",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "top-seller"
+   ],
+   "times": [],
+   "notes": "#1 Day 3 sales rank (aggregator); not a wall circle",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24016416/",
+    "https://x.com/glanblue_0079"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24016416/"
+    ]
+   }
+  },
+  {
+   "id": "circle-nyuu-koubou",
+   "kind": "circle",
+   "name": "にゅう工房",
+   "nameAlt": "Nyuu Koubou",
+   "author": "にゅう",
+   "day": 3,
+   "where": "東テ01ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "top-seller"
+   ],
+   "times": [],
+   "notes": "#2 Day 3 sales rank (aggregator). Own post agrees with the space",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24010086/",
+    "https://x.com/nyu7nyu"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24010086/"
+    ]
+   }
+  },
+  {
+   "id": "circle-yamanashi-musume",
+   "kind": "circle",
+   "name": "やまなし娘。",
+   "nameAlt": "Yamanashi Musume.",
+   "author": "シツジ",
+   "day": 3,
+   "where": "東ナ02ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "top-seller"
+   ],
+   "times": [],
+   "notes": "#3 Day 3 sales rank (aggregator)",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24016471/"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24016471/"
+    ]
+   }
+  },
+  {
+   "id": "circle-aomizuan",
+   "kind": "circle",
+   "name": "青水庵",
+   "nameAlt": "Aomizuan",
+   "author": "青水庵 / 蜜姫モカ",
+   "day": 3,
+   "where": "東オ03a",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "top-seller"
+   ],
+   "times": [],
+   "notes": "#4 Day 3 sales rank (aggregator)",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24012461/",
+    "https://x.com/ti_jiyuugyou"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24012461/"
+    ]
+   }
+  },
+  {
+   "id": "circle-kaminendo-corp",
+   "kind": "circle",
+   "name": "KAMINENDO.CORP",
+   "nameAlt": null,
+   "author": "あかざわRED",
+   "day": 3,
+   "where": "東ス23ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "top-seller"
+   ],
+   "times": [],
+   "notes": "#6 Day 3 sales rank (aggregator)",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24008190/",
+    "https://x.com/akazawared"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24008190/"
+    ]
+   }
+  },
+  {
+   "id": "circle-cior",
+   "kind": "circle",
+   "name": "Cior",
+   "nameAlt": null,
+   "author": "ken-1, 夜桜",
+   "day": 3,
+   "where": "東ウ46ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "top-seller"
+   ],
+   "times": [],
+   "notes": "#7 Day 3 sales rank (aggregator)",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24004114/",
+    "https://x.com/Cior2014"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24004114/"
+    ]
+   }
+  },
+  {
+   "id": "circle-shakestyle",
+   "kind": "circle",
+   "name": "shakestyle",
+   "nameAlt": null,
+   "author": "ShAKe",
+   "day": 3,
+   "where": "東ヌ02a",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "top-seller"
+   ],
+   "times": [],
+   "notes": "#10 Day 3 sales rank (aggregator)",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24030939/",
+    "https://x.com/shake_st"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24030939/"
+    ]
+   }
+  },
+  {
+   "id": "circle-usotsukiya",
+   "kind": "circle",
+   "name": "嘘つき屋",
+   "nameAlt": "Usotsukiya",
+   "author": "大嘘",
+   "day": 3,
+   "where": "東ウ07ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "top-seller"
+   ],
+   "times": [],
+   "notes": "#14 Day 3 sales rank (aggregator)",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24007177/",
+    "https://x.com/U_S_O"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24007177/"
+    ]
+   }
+  },
+  {
+   "id": "circle-j9-kagekidan",
+   "kind": "circle",
+   "name": "J9歌劇団",
+   "nameAlt": "J9 Kagekidan",
+   "author": "じぇいく",
+   "day": 3,
+   "where": "東ウ49ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "top-seller"
+   ],
+   "times": [],
+   "notes": "#16 Day 3 sales rank (aggregator)",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24011523/",
+    "https://x.com/JAKE_jsck"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24011523/"
+    ]
+   }
+  },
+  {
+   "id": "circle-ssb",
+   "kind": "circle",
+   "name": "SSB",
+   "nameAlt": null,
+   "author": "まりりん",
+   "day": 3,
+   "where": "東ス32b",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "top-seller"
+   ],
+   "times": [],
+   "notes": "#17 Day 3 sales rank (aggregator)",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24016603/",
+    "https://x.com/maririso"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24016603/"
+    ]
+   }
+  },
+  {
+   "id": "circle-nosebleed",
+   "kind": "circle",
+   "name": "NOSEBLEED",
+   "nameAlt": null,
+   "author": "宮元一佐",
+   "day": 3,
+   "where": "東ウ09ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult"
+   ],
+   "times": [],
+   "notes": "Day 3 sales rank #45 (aggregator)",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24022921/",
+    "https://x.com/Miyamoto_Issa"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24022921/"
+    ]
+   }
+  },
+  {
+   "id": "circle-nikukyu",
+   "kind": "circle",
+   "name": "nikukyu",
+   "nameAlt": null,
+   "author": "佐々木篠, しにま",
+   "day": 3,
+   "where": "東オ17ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "game"
+   ],
+   "times": [],
+   "notes": "Adult game circle. Also named as a Day 3 partner of the 072 Project corporate booth",
+   "links": [
+    "https://comicmarket-labo.com/c109/circle/24018069/",
+    "https://akihabara-bc.jp/comiket-stage-guide/",
+    "https://x.com/nikukyu_game"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/circle/24018069/",
+     "https://akihabara-bc.jp/comiket-stage-guide/"
+    ]
+   }
+  },
+  {
+   "id": "circle-climbcrown",
+   "kind": "circle",
+   "name": "CLIMBCROWN",
+   "nameAlt": "クライムクラウン",
+   "author": null,
+   "day": 3,
+   "where": "木東コ-60b",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult"
+   ],
+   "times": [],
+   "notes": "X profile: 「🔞C109 木曜日 東1ホール コ-60b」",
+   "links": [
+    "https://www.sotwe.com/climbcrown",
+    "https://comicmarket-labo.com/c109/day3/east123-ko/"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://www.sotwe.com/climbcrown",
+     "https://comicmarket-labo.com/c109/day3/east123-ko/"
+    ]
+   }
+  },
+  {
+   "id": "circle-chocolate-ichiha-moka",
+   "kind": "circle",
+   "name": "ショコラテ",
+   "nameAlt": null,
+   "author": "一葉モカ",
+   "day": 3,
+   "where": "東ス09ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult"
+   ],
+   "times": [],
+   "notes": "Also on Day 1 at 東ア16ab (ブルーアーカイブ). This entry is the Day 3 男性向 space",
+   "links": [
+    "https://comicmarket-labo.com/c109/ranking/day3/"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://comicmarket-labo.com/c109/ranking/day3/"
+    ]
+   }
+  },
+  {
+   "id": "circle-high-risk-revolution",
+   "kind": "circle",
+   "name": "HIGH RISK REVOLUTION",
+   "nameAlt": null,
+   "author": "あいざわひろし",
+   "day": 3,
+   "where": "木東A-05ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "wall",
+    "game"
+   ],
+   "times": [],
+   "notes": "East 7. Circle blog title says 12/31 東7 A-05ab (shared with ときパ準備会). Could not open the page (SSL error), so new books are unknown",
+   "links": [
+    "http://www.highriskrevolution.com/wp/blog/2026/11/16/fantia-4327415/",
+    "https://comicmarket-labo.com/c109/circle/24018258/"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "reported",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "http://www.highriskrevolution.com/wp/blog/2026/11/16/fantia-4327415/"
+    ]
+   }
+  },
+  {
+   "id": "circle-aliceflag",
+   "kind": "circle",
+   "name": "AliceFlag",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "木東H-12ab",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "adult",
+    "game"
+   ],
+   "times": [],
+   "notes": "East 7. ブルーアーカイブ R-18 anthology (e.g. マジでHなMomoTalk). The same circle is also on Day 1 at 東1 ア-03ab (all-ages)",
+   "links": [
+    "https://teamaliceflag.wixsite.com/project"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "reported",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://teamaliceflag.wixsite.com/project"
+    ]
+   }
+  },
+  {
+   "id": "corp-hoyoverse-stage",
+   "kind": "corporate",
+   "name": "崩壊：スターレイル & ゼンレスゾーンゼロ 展示・ステージ (HoYoverse)",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "企業2621",
+   "hall": "S4",
+   "priority": 2,
+   "tags": [
+    "corporate",
+    "game",
+    "cosplay"
+   ],
+   "times": [],
+   "notes": "Stage with MC and cosplayer shows, plus novelties. ZZZ's first Comiket. No Genshin booth at C109. Bangboo bag / postcard novelty reports are unverified",
+   "links": [
+    "https://www.comiket.co.jp/info-a/C109/C109kigyou/C109_Kigyou_Booth_Pamphlet.pdf",
+    "https://x.com/ZZZ_JP/status/2127745893222981853",
+    "https://x.com/houkaistarrail/status/2131380983270093196"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://www.comiket.co.jp/info-a/C109/C109kigyou/C109_Kigyou_Booth_Pamphlet.pdf"
+    ]
+   }
+  },
+  {
+   "id": "corp-hoyoverse-shop",
+   "kind": "corporate",
+   "name": "崩壊：スターレイル & ゼンレスゾーンゼロ 物販 (HoYoverse)",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "企業2511",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "corporate",
+    "game",
+    "merch"
+   ],
+   "times": [],
+   "notes": "Goods sales. Hall probably S4 (inferred from the booth number). HSR venue-limited bonuses",
+   "links": [
+    "https://www.comiket.co.jp/info-a/C109/C109kigyou/C109_Kigyou_Booth_Pamphlet.pdf"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://www.comiket.co.jp/info-a/C109/C109kigyou/C109_Kigyou_Booth_Pamphlet.pdf"
+    ]
+   }
+  },
+  {
+   "id": "corp-nikke",
+   "kind": "corporate",
+   "name": "勝利の女神：NIKKE",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "企業2641",
+   "hall": "S4",
+   "priority": 2,
+   "tags": [
+    "corporate",
+    "game",
+    "merch"
+   ],
+   "times": [],
+   "notes": "Theme 「勝利の福袋」. Limited goods and a special display; some items get post-event mail order",
+   "links": [
+    "https://x.com/NIKKE_japan/status/2132339805568544902",
+    "https://dengekionline.com/article/202612/97345"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/NIKKE_japan/status/2132339805568544902"
+    ]
+   }
+  },
+  {
+   "id": "corp-yostar",
+   "kind": "corporate",
+   "name": "Yostar",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "企業1111",
+   "hall": "W3",
+   "priority": 2,
+   "tags": [
+    "corporate",
+    "game",
+    "merch",
+    "cosplay"
+   ],
+   "times": [],
+   "notes": "ブルアカ / ステラソラ / アズレン / アズールプロミリア / 雀魂 goods. Free アズールプロミリア shopper. Arknights goods are at GRYPHLINE instead",
+   "links": [
+    "https://plus.yostar.co.jp/goods_c109/",
+    "https://dengekionline.com/article/202611/94617"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://plus.yostar.co.jp/goods_c109/"
+    ]
+   }
+  },
+  {
+   "id": "corp-gryphline",
+   "kind": "corporate",
+   "name": "GRYPHLINE (アークナイツ：エンドフィールド)",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "企業1151",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "corporate",
+    "game",
+    "merch"
+   ],
+   "times": [],
+   "notes": "Hall W3 or W4 (unconfirmed). Per-item limits, and stock is split across the 3 days. Hologram ticket at ¥5,500+, shopper at ¥11,000+",
+   "links": [
+    "https://www.comiket.co.jp/info-a/C109/C109kigyou/C109_Kigyou_Booth_Pamphlet.pdf",
+    "https://x.com/GLStore_JP/status/2124125682078990446"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://www.comiket.co.jp/info-a/C109/C109kigyou/C109_Kigyou_Booth_Pamphlet.pdf"
+    ]
+   }
+  },
+  {
+   "id": "corp-typemoon",
+   "kind": "corporate",
+   "name": "TYPE-MOON",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "企業1171",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "corporate",
+    "game",
+    "merch"
+   ],
+   "times": [],
+   "notes": "Days and lineup not announced as of 12/19. Hall W3 or W4 (unconfirmed)",
+   "links": [
+    "https://www.comiket.co.jp/info-a/C109/C109kigyou/C109_Kigyou_Booth_Pamphlet.pdf",
+    "https://typemoon.com/"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "reported",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://www.comiket.co.jp/info-a/C109/C109kigyou/C109_Kigyou_Booth_Pamphlet.pdf"
+    ]
+   }
+  },
+  {
+   "id": "corp-aquaplus",
+   "kind": "corporate",
+   "name": "アクアプラス",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "企業1322",
+   "hall": "W4",
+   "priority": 2,
+   "tags": [
+    "corporate",
+    "game",
+    "merch",
+    "timed"
+   ],
+   "times": [],
+   "notes": "12/31: WHITE ALBUM2 talk event with 米澤円 and 生天目仁美 (time TBA). The ガラポン lottery runs on Days 1-2 only. Cash only",
+   "links": [
+    "https://www.famitsu.com/article/202612/96268"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://www.famitsu.com/article/202612/96268"
+    ]
+   }
+  },
+  {
+   "id": "corp-falcom",
+   "kind": "corporate",
+   "name": "日本ファルコム創立45周年展 supported by BBSHOP",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "企業122",
+   "hall": "S3",
+   "priority": 2,
+   "tags": [
+    "corporate",
+    "game",
+    "merch"
+   ],
+   "times": [],
+   "notes": "Girls Area (南3). Sales only; early-release 45th-anniversary goods",
+   "links": [
+    "https://www.geestore.com/event/gallery/falcom45th/",
+    "https://www.comiket.co.jp/info-a/C109/C109kigyou/C109_Kigyou_Booth_Pamphlet.pdf"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "reported",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://www.geestore.com/event/gallery/falcom45th/"
+    ]
+   }
+  },
+  {
+   "id": "corp-koeitecmo",
+   "kind": "corporate",
+   "name": "ガストショップ & KT SPOT 出張所 (コーエーテクモ)",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "企業2313",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "corporate",
+    "game",
+    "merch"
+   ],
+   "times": [],
+   "notes": "Atelier goods (カリアのアトリエ, ライザ, ソフィー). South hall, exact hall unknown",
+   "links": [
+    "https://www.comiket.co.jp/info-a/C109/C109kigyou/C109_Kigyou_Booth_Pamphlet.pdf",
+    "https://www.gamecity.ne.jp/news/30576.html"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "reported",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://www.comiket.co.jp/info-a/C109/C109kigyou/C109_Kigyou_Booth_Pamphlet.pdf"
+    ]
+   }
+  },
+  {
+   "id": "corp-hololive",
+   "kind": "corporate",
+   "name": "ホロライブプロダクション (ホロじゃん)",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "企業2411",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "corporate",
+    "game"
+   ],
+   "times": [],
+   "notes": "First event booth for hololive mahjong. Probably S3",
+   "links": [
+    "https://www.comiket.co.jp/info-a/C109/C109kigyou/C109_Kigyou_Booth_Pamphlet.pdf"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "reported",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://www.comiket.co.jp/info-a/C109/C109kigyou/C109_Kigyou_Booth_Pamphlet.pdf"
+    ]
+   }
+  },
+  {
+   "id": "corp-gfl2",
+   "kind": "corporate",
+   "name": "ドールズフロントライン2 / ガールズフロントライン:ブルーコブナント",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "企業1241",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "corporate",
+    "game",
+    "merch",
+    "cosplay"
+   ],
+   "times": [],
+   "notes": "Booths 1241/1242. Novelties have daily caps. 6 cosplayers. Hall W3 or W4 (unconfirmed)",
+   "links": [
+    "https://koubo.jp/press-release/prtimes/c50327_r334"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://koubo.jp/press-release/prtimes/c50327_r334"
+    ]
+   }
+  },
+  {
+   "id": "corp-browndust2",
+   "kind": "corporate",
+   "name": "ブラウンダスト２ (NEOWIZ)",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "企業2541",
+   "hall": "S4",
+   "priority": 2,
+   "tags": [
+    "corporate",
+    "game",
+    "cosplay",
+    "timed"
+   ],
+   "times": [
+    {
+     "start": "14:00",
+     "end": "15:00",
+     "label": "ブラジョー！SP 第2部 (stage)"
+    }
+   ],
+   "notes": "10 cosplayers",
+   "links": [
+    "https://prtimes.jp/main/html/rd/p/000001896.000010988.html",
+    "https://akihabara-bc.jp/c109-corporate-booth-list/"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "reported",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://prtimes.jp/main/html/rd/p/000001896.000010988.html"
+    ]
+   }
+  },
+  {
+   "id": "corp-nte",
+   "kind": "corporate",
+   "name": "NTE (Perfect World)",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "企業2531",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "corporate",
+    "game",
+    "merch"
+   ],
+   "times": [],
+   "notes": "Probably S4",
+   "links": [
+    "https://www.comiket.co.jp/info-a/C109/C109kigyou/C109_Kigyou_Booth_Pamphlet.pdf"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "reported",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://www.comiket.co.jp/info-a/C109/C109kigyou/C109_Kigyou_Booth_Pamphlet.pdf"
+    ]
+   }
+  },
+  {
+   "id": "corp-trickcal",
+   "kind": "corporate",
+   "name": "トリッカル・もちもちほっぺ大作戦",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "企業2522",
+   "hall": null,
+   "priority": 2,
+   "tags": [
+    "corporate",
+    "game",
+    "merch"
+   ],
+   "times": [],
+   "notes": "Goods sales use a PRE-EVENT LOTTERY (事前抽選制). Probably S4",
+   "links": [
+    "https://www.comiket.co.jp/info-a/C109/C109kigyou/C109_Kigyou_Booth_Pamphlet.pdf",
+    "https://x.com/trickcal_jp/status/2133398557042585622"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "reported",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://www.comiket.co.jp/info-a/C109/C109kigyou/C109_Kigyou_Booth_Pamphlet.pdf"
+    ]
+   }
+  },
+  {
+   "id": "corp-miresi",
+   "kind": "corporate",
+   "name": "MIRESI：視えない未来 (Smilegate)",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "企業1461",
+   "hall": "W4",
+   "priority": 2,
+   "tags": [
+    "corporate",
+    "game",
+    "cosplay"
+   ],
+   "times": [],
+   "notes": "14-cosplayer lineup including えなこ and 篠崎こころ. Each performer's days are still TBA",
+   "links": [
+    "https://prtimes.com/main/html/rd/p/000000248.000137745.html",
+    "https://miresi.onstove.com/ja/comiket109"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://prtimes.com/main/html/rd/p/000000248.000137745.html"
+    ]
+   }
+  },
+  {
+   "id": "cos-enako",
+   "kind": "cosplayer",
+   "name": "えなこ",
+   "nameAlt": "Enako",
+   "author": null,
+   "day": 3,
+   "where": "企業1461",
+   "hall": "W4",
+   "priority": 1,
+   "tags": [
+    "cosplay",
+    "corporate"
+   ],
+   "times": [],
+   "notes": "CONFIRMED guest at MIRESI (Smilegate) booth No.1461, but her DAY and TIMES are NOT announced (as of 12/19), and her character is still '???'. No C109 circle space found for えなこみゅ; if one appears it would likely be Day 2 (コスプレ genre). Recheck @enako_cos and @Miresi_jp before 12/29",
+   "links": [
+    "https://prtimes.com/main/html/rd/p/000000248.000137745.html",
+    "https://www.chunichi.co.jp/article/1351553",
+    "https://miresi.onstove.com/ja/comiket109",
+    "https://x.com/enako_cos/status/2130577732543389941"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "unverified",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://prtimes.com/main/html/rd/p/000000248.000137745.html"
+    ]
+   }
+  },
+  {
+   "id": "cos-iori-moe",
+   "kind": "cosplayer",
+   "name": "伊織もえ",
+   "nameAlt": "Iori Moe",
+   "author": null,
+   "day": 3,
+   "where": "企業1111",
+   "hall": "W3",
+   "priority": 2,
+   "tags": [
+    "cosplay",
+    "corporate",
+    "timed"
+   ],
+   "times": [],
+   "notes": "Official: special guest at Yostar on 12/31 for part of the day. Time not announced",
+   "links": [
+    "https://plus.yostar.co.jp/goods_c109/",
+    "https://x.com/iorimoe_five/status/2130975243179274315"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://plus.yostar.co.jp/goods_c109/"
+    ]
+   }
+  },
+  {
+   "id": "cos-kashou-roshieru",
+   "kind": "cosplayer",
+   "name": "火将ロシエル",
+   "nameAlt": "Kashou Roshieru",
+   "author": null,
+   "day": 3,
+   "where": "企業2541",
+   "hall": "S4",
+   "priority": 2,
+   "tags": [
+    "cosplay",
+    "corporate",
+    "timed"
+   ],
+   "times": [
+    {
+     "start": "14:00",
+     "end": "15:00",
+     "label": "ブラジョー！SP 第2部 (booth stage)"
+    }
+   ],
+   "notes": "As ピュア・サンタ 神聖ユースティア. Her own post gives 12/29 and 12/31",
+   "links": [
+    "https://prtimes.com/main/html/rd/p/000001896.000010988.html",
+    "https://x.com/Kasyou3roshieru"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "reported",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://prtimes.com/main/html/rd/p/000001896.000010988.html"
+    ]
+   }
+  },
+  {
+   "id": "cos-shinozaki-kokoro",
+   "kind": "cosplayer",
+   "name": "篠崎こころ",
+   "nameAlt": "Shinozaki Kokoro",
+   "author": null,
+   "day": 3,
+   "where": "企業1461",
+   "hall": "W4",
+   "priority": 2,
+   "tags": [
+    "cosplay",
+    "corporate"
+   ],
+   "times": [],
+   "notes": "In the MIRESI lineup; days not announced",
+   "links": [
+    "https://prtimes.com/main/html/rd/p/000000248.000137745.html"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "unverified",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://prtimes.com/main/html/rd/p/000000248.000137745.html"
+    ]
+   }
+  },
+  {
+   "id": "cos-usadango",
+   "kind": "cosplayer",
+   "name": "兎団子",
+   "nameAlt": "Usadango",
+   "author": null,
+   "day": 3,
+   "where": "企業1111",
+   "hall": "W3",
+   "priority": 2,
+   "tags": [
+    "cosplay",
+    "corporate"
+   ],
+   "times": [],
+   "notes": "Yostar official cosplayer (源千代, アズールプロミリア). Her own post says all 3 days; a photo session is planned (time TBA)",
+   "links": [
+    "https://plus.yostar.co.jp/goods_c109/",
+    "https://x.com/usadango27/status/2130868031840784826"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "reported",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://plus.yostar.co.jp/goods_c109/"
+    ]
+   }
+  },
+  {
+   "id": "cos-yukine",
+   "kind": "cosplayer",
+   "name": "ゆきね",
+   "nameAlt": "Yukine",
+   "author": null,
+   "day": 3,
+   "where": "企業1161",
+   "hall": "W4",
+   "priority": 2,
+   "tags": [
+    "cosplay",
+    "corporate",
+    "timed"
+   ],
+   "times": [
+    {
+     "start": "10:30",
+     "end": "12:00",
+     "label": "appearance"
+    },
+    {
+     "start": "12:45",
+     "end": "14:00",
+     "label": "appearance"
+    },
+    {
+     "start": "14:45",
+     "end": "16:00",
+     "label": "appearance"
+    }
+   ],
+   "notes": "As 雪音クリス at the シンフォギア booth, all 3 days",
+   "links": [
+    "https://x.com/SYMPHOGEAR/status/2130950666814194017",
+    "https://x.com/yukinedaihuku/status/2130951232324038853"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "reported",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/SYMPHOGEAR/status/2130950666814194017"
+    ]
+   }
+  },
+  {
+   "id": "cos-ayuno",
+   "kind": "cosplayer",
+   "name": "あゆの",
+   "nameAlt": "Ayuno",
+   "author": null,
+   "day": 3,
+   "where": "企業1422",
+   "hall": "W4",
+   "priority": 2,
+   "tags": [
+    "cosplay",
+    "corporate",
+    "timed"
+   ],
+   "times": [
+    {
+     "start": "12:00",
+     "end": "12:30",
+     "label": "撮影会"
+    },
+    {
+     "start": "14:00",
+     "end": "14:30",
+     "label": "撮影会"
+    }
+   ],
+   "notes": "アイマリンプロジェクト++ (三洋) booth",
+   "links": [
+    "https://x.com/sanyobussan/status/2132763037614346519",
+    "https://x.com/ayunochan_/status/2130965847439299009"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "reported",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/sanyobussan/status/2132763037614346519"
+    ]
+   }
+  },
+  {
+   "id": "cos-himawari-alice-nya",
+   "kind": "cosplayer",
+   "name": "ひまわりありす / にゃあ＊",
+   "nameAlt": "Himawari Alice / Nya",
+   "author": null,
+   "day": 3,
+   "where": "企業1333",
+   "hall": "W4",
+   "priority": 2,
+   "tags": [
+    "cosplay",
+    "corporate",
+    "timed"
+   ],
+   "times": [
+    {
+     "start": "11:00",
+     "label": "ありす demo"
+    },
+    {
+     "start": "12:00",
+     "label": "ありす demo"
+    },
+    {
+     "start": "13:00",
+     "label": "ありす demo"
+    },
+    {
+     "start": "14:30",
+     "label": "ありす demo"
+    },
+    {
+     "start": "11:30",
+     "label": "にゃあ＊ demo"
+    },
+    {
+     "start": "12:30",
+     "label": "にゃあ＊ demo"
+    },
+    {
+     "start": "14:00",
+     "label": "にゃあ＊ demo"
+    },
+    {
+     "start": "15:00",
+     "label": "にゃあ＊ demo"
+    }
+   ],
+   "notes": "ki-labs LOCOL game-demo sessions. No 15:30 session on 12/31",
+   "links": [
+    "https://x.com/future_ki_labs/status/2133521638289469446"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "reported",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/future_ki_labs/status/2133521638289469446"
+    ]
+   }
+  },
+  {
+   "id": "cos-chiri-sakura",
+   "kind": "cosplayer",
+   "name": "千凛さくら",
+   "nameAlt": "Chiri Sakura",
+   "author": null,
+   "day": 3,
+   "where": "企業2423",
+   "hall": "S3",
+   "priority": 2,
+   "tags": [
+    "cosplay",
+    "corporate",
+    "timed"
+   ],
+   "times": [
+    {
+     "start": "14:30",
+     "label": "年末特番 live stream"
+    }
+   ],
+   "notes": "ラストオリジン booth (as ワーグ), 12/29 and 12/31. Myo ゆき and 藤原澪 also appear on 12/31",
+   "links": [
+    "https://prtimes.com/main/html/rd/p/000000233.000155525.html"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "reported",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://prtimes.com/main/html/rd/p/000000233.000155525.html"
+    ]
+   }
+  },
+  {
+   "id": "cos-tsukimi-tsukune",
+   "kind": "cosplayer",
+   "name": "月海つくね ほか (HoYoverse stage)",
+   "nameAlt": "Tsukimi Tsukune et al.",
+   "author": null,
+   "day": 3,
+   "where": "企業2621",
+   "hall": "S4",
+   "priority": 2,
+   "tags": [
+    "cosplay",
+    "corporate"
+   ],
+   "times": [],
+   "notes": "月海つくね as Ellen (ZZZ) on 12/29 and 12/31. 11 cosplayers on the booth stage; per-person times not announced",
+   "links": [
+    "https://x.com/ZZZ_JP/status/2127745893222981853",
+    "https://x.com/XaiabP/status/2129910487903338810"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "reported",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/ZZZ_JP/status/2127745893222981853"
+    ]
+   }
+  },
+  {
+   "id": "area-cosplay-east8",
+   "kind": "area",
+   "name": "コスプレエリア 東8ホール (内+外)",
+   "nameAlt": "Cosplay area, East 8",
+   "author": null,
+   "day": 3,
+   "where": null,
+   "hall": "E8",
+   "priority": 3,
+   "tags": [
+    "cosplay"
+   ],
+   "times": [],
+   "notes": "Closes 16:00 on Day 3. Also outside E7 (アンテナサイト), the West rooftop (屋上展示場), and the garden north of the Conference Tower 1F",
+   "links": [
+    "https://www.comiket.co.jp/info-p/"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://www.comiket.co.jp/info-p/"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+__pycache__/
+
+# Raw downloads (OSM extracts, PDFs) stay outside the repo or here:
+data/raw/
+# Personal exports you do not want versioned: name them *.private.json
+*.private.json

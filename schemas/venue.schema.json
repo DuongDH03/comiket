@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "venue.schema.json",
+  "title": "venue/1: venue geometry generated from OpenStreetMap",
+  "type": "object",
+  "required": ["schema", "id", "name", "attribution", "frame", "features"],
+  "properties": {
+    "schema": { "const": "venue/1" },
+    "id": { "type": "string" },
+    "name": { "type": "object" },
+    "attribution": { "type": "string" },
+    "generated": { "type": "object" },
+    "frame": {
+      "type": "object",
+      "required": ["origin", "mPerDegLat", "mPerDegLng"],
+      "properties": {
+        "origin": { "type": "object", "required": ["lat", "lng"], "properties": { "lat": { "type": "number" }, "lng": { "type": "number" } } },
+        "axes": { "type": "string" },
+        "mPerDegLat": { "type": "number" },
+        "mPerDegLng": { "type": "number" }
+      }
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "name"],
+        "properties": {
+          "id": { "type": "string" },
+          "kind": { "enum": ["hall", "building", "corridor", "area", "station"] },
+          "name": { "type": "object", "required": ["ja", "en"] },
+          "zone": { "enum": ["east", "west-south", "other"] },
+          "level": { "type": ["integer", "null"] },
+          "osm": { "type": ["string", "null"] },
+          "polygon": { "type": ["array", "null"], "items": { "$ref": "#/$defs/xy" } },
+          "polygonLatLng": { "type": ["array", "null"], "items": { "$ref": "#/$defs/xy" } },
+          "centroid": { "oneOf": [{ "$ref": "#/$defs/xy" }, { "type": "null" }] },
+          "areaM2": { "type": ["number", "null"] },
+          "frame": {
+            "oneOf": [
+              { "type": "null" },
+              {
+                "type": "object", "required": ["origin", "angleDeg", "w", "h"],
+                "properties": { "origin": { "$ref": "#/$defs/xy" }, "angleDeg": { "type": "number" }, "w": { "type": "number" }, "h": { "type": "number" } }
+              }
+            ]
+          },
+          "point": { "$ref": "#/$defs/xy" },
+          "pointLatLng": { "$ref": "#/$defs/xy" },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "xy": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } }
+  }
+}
