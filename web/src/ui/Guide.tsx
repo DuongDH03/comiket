@@ -8,6 +8,11 @@ import type { VenueFeature, XY } from '../data/schemas'
 import { useApp } from '../store/store'
 import { Stamp, Wordmark } from './Brand'
 import { InstallSteps } from './InstallSteps'
+import shotBrowse from '../assets/guide/list-browse.webp'
+import shotRoute from '../assets/guide/list-route.webp'
+import shotGot from '../assets/guide/map-got.webp'
+import shotMark from '../assets/guide/share-mark.webp'
+import shotCopy from '../assets/guide/share-copy.webp'
 import './guide.css'
 
 type Zone = 'east' | 'west' | 'south'
@@ -198,40 +203,46 @@ export function Guide({ open, onClose, startPage = 0 }: { open: boolean; onClose
       kicker: 'Before the day',
       title: 'Plan in the List tab',
       body: (
-        <ol className="gd-steps">
-          <li>
-            <b>Browse</b> the researched circles, booths and cosplayers. Tap ☆ to put one in <b>My list</b>.
-          </li>
-          <li>
-            Open a circle to set <b>Must / Want / Maybe</b>, notes and the next sale time.
-          </li>
-          <li>
-            In My list, switch to <b>Route</b> for a walking order: musts first, then the shortest way round.
-          </li>
-          <li>
-            Know a space code? <b>+</b> adds it straight to My list.
-          </li>
-        </ol>
+        <>
+          <Shot src={shotBrowse} alt="List, Browse tab: the star on a circle's row is ringed" caption="Browse: tap ☆ to put a circle in My list" />
+          <ol className="gd-steps">
+            <li>
+              <b>Browse</b> the researched circles, booths and cosplayers. Tap <b>☆</b> to put one in <b>My list</b>.
+            </li>
+            <li>
+              Open a circle to set <b>Must / Want / Maybe</b>, notes and the next sale time.
+            </li>
+          </ol>
+          <Shot src={shotRoute} alt="My list with the By hall / Route switch ringed, stops numbered" caption="My list → Route: numbered stops in walking order" />
+          <ol className="gd-steps" start={3}>
+            <li>
+              In My list, switch to <b>Route</b>: musts first, then the shortest way round. Each hall shows how far the walk is.
+            </li>
+            <li>
+              Know a space code? <b>+</b> adds it straight to My list.
+            </li>
+          </ol>
+        </>
       ),
     },
     {
       kicker: 'On the day',
       title: 'Walk it with the Map tab',
       body: (
-        <ol className="gd-steps">
-          <li>
-            Tap a dot for its card. <b>Got it</b> ticks it, marks you there and shows the next stop.
-          </li>
-          <li>
-            <b>Long-press</b> the map to mark where you are. GPS is rough indoors, so marks win.
-          </li>
-          <li>
-            <b>1F / 4F</b> switches floors. The chip at the top says which hall you're looking at.
-          </li>
-          <li>
-            The <b>people button</b> copies your spot as one line of text for the group chat (Messenger). Copy friends' lines and <b>Paste</b> them there to pin them.
-          </li>
-        </ol>
+        <>
+          <Shot src={shotGot} alt="Map with a circle's card open and the Got it button ringed" caption="Tap a dot, then Got it: you're marked there and the next stop opens" />
+          <ol className="gd-steps">
+            <li>
+              Tap a dot for its card. <b>Got it</b> ticks it, marks you there and opens the next stop. <b>Next stop</b> at the bottom does the same any time.
+            </li>
+            <li>
+              <b>Long-press</b> the map to mark where you are. GPS is rough indoors, so marks win.
+            </li>
+            <li>
+              <b>1F / 4F</b> switches floors, and <b>3D</b> tilts the map (or drag up with two fingers). The chip at the top says which hall you're looking at.
+            </li>
+          </ol>
+        </>
       ),
     },
     {
@@ -241,10 +252,14 @@ export function Guide({ open, onClose, startPage = 0 }: { open: boolean; onClose
         <>
           <p className="gd-lead">Your spot goes to the group chat as one line of plain text. No account, no server, and it works on bad signal.</p>
           <h3 className="gd-sub">Send yours</h3>
+          <Shot src={shotMark} alt="Mark where you are sheet with the Mark & share button ringed" caption="Long-press the map → Mark & share" />
           <ol className="gd-steps">
             <li>
               <b>Long-press the map</b> where you are, then <b>Mark & share</b>. (Ticking <b>Got it</b> on a circle marks you there too.)
             </li>
+          </ol>
+          <Shot src={shotCopy} alt="Friends sheet with the message and the Copy button ringed" caption="Your message, ready to Copy" />
+          <ol className="gd-steps" start={2}>
             <li>
               Add your name the first time, then tap <b>Copy</b> (on a phone you can also tap <b>Share…</b>).
             </li>
@@ -427,3 +442,14 @@ function VenueSketch({ features, anchors }: { features: VenueFeature[]; anchors:
     </svg>
   )
 }
+
+/** A real screenshot of the app (tools/guide/capture_guide_shots.mjs), ringed where to tap. */
+function Shot({ src, alt, caption }: { src: string; alt: string; caption: string }) {
+  return (
+    <figure className="gd-shot">
+      <img src={src} alt={alt} loading="lazy" decoding="async" />
+      <figcaption>{caption}</figcaption>
+    </figure>
+  )
+}
+

@@ -534,3 +534,114 @@
     margin-left: 0;
   }
 }
+
+/* Screenshots: a printed card with the shot inset, caption underneath. */
+.gd-shot {
+  margin: 4px 0 14px;
+  padding: 6px;
+  background: var(--surface);
+  border: var(--frame);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-print);
+}
+.gd-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--r-card) - 6px);
+  background: var(--surface-2);
+}
+.gd-shot figcaption {
+  padding: 8px 6px 2px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+}
+/* The shots are light-mode captures: tone them down a touch on dark paper. */
+@media (prefers-color-scheme: dark) {
+  .gd-shot img {
+    filter: brightness(0.88);
+  }
+}
+.gd-steps + .gd-shot {
+  margin-top: 14px;
+}
+
+/* Drawn Safari: a share menu over the bottom toolbar, the two taps ringed. */
+.ins-mock {
+  margin: 0;
+}
+.ins-mock-phone {
+  overflow: hidden;
+  border-radius: var(--r-card);
+  border: var(--frame);
+  background: var(--surface-2);
+  box-shadow: var(--shadow-print);
+}
+.ins-mock-menu {
+  margin: 12px 12px 10px;
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.ins-mock-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  font-size: 15px;
+  color: var(--ink);
+}
+.ins-mock-row + .ins-mock-row {
+  border-top: 1px solid var(--hairline);
+}
+.ins-mock-row.is-dim {
+  opacity: 0.45;
+}
+.ins-mock-row.is-hit {
+  font-weight: 700;
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+}
+.ins-mock-ico {
+  width: 20px;
+  text-align: center;
+  color: var(--ink-2);
+}
+.ins-mock-bar {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  height: 48px;
+  border-top: 1px solid var(--hairline-strong);
+  background: var(--surface);
+  font-size: 20px;
+  color: var(--accent-2);
+}
+.ins-mock-bar > span {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 36px;
+}
+.ins-mock-bar > .is-hit {
+  border-radius: 10px;
+  outline: 3px solid var(--accent);
+  background: var(--accent-soft);
+}
+.ins-mock-bar .ins-glyph,
+.ins-mock-row .ins-glyph {
+  width: 22px;
+  height: 22px;
+  vertical-align: 0;
+}
+.ins-mock figcaption {
+  padding: 6px 4px 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}

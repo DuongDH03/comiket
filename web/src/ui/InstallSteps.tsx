@@ -68,8 +68,44 @@ const DotsGlyph = () => (
   </svg>
 )
 
+/** A drawn (not screenshotted) Safari: the toolbar's Share button, then the menu row. */
+function SafariMock() {
+  return (
+    <figure className="ins-mock" aria-label="Safari: tap Share in the toolbar, then Add to Home Screen in the menu">
+      <div className="ins-mock-phone" aria-hidden="true">
+        <div className="ins-mock-menu">
+          <div className="ins-mock-row">
+            Copy <span className="ins-mock-ico">⧉</span>
+          </div>
+          <div className="ins-mock-row">
+            Add Bookmark <span className="ins-mock-ico">▢</span>
+          </div>
+          <div className="ins-mock-row is-hit">
+            Add to Home Screen <AddGlyph />
+          </div>
+          <div className="ins-mock-row is-dim">
+            Find on Page <span className="ins-mock-ico">⌕</span>
+          </div>
+        </div>
+        <div className="ins-mock-bar">
+          <span>‹</span>
+          <span>›</span>
+          <span className="is-hit">
+            <ShareGlyph />
+          </span>
+          <span>▢</span>
+          <span>⧉</span>
+        </div>
+      </div>
+      <figcaption>Safari's toolbar → Share → Add to Home Screen</figcaption>
+    </figure>
+  )
+}
+
 function IosSteps() {
   return (
+    <>
+    <SafariMock />
     <ol className="ins-steps">
       <li>
         Tap <ShareGlyph /> <b>Share</b> in Safari's toolbar (bottom of the screen; top right on iPad).
@@ -81,6 +117,7 @@ function IosSteps() {
         Close Safari and open <b>Ariake</b> from the new icon. Use only that icon from now on: it keeps its own list, separate from Safari.
       </li>
     </ol>
+    </>
   )
 }
 function AndroidSteps() {

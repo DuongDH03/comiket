@@ -61,7 +61,7 @@ export default defineConfig(({ command, mode }) => ({
       workbox: {
         // Everything the app needs at the venue is precached, including lazily
         // imported data chunks (seed lists, layouts).
-        globPatterns: ['**/*.{js,css,html,svg,png,webmanifest,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,webp,webmanifest,woff2}'],
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
         // First install: take control right away so runtime caches (avatars) work
