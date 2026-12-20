@@ -31,7 +31,7 @@ Three tabs, not four:
 |---|---|---|
 | **Map** | The venue, your circles, you | Default tab once data exists |
 | **List** | My list ↔ Browse, search, filters, quick add | Default tab on first run (shows onboarding) |
-| **More** | Data (load candidates, import, export/share), day, install checklist, about, reset | Import/Settings merged; no separate Import tab |
+| **More** | Data (load candidates, share/add lists as text, Advanced: backup and files), day, install checklist, about, reset | Import/Settings merged; no separate Import tab |
 
 **First run (no targets).** Map and List both show the **onboarding card**:
 - the event and day ("C109 · 3日目 · Thu 12/31");
@@ -46,9 +46,17 @@ Three tabs, not four:
 - A new screen with something to learn gets its own "?" and guide page (or points at an existing one) via `GUIDE_PAGE`.
 
 **Import is reachable in three ways:**
-- the onboarding card;
-- List → top-right "⋯" menu → Import / Export;
+- the onboarding card ("Add a list (text or file)" → More → Data);
+- List → top-right "⋯" menu → **Share list as text**, **Add from text**, and **Backup and files** (→ More);
 - More → Data.
+
+**Lists travel as plain text (D24).** More → Data has, under the candidates:
+- **Share and add lists**: "Share list as text" and "Add from text" rows (the same sheets as the List ⋯ menu), with a footnote showing a sample line.
+- **Advanced** (a closed disclosure, pink chevron): Choose file (.json, .csv or .txt), Paste a backup (JSON/CSV), and **Full backup** (the JSON export sheet). List text pasted or opened there goes to Add from text.
+
+The sheets:
+- **Share list as text:** a segmented My list · N / All of Day 3 · N, an optional "Your name" field (the `myName` setting, shared with Friends), the text in a read-only box (16 px, wraps, scrolls), one line of help. Footer: **Copy** (primary) plus **Share…** on phones with `navigator.share`, or **Save as .txt** on computers (D16 rule). Empty list: a paper note saying what to do instead of a blank box.
+- **Add from text:** a textarea, **Paste** and **Open a .txt file** (or Clear), one line on how matching works; the primary is **Add to My list**. The result replaces the form: a done stamp, the plain-words summary ("Added 10 to My list, 2 new circles, 1 line not understood"), a "Not understood" list with how to fix it, a pointer to Friends for spot lines, and **Undo** / **Open My list**.
 
 ## 3. Identity and visual system
 Tokens live in `web/src/index.css` (`:root`). Components may only use tokens,

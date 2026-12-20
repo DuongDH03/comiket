@@ -281,6 +281,9 @@ export function Guide({ open, onClose, startPage = 0 }: { open: boolean; onClose
             Typing works too: <b>yuu at 東1ア02</b> pins Yuu. A place on its own (<b>東1ア02</b>) becomes the ★ Meet-up pin. A pin shows where someone was when they
             shared, not where they are now.
           </p>
+          <p className="gd-note">
+            Lists travel the same way: List <b>⋯</b> → <b>Share list as text</b>, and a friend pastes it into <b>Add from text</b>.
+          </p>
         </>
       ),
     },

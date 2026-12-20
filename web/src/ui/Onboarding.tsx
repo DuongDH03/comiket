@@ -51,7 +51,7 @@ export function Onboarding({ onImport }: { onImport: () => void }) {
           )}
           <button type="button" className="btn btn-block onb-secondary" onClick={onImport}>
             <IconFile width={20} height={20} />
-            Import a list (file or paste)
+            Add a list (text or file)
           </button>
         </div>
         {err && (

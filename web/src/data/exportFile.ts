@@ -128,6 +128,8 @@ export type Detected =
   | { kind: 'layout'; file: LayoutFile; warnings: string[] }
   | { kind: 'csv'; format: 'simple' | 'webcatalog'; items: TargetItem[]; errors: string[]; warnings: string[] }
   | { kind: 'error'; message: string; issues: string[] }
+  /** Not JSON or CSV: a plain-text list ("must 東ア01ab 毛玉牛乳"), D24. */
+  | { kind: 'text'; text: string }
 
 const WEBCATALOG_HEAD = 'Header,ComicMarketCD-ROMCatalog,'
 
@@ -157,7 +159,8 @@ function eventWarning(fileEvent: string, eventId: string, what: string): string[
 
 /**
  * Works out what a file or pasted text is and validates it.
- * JSON with `schema: targets/1` or `layout/1`, a Webカタログ CSV, or a simple CSV.
+ * JSON with `schema: targets/1` or `layout/1`, a Webカタログ CSV, or a simple CSV;
+ * anything else is returned as list text (D24) for listText.ts to read.
  */
 export function detectImport(raw: string, eventId: string): Detected {
   const text = raw.replace(/^﻿/, '').trim()
@@ -195,12 +198,15 @@ export function detectImport(raw: string, eventId: string): Detected {
     return { kind: 'error', message: 'This JSON has no "schema" field, so it is not an Ariake Planner file.', issues: [] }
   }
 
-  if (firstLine.includes(',')) return fromCsv(text)
-  return {
-    kind: 'error',
-    message: 'Not a file this app understands. Expected a .targets.json / .layout.json file or a CSV with a header row.',
-    issues: [],
+  // A CSV has a "name" column, or commas on every line. A list line with a comma in
+  // a circle's name is still list text.
+  if (firstLine.includes(',')) {
+    const hasName = firstLine.split(',').some((h) => h.trim().toLowerCase() === 'name')
+    const lines = text.split(/\r?\n/).filter((l) => l.trim())
+    if (hasName || lines.every((l) => l.includes(','))) return fromCsv(text)
   }
+  // Anything else is a plain-text list (D24), read line by line by listText.ts.
+  return { kind: 'text', text }
 }
 
 function fromCsv(text: string): Detected {

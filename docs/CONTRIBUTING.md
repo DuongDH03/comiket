@@ -42,8 +42,8 @@ Help find and check the circles, corporate booths and cosplayers worth visiting 
 
 ### 1. In the app (no computer needed)
 1. List → **+**, type the space code and the name, pick Must/Want/Maybe, and paste the source link into the notes.
-2. More → **Export**, then send the file in the group chat (or share it to the owner).
-3. The owner imports it (More → Import) and folds it into the shared list.
+2. More → Data → **Advanced** → **Full backup**, then send the file in the group chat (or share it to the owner). Use the backup, not "Share list as text": the text leaves out notes, so your source link wouldn't travel.
+3. The owner imports it (More → Data → Advanced → Choose file) and folds it into the shared list.
 
 ### 2. A spreadsheet
 Make a sheet with these columns and send it as CSV (UTF-8):
