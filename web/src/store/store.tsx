@@ -5,8 +5,11 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useReducer,
 import { bundledLayouts, event, model } from '../data/bundled'
 import { mergeTargets, type MergeMode, type MergeReport } from '../data/merge'
 import { resolveTarget, type Resolved } from '../data/resolve'
+import { planRoute, type RoutePlan, type Stop } from '../data/route'
+import { Spot, spotFromText } from '../data/spot'
 import { LayoutFile, TargetItem, type XY } from '../data/schemas'
 import type { Floor } from '../data/venueModel'
+import { hallName as hallLabel } from '../ui/format'
 
 export type Tab = 'map' | 'list' | 'more'
 export const TABS: Tab[] = ['map', 'list', 'more']
@@ -14,10 +17,20 @@ export const TABS: Tab[] = ['map', 'list', 'more']
 const TAB_ALIAS: Record<string, Tab> = { import: 'more', settings: 'more' }
 const tabFromHash = (h: string): Tab | null => (TABS.includes(h as Tab) ? (h as Tab) : (TAB_ALIAS[h] ?? null))
 
-export type Settings = { day: number; floor: Floor; listView: 'mine' | 'browse' }
+export type Settings = {
+  day: number
+  floor: Floor
+  listView: 'mine' | 'browse'
+  /** My list order: by hall, or the planned walk (D15). */
+  order: 'hall' | 'route'
+  /** Name on shared spots. */
+  myName: string
+}
 export type ManualPos = { xy: XY; floor: Floor; hall: string | null; label: string; ts: number }
 /** One-shot navigation hints (map focus, list filter). */
-export type Focus = { targetId?: string; hall?: string; halls?: string[] } | null
+export type Focus = { targetId?: string; hall?: string; halls?: string[]; spot?: string } | null
+/** A manual mark this recent is a route start. */
+export const ROUTE_START_MS = 10 * 60 * 1000 // same as the status pill (map/status.ts MANUAL_FRESH_MS)
 
 type State = {
   ready: boolean
@@ -26,6 +39,8 @@ type State = {
   layoutSource: string | null
   settings: Settings
   manualPos: ManualPos | null
+  /** Friends' shared spots, newest per name. */
+  friends: Spot[]
   tab: Tab
   focus: Focus
   openTargetId: string | null
@@ -37,8 +52,9 @@ const initial: State = {
   targets: [],
   layout: null,
   layoutSource: null,
-  settings: { day: defaultDay, floor: 1, listView: 'mine' },
+  settings: { day: defaultDay, floor: 1, listView: 'mine', order: 'hall', myName: '' },
   manualPos: null,
+  friends: [],
   tab: 'map',
   focus: null,
   openTargetId: null,
@@ -56,6 +72,8 @@ type Action =
   | { type: 'layout'; layout: LayoutFile | null; source: string | null }
   | { type: 'settings'; patch: Partial<Settings> }
   | { type: 'manualPos'; pos: ManualPos | null }
+  | { type: 'friend'; spot: Spot }
+  | { type: 'friendDel'; name: string }
   | { type: 'nav'; tab: Tab; focus?: Focus }
   | { type: 'open'; id: string | null }
   | { type: 'reset' }
@@ -89,6 +107,13 @@ function reducer(s: State, a: Action): State {
       return { ...s, settings: { ...s.settings, ...a.patch } }
     case 'manualPos':
       return { ...s, manualPos: a.pos }
+    case 'friend': {
+      const old = s.friends.find((f) => f.n === a.spot.n)
+      if (old && old.t > a.spot.t) return s
+      return { ...s, friends: [...s.friends.filter((f) => f.n !== a.spot.n), a.spot].sort((x, y) => y.t - x.t) }
+    }
+    case 'friendDel':
+      return { ...s, friends: s.friends.filter((f) => f.n !== a.name) }
     case 'nav':
       return { ...s, tab: a.tab, focus: a.focus ?? null }
     case 'open':
@@ -99,7 +124,7 @@ function reducer(s: State, a: Action): State {
 }
 
 const db = createStore('ariake-planner', 'kv')
-const KEY = { targets: `targets:${event.id}`, layout: `layout:${event.id}`, settings: 'settings', manualPos: `manualPos:${event.id}` }
+const KEY = { targets: `targets:${event.id}`, layout: `layout:${event.id}`, settings: 'settings', manualPos: `manualPos:${event.id}`, friends: `friends:${event.id}` }
 
 export type AppApi = {
   state: State
@@ -117,6 +142,12 @@ export type AppApi = {
   setLayout: (l: LayoutFile | null, source: string | null) => void
   setSettings: (p: Partial<Settings>) => void
   setManualPos: (p: ManualPos | null) => void
+  /** Ticking a circle as got means you're standing there: mark it (if it has a spot). */
+  arriveAt: (id: string) => void
+  addFriendSpot: (s: Spot) => void
+  removeFriendSpot: (name: string) => void
+  /** Planned walk over the day's picked to-do items (only when order is 'route'). */
+  route: RoutePlan | null
   navigate: (tab: Tab, focus?: Focus) => void
   openTarget: (id: string | null) => void
   resetAll: () => Promise<void>
@@ -133,9 +164,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let alive = true
     ;(async () => {
-      const [t, l, s, m] = await Promise.all([get(KEY.targets, db), get(KEY.layout, db), get(KEY.settings, db), get(KEY.manualPos, db)]).catch(
-        () => [undefined, undefined, undefined, undefined],
-      )
+      const [t, l, s, m, fr] = await Promise.all([
+        get(KEY.targets, db),
+        get(KEY.layout, db),
+        get(KEY.settings, db),
+        get(KEY.manualPos, db),
+        get(KEY.friends, db),
+      ]).catch(() => [undefined, undefined, undefined, undefined, undefined])
       const patch: Partial<State> = {}
       const tp = TargetItem.array().safeParse(t)
       if (tp.success) patch.targets = tp.data
@@ -154,8 +189,19 @@ export function AppProvider({ children }: { children: ReactNode }) {
       }
       if (s && typeof s === 'object') patch.settings = { ...initial.settings, ...(s as Partial<Settings>) }
       if (m && typeof m === 'object') patch.manualPos = m as ManualPos
+      const fp = Spot.array().safeParse(fr)
+      if (fp.success) patch.friends = fp.data
       const tab = tabFromHash(location.hash.slice(1))
       if (tab) patch.tab = tab
+      // Opened from a shared spot link: pin it and show it.
+      const shared = spotFromText(location.hash)
+      if (shared) {
+        const list = patch.friends ?? []
+        const old = list.find((f) => f.n === shared.n)
+        if (!old || old.t <= shared.t) patch.friends = [...list.filter((f) => f.n !== shared.n), shared].sort((x, y) => y.t - x.t)
+        patch.tab = 'map'
+        patch.focus = { spot: shared.n }
+      }
       if (alive) dispatch({ type: 'loaded', patch })
       // Ask the browser not to evict our data (installed PWAs usually get it).
       navigator.storage?.persist?.().catch(() => {})
@@ -176,6 +222,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
     if (state.ready) set(KEY.settings, state.settings, db).catch(() => {})
   }, [state.ready, state.settings])
   useEffect(() => {
+    if (state.ready) set(KEY.friends, state.friends, db).catch(() => {})
+  }, [state.ready, state.friends])
+  useEffect(() => {
     if (state.ready) (state.manualPos ? set(KEY.manualPos, state.manualPos, db) : del(KEY.manualPos, db)).catch(() => {})
   }, [state.ready, state.manualPos])
 
@@ -185,6 +234,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [state.ready, state.tab])
   useEffect(() => {
     const on = () => {
+      const shared = spotFromText(location.hash)
+      if (shared) {
+        history.replaceState(null, '', '#map') // don't re-pin on reload
+        dispatch({ type: 'friend', spot: shared })
+        dispatch({ type: 'nav', tab: 'map', focus: { spot: shared.n } })
+        return
+      }
       const tab = tabFromHash(location.hash.slice(1))
       if (tab && tab !== stateRef.current.tab) dispatch({ type: 'nav', tab })
     }
@@ -203,6 +259,26 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [state.targets, state.settings.day],
   )
 
+  const route = useMemo(() => {
+    if (state.settings.order !== 'route') return null
+    const stops: Stop[] = []
+    for (const t of dayTargets) {
+      if (!t.picked || t.status !== 'todo') continue
+      const r = resolved.get(t.id)
+      if (!r?.xy || r.precision === 'none') continue
+      stops.push({
+        id: t.id,
+        xy: r.xy,
+        floor: (r.hall && model.halls.get(r.hall)?.floor) || 1,
+        priority: t.priority,
+        approx: r.precision === 'hall',
+      })
+    }
+    const m = state.manualPos
+    const start = m && Date.now() - m.ts < ROUTE_START_MS ? { xy: m.xy, floor: m.floor } : null
+    return planRoute(stops, start)
+  }, [state.settings.order, dayTargets, resolved, state.manualPos])
+
   const setTargets = useCallback((targets: TargetItem[]) => dispatch({ type: 'targets', targets }), [])
   const patchTarget = useCallback((id: string, patch: Partial<TargetItem>) => dispatch({ type: 'patch', id, patch }), [])
   const upsertTarget = useCallback((item: TargetItem) => dispatch({ type: 'upsert', item }), [])
@@ -217,6 +293,18 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const setLayout = useCallback((layout: LayoutFile | null, source: string | null) => dispatch({ type: 'layout', layout, source }), [])
   const setSettings = useCallback((patch: Partial<Settings>) => dispatch({ type: 'settings', patch }), [])
   const setManualPos = useCallback((pos: ManualPos | null) => dispatch({ type: 'manualPos', pos }), [])
+  const arriveAt = useCallback((id: string) => {
+    const s = stateRef.current
+    const t = s.targets.find((x) => x.id === id)
+    if (!t) return
+    const r = resolveTarget(t, model, s.layout)
+    if (!r.xy || (r.precision !== 'space' && r.precision !== 'block')) return
+    const floor = (r.hall && model.halls.get(r.hall)?.floor) || 1
+    const label = r.display ? `${r.hall ? `${hallLabel(r.hall)} ` : ''}${r.display.replace(/^[東西南]/, '')}` : t.name
+    dispatch({ type: 'manualPos', pos: { xy: r.xy, floor, hall: r.hall, label, ts: Date.now() } })
+  }, [])
+  const addFriendSpot = useCallback((spot: Spot) => dispatch({ type: 'friend', spot }), [])
+  const removeFriendSpot = useCallback((name: string) => dispatch({ type: 'friendDel', name }), [])
   const navigate = useCallback((tab: Tab, focus?: Focus) => dispatch({ type: 'nav', tab, focus }), [])
   const openTarget = useCallback((id: string | null) => dispatch({ type: 'open', id }), [])
   const resetAll = useCallback(async () => {
@@ -247,6 +335,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setLayout,
     setSettings,
     setManualPos,
+    arriveAt,
+    addFriendSpot,
+    removeFriendSpot,
+    route,
     navigate,
     openTarget,
     resetAll,

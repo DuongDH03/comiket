@@ -4,6 +4,7 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { seeds } from '../data/bundled'
 import type { Resolved } from '../data/resolve'
+import { walkLabel } from '../data/route'
 import type { TargetItem, TargetKind, TargetStatus } from '../data/schemas'
 import { useApp } from '../store/store'
 import { Avatar } from '../ui/Avatar'
@@ -41,7 +42,8 @@ function fold(s: string): string {
 }
 
 type Row = { t: TargetItem; r: Resolved | undefined }
-type Group = { hall: string | null; rows: Row[] }
+/** In route order a hall can come back later, so groups carry their own key and stop range. */
+type Group = { key: string; hall: string | null; rows: Row[]; walk?: number; first?: number; last?: number }
 type Toast = { text: string; tone?: 'done'; undo?: () => void }
 
 function hallRank(h: string | null | undefined): number {
@@ -82,8 +84,10 @@ function useNowHHMM(enabled: boolean): string {
 const toggleIn = <T,>(arr: T[], v: T) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v])
 
 export function ListView() {
-  const { state, event, model, dayTargets, resolved, patchTarget, setSettings, navigate, openTarget, mergeIn } = useApp()
+  const { state, event, model, dayTargets, resolved, patchTarget, setSettings, navigate, openTarget, mergeIn, route, arriveAt } = useApp()
   const view = state.settings.listView
+  /** My list in walking order (D15). */
+  const routed = view === 'mine' && state.settings.order === 'route' && !!route
   const day = state.settings.day
 
   const [filters, setFiltersRaw] = useState<Filters>(savedFilters)
@@ -126,8 +130,13 @@ export function ListView() {
 
   const counts = useMemo(() => {
     let mine = 0
-    for (const t of dayTargets) if (t.picked) mine++
-    return { mine, browse: dayTargets.length - mine }
+    let todo = 0
+    for (const t of dayTargets)
+      if (t.picked) {
+        mine++
+        if (t.status === 'todo') todo++
+      }
+    return { mine, todo, browse: dayTargets.length - mine }
   }, [dayTargets])
 
   const haystack = useMemo(() => {
@@ -178,16 +187,45 @@ export function ListView() {
     rows.sort(compareRows)
     const todo = rows.filter((x) => x.t.status === 'todo')
     const doneRows = filters.hideDone ? [] : rows.filter((x) => x.t.status !== 'todo')
-    const byHall = new Map<string | null, Row[]>()
-    for (const x of todo) {
-      const h = x.r?.hall ?? null
-      const g = byHall.get(h)
-      if (g) g.push(x)
-      else byHall.set(h, [x])
+    let groups: Group[]
+    if (routed && route) {
+      // Walking order; items without a place (not in the route) keep hall order at the end.
+      const idx = new Map(route.order.map((id, i) => [id, i]))
+      const rank = (x: Row) => idx.get(x.t.id) ?? Infinity
+      todo.sort((a, b) => rank(a) - rank(b) || compareRows(a, b))
+      groups = []
+      for (const x of todo) {
+        const h = x.r?.hall ?? null
+        const i = idx.get(x.t.id)
+        const step = i === undefined ? undefined : i + 1
+        const g = groups.at(-1)
+        // A new group when the hall changes, or where the routed part ends.
+        if (g && g.hall === h && (g.first === undefined) === (step === undefined)) {
+          g.rows.push(x)
+          if (step !== undefined) g.last = step
+        } else
+          groups.push({
+            key: `${h ?? '-'}:${groups.length}`,
+            hall: h,
+            rows: [x],
+            walk: step === undefined ? undefined : route.leg.get(x.t.id),
+            first: step,
+            last: step,
+          })
+      }
+    } else {
+      const byHall = new Map<string | null, Row[]>()
+      for (const x of todo) {
+        const h = x.r?.hall ?? null
+        const g = byHall.get(h)
+        if (g) g.push(x)
+        else byHall.set(h, [x])
+      }
+      groups = [...byHall].map(([hall, rows]) => ({ key: hall ?? '-', hall, rows })) // insertion order == sorted order
     }
-    const groups: Group[] = [...byHall].map(([hall, rows]) => ({ hall, rows })) // insertion order == sorted order
     return { groups, done: doneRows, shown: todo.length + doneRows.length }
-  }, [dayTargets, resolved, view, stickyIds, focusHalls, filters, haystack])
+  }, [dayTargets, resolved, view, stickyIds, focusHalls, filters, haystack, routed, route])
+  const stepOf = useMemo(() => (routed && route ? new Map(route.order.map((id, i) => [id, i + 1])) : null), [routed, route])
 
   // A flashed row inside the collapsed Done section opens it.
   const doneShown = doneOpen || (!!flashId && done.some((x) => x.t.id === flashId))
@@ -241,9 +279,10 @@ export function ListView() {
         return
       }
       patchTarget(t.id, { status: 'got' })
+      arriveAt(t.id)
       setToast({ text: `Got ${t.name}`, tone: 'done', undo: () => patchTarget(t.id, { status: t.status }) })
     },
-    [patchTarget, scrolledRecently],
+    [patchTarget, scrolledRecently, arriveAt],
   )
   const onOpen = useCallback((id: string) => openTarget(id), [openTarget])
   const closeAdd = useCallback(() => setAddOpen(false), [])
@@ -286,6 +325,7 @@ export function ListView() {
       mode={view}
       now={now}
       floor4={floorOf(x.r?.hall) === 4}
+      step={showHall ? undefined : stepOf?.get(x.t.id)}
       showHall={showHall}
       flash={flashId === x.t.id}
       onOpen={onOpen}
@@ -345,14 +385,17 @@ export function ListView() {
     body = (
       <>
         {groups.map((g) => (
-          <section key={g.hall ?? '-'} className="lv-group">
+          <section key={g.key} className="lv-group">
             <h2 className="lv-gh">
               <span className="lv-gh-name">
                 {g.hall && <HallStamp hall={g.hall} />}
-                <span className="lv-gh-en">{hallEnglish(g.hall)}</span>
+                <span className="lv-gh-en">{routed && g.first === undefined ? 'No spot yet' : hallEnglish(g.hall)}</span>
                 {floorOf(g.hall) === 4 && <span className="lv-gh-tag">4F</span>}
+                {routed && g.walk !== undefined && g.walk >= 5 && <span className="lv-gh-walk" aria-label={`Walk ${walkLabel(g.walk)} from the previous stop`}>{walkLabel(g.walk)} walk</span>}
               </span>
-              <span className="lv-gh-count">{g.rows.length}</span>
+              <span className="lv-gh-count">
+                {routed && g.first !== undefined ? (g.first === g.last ? `#${g.first}` : `#${g.first}–${g.last}`) : g.rows.length}
+              </span>
             </h2>
             <ul className="lv-rows">{g.rows.map((x) => renderRow(x))}</ul>
           </section>
@@ -479,6 +522,26 @@ export function ListView() {
             Hide done
           </button>
         </div>
+
+        {view === 'mine' && counts.mine > 0 && (
+          <div className="lv-orderbar">
+            <span className="lv-order-sum">
+              {routed && route
+                ? route.order.length
+                  ? `${route.order.length} ${route.order.length === 1 ? 'stop' : 'stops'} · ${walkLabel(route.total)}${route.fromYou ? ' from you' : ''}`
+                  : 'Nothing left to walk to'
+                : `${counts.todo} to do`}
+            </span>
+            <div className="seg lv-order-seg" role="group" aria-label="Order">
+              <button type="button" aria-pressed={!routed} onClick={() => setSettings({ order: 'hall' })}>
+                By hall
+              </button>
+              <button type="button" aria-pressed={routed} onClick={() => setSettings({ order: 'route' })}>
+                Route
+              </button>
+            </div>
+          </div>
+        )}
 
         <div className="lv-body">{body}</div>
       </div>
@@ -627,6 +690,8 @@ type RowProps = {
   mode: 'mine' | 'browse'
   now: string
   floor4: boolean
+  /** Position in the planned walk (route order only). */
+  step?: number
   /** Hall is already in the section header except in "Done". */
   showHall: boolean
   flash: boolean
@@ -642,7 +707,7 @@ const STATUS_GLYPH: Record<TargetStatus, ReactNode> = {
   skipped: <span className="lv-check-dash" />,
 }
 
-const ListRow = memo(function ListRow({ t, r, mode, now, floor4, showHall, flash, onOpen, onStar, onCheck }: RowProps) {
+const ListRow = memo(function ListRow({ t, r, mode, now, floor4, step, showHall, flash, onOpen, onStar, onCheck }: RowProps) {
   const slot = t.times.length ? nextSlot(t, now) : null
   const isTodo = t.status === 'todo'
   const display = r?.display || t.where
@@ -665,6 +730,7 @@ const ListRow = memo(function ListRow({ t, r, mode, now, floor4, showHall, flash
       <button type="button" className="lv-main" onClick={() => onOpen(t.id)}>
         <span className={`lv-av prio-${t.picked ? t.priority : 'none'}`} role="img" aria-label={t.picked ? PRIORITY_LABEL[t.priority] : 'Not in My list'}>
           <Avatar item={t} size={34} />
+          {step !== undefined && <span className="lv-step">{step}</span>}
         </span>
         <span className="lv-name">{t.name}</span>
         <span className="lv-meta">

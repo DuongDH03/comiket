@@ -98,6 +98,8 @@ Facts about one event, all sourced. Read [data/events/c109/event.json](../data/e
   - Runs of one block must not overlap in number.
   - Every `(u,v)` must be in `[0,1]`.
   - Every `hall` must have a frame, either from the venue or from `hallFrames`.
+- **Who writes what (C109).** `tools/layout/extract_c109_east.py` writes `blocks`; `tools/layout/extract_c109_corporate.py` writes `booths` and the S3/S4 `hallFrames` (D17). Each keeps the other's keys (`tools/layout/layout_io.py`), one run or booth per line.
+- **Booth position.** A booth target resolves to the centre of its `rect`, at precision `space`. The booth's `hall` here wins over `event.json` `corporateBooths[].hall` (tests check that they agree).
 
 ## 4. Space codes: the parser grammar
 People write the same place many ways: `木東A-01a`, `3日目 東2 テ-09b`,
@@ -180,3 +182,10 @@ Detected by a first line starting with `Header,ComicMarketCD-ROMCatalog,`.
   - memo → `notes`
 - The field order comes from a third-party parser and is **unverified**. Test it against a real export before relying on it.
 - This is the user's own export, parsed on-device, which the Webカタログ terms allow. Never call its API from the app.
+
+## 6. Shared spot links (P4-lite, D16)
+Not a file: a URL fragment that travels in a chat message, e.g.
+`📍 ゆう @ 東1 ア-02 (East 1, 1F) · 11:42` followed by `https://duongdh03.github.io/comiket/#spot=<payload>`.
+- `payload` is base64url (no padding) of UTF-8 JSON: `{ "n": name, "c": label, "x": m, "y": m, "f": 1|4, "h": hall|null, "t": epoch ms }`. `x`/`y` are venue-frame metres rounded to 0.1, so a pin lands right even without a layout.
+- Parsed with zod (`web/src/data/spot.ts`); anything else is ignored. The app finds `#spot=` anywhere in pasted text.
+- Stored per device under `friends:<event>`, one pin per name (the newest wins). This is personal state and is never committed (D4).

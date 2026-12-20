@@ -89,7 +89,7 @@ Format: context → decision → consequences. Newest at the bottom. Status is
 - **Consequences:**
   - Routing (P3) and group sharing (P4) prefer the manual position whenever it is recent.
 
-## D8: Group tracking transport is TBD (proposed, decide before P4)
+## D8: Group tracking transport is TBD (proposed, decide before P4; (c) built for C109, see D16)
 - **Options:**
   - **(a) Small relay server with a WebSocket room per join code.**
     - Language is open: Rust/Axum here would be a legitimate use of Rust.
@@ -177,3 +177,33 @@ Format: context → decision → consequences. Newest at the bottom. Status is
   - The first paint may swap fonts (`font-display: swap`).
   - Japanese and Latin pairing needs a real-iPhone check, because WebKit on Windows uses fallback JP fonts.
   - Any new UI must follow the identity's do/don't list.
+
+## D15: P3-lite visit order is a straight-line tour, musts first (accepted, 2026-12-20)
+- **Context:** the full walking graph (P3.1) is a stretch before C109, but a sorted-by-hall list still zig-zags, and wall circles sell out early.
+- **Decision:**
+  - Route over My list's to-do items for the day, in three tiers: Musts, then the rest, then hall-only (approximate) stops. Each tier is a nearest-neighbour tour, tidied with 2-opt, continuing from the end of the previous tier.
+  - Cost is straight-line metres plus 120 m per floor change. Input is sorted by id, so the same list always gives the same route.
+  - Start from your mark when it's under 10 minutes old (the same window as the status pill). Without one, the shortest open path picks its own start.
+  - Ticking Got it (list, peek card or sheet) marks you at that spot. So the route re-plans from where you are, and the order doesn't flip after a tick.
+- **Consequences:** it ignores walls and doors, so a leg across a hall wall is underestimated. The order is good for sweeping a hall and fine between halls. P3.1 replaces the cost function, not the UI.
+
+## D16: "Share my spot" is a chat message with a link, no server (accepted, 2026-12-20; D8 option (c))
+- **Context:** there are 11 days left, mobile data at the venue is congested, and a server for 5 people is a burden. LINE messages usually get through, slowly.
+- **Decision:**
+  - Sharing sends a readable message ("📍 Name @ 東1 ア-02 (East 1, 1F) · 11:42") plus `<site>#spot=<base64url JSON {n,c,x,y,f,h,t}>` through the OS share sheet, or copies it.
+  - The receiver pastes the message into Friends (the main path on iOS: links from chat apps open in Safari, not in the home-screen app), or opens the link.
+  - Pins are kept per name, the newest wins, and a name is required to share. A typed space code becomes the ★ Meet-up pin.
+- **Consequences:** this is not live tracking, only the last thing someone chose to share. The payload carries coordinates, so it pins correctly even if the receiver has no layout. A broken link is ignored silently.
+
+## D17: Corporate booths are extracted from the booth pamphlet; the hall comes from geometry (accepted, 2026-12-20)
+- **Context:** 26 of the 75 seed items are corporate booths, all shown at hall level. The official pamphlet (https://www.comiket.co.jp/info-a/C109/C109kigyou/C109_Kigyou_Booth_Pamphlet.pdf) has vector maps with booth numbers as real text.
+- **Decision:**
+  - Fit one least-squares affine per floor plan, from wall corners of the drawn hall floor to OSM vertices. West 3/4 is a two-page spread, fitted to the W3/W4 polygons (residuals 0.8–4.5 m). South 3/4 is fitted to the main body of the OSM South building (exact 4-corner fit).
+  - Orientation: page up = SSE in both plans. This was checked against the W3/W4 junction in OSM and the overview insets, and the scale agrees on both axes.
+  - A booth's hall is the OSM polygon (or frame) containing its centre, because the pamphlet doesn't draw the W3/W4 boundary.
+  - S3/S4 frames split the South body at the drawing's waist. They are stored in `layout.hallFrames`.
+- **Consequences:**
+  - The standard booth comes out at 3.1 × 3.1 m in the West. Every hall already in `event.json` agrees.
+  - South positions are less certain: there is no per-hall OSM polygon, and the 4F extent is assumed to match the body. The confidence is "likely".
+  - Re-run order doesn't matter: both extractors keep each other's keys (`layout_io.py`). The PDF is never committed.
+

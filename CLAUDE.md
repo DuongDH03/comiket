@@ -40,6 +40,7 @@ web/                       Vite + React + TS app (P1; currently the stock templa
 | What | Command |
 |---|---|
 | Re-extract the C109 East layout | `python -I tools/layout/extract_c109_east.py <e123.pdf> <e7.pdf> --check` (PDFs come from the official C109 map page and are never committed; D11) |
+| Re-extract C109 corporate booths | `python -I tools/layout/extract_c109_corporate.py <C109_Kigyou_Booth_Pamphlet.pdf> --check` (PDF from the official C109 corporate booth page; never committed; D17) |
 | Rebuild venue data | See the docstring in `tools/venue/build_venue.py` (curl the OSM extract, then run the script). Run with `python -I`. |
 | Web dev (P1+) | `cd web && npm run dev`: serves https on the LAN for phone testing (P1 adds basic-ssl and `--host`). |
 | Web test (P1+) | `cd web && npx vitest run` |

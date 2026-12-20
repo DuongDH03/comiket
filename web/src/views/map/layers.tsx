@@ -5,7 +5,7 @@ import { memo, useMemo, type KeyboardEvent } from 'react'
 import type { Priority, XY } from '../../data/schemas'
 import type { Floor } from '../../data/venueModel'
 import { PRIORITY_LABEL } from '../../ui/format'
-import type { Geometry, Islands } from './geometry'
+import { r1, type Geometry, type Islands } from './geometry'
 import { roadWidth, type ContextGeometry, type ContextPlacement, type RoadClass, type StationSide } from './context'
 import { at, AV_CLIP_ID, HALL_PX, hallTier, HATCH_ID, PRI_CLASS, Z } from './constants'
 import {
@@ -506,6 +506,41 @@ export function GpsDot({ xy, s, stale }: { xy: XY; s: number; stale: boolean }) 
       <circle r={11} cy={1} className="mv-gps-sh" />
       <circle r={10} className="mv-gps-ring" />
       <circle r={7} className="mv-gps-dot" />
+    </g>
+  )
+}
+
+/** The planned walk (D15): a dotted riso-blue trail through the stops on this floor. */
+export const RouteLine = memo(function RouteLine({ segments, s }: { segments: XY[][]; s: number }) {
+  return (
+    <g className="mv-route" aria-hidden="true">
+      {segments.map((seg, i) => (
+        <polyline
+          key={i}
+          points={seg.map((p) => `${r1(p[0])},${r1(p[1])}`).join(' ')}
+          strokeWidth={3.5 * s}
+          strokeDasharray={`${0.01 * s} ${7 * s}`}
+        />
+      ))}
+    </g>
+  )
+})
+
+/** A friend's shared spot: a blue teardrop with their initial, and their name. */
+export function FriendPin({ id, xy, s, initial, label, faint }: { id: string; xy: XY; s: number; initial: string; label: string; faint?: boolean }) {
+  return (
+    <g transform={at(xy, s)} className={`mv-fr${faint ? ' faint' : ''}`} data-friend={id} aria-hidden="true">
+      {/* 44 px hit area around the pin head */}
+      <circle className="mv-fr-hit" cy={-17} r={22} />
+      <ellipse className="mv-me-shadow" rx={5} ry={2} />
+      <path d={PIN} className="mv-me-key" />
+      <path d={PIN} className="mv-fr-pin" />
+      <text className="mv-fr-ini" y={-19} dy="0.36em" textAnchor="middle">
+        {initial}
+      </text>
+      <text className="mv-me-txt mv-fr-txt" x={14} y={-19} dy="0.35em">
+        {label}
+      </text>
     </g>
   )
 }

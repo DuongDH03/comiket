@@ -1165,3 +1165,71 @@
   gap: 10px;
 }
 
+
+/* ---- My list order: by hall / planned walk (D15) ---- */
+.lv-orderbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 16px 6px;
+}
+.lv-order-sum {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.lv-order-seg {
+  flex: none;
+  padding: 2px;
+  gap: 2px;
+}
+.lv-order-seg > button {
+  position: relative;
+  min-height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+/* 44 px hit area around the 32 px thumb */
+.lv-order-seg > button::after {
+  content: '';
+  position: absolute;
+  inset: -6px 0;
+}
+.lv-av {
+  position: relative;
+}
+/* Stop number: a small riso-blue tab on the avatar's shoulder. */
+.lv-step {
+  position: absolute;
+  left: -7px;
+  top: -6px;
+  min-width: 19px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 9px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 17px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-accent);
+  background: var(--accent-2);
+  box-shadow: 0 0 0 2px var(--surface);
+}
+.lv-gh-walk {
+  padding: 2px 7px;
+  border-radius: var(--r-tag);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--accent-2);
+  background: var(--accent-2-soft);
+}

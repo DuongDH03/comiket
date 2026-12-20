@@ -51,6 +51,9 @@ from pathlib import Path
 
 import pdfplumber
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I drops the script dir
+from layout_io import dump_layout, load_existing  # noqa: E402
+
 REPO = Path(__file__).resolve().parents[2]
 DEFAULT_OUT = REPO / "data" / "events" / "c109" / "c109.layout.json"
 
@@ -399,29 +402,12 @@ def build_layout(blocks):
         out_blocks.append({"hall": hall, "block": letter, "runs": out_runs})
     order = {"E1": 0, "E2": 1, "E3": 2, "E7": 3}
     out_blocks.sort(key=lambda b: (order[b["hall"]], b["block"] not in "アA", b["block"]))
+    # Keep what other tools wrote (corporate booths, South hall frames).
+    prev = load_existing(Path(args.out))
     layout = {"schema": "layout/1", "event": "c109", "venue": "tokyo-big-sight", "basedOn": None,
-              "hallFrames": {}, "blocks": out_blocks, "booths": [], "pois": []}
+              "hallFrames": prev.get("hallFrames", {}), "blocks": out_blocks,
+              "booths": prev.get("booths", []), "pois": prev.get("pois", [])}
     return layout, cells, clamped
-
-
-def dump_layout(layout) -> str:
-    """JSON with one run per line (diff-friendly)."""
-    head = {k: layout[k] for k in ("schema", "event", "venue", "basedOn", "hallFrames")}
-    lines = ["{"]
-    for k, v in head.items():
-        lines.append(f"  {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)},")
-    lines.append('  "blocks": [')
-    for i, b in enumerate(layout["blocks"]):
-        lines.append(f'    {{"hall": {json.dumps(b["hall"])}, "block": {json.dumps(b["block"], ensure_ascii=False)}, "runs": [')
-        for j, r in enumerate(b["runs"]):
-            sep = "," if j < len(b["runs"]) - 1 else ""
-            lines.append(f"      {json.dumps(r, separators=(', ', ': '))}{sep}")
-        lines.append("    ]}" + ("," if i < len(layout["blocks"]) - 1 else ""))
-    lines.append("  ],")
-    lines.append('  "booths": [],')
-    lines.append('  "pois": []')
-    lines.append("}")
-    return "\n".join(lines) + "\n"
 
 
 # --------------------------------------------------------------------------------------
@@ -565,6 +551,10 @@ def main(argv=None) -> int:
 
     blocks = extract(args.e123_pdf, args.e7_pdf)
     layout, cells, clamped = build_layout(blocks)
+    # Keep what other tools wrote (corporate booths, South hall frames).
+    prev = load_existing(Path(args.out))
+    for key in ("hallFrames", "booths", "pois"):
+        layout[key] = prev.get(key) or layout[key]
     Path(args.out).write_text(dump_layout(layout), encoding="utf-8", newline="\n")
     print(f"wrote {args.out}: {len(layout['blocks'])} blocks, "
           f"{sum(len(b['runs']) for b in layout['blocks'])} runs, {len(cells)} cells")

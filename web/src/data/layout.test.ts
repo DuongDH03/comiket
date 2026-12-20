@@ -50,3 +50,33 @@ describe('bundled C109 layout (extracted from the official East-hall map PDFs)',
     expect(resolveTarget(t('木東ウ-12a'), model).warnings).toEqual([])
   })
 })
+
+describe('corporate booths (extracted from the official corporate booth pamphlet)', () => {
+  it('places every seed booth target at its booth, in the hall event.json knows', async () => {
+    const layout = await bundledLayouts.find((l) => l.id === 'c109.layout')!.load()
+    const seed = TargetsFile.parse(seedJson)
+    const booths = seed.items.filter((i) => i.where?.includes('企業'))
+    expect(booths.length).toBeGreaterThan(20)
+    for (const b of booths) {
+      const r = resolveTarget(b, model, layout)
+      expect(r.precision, b.id).toBe('space')
+      // a hall written on the item (from research) must agree with the drawn booth
+      expect(r.warnings, b.id).toEqual([])
+    }
+    for (const eb of model.event.corporateBooths) {
+      const lb = layout.booths.find((x) => x.no === eb.no)
+      expect(lb, eb.no).toBeDefined()
+      if (eb.hall) expect(lb!.hall, eb.no).toBe(eb.hall)
+    }
+  })
+
+  it('keeps booths inside their hall frame, with no duplicates', async () => {
+    const layout = await bundledLayouts.find((l) => l.id === 'c109.layout')!.load()
+    expect(new Set(layout.booths.map((b) => b.no)).size).toBe(layout.booths.length)
+    for (const b of layout.booths) {
+      expect(model.frameOf(b.hall, layout), b.no).toBeTruthy()
+      const [u, v, w, h] = b.rect
+      expect(u >= 0 && v >= 0 && u + w <= 1.0001 && v + h <= 1.0001, b.no).toBe(true)
+    }
+  })
+})

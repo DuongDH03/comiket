@@ -50,3 +50,12 @@ export const IconChevron = (p: SVGProps<SVGSVGElement>) => (
     <path d="m9 5 7 7-7 7" />
   </svg>
 )
+
+/** Two people: friends' spots. */
+export const IconPeople = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base(p)}>
+    <circle cx="9" cy="8" r="3.2" />
+    <path d="M3.5 19.5c.6-3.3 2.8-5.2 5.5-5.2s4.9 1.9 5.5 5.2" />
+    <path d="M15.5 4.9a3.2 3.2 0 0 1 0 6.2M17.4 14.6c1.6.8 2.7 2.5 3.1 4.9" />
+  </svg>
+)

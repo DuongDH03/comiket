@@ -1,15 +1,14 @@
 # Plan and progress
 
 ## Status
-- **Updated:** 2026-12-19
-- **Phase:** P1 is feature-complete and browser-verified. **P2 for the East halls is done**: all 3,201 spaces in E1/E2/E3/E7 were extracted from the official vector map, and every seed circle shows as an exact dot. Live at https://duongdh03.github.io/comiket/.
+- **Updated:** 2026-12-20
+- **Phase:** P1 complete and browser-verified. **P2 East and corporate booths done**: every seed target (49 circles + 26 booth items) is an exact spot. **P3-lite visit order** and **P4-lite share my spot** are built and WebKit-verified. Live at https://duongdh03.github.io/comiket/.
 - **Next:**
-  - The owner tests on a real iPhone and Android.
-  - P2 for West 1/2 (adult games, ギャルゲー) and the corporate booths on 4F, if wanted.
-  - Then P3-lite visit order.
-- **Deadline pressure:** C109 Day 3 is **Thu 12/31**, 12 days away. Phones need the app installed and data imported by **Mon 12/28**. See "Timeline".
+  - The owner tests on a real iPhone and Android (P1.11), including Share → LINE → Paste between two phones.
+  - Optional: West 1/2 + South 1/2 circle layouts (P2.0b; no seed circles there), S1/S2 frames.
+  - Then polish from real-device feedback; freeze by 12/27.
+- **Deadline pressure:** C109 Day 3 is **Thu 12/31**, 11 days away. Phones need the app installed and data imported by **Mon 12/28**. See "Timeline".
 - **Blockers / owner input needed:**
-  - D8: pick the group-tracking approach (not urgent).
   - Recheck items in [research/C109.md](research/C109.md) → "Recheck before the event".
 
 ## Timeline (proposal)
@@ -112,8 +111,12 @@ Acceptance for the whole phase: on an iPhone in airplane mode, the installed app
     - ア89–92 aren't drawn.
   - Known accuracy: the order, side and adjacency of spaces are exact. Absolute position is within a few metres, because the hall shell is drawn near to scale but rows are slightly stretched. ハ sits on the E2/E3 boundary.
 - [ ] **P2.0b West 1/2 and South 1/2** (needs `w12.pdf`/`s12.pdf`; S halls also need hall frames, since OSM has no per-hall polygons).
-- [ ] **P2.0c Corporate booth rectangles** for W3/W4/S3/S4 (from the corporate booth map).
-- [ ] **P2.1 Hall frames for the missing halls:** E8, S1–S4. Trace them over the Big Sight floor PDF inside the OSM building outlines, and store them in `layout.hallFrames`. Check the W3 polygon.
+- [x] **P2.0c Corporate booth rectangles** for W3/W4/S3/S4, auto-extracted from the official corporate booth pamphlet (`tools/layout/extract_c109_corporate.py`, D17).
+  - 105 booths. Every seed booth target is now an exact spot; every hall already known in `event.json` agrees with the drawing.
+  - The hall of 1141/1151/1171/1241/1242 (W) and 2313/2411/2511/2522/2531 (S) now comes from the drawing + OSM, not from research.
+  - S3/S4 hall frames come from the OSM South building body (`layout.hallFrames`); S1/S2 still have none.
+  - The map draws booths as rectangles on 4F. Tiny 19xx/29xx school-corner markers are skipped.
+- [ ] **P2.1 Hall frames for the missing halls:** E8, S1–S2 (S3/S4 done in P2.0c). Trace them over the Big Sight floor PDF inside the OSM building outlines, and store them in `layout.hallFrames`. Check the W3 polygon.
 - [ ] **P2.2 Editor:**
   - [ ] Load a reference image or PDF page of one hall, and fit it to the hall frame with 2 corner drags.
   - [ ] Draw runs (tap start, tap end, enter the from/to numbers).
@@ -125,6 +128,7 @@ Acceptance for the whole phase: on an iPhone in airplane mode, the installed app
 
 ## P3: Recommended route
 Input: **My list** (P1.5), meaning `picked && status == 'todo'` for the selected day.
+- [x] **P3-lite visit order (D15):** "By hall | Route" on My list; musts first, then nearest-neighbour + 2-opt per tier, hall-only stops last; starts from your mark when it's under 10 min old. Stop numbers and walk distance in the list; dotted trail + "Next stop" pill on the map; Got it marks you at that spot and opens the next stop.
 - [ ] **P3.1 Walking graph:** nodes at hall doors, the galleria, the bridge, the atrium and the South concourse/escalators. Edge length from geometry. Floor changes cost extra (W3/W4/S3/S4 are on 4F).
 - [ ] **P3.2 Ordering:**
   - [ ] Score = priority weight, an early-sellout bonus for `wall`/`shutter`/`top-seller`, and time windows for `timed` items.
@@ -133,10 +137,11 @@ Input: **My list** (P1.5), meaning `picked && status == 'todo'` for the selected
 - [ ] **P3.4 Crowd factors:** time-of-day multipliers for the galleria and East entry. Tune after C109 with real notes.
 
 ## P4: Group (5 members)
-- [ ] **P4.0 Decide D8:** relay server (Rust/Axum is a fine fit here), managed realtime, or no-server LINE sharing.
+- [~] **P4.0 Decide D8:** option (c), no-server sharing, is built for C109 (D16). A live option (a)/(b) stays open for after C109.
+- [x] **P4-lite share my spot (D16):** Friends sheet on the map: share your mark as a chat message + `#spot=` link; paste a friend's message (or open the link) to pin them; a typed space code becomes the ★ Meet-up pin. Pins are tappable (who, when, Remove).
 - [ ] **P4.1 Split the wishlist:** assign targets to members, and export one per-member file.
 - [ ] **P4.2 Presence:** share the last check-in (target or block) and the GPS hall, with a timestamp; tiny payloads, queued and retried.
-- [ ] **P4.3 Meetup:** a meeting-point POI plus "everyone's last known hall".
+- [~] **P4.3 Meetup:** the ★ Meet-up pin exists (typed space code). "Everyone's last known hall" is the pins list.
 
 ## P5: 3D map (after the 2D map is solid; D9)
 - [ ] **P5.1 3D scene:** a lazy-loaded tab using three.js through react-three-fiber.
@@ -204,4 +209,9 @@ One line per session: date, what changed, anything migrating.
   - avatar in Quick Add's "already here" card.
 
   227 tests pass.
-
+- 2026-12-20 (n): **Visit order, share my spot, corporate booths.**
+  - P3-lite (D15): `data/route.ts` (musts → rest → hall-only tiers, NN + 2-opt, floor-change cost); "By hall | Route" on My list with stop numbers and walk distances; dotted trail, "Next stop" pill and Got it → next card on the map. Got it anywhere now marks you at that spot.
+  - P4-lite (D16): `data/spot.ts` (`#spot=` base64url JSON, zod-checked); Friends sheet (name, share, pins, paste or type a space → ★ Meet-up); friend pins on the map, tappable; links clear themselves from the URL.
+  - P2.0c (D17): `tools/layout/extract_c109_corporate.py` + shared `tools/layout/layout_io.py` (the East tool now keeps booths/frames); 105 booths, S3/S4 frames; booths drawn on 4F.
+  - A tough UI review found 6 majors (hall-only first stop, order flip after a tick, name collisions, untappable pins, iOS link handling, stale-mark mismatch); all fixed.
+  - 240 tests pass.

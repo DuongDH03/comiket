@@ -36,7 +36,7 @@ function host(u: string): string {
 }
 
 function TargetSheetBody({ t, r, onClose }: { t: TargetItem; r: Resolved | undefined; onClose: () => void }) {
-  const { model, event, patchTarget, upsertTarget, deleteTarget, navigate, setManualPos } = useApp()
+  const { model, event, patchTarget, upsertTarget, deleteTarget, navigate, setManualPos, arriveAt } = useApp()
   const [editing, setEditing] = useState(false)
   const [confirmDel, setConfirmDel] = useState(false)
   const [menu, setMenu] = useState(false)
@@ -133,7 +133,10 @@ function TargetSheetBody({ t, r, onClose }: { t: TargetItem; r: Resolved | undef
     setManualPos({ xy: r.xy, floor: hallInfo?.floor ?? 1, hall, label: r.display || t.name, ts: Date.now() })
     setHereSet(true)
   }
-  const setStatus = (s: TargetStatus) => patchTarget(t.id, { status: s })
+  const setStatus = (s: TargetStatus) => {
+    patchTarget(t.id, { status: s })
+    if (s === 'got') arriveAt(t.id) // you're standing there now
+  }
   const isTodo = t.status === 'todo'
 
   return (

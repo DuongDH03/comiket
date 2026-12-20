@@ -221,8 +221,26 @@ export function buildIslands(layout: LayoutFile | null, model: VenueModel): Isla
     if (near) labels.push({ key: `${b.hall}-${b.block}`, floor: hall.floor, text: b.block, at: centre })
     else mids.forEach((m, i) => labels.push({ key: `${b.hall}-${b.block}-${i}`, floor: hall.floor, text: b.block, at: m }))
   }
+  // Corporate booths (P2.0c): one rotated rectangle each, inset a little so
+  // neighbouring booths read as separate stands.
+  for (const bo of layout.booths) {
+    const frame = model.frameOf(bo.hall, layout)
+    const hall = model.halls.get(bo.hall)
+    if (!frame || !hall) continue
+    const [u, v, w, h] = bo.rect
+    const [cx, cy] = uvToXY(frame, u + w / 2, v + h / 2)
+    const bw = Math.max(1, w * frame.w - BOOTH_GAP_M)
+    const bh = Math.max(1, h * frame.h - BOOTH_GAP_M)
+    islands.push({
+      key: `booth-${bo.no}`,
+      floor: hall.floor,
+      bars: [{ x: r1(cx - bw / 2), y: r1(cy - bh / 2), w: r1(bw), h: r1(bh), angle: Math.round(frame.angleDeg * 10) / 10, cx: r1(cx), cy: r1(cy) }],
+    })
+  }
   return { islands, labels }
 }
+/** Gap between neighbouring corporate booths, so each reads as its own stand. */
+const BOOTH_GAP_M = 0.6
 
 /**
  * Nearest space to a world point, as "コ-60" (for "You: 東1 コ-60"). Only when the

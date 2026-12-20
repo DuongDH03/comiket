@@ -15,7 +15,9 @@ import { useApp, type Focus } from '../store/store'
 import { hallName, isDone, nextSlot, nowInTokyo, PRIORITY_LABEL, STATUS_LABEL } from '../ui/format'
 import { Sheet } from '../ui/Sheet'
 import { buildGeometry, buildIslands, nearestSpace, r1 } from './map/geometry'
-import { IconArrow, IconCheck, IconChevron, IconFit } from './map/icons'
+import { IconArrow, IconCheck, IconChevron, IconFit, IconPeople } from './map/icons'
+import { FriendsSheet, initialOf, MEETUP } from './map/FriendsSheet'
+import type { Spot } from '../data/spot'
 import { AV_CLIP_ID, HALL_PX, hallTier, HATCH_ID, PRI_CLASS, Z } from './map/constants'
 import { buildContext, nearbyPlace, placeLandmarks, placeStations, type ContextGeometry } from './map/context'
 import { anchorKey, dedupeNear, edgeBoxes, hallLabelBoxes, measure, pillBox, pillW, placePills, type Box, type PillPlace } from './map/labels'
@@ -24,12 +26,14 @@ import {
   BlockLabelLayer,
   ContextLabelLayer,
   ContextLayer,
+  FriendPin,
   GhostLayer,
   GpsDot,
   IslandLayer,
   LabelLayer,
   MePin,
   NameLayer,
+  RouteLine,
   TargetLayer,
   type Badge,
   type Marker,
@@ -103,7 +107,7 @@ type HallItem = { t: TargetItem; r: Resolved }
 type Toast = { id: number; text: string; action?: { label: string; run: () => void } }
 
 export function MapView({ active }: { active: boolean }) {
-  const { state, model, dayTargets, resolved, setSettings, navigate, openTarget, setManualPos, patchTarget } = useApp()
+  const { state, model, dayTargets, resolved, setSettings, navigate, openTarget, setManualPos, patchTarget, route, arriveAt, removeFriendSpot } = useApp()
   const { floor, listView } = state.settings
   const manual = state.manualPos
   const geo = useGeolocation(active)
@@ -212,6 +216,52 @@ export function MapView({ active }: { active: boolean }) {
     return out
   }, [model, floor, markers, hallItems, nameOf])
 
+  // ---- planned walk (D15): only with My list shown in route order
+  const walk = listView === 'mine' ? route : null
+  const floorOfHall = useCallback((h: string | null) => (h && model.halls.get(h)?.floor) || 1, [model])
+  const routeSegments = useMemo(() => {
+    if (!walk || !walk.order.length) return []
+    const pts: { xy: XY; floor: Floor }[] = []
+    if (walk.fromYou && manual) pts.push({ xy: manual.xy, floor: manual.floor })
+    for (const id of walk.order) {
+      const r = resolved.get(id)
+      if (r?.xy) pts.push({ xy: r.xy, floor: floorOfHall(r.hall) })
+    }
+    const segs: XY[][] = []
+    let cur: XY[] = []
+    for (const p of pts) {
+      if (p.floor === floor) cur.push(p.xy)
+      else {
+        if (cur.length > 1) segs.push(cur)
+        cur = []
+      }
+    }
+    if (cur.length > 1) segs.push(cur)
+    return segs
+  }, [walk, manual, resolved, floor, floorOfHall])
+  const nextId = walk?.order[0] ?? null
+  /** "3/14": picked items for the day already done, plus this one, of all picked. */
+  const progress = useMemo(() => {
+    let picked = 0
+    let done = 0
+    for (const t of dayTargets)
+      if (t.picked) {
+        picked++
+        if (isDone(t)) done++
+      }
+    return { n: done + 1, of: picked }
+  }, [dayTargets])
+  const nextTarget = nextId ? dayTargets.find((t) => t.id === nextId) : undefined
+  const routeRef = useRef(walk)
+  useEffect(() => {
+    routeRef.current = walk
+  })
+
+  // ---- friends' spots (P4-lite)
+  const [friendsOpen, setFriendsOpen] = useState(false)
+  /** Set below (needs showToast): tapping a friend's pin says who/when, with Remove. */
+  const onFriendRef = useRef<(name: string) => void>(() => {})
+
   // ---- toast (one at a time)
   const [toast, setToast] = useState<Toast | null>(null)
   const showToast = useCallback((t: Omit<Toast, 'id'>) => setToast({ ...t, id: Date.now() }), [])
@@ -220,6 +270,18 @@ export function MapView({ active }: { active: boolean }) {
     const id = setTimeout(() => setToast((x) => (x?.id === toast.id ? null : x)), TOAST_MS + (toast.text.length > 60 ? 3000 : 0))
     return () => clearTimeout(id)
   }, [toast])
+
+  useEffect(() => {
+    onFriendRef.current = (name: string) => {
+      const f = state.friends.find((x) => x.n === name)
+      if (!f) return
+      setSelected(null)
+      showToast({
+        text: name === MEETUP ? `★ Meet-up at ${f.c}${f.f === 4 ? ' (4F)' : ''}` : `${f.n} was at ${f.c}${f.f === 4 ? ' (4F)' : ''}, ${agoShort(f.t, Date.now())} ago`,
+        action: { label: 'Remove', run: () => removeFriendSpot(name) },
+      })
+    }
+  })
 
   // ---- sheets
   const [badgeSheet, setBadgeSheet] = useState<{ key: string; label: string; halls: string[] } | null>(null)
@@ -252,7 +314,7 @@ export function MapView({ active }: { active: boolean }) {
 
   const onTap = useCallback(
     (p: PointInfo) => {
-      const el = p.target?.closest('[data-target],[data-badge]')
+      const el = p.target?.closest('[data-target],[data-badge],[data-friend]')
       if (!el) {
         setSelected(null) // tap on empty map deselects (and may still double-tap zoom)
         return false
@@ -268,6 +330,8 @@ export function MapView({ active }: { active: boolean }) {
       }
       const key = el.getAttribute('data-badge')
       if (key) onBadge(key)
+      const fr = el.getAttribute('data-friend')
+      if (fr) onFriendRef.current(fr)
       return true
     },
     [onMarker, onBadge],
@@ -425,8 +489,22 @@ export function MapView({ active }: { active: boolean }) {
       if (!h) return
       if (h.floor !== floorRef.current) setSettings({ floor: h.floor })
       fitHall(h)
+    } else if (f.spot) {
+      const sp = state.friends.find((x) => x.n === f.spot)
+      if (!sp) return
+      if (sp.f !== floorRef.current) setSettings({ floor: sp.f })
+      flyTo([sp.x, sp.y], { span: 140 })
     }
-  }, [active, state.focus, resolved, model, setSettings, fitHall, flyTo])
+  }, [active, state.focus, state.friends, resolved, model, setSettings, fitHall, flyTo])
+  const showSpot = useCallback(
+    (sp: Spot) => {
+      setFriendsOpen(false)
+      setSelected(null)
+      if (sp.f !== floorRef.current) setSettings({ floor: sp.f })
+      flyTo([sp.x, sp.y], { span: 140 })
+    },
+    [setSettings, flyTo],
+  )
 
   // ---- GPS: centre once on the first fix after the user turns it on
   const followNext = useRef(false)
@@ -501,7 +579,23 @@ export function MapView({ active }: { active: boolean }) {
     },
     [patchTarget, showToast],
   )
-  const onGot = useCallback((t: TargetItem) => setStatusWithUndo(t, 'got'), [setStatusWithUndo])
+  const onGot = useCallback(
+    (t: TargetItem) => {
+      setStatusWithUndo(t, 'got')
+      arriveAt(t.id) // you're standing there now
+      // Walking the route: straight on to the next stop's card.
+      const order = routeRef.current?.order
+      if (order) {
+        const i = order.indexOf(t.id)
+        const next = i >= 0 ? order[i + 1] : order.find((id) => id !== t.id)
+        if (next) {
+          navigate('map', { targetId: next })
+          if (resolved.get(next)?.precision === 'hall') openTarget(next)
+        }
+      }
+    },
+    [setStatusWithUndo, arriveAt, navigate, resolved, openTarget],
+  )
   const onUndo = useCallback((t: TargetItem) => setStatusWithUndo(t, 'todo'), [setStatusWithUndo])
   const onDetails = useCallback((t: TargetItem) => openTarget(t.id), [openTarget])
 
@@ -682,8 +776,20 @@ export function MapView({ active }: { active: boolean }) {
         <LabelLayer geo={geometry} floor={floor} s={s} pilled={pilled} pillBoxes={pillBoxes} />
         {ctxGeo && ctxPlaced && <ContextLabelLayer geo={ctxGeo} placed={ctxPlaced} s={s} showEntrances={s <= Z.entrances} />}
         <BlockLabelLayer labels={shownBlocks} s={s} />
+        {routeSegments.length > 0 && <RouteLine segments={routeSegments} s={s} />}
         <TargetLayer markers={shownMarkers} badges={shownBadges} pillAt={pillAt} s={s} selected={selected} onMarker={onMarker} onBadge={onBadge} />
         {showNames && <NameLayer markers={shownMarkers} s={s} selected={selected} blocks={shownBlocks} reserved={nameReserved} />}
+        {state.friends.map((f) => (
+          <FriendPin
+            key={f.n}
+            id={f.n}
+            xy={[f.x, f.y]}
+            s={s}
+            initial={initialOf(f.n)}
+            faint={f.f !== floor}
+            label={`${f.n}${f.f !== floor ? ` ${f.f}F` : ''}${f.n === MEETUP ? '' : ` · ${agoShort(f.t, now)}`}`}
+          />
+        ))}
         {manual && <MePin xy={manual.xy} s={s} faint={manual.floor !== floor} label={manual.floor !== floor ? `${manual.floor}F` : undefined} />}
         {press && <MePin xy={press.xy} s={s} faint />}
         {showFix && geo.fix && <GpsDot xy={geo.fix.xy} s={s} stale={geo.status !== 'watching'} />}
@@ -760,6 +866,9 @@ export function MapView({ active }: { active: boolean }) {
         >
           <IconArrow filled={geo.enabled && geo.status === 'watching'} />
         </button>
+        <button type="button" className="mv-ctl" onClick={() => setFriendsOpen(true)} aria-label="Friends: share your spot, see theirs" aria-haspopup="dialog">
+          <IconPeople />
+        </button>
         <button type="button" className="mv-ctl" onClick={fitAll} aria-label="Show the whole venue">
           <IconFit />
         </button>
@@ -778,6 +887,37 @@ export function MapView({ active }: { active: boolean }) {
           onDetails={onDetails}
           onClose={deselect}
         />
+      )}
+
+      {!peekOpen && nextTarget && nextId && (
+        <button
+          type="button"
+          className="mv-next"
+          onClick={() => {
+            navigate('map', { targetId: nextId })
+            // No exact spot (hall only): there's no dot to select, so open its details.
+            if (resolved.get(nextId)?.precision === 'hall') openTarget(nextId)
+          }}
+          aria-label={`Next stop: ${nextTarget.name}, ${resolved.get(nextId)?.display ?? ''}. Show it`}
+        >
+          <span className="mv-next-n" aria-hidden="true">
+            {progress.n}
+            <span className="mv-next-of">/{progress.of}</span>
+          </span>
+          <span className="mv-next-main">
+            <span className="mv-next-cap">
+              Next stop
+              {(() => {
+                const r = resolved.get(nextId)
+                const fl = floorOfHall(r?.hall ?? null)
+                return fl !== floor ? ` · ${fl}F` : ''
+              })()}
+            </span>
+            <span className="mv-next-name">
+              {nextTarget.name} <span className="mv-next-code">{resolved.get(nextId)?.display}</span>
+            </span>
+          </span>
+        </button>
       )}
 
       {/* Under the top bar, out of the thumb zone: the empty-state banner, then the
@@ -860,7 +1000,7 @@ export function MapView({ active }: { active: boolean }) {
             <div className="mv-press-floor">{press?.floor}F</div>
           </div>
         </div>
-        <p className="mv-press-note">Shown for 10 minutes and preferred over GPS. On the other floor? Switch floors first.</p>
+        <p className="mv-press-note">For 10 minutes this is used over GPS, as the start of your route, and for sharing with friends. On the other floor? Switch floors first.</p>
         {manual && (
           <button
             type="button"
@@ -874,6 +1014,14 @@ export function MapView({ active }: { active: boolean }) {
           </button>
         )}
       </Sheet>
+
+      <FriendsSheet
+        open={friendsOpen}
+        onClose={() => setFriendsOpen(false)}
+        onShow={showSpot}
+        onToast={(text) => showToast({ text })}
+        now={now}
+      />
 
       <Sheet
         open={!!badgeSheet}
