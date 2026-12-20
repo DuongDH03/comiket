@@ -1642,16 +1642,7 @@
   letter-spacing: -0.01em;
 }
 .mapview .mv-tilt.on {
-  /* A plain on/off toggle: "3D" lit up while tilted (accent, so it doesn't read as a floor). */
-  color: var(--accent);
-}
-.mapview .mv-tilt.on::before {
-  content: '';
-  position: absolute;
-  inset: 5px;
-  border-radius: 10px;
-  background: var(--accent-soft);
-  z-index: -1;
+  color: var(--ink);
 }
 .fr-msg {
   min-height: 0;
