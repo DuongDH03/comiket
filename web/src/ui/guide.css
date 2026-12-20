@@ -411,3 +411,111 @@
     font-size: 32px;
   }
 }
+
+/* Install steps (guide + More): numbered, with the real button glyphs inline. */
+.ins {
+  display: grid;
+  gap: 10px;
+}
+.ins-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: ins;
+  display: grid;
+  gap: 10px;
+}
+.ins-steps li {
+  position: relative;
+  padding-left: 36px;
+  min-height: 26px;
+  counter-increment: ins;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.ins-steps li b {
+  color: var(--ink);
+}
+.ins-steps li::before {
+  content: counter(ins);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--on-accent);
+  background: var(--accent-2);
+}
+.ins-glyph {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  vertical-align: -4px;
+  margin: 0 1px;
+  fill: none;
+  stroke: var(--accent-2);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ins-glyph circle {
+  fill: var(--accent-2);
+  stroke: none;
+}
+.ins-warn,
+.ins-ok {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--r-ctl);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.ins-warn {
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+}
+.ins-ok {
+  border-left: 3px solid var(--done);
+  background: var(--surface);
+  font-weight: 600;
+}
+.ins-link {
+  justify-self: start;
+}
+.ins-other {
+  justify-self: start;
+  padding: 0 4px;
+  font-size: 14px;
+}
+.ins-others {
+  display: grid;
+  gap: 8px;
+  padding-top: 4px;
+}
+.ins-h {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.ins-small {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.gd-sub {
+  margin: 20px 0 10px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink);
+}

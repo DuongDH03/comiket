@@ -7,6 +7,7 @@ import { createPortal } from 'react-dom'
 import type { VenueFeature, XY } from '../data/schemas'
 import { useApp } from '../store/store'
 import { Stamp, Wordmark } from './Brand'
+import { InstallSteps } from './InstallSteps'
 import './guide.css'
 
 type Zone = 'east' | 'west' | 'south'
@@ -226,20 +227,19 @@ export function Guide({ open, onClose }: { open: boolean; onClose: () => void })
             <b>1F / 4F</b> switches floors. The chip at the top says which hall you're looking at.
           </li>
           <li>
-            The <b>people button</b> shares your spot to the group chat (Messenger). Copy a friend's message and <b>Paste</b> it there to pin them.
+            The <b>people button</b> copies your spot as one line of text for the group chat (Messenger). Copy friends' lines and <b>Paste</b> them there to pin them.
           </li>
         </ol>
       ),
     },
     {
       kicker: 'Get ready',
-      title: 'Make it work offline',
+      title: 'Put it on your Home Screen',
       body: (
         <>
+          <InstallSteps />
+          <h3 className="gd-sub">Then, at home on Wi-Fi</h3>
           <ol className="gd-steps">
-            <li>
-              In Safari: Share → <b>Add to Home Screen</b>, then always open the app from that icon. (Android: ⋮ → Install app.)
-            </li>
             <li>
               Load the candidates and ☆ your picks. At home on Wi-Fi, save the pictures: <b>More → Avatars for offline</b>.
             </li>

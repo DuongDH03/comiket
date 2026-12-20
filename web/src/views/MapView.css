@@ -1642,3 +1642,29 @@
 .mapview .mv-tilt.on {
   color: var(--ink);
 }
+.fr-msg {
+  min-height: 0;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  font-size: 15px;
+  line-height: 1.4;
+  resize: none;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.fr-share-row {
+  display: flex;
+  gap: 8px;
+}
+.fr-share-row .fr-share {
+  flex: 1;
+}
+.fr-paste {
+  min-height: var(--tap);
+  padding: 11px 12px;
+  line-height: 1.35;
+  resize: none;
+}
+.fr-add {
+  align-items: flex-start;
+}

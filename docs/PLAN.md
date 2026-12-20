@@ -140,7 +140,7 @@ Input: **My list** (P1.5), meaning `picked && status == 'todo'` for the selected
 
 ## P4: Group (5 members)
 - [~] **P4.0 Decide D8:** option (c), no-server sharing, is built for C109 (D16). A live option (a)/(b) stays open for after C109.
-- [x] **P4-lite share my spot (D16):** Friends sheet on the map: share your mark as a chat message + `#spot=` link; paste a friend's message (or open the link) to pin them; a typed space code becomes the ★ Meet-up pin. Pins are tappable (who, when, Remove).
+- [x] **P4-lite share my spot (D16 rev.):** Friends sheet on the map. Your spot is one plain-text line (no link, no emoji) to Copy (phones also get Share…); friends paste one or several lines to pin them, hand-typed lines work, and a bare space code becomes the ★ Meet-up pin. Pins are tappable (who, when, Remove).
 - [ ] **P4.1 Split the wishlist:** assign targets to members, and export one per-member file.
 - [ ] **P4.2 Presence:** share the last check-in (target or block) and the GPS hall, with a timestamp; tiny payloads, queued and retried.
 - [~] **P4.3 Meetup:** the ★ Meet-up pin exists (typed space code). "Everyone's last known hall" is the pins list.
@@ -225,3 +225,6 @@ One line per session: date, what changed, anything migrating.
 - 2026-12-20 (p): **iOS/Safari 15 support (D18)**, built by a parallel agent and merged: build-time color-mix/dvh fallbacks, .at() polyfill, compat audit on every build. Simulated Safari 15 matches the new build pixel for pixel; modern Safari is unchanged. 251 tests pass.
 - 2026-12-20 (q): **West 1/2 layout** (P2.0b): 1,500 spaces from the official W1-2 map, same conventions as East; tests resolve sample spaces in every West block family. Day 3's ギャルゲー (W2) and 創作 (W1/W2) circles now get exact spots.
 - 2026-12-20 (r): **Map tilt merged** (D19, `views/map/tilt.ts`, `tiltLayers.tsx`). All regression flows pass on the merged build (route, booths, guide, stale-layout); compat audit clean. 273 tests pass.
+- 2026-12-20 (s): **Plain-text spot sharing + install walkthrough.**
+  - D16 revised: no link, no emoji; the message is the data (`parseSpotText`); paste several at once; hand-typed lines work. Phones get Copy + Share…, computers get Copy only.
+  - `ui/InstallSteps.tsx`: step-by-step Add to Home Screen for iPhone Safari, iPhone other browsers, Messenger's in-app browser ("Open in Safari/Chrome"), Android (one-tap Install when Chrome offers it) and computers. Used on guide page 6 and in More.

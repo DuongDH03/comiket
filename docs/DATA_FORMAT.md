@@ -183,9 +183,15 @@ Detected by a first line starting with `Header,ComicMarketCD-ROMCatalog,`.
 - The field order comes from a third-party parser and is **unverified**. Test it against a real export before relying on it.
 - This is the user's own export, parsed on-device, which the Webカタログ terms allow. Never call its API from the app.
 
-## 6. Shared spot links (P4-lite, D16)
-Not a file: a URL fragment that travels in a chat message, e.g.
-`📍 ゆう @ 東1 ア-02 (East 1, 1F) · 11:42` followed by `https://duongdh03.github.io/comiket/#spot=<payload>`.
-- `payload` is base64url (no padding) of UTF-8 JSON: `{ "n": name, "c": label, "x": m, "y": m, "f": 1|4, "h": hall|null, "t": epoch ms }`. `x`/`y` are venue-frame metres rounded to 0.1, so a pin lands right even without a layout.
-- Parsed with zod (`web/src/data/spot.ts`); anything else is ignored. The app finds `#spot=` anywhere in pasted text.
-- Stored per device under `friends:<event>`, one pin per name (the newest wins). This is personal state and is never committed (D4).
+## 6. Shared spot messages (P4-lite, D16)
+Not a file: one plain-text line per spot, sent in the group chat and pasted into Friends.
+```
+Duong @ 東1 ア-02 (East 1, 1F) 11:42
+Ken @ Galleria 1F (pos 123,-56) 09:05
+yuu at 企業1111
+東1ア02
+```
+- `name @ place [(notes)] [(pos x,y)] [HH:MM]`. The separator is `@`, `＠` or ` at `. ASCII-only `( … )` notes are ignored, so `(東3)` hints survive. `HH:MM` is Tokyo time today (yesterday if it would be in the future); without one, the paste time is used.
+- `place` is resolved like a target's `where` (space code, booth, hall). `pos x,y` (venue metres) is used instead when present, with the floor from `1F`/`4F` on the line.
+- A line with no name is the ★ Meet-up pin. Lines with no readable place are skipped and counted.
+- Parsed in `web/src/data/spot.ts` (`parseSpotText`). Stored per device under `friends:<event>`, one pin per name (the newest wins). This is personal state and is never committed (D4).

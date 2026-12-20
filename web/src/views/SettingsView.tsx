@@ -8,6 +8,8 @@ import { geoPermission } from '../hooks/useGeolocation'
 import { useApp } from '../store/store'
 import { hallName } from '../ui/format'
 import { LogoMark } from '../ui/Brand'
+import { InstallSteps } from '../ui/InstallSteps'
+import '../ui/guide.css'
 import { IconExternal } from '../ui/icons'
 import { IconCheck, IconChevronDown, IconChevronRight, IconInfo, Sheet } from '../ui/Sheet'
 import './ImportSettings.css'
@@ -247,17 +249,9 @@ export function SettingsSections({ onExport }: { onExport: () => void }) {
           <>
             <Check mark={installed ? 'ok' : 'todo'} title={installed ? 'Installed as an app' : 'Add to Home Screen'}>
               {!installed && (
-                <p className="mo-check-text">
-                  {ios ? (
-                    <>
-                      In <b>Safari</b>: Share <span aria-hidden>→</span> <b>Add to Home Screen</b>, then open it from the icon.
-                    </>
-                  ) : (
-                    <>
-                      In Chrome: ⋮ <span aria-hidden>→</span> <b>Install app</b>, then open it from the icon.
-                    </>
-                  )}
-                </p>
+                <div className="mo-check-text">
+                  <InstallSteps />
+                </div>
               )}
             </Check>
 

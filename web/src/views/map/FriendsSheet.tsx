@@ -1,13 +1,14 @@
-// Friends (P4-lite, D8 option c): share your marked spot as a chat message with a
-// link, and pin what friends share. No server; works whenever one message gets
-// through. A typed space code becomes the "Meet-up" pin.
-import { useState } from 'react'
+// Friends (P4-lite, D16 rev. 2): share your marked spot as one plain-text chat line
+// ("Duong @ 東1 ア-02 (East 1, 1F) 11:42"), and pin what friends share by pasting their
+// lines here. No server, no links (they'd open a browser, not this app). A bare place
+// ("東1ア02") becomes the ★ Meet-up pin.
+import { useMemo, useRef, useState } from 'react'
 import { resolveTarget } from '../../data/resolve'
 import { TargetItem } from '../../data/schemas'
-import { shareSpot, spotFromText, type Spot } from '../../data/spot'
+import { copyText, isHandheld, parseSpotText, spotMessage, type PlaceResolver, type Spot } from '../../data/spot'
 import { ROUTE_START_MS, useApp } from '../../store/store'
 import { hallEnglish, hallName } from '../../ui/format'
-import { IconClipboard, IconClose, IconShare, Sheet } from '../../ui/Sheet'
+import { IconClipboard, IconClose, IconCopy, IconShare, Sheet } from '../../ui/Sheet'
 import { agoShort } from './status'
 
 export const MEETUP = 'Meet-up'
@@ -34,48 +35,71 @@ export function FriendsSheet({
   const fresh = manual && now - manual.ts < ROUTE_START_MS ? manual : null
   const [text, setText] = useState('')
   const [err, setErr] = useState<string | null>(null)
+  const [copied, setCopied] = useState(false)
+  const msgRef = useRef<HTMLTextAreaElement>(null)
+  const handheld = useMemo(isHandheld, [])
+
+  /** A written place (space code, booth, hall) -> where it is, via the bundled layout. */
+  const resolvePlace = useMemo<(place: string) => (NonNullable<ReturnType<PlaceResolver>> & { exact: boolean }) | null>(
+    () => (place) => {
+      const item = TargetItem.safeParse({ id: 'place', kind: 'other', name: 'place', where: place, day })
+      const r = item.success ? resolveTarget(item.data, model, state.layout) : null
+      if (!r?.xy || r.precision === 'none') return null
+      return {
+        c: `${r.hall ? `${hallName(r.hall)} ` : ''}${r.display.replace(/^[東西南]/, '')}`.slice(0, 60),
+        x: r.xy[0],
+        y: r.xy[1],
+        f: (r.hall && model.halls.get(r.hall)?.floor) || 1,
+        h: r.hall,
+        exact: r.precision === 'space' || r.precision === 'block',
+      }
+    },
+    [model, state.layout, day],
+  )
 
   const name = myName.trim()
-  const share = async () => {
-    if (!fresh || !name) return
+  const message = useMemo(() => {
+    if (!fresh || !name) return ''
     const spot: Spot = { n: name, c: fresh.label, x: fresh.xy[0], y: fresh.xy[1], f: fresh.floor, h: fresh.hall, t: fresh.ts }
-    const r = await shareSpot(spot, fresh.hall ? hallEnglish(fresh.hall) : '')
-    if (r === 'copied') onToast('Copied. Paste it in the group chat.')
-    else if (r === 'failed') onToast("Couldn't share or copy here")
+    // On a space the receiver resolves the code; anywhere else the position goes along.
+    const onSpace = !!resolvePlace(fresh.label)?.exact
+    return spotMessage(spot, fresh.hall ? hallEnglish(fresh.hall) : '', onSpace)
+  }, [fresh, name, resolvePlace])
+
+  const copy = async () => {
+    if (!message) return
+    if (await copyText(message)) {
+      setCopied(true)
+      onToast('Copied. Paste it in the group chat.')
+      setTimeout(() => setCopied(false), 2500)
+    } else {
+      msgRef.current?.select()
+      onToast('Copy is blocked here: the text is selected, copy it by hand.')
+    }
+  }
+  const shareNative = async () => {
+    if (!message || !navigator.share) return
+    try {
+      await navigator.share({ text: message })
+    } catch (e) {
+      if (!(e instanceof DOMException && e.name === 'AbortError')) void copy()
+    }
   }
 
   const add = (raw: string) => {
-    const input = raw.trim()
-    if (!input) return
-    const shared = spotFromText(input)
-    if (shared) {
-      addFriendSpot(shared)
-      setText('')
-      setErr(null)
-      onShow(shared)
+    if (!raw.trim()) return
+    const { spots, unread } = parseSpotText(raw, (p) => resolvePlace(p))
+    if (!spots.length) {
+      setErr("No spot found. Paste a friend's message, or type a space like 東1ア-02.")
       return
     }
-    const item = TargetItem.safeParse({ id: 'meetup', kind: 'other', name: MEETUP, where: input, day })
-    const r = item.success ? resolveTarget(item.data, model, state.layout) : null
-    if (!r?.xy || r.precision === 'none') {
-      setErr('No spot found. Paste a shared message, or type a space like 東1ア-02.')
-      return
-    }
-    const spot: Spot = {
-      n: MEETUP,
-      c: `${r.hall ? `${hallName(r.hall)} ` : ''}${r.display.replace(/^[東西南]/, '')}`,
-      x: r.xy[0],
-      y: r.xy[1],
-      f: (r.hall && model.halls.get(r.hall)?.floor) || 1,
-      h: r.hall,
-      t: Date.now(),
-    }
-    addFriendSpot(spot)
+    const pinned = spots.map((s) => ({ ...s, n: s.n ?? MEETUP }))
+    for (const s of pinned) addFriendSpot(s)
     setText('')
     setErr(null)
-    onShow(spot)
-    // e.g. "東2 ク-30": ク is in East 1, so say where it was really pinned.
-    if (r.warnings.length) onToast(`Pinned at ${spot.c}. ${r.warnings[0]}`)
+    onShow(pinned.at(-1)!)
+    const who = [...new Set(pinned.map((s) => s.n))].join(', ')
+    onToast(unread.length ? `Pinned ${who}. Skipped ${unread.length} line${unread.length === 1 ? '' : 's'} with no place.` : `Pinned ${who}`)
   }
 
   const paste = async () => {
@@ -103,16 +127,37 @@ export function FriendsSheet({
             onChange={(e) => setSettings({ myName: e.target.value })}
           />
         </label>
-        {fresh ? (
-          <>
-            <button type="button" className="btn btn-primary btn-block fr-share" disabled={!name} onClick={() => void share()}>
-              <IconShare width={18} height={18} />
-              Share {fresh.label} · {agoShort(fresh.ts, now)}
-            </button>
-            {!name && <p className="fr-note">Add your name first, so the pin isn't just "someone".</p>}
-          </>
-        ) : (
+        {!fresh ? (
           <p className="fr-note">Mark where you are first: long-press the map, or tick a circle as Got it. Then share it here.</p>
+        ) : !name ? (
+          <p className="fr-note">Add your name first, so the pin isn't just "someone".</p>
+        ) : (
+          <>
+            <textarea
+              ref={msgRef}
+              className="input fr-msg"
+              readOnly
+              rows={2}
+              value={message}
+              aria-label="Message to send"
+              onFocus={(e) => e.currentTarget.select()}
+            />
+            <div className="fr-share-row">
+              <button type="button" className="btn btn-primary fr-share" onClick={() => void copy()}>
+                <IconCopy width={18} height={18} />
+                {copied ? 'Copied' : 'Copy'}
+              </button>
+              {handheld && typeof navigator.share === 'function' && (
+                <button type="button" className="btn fr-share" onClick={() => void shareNative()}>
+                  <IconShare width={18} height={18} />
+                  Share…
+                </button>
+              )}
+            </div>
+            <p className="fr-note">Paste it in the group chat. Friends copy it and paste it in their Friends to see your pin. Marked{' '}
+              {agoShort(fresh.ts, now) === 'now' ? 'just now' : `${agoShort(fresh.ts, now)} ago`}.
+            </p>
+          </>
         )}
       </section>
 
@@ -122,13 +167,7 @@ export function FriendsSheet({
           <ul className="fr-list">
             {state.friends.map((f) => (
               <li key={f.n} className="fr-row">
-                <button
-                  type="button"
-                  className="fr-main"
-                  onClick={() => {
-                    onShow(f)
-                  }}
-                >
+                <button type="button" className="fr-main" onClick={() => onShow(f)}>
                   <span className={`fr-pin${f.n === MEETUP ? ' is-meet' : ''}`} aria-hidden="true">
                     {initialOf(f.n)}
                   </span>
@@ -136,7 +175,7 @@ export function FriendsSheet({
                     <span className="fr-who">{f.n}</span>
                     <span className="fr-where">
                       {f.c}
-                      {f.f === 4 ? ' · 4F' : ''}
+                      {f.f === 4 && !/4F/.test(f.c) ? ' · 4F' : ''}
                       {f.n === MEETUP ? '' : ` · ${agoShort(f.t, now)}`}
                     </span>
                   </span>
@@ -148,28 +187,25 @@ export function FriendsSheet({
             ))}
           </ul>
         ) : (
-          <p className="fr-note">When a friend shares their spot in the chat, long-press their message, Copy, then Paste below.</p>
+          <p className="fr-note">In the group chat, long-press a friend's spot message, Copy, then Paste below. Several at once is fine.</p>
         )}
       </section>
 
       <section className="sh-sec">
-        <h3 className="sh-cap">Add a pin</h3>
+        <h3 className="sh-cap">Add pins</h3>
         <div className="fr-add">
-          <input
-            className="input"
+          <textarea
+            className="input fr-paste"
             value={text}
-            placeholder="Paste a message, or 東1ア-02"
-            aria-label="Shared message or space code"
+            rows={text.includes('\n') ? 3 : 1}
+            placeholder="Paste messages, or type 東1ア-02"
+            aria-label="Friends' messages or a space code"
             autoComplete="off"
             autoCorrect="off"
             spellCheck={false}
-            enterKeyHint="go"
             onChange={(e) => {
               setText(e.target.value)
               setErr(null)
-            }}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') add(text)
             }}
           />
           {text.trim() ? (
@@ -184,7 +220,7 @@ export function FriendsSheet({
           )}
         </div>
         {err && <p className="fr-err">{err}</p>}
-        <p className="fr-note">A typed space becomes the ★ Meet-up pin.</p>
+        <p className="fr-note">A line with a name pins that friend ("yuu at 東1ア02" works too). A place on its own becomes the ★ Meet-up pin.</p>
       </section>
     </Sheet>
   )

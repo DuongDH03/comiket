@@ -6,7 +6,7 @@ import { bundledLayouts, event, model } from '../data/bundled'
 import { mergeTargets, type MergeMode, type MergeReport } from '../data/merge'
 import { resolveTarget, type Resolved } from '../data/resolve'
 import { planRoute, type RoutePlan, type Stop } from '../data/route'
-import { Spot, spotFromText } from '../data/spot'
+import { Spot } from '../data/spot'
 import { LayoutFile, TargetItem, type XY } from '../data/schemas'
 import type { Floor } from '../data/venueModel'
 import { hallName as hallLabel } from '../ui/format'
@@ -206,15 +206,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
       if (fp.success) patch.friends = fp.data
       const tab = tabFromHash(location.hash.slice(1))
       if (tab) patch.tab = tab
-      // Opened from a shared spot link: pin it and show it.
-      const shared = spotFromText(location.hash)
-      if (shared) {
-        const list = patch.friends ?? []
-        const old = list.find((f) => f.n === shared.n)
-        if (!old || old.t <= shared.t) patch.friends = [...list.filter((f) => f.n !== shared.n), shared].sort((x, y) => y.t - x.t)
-        patch.tab = 'map'
-        patch.focus = { spot: shared.n }
-      }
       // The guide opens at launch until "Don't show this again".
       patch.guideOpen = !(patch.settings ?? initial.settings).guideHidden
       if (alive) dispatch({ type: 'loaded', patch })
@@ -249,13 +240,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [state.ready, state.tab])
   useEffect(() => {
     const on = () => {
-      const shared = spotFromText(location.hash)
-      if (shared) {
-        history.replaceState(null, '', '#map') // don't re-pin on reload
-        dispatch({ type: 'friend', spot: shared })
-        dispatch({ type: 'nav', tab: 'map', focus: { spot: shared.n } })
-        return
-      }
       const tab = tabFromHash(location.hash.slice(1))
       if (tab && tab !== stateRef.current.tab) dispatch({ type: 'nav', tab })
     }

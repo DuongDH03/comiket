@@ -187,13 +187,16 @@ Format: context → decision → consequences. Newest at the bottom. Status is
   - Ticking Got it (list, peek card or sheet) marks you at that spot. So the route re-plans from where you are, and the order doesn't flip after a tick.
 - **Consequences:** it ignores walls and doors, so a leg across a hall wall is underestimated. The order is good for sweeping a hall and fine between halls. P3.1 replaces the cost function, not the UI.
 
-## D16: "Share my spot" is a chat message with a link, no server (accepted, 2026-12-20; D8 option (c))
-- **Context:** there are 11 days left, mobile data at the venue is congested, and a server for 5 people is a burden. Chat messages (the group uses Messenger) usually get through, slowly.
+## D16: "Share my spot" is one plain-text chat line, no server and no link (accepted, 2026-12-20; revised the same day; D8 option (c))
+- **Context:** there are 11 days left, mobile data at the venue is congested, and a server for 5 people is a burden. The group chat is Messenger; its messages usually get through, slowly.
+- **First version (dropped):** a readable message plus a `#spot=` link. Links don't reach the home-screen app: iOS never opens links in it, and Messenger opens them in its own in-app browser, which has none of your data.
 - **Decision:**
-  - Sharing sends a readable message ("📍 Name @ 東1 ア-02 (East 1, 1F) · 11:42") plus `<site>#spot=<base64url JSON {n,c,x,y,f,h,t}>` through the OS share sheet, or copies it.
-  - The receiver pastes the message into Friends (the main path: Messenger opens links in its in-app browser, and iOS opens others in Safari; neither is the home-screen app), or opens the link.
-  - Pins are kept per name, the newest wins, and a name is required to share. A typed space code becomes the ★ Meet-up pin.
-- **Consequences:** this is not live tracking, only the last thing someone chose to share. The payload carries coordinates, so it pins correctly even if the receiver has no layout. A broken link is ignored silently.
+  - The message itself is the data. One line with no emoji and no link, e.g. `Duong @ 東1 ア-02 (East 1, 1F) 11:42`. Every phone has the same venue + layout, so the space code places the pin.
+  - A mark that isn't on a space adds `(pos x,y)` in venue metres.
+  - Receivers copy one or several messages and Paste them in Friends. Each line with a place becomes a pin (newest per name). A hand-typed `yuu at 東1ア02` works too, and a bare place becomes the ★ Meet-up pin. The time is read as Tokyo time today.
+  - **Phones** (iPhone/iPad/Android): Copy, plus "Share…" for the OS share sheet (text only). **Computers:** Copy only. The desktop share dialogs (Windows/macOS) go to mail and similar apps, which isn't what anyone wants. If the clipboard is blocked, the text is selected for a manual copy.
+  - A name is required to share.
+- **Consequences:** this is not live tracking, only the last thing someone chose to share. A pin is as exact as the layout, so spaces are exact and halls are approximate. Copying in Messenger is long-press → Copy.
 
 ## D17: Corporate booths are extracted from the booth pamphlet; the hall comes from geometry (accepted, 2026-12-20)
 - **Context:** 26 of the 75 seed items are corporate booths, all shown at hall level. The official pamphlet (https://www.comiket.co.jp/info-a/C109/C109kigyou/C109_Kigyou_Booth_Pamphlet.pdf) has vector maps with booth numbers as real text.
