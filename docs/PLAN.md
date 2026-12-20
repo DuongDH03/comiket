@@ -1,15 +1,16 @@
 # Plan and progress
 
 ## Status
-- **Updated:** 2026-12-20
-- **Phase:** P1 complete and browser-verified. **P2 East and corporate booths done**: every seed target (49 circles + 26 booth items) is an exact spot. **P3-lite visit order** and **P4-lite share my spot** are built and WebKit-verified. Live at https://duongdh03.github.io/comiket/.
+- **Updated:** 2026-12-20 (evening)
+- **Phase:** P1 done and deployed (https://duongdh03.github.io/comiket/). Layouts traced for East, West 1/2 and the corporate booths (W3/W4/S3/S4); South 1/2 is hall-level only. P3-lite route order, P4-lite spot sharing, the 2.5D/3D map with the station walk (D19, D20, D23), the guide with "?" help, and the List's drag-to-star, pinned filters and plain-text list sharing (D24) are built and WebKit-verified.
+- **Data:** 229 Day 3 candidates (203 circles, 158 confirmed), after the X-only research pass (log (ag)).
 - **Next:**
-  - The owner tests on a real iPhone and Android (P1.11), including Share → Messenger → Copy → Paste between two phones, and the guide.
-  - Optional: West 1/2 + South 1/2 circle layouts (P2.0b; no seed circles there), S1/S2 frames.
-  - Then polish from real-device feedback; freeze by 12/27.
-- **Deadline pressure:** C109 Day 3 is **Thu 12/31**, 11 days away. Phones need the app installed and data imported by **Mon 12/28**. See "Timeline".
+  - The owner tests on real phones (P1.11): installed app, Messenger copy/paste of spots and lists between two phones, drag-to-star, GPS, the guide.
+  - Candidates for the last build days (owner picks): split the list between members (P4.1), smarter route order (P3.2: sell-out and timed items first), skip/sold-out re-plan (P3.3), budget, South 1/2 layout, build-time avatar URLs.
+  - Freeze by 12/27; install and load on all 5 phones by 12/28.
+- **Deadline pressure:** C109 Day 3 is **Thu 12/31**, 11 days away.
 - **Blockers / owner input needed:**
-  - Recheck items in [research/C109.md](research/C109.md) → "Recheck before the event".
+  - Recheck items in [research/C109.md](research/C109.md) → "Recheck before the event" (46 `likely` circles, block ス East 1 vs 2, お品書き posts from 12/24).
 
 ## Timeline (proposal)
 | By | Milestone | Must-have for C109? |
@@ -75,6 +76,7 @@ Acceptance for the whole phase: on an iPhone in airplane mode, the installed app
   - [x] Import `targets/1` JSON and the simple CSV, with a diff preview.
   - [x] Export one JSON file.
   - [x] Webカタログ CSV (best-effort, behind a "beta" label; field order unverified against a real export).
+  - [x] Lists as plain text (D24): "Share list as text" (Copy, Share… on phones, Save as .txt on computers) and "Add from text" (paste or open a .txt), from the List ⋯ menu and More → Data. JSON stays as the full backup under Advanced.
 - [x] **P1.7 Location:**
   - [x] `watchPosition` while the Map tab is visible.
   - [x] Dot + accuracy circle, and a "probably in E2" chip.
@@ -84,7 +86,7 @@ Acceptance for the whole phase: on an iPhone in airplane mode, the installed app
 - [x] **P1.10 Browser E2E:** headless Edge at a 390×844 touch viewport drove the built app through import → preview → apply, star in Browse, My list, target sheet, quick add parse, map 1F/4F, hall badge sheet, settings, reload persistence and offline reload (service worker). Found and fixed two bugs: (1) rapid ☆ taps lost updates (now applied in the reducer); (2) a ghost click after a map tap opened the wrong item (a capture-phase guard now swallows it).
 - [ ] **P1.11 Real-device check** by the owner: iPhone Safari (installed) and Android Chrome.
 - [x] **P1.13 Guide (tutorial):** 6 swipeable pages at launch: what Comiket is, Big Sight in three regions (sketch from venue data, Day-N hall use from event.json), reading a space code, planning in List, walking with Map, offline setup. Skip closes it for now; "Don't show this again" is saved in settings; More → How it works reopens it.
-- [ ] **P1.12 Redesign v2** ([DESIGN.md](DESIGN.md)). The owner found v1 hard to use, ugly and lacking taste, and couldn't import on iPhone.
+- [x] **P1.12 Redesign v2** ([DESIGN.md](DESIGN.md)). The owner found v1 hard to use, ugly and lacking taste, and couldn't import on iPhone.
   - [x] Design direction, tokens, components and IA written down.
   - [x] Shell:
     - fixed to `100dvh`, so the tab bar is always visible (suspected iPhone import blocker);
@@ -94,7 +96,7 @@ Acceptance for the whole phase: on an iPhone in airplane mode, the installed app
   - [x] Map redesign: light paper map, merged island bars, per-hall count pills at venue zoom, ringed markers with collision-avoiding name labels, peek card with Got it + undo, one-line status pill, control stack, fit to buildings. WebKit-verified in light and dark at 390 and 375 (`web/src/views/map/*`).
   - [x] List, sheets, Quick Add and More redesign: two-line rows, sticky segment and search, a 62 % item sheet with a pinned Got it, iOS action sheets, a grouped More screen with big Choose file / Paste tiles, and Quick Add where the code alone is enough.
   - [x] Tough UI/UX review in WebKit. Baseline v1 had 2 blockers. The v2 review verdict was SHIP WITH FIXES: 21 of the v1 issues fixed, plus 4 new majors (FAB stealing taps, tip covering Got it, Quick Add duplicate, navy status bar), all now fixed.
-- [ ] **P1.9 Deploy:** GitHub Pages via the `.github/workflows/deploy.yml` Actions workflow, with Vite `base` and PWA scope set from `BASE_PATH`. Follow [DEPLOY.md](DEPLOY.md) (D3). Test on iPhone Safari and Android Chrome.
+- [x] **P1.9 Deploy:** GitHub Pages via the `.github/workflows/deploy.yml` Actions workflow, with Vite `base` and PWA scope set from `BASE_PATH`. Follow [DEPLOY.md](DEPLOY.md) (D3). Test on iPhone Safari and Android Chrome.
 
 ## P2: Layout (reuse across years)
 **Change of approach (2026-12-19):** the official map PDFs are vector, so layouts are **extracted programmatically** (`tools/layout/extract_c109_east.py`). The hand-tracing editor (P2.2) is now only a fallback, e.g. for halls whose PDF isn't regular.
@@ -247,3 +249,4 @@ One line per session: date, what changed, anything migrating.
 - 2026-12-20 (af): **Stairs readable on the 3D map (D23, owner picked option C).** One ribbon per flight with an uphill chevron (two for escalators) or neutral treads when the direction is unknown; no tread hatching, no blue. Parallel flights merge (53 → 50). Hidden at venue zoom, shown zoomed in with no walk, and only the walk's own flights while a walk is shown. The walk's level changes are numbered (1↑ / 2↓) on the map, in the card text and in a new side-elevation strip in the walk card, which follows No stairs. Tests for the merge, direction, numbering and profile; WebKit iPhone 13 + SE, light/dark; gesture scenarios abcklm pass. No data format change.
 - 2026-12-20 (ag): **X-only circle research.** Three parallel agents read circles' own X posts and display names (fxtwitter, Yahoo!リアルタイム検索; aggregators as leads only). +154 Day 3 circles (East 104, West 41, South 9), and 39 of the 45 `likely` circles confirmed by their own X (0 disagree). Seed 75 → 229 (158 confirmed). Search-index-only finds are `likely`. Open: block ス may be East 2 (three circles quote 東2); see research/C109.md.
 - 2026-12-20 (ah): **List: drag the stars, pinned filters (DESIGN §5.3).** Press a ☆ in Browse and drag up or down the star column to add (or, starting on a starred row, remove) many rows; dragging back restores, the list auto-scrolls at the edges, and lifting commits once (new `patchTargets` store action) with an Undo toast ("Added 9 to My list"). Same gesture on the ✓ ring in My list. Taps, keyboard and screen readers still toggle one row; a one-time tip appears on the second hand star within 5 s. The filter chip row is now pinned with the segment and search, with hall headers under it; on screens 740 px tall or less the segment folds away once scrolled (stack 157 → 105 px). Pure stroke logic in `views/stroke.ts` with tests. Real touch (Edge CDP) and WebKit iPhone 13 + SE, light/dark. No data format change.
+- 2026-12-20 (ai): **Lists as plain text (D24).** The owner found the JSON export/import too hard to read. New `data/listText.ts`: one line per item, `must 東ア01ab 毛玉牛乳 / 玉之けだま` under a `C109 Day 3 - Duong's list (12)` header, words must/want/maybe/got/soldout/skipped (browse for items not in My list), no icons or emoji. Reading is lenient (NFKC, full-width, Messenger `> ` quotes, CRLF, bullets, `木東`/`東1 ア-02`, 必須/欲しい/余裕), matches by space code then name (NFKC, case-insensitive, alt name), creates plain hand-added items for unknown lines, reports `Added 10 to My list, 2 new circles, 1 line not understood` and lists the lines; spot messages are skipped with a pointer to Friends. Fresh phones load the day's candidates first. `views/ListText.tsx`: Share list as text (My list / All of the day; Copy + Share… on phones, Copy + Save as .txt on computers) and Add from text (Paste, Open a .txt file, Undo, Open My list), in the List ⋯ menu and More → Data; JSON backup, CSV and layout moved under Advanced. `detectImport` returns list text for anything not JSON/CSV. 36 new tests incl. a round trip over all 229 seed items; WebKit iPhone 13 + SE, light/dark: share, fresh-phone add, same My list; desktop shows Copy + Save. No data-file format change.

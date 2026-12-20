@@ -1,6 +1,7 @@
-// More → Data (DESIGN §2): bundled candidate lists, files and pasted text in
-// (preview -> apply; on an empty phone it applies straight away with Undo), and
-// the list/layout out as a file or text. Every browser API here (share,
+// More → Data (DESIGN §2): bundled candidate lists; lists as plain text (D24:
+// Share list as text / Add from text, in ListText.tsx); and under Advanced, files
+// and pasted JSON/CSV in (preview -> apply; on an empty phone it applies straight
+// away with Undo) and the full backup out as a file. Every browser API here (share,
 // clipboard, file reading) is feature-detected and wrapped: iOS Safari and
 // Android Chrome differ a lot.
 import { useEffect, useMemo, useState, type ChangeEvent } from 'react'
@@ -35,6 +36,7 @@ import {
   Sheet,
 } from '../ui/Sheet'
 import './ImportSettings.css'
+import { AddFromTextSheet, ShareListSheet } from './ListText'
 
 type Origin = 'seed' | 'file' | 'csv-simple' | 'csv-webcatalog'
 
@@ -198,6 +200,10 @@ export function DataSection({ exportOpen, setExportOpen }: DataProps) {
   const [pasteOpen, setPasteOpen] = useState(false)
   const [paste, setPaste] = useState('')
   const [pasteHint, setPasteHint] = useState<string | null>(null)
+  // Plain-text lists (D24).
+  const [shareOpen, setShareOpen] = useState(false)
+  const [addOpen, setAddOpen] = useState(false)
+  const [incoming, setIncoming] = useState<{ text: string; n: number } | null>(null)
 
   const total = state.targets.length
   const mine = useMemo(() => state.targets.filter((t) => t.picked).length, [state.targets])
@@ -287,6 +293,13 @@ export function DataSection({ exportOpen, setExportOpen }: DataProps) {
         return true
       case 'layout':
         open({ kind: 'layout', label, source: `file:${sourceName}`, layout: d.file, warnings: d.warnings })
+        return true
+      case 'text':
+        // Not a backup or CSV: a plain-text list. Add it like "Add from text".
+        setPending(null)
+        setError(null)
+        setIncoming({ text: d.text, n: Date.now() })
+        setAddOpen(true)
         return true
     }
   }
@@ -414,72 +427,114 @@ export function DataSection({ exportOpen, setExportOpen }: DataProps) {
       </div>
       <p className="grp-foot">New candidates arrive in Browse. ☆ the ones you want. Loading never un-ticks or un-picks anything.</p>
 
-      <h2 className="grp-cap">Import a list</h2>
-      <div className="mo-tiles">
-        <label className="mo-tile">
-          <span className="mo-tile-icon">
-            <IconFile />
+      <h2 className="grp-cap">Share and add lists</h2>
+      <div className="grp has-icons">
+        <button type="button" className="grp-row" onClick={() => setShareOpen(true)}>
+          <span className="grp-icon">
+            <IconShare />
           </span>
-          <span className="mo-tile-title">Choose file</span>
-          <span className="mo-tile-sub">.json or .csv</span>
-          <input
-            className="mo-file"
-            type="file"
-            accept=".json,.csv,application/json,text/csv,text/plain"
-            aria-label="Choose a list file to import"
-            onChange={(e) => void onFile(e)}
-          />
-        </label>
+          <span className="grp-main">
+            <span className="grp-title">Share list as text</span>
+            <span className="grp-sub">My list as plain text, for Messenger</span>
+          </span>
+          <IconChevronRight className="grp-chev" />
+        </button>
         <button
           type="button"
-          className="mo-tile"
+          className="grp-row"
           onClick={() => {
-            setPasteHint(null)
-            if (error?.from === 'paste') setError(null)
-            setPasteOpen(true)
+            setIncoming(null)
+            setAddOpen(true)
           }}
         >
-          <span className="mo-tile-icon">
+          <span className="grp-icon">
             <IconClipboard />
           </span>
-          <span className="mo-tile-title">Paste text</span>
-          <span className="mo-tile-sub">From LINE or notes</span>
+          <span className="grp-main">
+            <span className="grp-title">Add from text</span>
+            <span className="grp-sub">Paste a friend's list, or open a .txt file</span>
+          </span>
+          <IconChevronRight className="grp-chev" />
         </button>
       </div>
-      {error?.from === 'main' && <ErrorCard error={error} onDismiss={() => setError(null)} />}
-      <p className="grp-foot">A list file, a backup, a layout or a CSV. You'll see a preview before anything changes.</p>
+      <p className="grp-foot">One line per circle, like “must 東ア01ab 毛玉牛乳”. Anyone can read it in the chat.</p>
 
-      {total > 0 && (
-        <>
-          <h2 className="grp-cap">Back up & share</h2>
-          <div className="grp has-icons">
+      <details className="mo-adv">
+        <summary>
+          <IconChevronRight />
+          Advanced <span className="mo-adv-sub">· full backup, CSV, layout</span>
+        </summary>
+        <div className="mo-tiles">
+          <label className="mo-tile">
+            <span className="mo-tile-icon">
+              <IconFile />
+            </span>
+            <span className="mo-tile-title">Choose file</span>
+            <span className="mo-tile-sub">.json, .csv or .txt</span>
+            <input
+              className="mo-file"
+              type="file"
+              accept=".json,.csv,.txt,application/json,text/csv,text/plain"
+              aria-label="Choose a backup, CSV or list file to import"
+              onChange={(e) => void onFile(e)}
+            />
+          </label>
+          <button
+            type="button"
+            className="mo-tile"
+            onClick={() => {
+              setPasteHint(null)
+              if (error?.from === 'paste') setError(null)
+              setPasteOpen(true)
+            }}
+          >
+            <span className="mo-tile-icon">
+              <IconClipboard />
+            </span>
+            <span className="mo-tile-title">Paste a backup</span>
+            <span className="mo-tile-sub">JSON or CSV text</span>
+          </button>
+        </div>
+        <p className="grp-foot">A backup, a CSV or a layout. You'll see a preview before anything changes.</p>
+        {total > 0 && (
+          <div className="grp has-icons mo-adv-grp">
             <button type="button" className="grp-row" onClick={() => setExportOpen(true)}>
               <span className="grp-icon">
-                <IconShare />
+                <IconDownload />
               </span>
               <span className="grp-main">
-                <span className="grp-title">Export / share</span>
-                <span className="grp-sub">Send your list to a friend, or keep a backup</span>
+                <span className="grp-title">Full backup</span>
+                <span className="grp-sub">Every item with picks and ticks, as a .json file</span>
               </span>
               <IconChevronRight className="grp-chev" />
             </button>
           </div>
-        </>
-      )}
+        )}
+      </details>
+      {error?.from === 'main' && <ErrorCard error={error} onDismiss={() => setError(null)} />}
 
       <ExportSheet open={exportOpen} onClose={() => setExportOpen(false)} />
+      <ShareListSheet open={shareOpen} onClose={() => setShareOpen(false)} />
+      <AddFromTextSheet
+        open={addOpen}
+        onClose={() => setAddOpen(false)}
+        incoming={incoming}
+        onStructured={(text, label) => {
+          handleText(text, label, label, 'main')
+        }}
+      />
 
       <Sheet
         open={pasteOpen}
         onClose={() => setPasteOpen(false)}
-        title="Paste a list"
+        title="Paste a backup"
         footer={
           <button type="button" className="btn btn-primary" disabled={!paste.trim()} onClick={checkPaste}>
             Preview import
           </button>
         }
       >
-        <p className="sh-note mo-paste-note">Paste a list someone shared with you (in LINE, Notes…), your own backup, or CSV rows.</p>
+        <p className="sh-note mo-paste-note">Paste a full backup (JSON) or CSV rows. A plain-text list works here too; it goes to Add from text.</p>
         <textarea
           className="input mo-paste"
           value={paste}
@@ -922,7 +977,7 @@ function ExportSheet({ open, onClose }: { open: boolean; onClose: () => void }) 
     <Sheet
       open={open}
       onClose={close}
-      title="Export / share"
+      title="Full backup"
       footer={
         <div className="sh-foot-col">
           {msg && (

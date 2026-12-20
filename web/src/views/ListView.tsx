@@ -24,8 +24,9 @@ import { FILTER_TAGS, KIND_LABEL, PRIORITY_LABEL, STATUS_LABEL, hallEnglish, hal
 import { HallStamp } from '../ui/HallStamp'
 import { HelpButton } from '../ui/HelpButton'
 import { IconPlus, IconSearch, IconStar } from '../ui/icons'
-import { ActionSheet, IconCheck, IconChevronDown, IconClock, IconClose, IconEllipsis, IconShare, IconSliders, IconSparkle, Sheet } from '../ui/Sheet'
+import { ActionSheet, IconCheck, IconChevronDown, IconClipboard, IconClock, IconClose, IconEllipsis, IconFile, IconShare, IconSliders, IconSparkle, Sheet } from '../ui/Sheet'
 import './ListView.css'
+import { AddFromTextSheet, ShareListSheet } from './ListText'
 import { QuickAdd } from './QuickAdd'
 import { autoScrollStep, beginStroke, createOverlay, indexAtY, moveStroke, strokeChanged, type Overlay, type Stroke } from './stroke'
 
@@ -154,6 +155,7 @@ export function ListView() {
   const [doneOpen, setDoneOpen] = useState(false)
   const [addOpen, setAddOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [textSheet, setTextSheet] = useState<'share' | 'add' | null>(null)
   const [filtersOpen, setFiltersOpen] = useState(false)
   /** 0 top, 1 the stack is pinned, 2 far enough down for the compact stack (short screens). */
   const [scrolled, setScrolled] = useState<0 | 1 | 2>(0)
@@ -838,9 +840,13 @@ export function ListView() {
             disabled: !seed,
             onSelect: () => void loadCandidates(),
           },
-          { label: 'Import / Export', detail: 'Files, paste, share, backup', icon: <IconShare />, onSelect: () => navigate('more') },
+          { label: 'Share list as text', detail: 'For Messenger: codes and names', icon: <IconShare />, onSelect: () => setTextSheet('share') },
+          { label: 'Add from text', detail: "Paste a friend's list", icon: <IconClipboard />, onSelect: () => setTextSheet('add') },
+          { label: 'Backup and files', detail: 'Full backup, CSV, layout', icon: <IconFile />, onSelect: () => navigate('more') },
         ]}
       />
+      <ShareListSheet open={textSheet === 'share'} onClose={() => setTextSheet(null)} />
+      <AddFromTextSheet open={textSheet === 'add'} onClose={() => setTextSheet(null)} />
 
       <Sheet
         open={filtersOpen}

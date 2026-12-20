@@ -4,7 +4,7 @@ There are four kinds of file (plus the generated venue files: geometry, basemap,
 - venue and event files are bundled into the app;
 - research seeds (`targets.seed-*.json`) are bundled behind a "Load candidates" button;
 - traced layouts (our own coordinates) are committed and bundled, but the reference PDFs are not;
-- personal lists are imported and exported as files.
+- personal lists travel as plain text in the group chat (§7, D24), or as a JSON full backup.
 
 | File | Schema id | Changes | Bundled? | JSON Schema |
 |---|---|---|---|---|
@@ -201,6 +201,7 @@ UTF-8 with a header row. The columns are `name,where,day,priority,tags,notes,lin
 - `tags` is separated by `;`.
 - Only `name` is required.
 - `id` is generated as a slug of `name` + `where`.
+- Pasted text counts as CSV when its first line has a `name` column, or every line has a comma; otherwise it is list text (§7).
 
 ### Webカタログ favourites CSV (best-effort)
 Detected by a first line starting with `Header,ComicMarketCD-ROMCatalog,`.
@@ -226,3 +227,36 @@ yuu at 企業1111
 - `place` is resolved like a target's `where` (space code, booth, hall). `pos x,y` (venue metres) is used instead when present, with the floor from `1F`/`4F` on the line.
 - A line with no name is the ★ Meet-up pin. Lines with no readable place are skipped and counted.
 - Parsed in `web/src/data/spot.ts` (`parseSpotText`). Stored per device under `friends:<event>`, one pin per name (the newest wins). This is personal state and is never committed (D4).
+
+## 7. List text (D24)
+Not a file format with a schema: a list as people read it in Messenger. "Share list as text" writes it; "Add from text" reads it (paste, or a `.txt` file). Code: `web/src/data/listText.ts`.
+```
+C109 Day 3 - Duong's list (4)
+must 東ア01ab 毛玉牛乳 / 玉之けだま
+want 西あ44b 撞球館 / 田中将賀
+maybe 企業1111 Yostar
+got 東ア05ab MIGNON WORKS / mignon
+```
+**Writing.**
+- Header: `<EVENT> Day <n> - <name>'s list (<count>)`. The name comes from the `myName` setting; without it, `My list`. The "everything for this day" scope says `full list`.
+- One line per item: `<word> <code> <name>[ / <author>]`. No notes, links, times, icons or emoji; every character the app adds can be typed on a phone keyboard. Names are the circles' own and are not changed.
+- `word`: `must` / `want` / `maybe` for priority 1 / 2 / 3 (the app's labels, lower-case); `got`, `soldout` or `skipped` when ticked (then the priority is not written); `browse` for an item that isn't in My list (only in the "everything" scope).
+- `code`: compact, without the weekday or dash, area included (inferred from the block index): `東ア01ab`, `西あ44b`, `南a33a`, `企業1461`. Left out when the item has no space or booth (a hall, nothing). Without a known area, the dash stays (`A-25`), so it still reads as a code.
+- Order: as the List shows My list: to-do by hall, block and number (or the planned walk when the List is in Route order), then the ticked ones.
+
+**Reading** (line by line, lenient):
+- Each line is NFKC-normalised; zero-width characters, `> ` quote marks (Messenger replies), list bullets (`- `, `・ `, `1. `) and extra or full-width spaces are dropped; CR, LF and CRLF all end a line.
+- Skipped silently: blank lines and header lines (`C109 Day 3 ...`, `... list (12)`). The header's day is used for matching when the event has it.
+- The optional word is case-insensitive: `must`/`必須`, `want`/`欲しい`, `maybe`/`余裕`, `got`/`got it`/`done`/`済`, `soldout`/`sold out`/`完売`, `skipped`/`skip`, `browse`. A missing word means "put it in My list".
+- Then an optional code, read by the §4 parser: full-width, dashes, `木東`, `東1 ア-02` and `企業ブース1461` / `No.1461` all work. A Latin block with no area needs its dash (`A-25`), so a name like "B2 Studio" isn't taken for a code.
+- Then the name; the last ` / ` separates the author.
+- Friends' spot lines (`Duong @ 東1 ア-02 ...`, `yuu at 東1ア02`) are not list items: they're counted and the user is pointed to Friends.
+
+**Matching** (against items of that day, candidates included):
+1. By space code: area + block + number, booth by number. `a` and `b` are different circles; a missing half (or `ab`) matches either, and when two circles share the spot the name decides.
+2. Else by name or alt name (NFKC, case-insensitive, spaces ignored), also the part before each ` / `.
+3. A match goes into My list with the line's priority, or its tick for `got`/`soldout`/`skipped`. Nothing is ever un-picked or un-ticked.
+4. No match, but the line has a word or a code: a new hand-added item with only the code (`where`, as written), name, author, day and the word. It has no `source` (it isn't research), and every other field stays empty: nothing is invented (hard rule 4).
+5. Anything else is listed back as "not understood". Nothing is dropped silently.
+
+On a phone that has no candidates for that day yet, "Add from text" loads the bundled ones first, so a shared list matches them. Writing a list and reading it back on a fresh phone gives the same My list (picks, priorities of to-do items, ticks); a test checks this over every seed item. `detectImport` treats anything that isn't JSON or CSV as list text.

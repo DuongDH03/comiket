@@ -283,3 +283,15 @@ Format: context → decision → consequences. Newest at the bottom. Status is
   - Today most walk flights show the neutral glyph, because their rise is inferred (D20: OSM rarely tags it). Better OSM tags turn them into arrows with no code change.
   - The walk card is about 60 px taller (the strip). The control stack lifts with it as before.
   - No new dependency. Plain SVG and HTML (ResizeObserver for the strip's width), safe on iOS 15. Nothing re-renders on pan. The access file format is unchanged.
+
+## D24: Lists travel as plain text; JSON stays as the full backup (accepted, 2026-12-20; extends D16)
+- **Context:** the owner found exporting and importing a list "hard for normal people": a `targets/1` JSON file or a wall of JSON in the chat means nothing to a reader, and phones make file sharing awkward (Messenger, Android's share list without JSON). D16 already showed that a readable line in the chat works for spots.
+- **Decision:**
+  - A list is plain text, one item per line: `must 東ア01ab 毛玉牛乳 / 玉之けだま`, under a `C109 Day 3 - Duong's list (12)` header (DATA_FORMAT §7). Words, space codes and names only: no icons, no emoji, no ★ ☆ ✓ → •. Words follow the app's priority labels (must/want/maybe) and ticks (got/soldout/skipped); `browse` marks items outside My list in the "everything" scope.
+  - **Share list as text** (List ⋯ menu, More → Data): a read-only box with Copy; phones also get Share… (text only), computers get Save as .txt instead, as in D16. Scope: My list (default) or everything for the day.
+  - **Add from text** (same two places; More → Data also hands over pasted or opened text that isn't JSON/CSV): paste or open a `.txt`, read line by line leniently, match by space code then by name, put matches in My list with the line's word, and add unknown lines as plain hand-added items with no invented fields (hard rule 4). It applies straight away with Undo, says what happened in plain words and lists the lines it didn't understand. A phone without candidates loads them first so the lines match.
+  - The JSON export and import stay, as **Full backup** under an "Advanced" disclosure in More → Data with CSV and layout files: whole-phone backups keep notes, links and everything else.
+- **Consequences:**
+  - Anyone can read a shared list in the chat, fix a line by hand, or type one. A round trip gives the same My list (picks, to-do priorities, ticks); a test runs it over every seed item.
+  - The text carries less than JSON: no notes, links, times or tags, and a ticked item's priority is not written. Hand-added circles arrive with only code, name and author.
+  - Matching relies on both phones having the same candidates; a line whose code and name changed in a newer seed becomes a new item.

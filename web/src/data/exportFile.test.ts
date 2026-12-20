@@ -144,8 +144,11 @@ describe('detectImport', () => {
     expect(wc2.kind === 'csv' && wc2.warnings[0]).toMatch(/beta/)
   })
 
-  it('rejects text that is neither', () => {
-    expect(detectImport('hello there', 'c109').kind).toBe('error')
+  it('treats anything else as list text (D24); empty is an error', () => {
+    expect(detectImport('hello there', 'c109').kind).toBe('text')
+    expect(detectImport("C109 Day 3 - Duong's list (1)\nmust 東ア01ab 毛玉牛乳", 'c109').kind).toBe('text')
+    // A comma in one line doesn't make it a CSV.
+    expect(detectImport('must 東ア01ab Foo, Bar\nwant 西あ44b 撞球館', 'c109').kind).toBe('text')
     expect(detectImport('   ', 'c109').kind).toBe('error')
   })
 
