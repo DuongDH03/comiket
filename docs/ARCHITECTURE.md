@@ -100,6 +100,7 @@ Bottom tab bar, thumb-reachable:
   - Ordering uses priority-weighted nearest-neighbour plus 2-opt, with time windows for timed events.
   - All of this runs in TS on the phone.
 - **P4 group:** the transport is open (D8). The app side is a `presence` store of `{member, position|checkin, ts}` plus "assign target to member".
+- **Built so far toward P3/P5 (D19, D20):** the tilted SVG map (no three.js) draws a 3D model from `data/venue/<venue>.access.json` (`access/1`, a lazy precached chunk like the basemap, loaded by `loadAccess()` in `data/bundled.ts`). The same file holds an OSM walking network with heights; `data/walk.ts` runs Dijkstra on it for the walk from a station (crowd pace 1 m/s, stairs 0.45 m/s along the flight, escalator queue 20 s, lift wait 60 s). Painter's order is solved once per file (`views/map/model3d.ts`); a zoom step only re-projects.
 - **P5 3D (D9):**
   - A lazy-loaded three.js / react-three-fiber view that extrudes the `venue.json` polygons by `level`.
   - Position comes from horizontal GPS. The floor comes from check-in or a manual pick, never from GPS altitude.

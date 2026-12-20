@@ -1679,3 +1679,323 @@
   padding: 0 4px;
   font-size: 14px;
 }
+
+/* ---------------------------------------------------------------- 3D model + station walk (D20) */
+/* A massing model in paper tones: west faces lit, east faces in shade, hairline
+   edges. The Conference Tower's pyramids take their sand metal, its core glass a
+   cool tint. Opacity only, so it holds on iOS 15. */
+.mapview .mv-model {
+  pointer-events: none;
+}
+.mapview .mv-model.off {
+  opacity: 0.55;
+}
+.mapview .mv-vol {
+  --vr: var(--map-model-roof);
+  --vw: var(--map-model-west);
+  --ve: var(--map-model-east);
+}
+.mapview .mv-vol.tone-tower {
+  --vr: var(--map-model-metal);
+  --vw: var(--map-model-metal-west);
+  --ve: var(--map-model-metal-east);
+}
+.mapview .mv-vol.tone-glass {
+  --vr: var(--map-model-glass);
+  --vw: var(--map-model-glass-west);
+  --ve: var(--map-model-glass-east);
+}
+.mapview .mv-vol.tone-column {
+  --vr: var(--map-model-column);
+  --vw: var(--map-model-column);
+  --ve: var(--map-model-roof);
+}
+/* Hall buildings, closed (whole-venue view): roofs in their zone's soft ink, eaves in the ink. */
+.mapview .mv-vol.tone-hall {
+  --vr: var(--map-model-roof);
+}
+.mapview .mv-vol.tone-hall.zone-east {
+  --vr: var(--zone-east-soft);
+}
+.mapview .mv-vol.tone-hall.zone-west {
+  --vr: var(--zone-west-soft);
+}
+.mapview .mv-vol.tone-hall.zone-south {
+  --vr: var(--zone-south-soft);
+}
+.mapview .mv-vol path {
+  stroke: var(--map-model-edge);
+  stroke-width: 0.75;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.mapview .mv-vol-w {
+  fill: var(--vw);
+}
+.mapview .mv-vol-e {
+  fill: var(--ve);
+}
+.mapview .mv-vol-roof {
+  fill: var(--vr);
+}
+.mapview .mv-vol-roof.est {
+  vector-effect: none;
+  stroke-width: 1.2px;
+}
+.mapview .mv-deck path,
+.mapview .mv-flight path {
+  fill: none;
+  stroke-linejoin: round;
+}
+.mapview .mv-deck-case {
+  stroke: var(--map-deck-edge);
+  stroke-linecap: butt;
+}
+.mapview .mv-deck-top {
+  stroke: var(--map-deck);
+  stroke-linecap: round;
+}
+.mapview .mv-flight-base {
+  stroke: var(--map-stairs-bg);
+  stroke-linecap: butt;
+}
+.mapview .mv-flight-treads {
+  stroke: var(--map-stairs);
+  stroke-linecap: butt;
+}
+.mapview .mv-flight.kind-esc .mv-flight-treads,
+.mapview .mv-flight-lift {
+  stroke: var(--accent-2);
+}
+.mapview .mv-flight-lift {
+  stroke-linecap: round;
+}
+
+/* The walk from the station: ink dots on a paper band, distinct from the visit
+   order's small blue dots. */
+.mapview .mv-walk {
+  pointer-events: none;
+}
+.mapview .mv-walk polyline {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mapview .mv-walk-band {
+  stroke: var(--map-walk-band);
+  opacity: 0.9;
+}
+.mapview .mv-walk-dots {
+  stroke: var(--map-walk);
+}
+.mapview .mv-walk-stairs rect {
+  fill: var(--want);
+  stroke: var(--surface);
+  stroke-width: 1.5;
+}
+.mapview .mv-walk-stairs path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mapview .mv-walk-end circle {
+  fill: var(--ink);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+.mapview .mv-walk-end .mv-walk-dot {
+  fill: var(--surface);
+  stroke: none;
+}
+.mapview .mv-walk-end path {
+  fill: none;
+  stroke: var(--surface);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+/* A station on the map with a walk to the halls: tap it to open the walk. */
+.mapview .cx-stn-hit {
+  pointer-events: all;
+  cursor: pointer;
+}
+/* The control that opens it, lit while a walk is shown. */
+.mapview .mv-station.on {
+  color: var(--accent);
+}
+.mapview .mv-station:disabled {
+  opacity: 0.4;
+}
+
+/* The walk's card: what it is, how long, how many stairs; a no-stairs toggle and close. */
+.mapview .mv-walkbar {
+  position: absolute;
+  left: calc(env(safe-area-inset-left) + var(--gutter));
+  right: calc(env(safe-area-inset-right) + var(--gutter));
+  bottom: var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-float), 0 0 0 0.5px var(--hairline);
+  color: var(--ink);
+  z-index: 3;
+  animation: mv-rise 0.18s ease-out;
+}
+.mapview .mv-walkbar-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.mapview .mv-walkbar-main:active {
+  background: var(--surface-2);
+}
+.mapview .mv-walkbar-ico {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-ctl);
+  background: var(--ink);
+  color: var(--surface);
+}
+.mapview .mv-walkbar-ico svg {
+  width: 22px;
+  height: 22px;
+}
+.mapview .mv-walkbar-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1.2;
+}
+.mapview .mv-walkbar-cap {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mapview .mv-walkbar-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mapview .mv-walkbar-sub {
+  font-size: 13px;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mapview .mv-walkbar-sub b {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--ink);
+}
+.mapview .mv-walkbar-alt {
+  flex: none;
+  min-height: var(--tap);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 2px 8px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-ctl);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.mapview .mv-walkbar-alt svg {
+  width: 18px;
+  height: 18px;
+}
+.mapview .mv-walkbar-alt[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--surface);
+}
+.mapview .mv-walkbar-x {
+  flex: none;
+  width: var(--tap);
+  height: var(--tap);
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: none;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+.mapview .mv-walkbar-x svg {
+  width: 20px;
+  height: 20px;
+}
+.mapview .mv-walkbar-x:active,
+.mapview .mv-walkbar-alt:active {
+  background: var(--surface-2);
+}
+/* iPhone SE: the words need the room more than the icon does. */
+@media (max-width: 359px) {
+  .mapview .mv-walkbar-ico {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mapview .mv-walkbar {
+    animation: none;
+  }
+}
+
+/* "From the station" sheet (portalled to <body>). */
+.mv-st-seg {
+  margin-bottom: 12px;
+}
+.mv-st-seg > button {
+  flex: 1;
+}
+.mv-st-rows .hall-stamp {
+  flex: none;
+  min-width: 36px;
+  text-align: center;
+}
+.mv-st-mine {
+  margin-left: 8px;
+  padding: 1px 6px;
+  border-radius: var(--r-tag);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  vertical-align: 1px;
+}
+.mapview .mv-stack.compact .mv-sec {
+  display: none;
+}

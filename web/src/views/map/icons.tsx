@@ -59,3 +59,18 @@ export const IconPeople = (p: SVGProps<SVGSVGElement>) => (
     <path d="M15.5 4.9a3.2 3.2 0 0 1 0 6.2M17.4 14.6c1.6.8 2.7 2.5 3.1 4.9" />
   </svg>
 )
+
+/** A train front: the walk in from the station. */
+export const IconTrain = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base(p)}>
+    <rect x="5.5" y="3" width="13" height="14" rx="3" />
+    <path d="M5.5 10.5h13M9 14h.01M15 14h.01M8.5 17 6.5 21M15.5 17l2 4" />
+  </svg>
+)
+
+/** Two treads going up: stairs. */
+export const IconStairs = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base(p)}>
+    <path d="M4 19h5v-5h5V9h6" />
+  </svg>
+)

@@ -744,6 +744,24 @@ textarea.input {
   --map-park: #d8dfc2;
   --map-context-building: #e1d8c8;
   --map-context-label: #7a6e60;
+  /* the tilted map's 3D model (D20): a massing model in paper tones, west faces lit */
+  --map-model-roof: #f8f2e7;
+  --map-model-west: #e3d7c3;
+  --map-model-east: #cbbca3;
+  --map-model-edge: #8c7f6c;
+  --map-model-metal: #e9d9b5;
+  --map-model-metal-west: #d5bf93;
+  --map-model-metal-east: #b59f72;
+  --map-model-glass: #cad2e6;
+  --map-model-glass-west: #b3bedb;
+  --map-model-glass-east: #98a5c8;
+  --map-model-column: #fdfaf4;
+  --map-deck: #fbf6ec;
+  --map-deck-edge: #b5a78f;
+  --map-stairs: #5c5247;
+  --map-stairs-bg: #efe5d3;
+  --map-walk: var(--ink);
+  --map-walk-band: var(--surface);
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -764,6 +782,23 @@ textarea.input {
     --map-park: #1b2118;
     --map-context-building: #1f1a15;
     --map-context-label: #998e7f;
+    --map-model-roof: #322b24;
+    --map-model-west: #29231d;
+    --map-model-east: #1d1813;
+    --map-model-edge: #62574a;
+    --map-model-metal: #54472f;
+    --map-model-metal-west: #463b27;
+    --map-model-metal-east: #33291b;
+    --map-model-glass: #2d3449;
+    --map-model-glass-west: #262d40;
+    --map-model-glass-east: #1c2232;
+    --map-model-column: #4a4137;
+    --map-deck: #3a3229;
+    --map-deck-edge: #5b4f41;
+    --map-stairs: #d8ccb9;
+    --map-stairs-bg: #2c251f;
+    --map-walk: var(--ink);
+    --map-walk-band: var(--surface);
   }
 }
 /* ==== /map-tokens ==== */

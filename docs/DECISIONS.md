@@ -234,3 +234,15 @@ Format: context → decision → consequences. Newest at the bottom. Status is
   - No new dependency; works offline and on iOS 15. At tilt 0 the map is pixel-identical to before, and nothing re-renders on pan.
   - There's no perspective. While tilted, GPS sits on the floor being viewed and the route shows other-floor legs faintly. Zoomed into West on 1F, the faint 4F slab overlaps W1/W2 a little.
   - three.js stays an option for a real 3D view later.
+
+## D20: A 3D Big Sight model and the walk from the station (accepted, 2026-12-20; extends D19)
+- **Context:** the owner wants to see Big Sight in 3D and the walk in from the Yurikamome station, stairs included. three.js stays ruled out (D19: no big runtime dependency).
+- **Decision:**
+  - `tools/venue/build_access.py` derives `data/venue/tokyo-big-sight.access.json` (`access/1`) from OSM: building volumes from `height`/`min_height` (the Conference Tower's inverted pyramids are real building parts), and a walking graph of streets, decks, stairs, escalators and lifts.
+  - Walkway heights are inferred, because OSM `layer` here is relative and `level` is inconsistent: streets are ground; bridges and the 2F entrance plaza are a 6 m deck; flat ways take the nearest anchor's height; a staircase at least 7 m long changes one storey.
+  - Rendering stays in the D19 SVG. Real metres are pinned to the 15 m 4F plate, and the painter's order is solved once per file. Halls close into roofed buildings when zoomed out and open into the trays when zoomed in.
+  - The walk is Dijkstra at 1 m/s with costs for stairs, escalators and lifts, plus a "No stairs" option. It starts from a train button in the map stack or a tap on a station icon, and goes to each building (East, West, South) with the building holding most of today's picks first.
+- **Consequences:**
+  - No new dependency; works offline and on iOS 15. The access data is a ~50 KB lazy chunk, and the flat map is unchanged.
+  - About a fifth of flights have no direction that can be inferred (they still count as stairs). Hall roofs are an estimated 20 m (dashed edge), and the surrounding buildings stay flat.
+  - The walk ends at a building's first door or the 2F bridge, not at a specific hall.

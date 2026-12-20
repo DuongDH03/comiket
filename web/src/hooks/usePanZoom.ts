@@ -45,7 +45,7 @@ export type PanZoomOptions = {
 }
 
 export type FlyOptions = { span?: number; animate?: boolean }
-export type FitOptions = { padding?: number; animate?: boolean; minSpan?: number }
+export type FitOptions = { padding?: number; animate?: boolean; minSpan?: number; /** Tilt to end at (default: keep the current one). */ t?: number }
 
 const TAP_SLOP_PX = 10
 const DOUBLE_TAP_MS = 320
@@ -252,8 +252,8 @@ export function usePanZoom(opts: PanZoomOptions) {
   const fitBounds = useCallback(
     (b: Bounds, o: FitOptions = {}) =>
       whenSized(() => {
-        const t = viewRef.current?.t
-        const v = fitView(b, sizeRef.current, o.padding ?? optsRef.current.padding ?? 16, tiltCos(viewRef.current))
+        const t = o.t ?? viewRef.current?.t
+        const v = fitView(b, sizeRef.current, o.padding ?? optsRef.current.padding ?? 16, tiltCos({ t }))
         if (o.minSpan) v.k = Math.min(v.k, Math.min(sizeRef.current.w, sizeRef.current.h) / o.minSpan)
         if (t) v.t = t
         animateTo(v, o.animate ?? true)

@@ -147,6 +147,7 @@ Input: **My list** (P1.5), meaning `picked && status == 'todo'` for the selected
 
 ## P5: 3D map (after the 2D map is solid; D9)
 - [x] **P5.0 2.5D tilt (D19):** two-finger drag or the 3D button tilts the map; 4F floats above 1F; taps stay exact. Built by a parallel agent, merged after the guide, iOS 15 and West work.
+- [x] **P5.0b 3D model + station walk (D20):** extruded Big Sight from OSM heights (Conference Tower pyramids, decks, stairs, escalators, lifts) in the tilted SVG; walk from 東京ビッグサイト駅 / 国際展示場駅 to each building with stair count and a No stairs option.
 - [ ] **P5.1 3D scene:** a lazy-loaded tab using three.js through react-three-fiber.
   - It downloads only when opened, so the 2D app stays light.
   - The scene is built from the same `venue.json` polygons: halls extruded by floor (1F, 2F concourse, 4F), plus buildings, bridge and galleria.
@@ -237,3 +238,4 @@ One line per session: date, what changed, anything migrating.
 - 2026-12-20 (w): **3D data check** for the station walk: OSM has the Conference Tower's inverted pyramids as building parts L2–L8 (25–55 m) plus columns (58 m); 64 staircases, 6 escalators, 6 lifts, 40 walkway bridges; 30 staircases' levels can be inferred from the ways they join. Awaiting the owner's go.
 - 2026-12-20 (x): **Help everywhere.** A "?" on each screen opens the guide at its page: List title row (Plan), the map's control stack (On the day), Add a circle (space codes), Friends (sharing). More has a "Guide" pill in its header and the first-run card has "New to Comiket? Take the tour". Opened from a "?", the guide's top button reads Close instead of Skip. `ui/HelpButton.tsx`, `GUIDE_PAGE` in `ui/Guide.tsx`.
 - 2026-12-20 (y): More → Settings "Guide / How it works" row removed; the "Guide" pill in More's header replaces it.
+- 2026-12-20 (z): **3D model + walk from the station (D20).** Tilted map shows the Conference Tower's pyramids, decks, stairs, escalators and lifts from OSM (`build_access.py` → `access/1`); halls close into roofed buildings when zoomed out. Train button / station tap → walk to East, West or South with "~N min · N sets of stairs" and a No stairs option. Merged from the `model-3d` branch. The map stack is now 8 controls, so on short screens with a card open it hides station, friends and ? until the card closes.
