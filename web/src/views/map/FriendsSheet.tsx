@@ -9,6 +9,7 @@ import { copyText, isHandheld, parseSpotText, spotMessage, type PlaceResolver, t
 import { ROUTE_START_MS, useApp } from '../../store/store'
 import { hallEnglish, hallName } from '../../ui/format'
 import { GUIDE_SHARE_PAGE } from '../../ui/Guide'
+import { HelpButton } from '../../ui/HelpButton'
 import { IconClipboard, IconClose, IconCopy, IconShare, Sheet } from '../../ui/Sheet'
 import { agoShort } from './status'
 
@@ -123,7 +124,7 @@ export function FriendsSheet({
   }
 
   return (
-    <Sheet open={open} onClose={onClose} title="Friends">
+    <Sheet open={open} onClose={onClose} title="Friends" actions={<HelpButton topic="share" className="sheet-iconbtn" size={20} />}>
       <section className="sh-sec">
         <h3 className="sh-cap">Share where you are</h3>
         <label className="fr-name">

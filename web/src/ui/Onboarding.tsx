@@ -8,7 +8,7 @@ import './onboarding.css'
 import { IconFile, IconSparkle } from './Sheet'
 
 export function Onboarding({ onImport }: { onImport: () => void }) {
-  const { event, state, mergeIn, setSettings, navigate } = useApp()
+  const { event, state, mergeIn, setSettings, navigate, setGuideOpen } = useApp()
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
   const day = event.days.find((d) => d.day === state.settings.day)
@@ -60,6 +60,9 @@ export function Onboarding({ onImport }: { onImport: () => void }) {
           </p>
         )}
         <p className="onb-foot">Or start empty and add circles by space code with + in the List tab.</p>
+        <button type="button" className="btn btn-plain onb-tour" onClick={() => setGuideOpen(true)}>
+          New to Comiket? Take the tour
+        </button>
       </div>
     </div>
   )

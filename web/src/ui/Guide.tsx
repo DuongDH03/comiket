@@ -22,8 +22,10 @@ const ZONE_OF: Record<string, Zone> = { E: 'east', W: 'west', S: 'south' }
 const WEEKDAY_EN: Record<string, string> = { 月: 'Mon', 火: 'Tue', 水: 'Wed', 木: 'Thu', 金: 'Fri', 土: 'Sat', 日: 'Sun' }
 const USE_EN: Record<string, string> = { corporate: 'Corporate booths', cosplay: 'Cosplay area', closed: 'Closed' }
 const PAGES = 7
+/** Page index per topic, for the "?" buttons (ui/HelpButton). */
+export const GUIDE_PAGE = { welcome: 0, venue: 1, code: 2, plan: 3, map: 4, share: 5, install: 6 } as const
 /** The sharing page, opened from Friends → "How sharing works". */
-export const GUIDE_SHARE_PAGE = 5
+export const GUIDE_SHARE_PAGE = GUIDE_PAGE.share
 
 export function Guide({ open, onClose, startPage = 0 }: { open: boolean; onClose: () => void; startPage?: number }) {
   const { state, event, model, setSettings } = useApp()
@@ -339,7 +341,7 @@ export function Guide({ open, onClose, startPage = 0 }: { open: boolean; onClose
             ))}
           </div>
           <button type="button" className="btn btn-plain gd-skip" onClick={close}>
-            Skip
+            {startPage > 0 ? 'Close' : 'Skip'}
           </button>
         </header>
 

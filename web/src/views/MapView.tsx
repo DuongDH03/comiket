@@ -15,6 +15,7 @@ import { useApp, type Focus } from '../store/store'
 import { hallName, isDone, nextSlot, nowInTokyo, PRIORITY_LABEL, STATUS_LABEL } from '../ui/format'
 import { IconShare, Sheet } from '../ui/Sheet'
 import { buildGeometry, buildIslands, nearestSpace, r1 } from './map/geometry'
+import { HelpButton } from '../ui/HelpButton'
 import { IconArrow, IconCheck, IconChevron, IconFit, IconPeople } from './map/icons'
 import { FriendsSheet, initialOf, MEETUP } from './map/FriendsSheet'
 import type { Spot } from '../data/spot'
@@ -946,6 +947,7 @@ export function MapView({ active }: { active: boolean }) {
         <button type="button" className="mv-ctl" onClick={fitAll} aria-label="Show the whole venue">
           <IconFit />
         </button>
+        <HelpButton topic="map" className="mv-ctl mv-help" />
       </div>
 
       {peekOpen && selTarget && selMarker && (

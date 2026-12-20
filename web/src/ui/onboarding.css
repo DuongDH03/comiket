@@ -86,3 +86,8 @@
     padding: 0 10px;
   }
 }
+.onb-tour {
+  display: flex;
+  margin: 4px auto 0;
+  font-size: 15px;
+}

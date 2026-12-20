@@ -11,6 +11,7 @@ import { Avatar } from '../ui/Avatar'
 import { EmptyArt, type ArtName } from '../ui/Brand'
 import { FILTER_TAGS, KIND_LABEL, PRIORITY_LABEL, STATUS_LABEL, hallEnglish, hallName, nextSlot, nowInTokyo } from '../ui/format'
 import { HallStamp } from '../ui/HallStamp'
+import { HelpButton } from '../ui/HelpButton'
 import { IconPlus, IconSearch, IconStar } from '../ui/icons'
 import { ActionSheet, IconCheck, IconChevronDown, IconClock, IconClose, IconEllipsis, IconShare, IconSliders, IconSparkle, Sheet } from '../ui/Sheet'
 import './ListView.css'
@@ -428,6 +429,7 @@ export function ListView() {
             Day {day}
             {dayDate && <span className="lv-day-date"> · {dayDate}</span>}
           </span>
+          <HelpButton topic="plan" className="lv-navbtn" />
           <button type="button" className="lv-navbtn" aria-label="List actions" aria-haspopup="dialog" onClick={() => setMenuOpen(true)}>
             <IconEllipsis width={22} height={22} />
           </button>

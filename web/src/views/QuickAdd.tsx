@@ -6,6 +6,7 @@ import { resolveTarget } from '../data/resolve'
 import { TargetItem, formatIssues } from '../data/schemas'
 import { parseWhere } from '../data/spaceCode'
 import { useApp } from '../store/store'
+import { HelpButton } from '../ui/HelpButton'
 import { IconStar } from '../ui/icons'
 import { Avatar } from '../ui/Avatar'
 import { Sheet } from '../ui/Sheet'
@@ -110,6 +111,7 @@ export function QuickAdd({ onClose, onSaved }: Props) {
       open
       onClose={onClose}
       title="Add a circle"
+      actions={<HelpButton topic="code" className="sheet-iconbtn" size={20} />}
       footer={
         useExisting ? (
           <button type="button" className="btn btn-primary" onClick={starExisting} disabled={existing.picked}>
