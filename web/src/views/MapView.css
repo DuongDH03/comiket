@@ -1530,3 +1530,115 @@
   font-weight: 700;
   opacity: 0.8;
 }
+
+/* ---------------------------------------------------------------- tilt (D19) */
+/* The tilted map reads like a printed axonometric floor guide: 1F halls are
+   open-topped trays whose walls are a second, translucent pass of their zone ink
+   (riso inks overprint), and 4F floats above on a faint riser, with a solid
+   printed edge like a primary button's. The floor you're not on prints lighter.
+   Opacity only (no color-mix), so it holds on iOS 15. */
+.mapview :is(.mv-walls, .mv-up, .mv-offdots) {
+  pointer-events: none;
+}
+.mapview :is(.mv-wz, .mv-ftag, .mv-standin) {
+  --zc: var(--ink-3);
+  --zsoft: var(--map-hall);
+}
+.mapview :is(.mv-wz, .mv-ftag, .mv-standin).zone-east {
+  --zc: var(--zone-east);
+  --zsoft: var(--zone-east-soft);
+}
+.mapview :is(.mv-wz, .mv-ftag, .mv-standin).zone-west {
+  --zc: var(--zone-west);
+  --zsoft: var(--zone-west-soft);
+}
+.mapview :is(.mv-wz, .mv-ftag, .mv-standin).zone-south {
+  --zc: var(--zone-south);
+  --zsoft: var(--zone-south-soft);
+}
+.mapview .mv-wall-front {
+  fill: var(--zc);
+  fill-opacity: 0.3;
+}
+.mapview .mv-wall-back {
+  fill: var(--zc);
+  fill-opacity: 0.12;
+}
+.mapview .mv-wall-rim {
+  fill: none;
+  stroke: var(--zc);
+  stroke-opacity: 0.8;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.mapview .mv-wall-rim.approx {
+  vector-effect: none;
+}
+.mapview .mv-walls.off {
+  opacity: 0.4;
+}
+.mapview .mv-riser {
+  fill: var(--zc);
+  fill-opacity: 0.1;
+  stroke: var(--zc);
+  stroke-opacity: 0.3;
+  stroke-width: 1;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.mapview .mv-slab {
+  fill: var(--zc);
+}
+.mapview .mv-standin {
+  fill: var(--zsoft);
+  stroke: var(--zc);
+}
+/* Viewing 1F: 4F is a light plate you can see 1F through. */
+.mapview .mv-up.off .mv-plate {
+  opacity: 0.38;
+}
+.mapview .mv-up.off .mv-riser {
+  fill-opacity: 0.05;
+}
+.mapview .mv-up.off .mv-slab {
+  opacity: 0.45;
+}
+/* Viewing 4F: 1F halls and islands step back; the streets stay as they are. */
+.mapview .mv-lo.off :is(.mv-hall, .mv-area, .mv-hatch, .mv-islands) {
+  opacity: 0.45;
+}
+/* "4F" tag on the zone ink, off the plate's front-left corner. Tap (on 1F): go to 4F. */
+.mapview .mv-ftag[data-floor] {
+  cursor: pointer;
+}
+.mapview .mv-ftag-bg {
+  fill: var(--zc);
+  stroke: var(--surface);
+  stroke-width: 1.5;
+}
+.mapview .mv-ftag-txt {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 800;
+  fill: var(--on-zone);
+}
+.mapview .mv-offdots {
+  opacity: 0.6;
+}
+.mapview .mv-offdots .done .mv-fill {
+  fill: var(--ink-3);
+}
+.mapview .mv-route.faint polyline {
+  opacity: 0.35;
+}
+/* The 3D / 2D toggle: lettered like the floor buttons above it. */
+.mapview .mv-tilt {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.mapview .mv-tilt.on {
+  color: var(--ink);
+}

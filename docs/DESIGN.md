@@ -229,6 +229,8 @@ the avatar stays the loudest colour in a row.
 - **Controls.**
   - **Floor stack:** 4F over 1F, then locate and fit. The other floor's count is a badge in the button's corner.
   - **Attribution:** top-left under the top bar (12 px, 44 px hit area), always visible, for ODbL.
+  - **3D / 2D** (under the floors): tilts the map to 50° (D19); a two-finger drag up or down tilts it by hand (0–55°, snaps flat under 8°). A one-time toast teaches the gesture.
+- **Tilted map (D19).** An axonometric floor guide, not a scale model: 1F halls are open-topped trays whose walls are a translucent second pass of the zone ink; 4F floats above on a faint riser with a solid printed edge, and the South building stands in (dashed) for S3/S4. The floor you're not on prints lighter, with its exact-spot targets as quiet dots; a zone-ink "4F" tag on each raised group switches floor. Labels, pills and markers stay upright and constant-size.
 - **Sheets** opened from the map are portalled to `<body>`, so the tab bar can never cover them.
 
 ### 5.2 List and shell: deviations after review (2026-12-20)

@@ -2,12 +2,21 @@
 // on the map would be rasterised and blur on iOS; a new viewBox redraws crisp
 // vectors at every zoom. The view is { centre, k = screen px per metre }, so the
 // viewBox always has the element's aspect ratio.
+//
+// Tilt (D19): an orthographic camera pitched by t degrees about the screen's
+// horizontal axis. The ground plane is then an affine image of the map: x stays,
+// y is scaled by cos t. The viewBox lives in that "plane" space (x, y·cos t), so
+// static layers need one matrix per floor and screen <-> world stays exact.
+// t = 0 is the flat map, unchanged.
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Bounds } from '../data/geo'
 import type { XY } from '../data/schemas'
 
-/** cx, cy: world point at the centre of the element. k: screen px per world unit (metre). */
-export type View = { cx: number; cy: number; k: number }
+/**
+ * cx, cy: world point (on the current floor's plane) at the centre of the element.
+ * k: screen px per world unit (metre). t: tilt in degrees (0 or absent: flat, top-down).
+ */
+export type View = { cx: number; cy: number; k: number; t?: number }
 export type Size = { w: number; h: number }
 /** A tap or long-press: world point, element-local screen point, and the element under the finger. */
 export type PointInfo = { world: XY; screen: XY; target: Element | null }
@@ -42,28 +51,40 @@ const TAP_SLOP_PX = 10
 const DOUBLE_TAP_MS = 320
 const DOUBLE_TAP_PX = 40
 const ANIM_MS = 320
+/** Steepest tilt, degrees. Past ~55° an orthographic plane is too squashed to read. */
+export const TILT_MAX = 55
+/** Two-finger vertical drag: degrees per px of finger travel (≈150 px for a full tilt). */
+const TILT_PER_PX = 0.35
+/** Letting go below this tilt snaps back to flat. */
+const TILT_SNAP = 8
+/** Finger travel (px) before a two-finger gesture is classified as tilt or pinch. */
+const TWO_SLOP_PX = 10
 
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n))
 
 // ---- pure helpers (exported for tests) ----
 
-export function fitView(b: Bounds, size: Size, padding = 0): View {
+/** cos of the tilt: the vertical scale of the ground plane on screen (1 when flat). */
+export const tiltCos = (v: Pick<View, 't'> | null | undefined) => (v?.t ? Math.cos((v.t * Math.PI) / 180) : 1)
+
+/** View that fits b. c: tilt cosine (the bounds' depth shows c times as tall). */
+export function fitView(b: Bounds, size: Size, padding = 0, c = 1): View {
   const bw = Math.max(1, b.maxX - b.minX)
-  const bh = Math.max(1, b.maxY - b.minY)
+  const bh = Math.max(1, b.maxY - b.minY) * c
   const aw = Math.max(1, size.w - 2 * padding)
   const ah = Math.max(1, size.h - 2 * padding)
   return { cx: (b.minX + b.maxX) / 2, cy: (b.minY + b.maxY) / 2, k: Math.min(aw / bw, ah / bh) }
 }
 
-export function zoomLimits(b: Bounds, size: Size, padding: number, minSpan: number, slack: number, cover = false): [number, number] {
-  const kMin = cover ? coverK(b, size) : fitView(b, size, padding).k * slack
+export function zoomLimits(b: Bounds, size: Size, padding: number, minSpan: number, slack: number, cover = false, c = 1): [number, number] {
+  const kMin = cover ? coverK(b, size, c) : fitView(b, size, padding, c).k * slack
   const kMax = Math.max(kMin, Math.min(size.w, size.h) / minSpan)
   return [kMin, kMax]
 }
 
-/** Smallest scale at which the bounds fill the whole element. */
-export function coverK(b: Bounds, size: Size): number {
-  return Math.max(size.w / Math.max(1, b.maxX - b.minX), size.h / Math.max(1, b.maxY - b.minY))
+/** Smallest scale at which the bounds fill the whole element (c: tilt cosine). */
+export function coverK(b: Bounds, size: Size, c = 1): number {
+  return Math.max(size.w / Math.max(1, b.maxX - b.minX), size.h / (c * Math.max(1, b.maxY - b.minY)))
 }
 
 /**
@@ -73,29 +94,67 @@ export function coverK(b: Bounds, size: Size): number {
  */
 export function clampView(v: View, b: Bounds, kMin: number, kMax: number, size?: Size): View {
   const k = clamp(v.k, kMin, kMax)
-  if (!size?.w) return { k, cx: clamp(v.cx, b.minX, b.maxX), cy: clamp(v.cy, b.minY, b.maxY) }
+  const t = v.t ? clamp(v.t, 0, TILT_MAX) : 0
+  const tv = t ? { t } : {}
+  if (!size?.w) return { k, cx: clamp(v.cx, b.minX, b.maxX), cy: clamp(v.cy, b.minY, b.maxY), ...tv }
   const hw = size.w / k / 2
-  const hh = size.h / k / 2
+  const hh = size.h / (k * tiltCos(tv)) / 2
   const cx = b.maxX - b.minX > 2 * hw ? clamp(v.cx, b.minX + hw, b.maxX - hw) : (b.minX + b.maxX) / 2
   const cy = b.maxY - b.minY > 2 * hh ? clamp(v.cy, b.minY + hh, b.maxY - hh) : (b.minY + b.maxY) / 2
-  return { k, cx, cy }
+  return { k, cx, cy, ...tv }
 }
 
+/** Screen point -> world point on the current floor's plane (exact under tilt). */
 export function screenToWorld(v: View, size: Size, p: XY): XY {
-  return [v.cx + (p[0] - size.w / 2) / v.k, v.cy + (p[1] - size.h / 2) / v.k]
+  return [v.cx + (p[0] - size.w / 2) / v.k, v.cy + (p[1] - size.h / 2) / (v.k * tiltCos(v))]
+}
+
+/** World point on the current floor's plane -> element-local screen px. */
+export function worldToScreen(v: View, size: Size, p: XY): XY {
+  return [(p[0] - v.cx) * v.k + size.w / 2, (p[1] - v.cy) * v.k * tiltCos(v) + size.h / 2]
 }
 
 /** New view at scale k that keeps the world point under screen point p fixed. */
 export function zoomAt(v: View, size: Size, k: number, p: XY): View {
   const w = screenToWorld(v, size, p)
-  return { k, cx: w[0] - (p[0] - size.w / 2) / k, cy: w[1] - (p[1] - size.h / 2) / k }
+  const out: View = { k, cx: w[0] - (p[0] - size.w / 2) / k, cy: w[1] - (p[1] - size.h / 2) / (k * tiltCos(v)) }
+  if (v.t) out.t = v.t
+  return out
 }
 
+/** The viewBox, in plane space (x, y·cos t). */
 export function viewBoxOf(v: View, size: Size): string {
   const w = size.w / v.k
   const h = size.h / v.k
-  return `${(v.cx - w / 2).toFixed(2)} ${(v.cy - h / 2).toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)}`
+  return `${(v.cx - w / 2).toFixed(2)} ${(v.cy * tiltCos(v) - h / 2).toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)}`
 }
+
+export type TwoFinger = 'wait' | 'tilt' | 'pinch'
+/**
+ * Classify a two-finger gesture from the start (a0, b0) and current (a, b) points.
+ * Tilt: fingers side by side (further apart in x than in y), both moving the same
+ * way and mostly vertically, with their spacing about the same. Anything else is a
+ * pinch (zoom + pan). 'wait' until a finger has moved TWO_SLOP_PX, and while only
+ * one has: each finger's moves arrive as separate events, so the other may simply
+ * not have reported yet (a pinch around one still finger decides at 2.5× the slop).
+ */
+export function classifyTwoFinger(a0: XY, b0: XY, a: XY, b: XY): TwoFinger {
+  const da: XY = [a[0] - a0[0], a[1] - a0[1]]
+  const db: XY = [b[0] - b0[0], b[1] - b0[1]]
+  const ma = Math.hypot(da[0], da[1])
+  const mb = Math.hypot(db[0], db[1])
+  const hi = Math.max(ma, mb)
+  if (hi < TWO_SLOP_PX || (Math.min(ma, mb) < TWO_SLOP_PX / 2 && hi < 2.5 * TWO_SLOP_PX)) return 'wait'
+  const sideBySide = Math.abs(a0[0] - b0[0]) > Math.abs(a0[1] - b0[1])
+  const sameWay = da[1] * db[1] > 0
+  const vertical = Math.abs(da[1]) > 1.5 * Math.abs(da[0]) && Math.abs(db[1]) > 1.5 * Math.abs(db[0])
+  const spread = Math.abs(Math.hypot(a[0] - b[0], a[1] - b[1]) - Math.hypot(a0[0] - b0[0], a0[1] - b0[1]))
+  const travel = (Math.abs(da[1]) + Math.abs(db[1])) / 2
+  return sideBySide && sameWay && vertical && spread < 0.5 * travel ? 'tilt' : 'pinch'
+}
+
+/** Tilt after a two-finger vertical drag of dy px (up is negative: steeper), clamped. */
+export const tiltAfter = (t0: number, dy: number) => clamp(t0 - dy * TILT_PER_PX, 0, TILT_MAX)
 
 // ---- hook ----
 
@@ -115,17 +174,20 @@ export function usePanZoom(opts: PanZoomOptions) {
   /** Work requested while the element had no size (map tab hidden): runs on first layout. */
   const pending = useRef<(() => void) | null>(null)
 
-  const limits = useCallback((): [number, number] => {
+  /** Zoom limits at tilt cosine c (a tilted view shows more depth, so it zooms out less far). */
+  const limits = useCallback((c = 1): [number, number] => {
     const o = optsRef.current
-    return zoomLimits(o.bounds, sizeRef.current, o.padding ?? 16, o.minSpan ?? 25, o.slack ?? 0.7, o.cover)
+    return zoomLimits(o.bounds, sizeRef.current, o.padding ?? 16, o.minSpan ?? 25, o.slack ?? 0.7, o.cover, c)
   }, [])
 
-  /** Set the view now (clamped); React state follows once per animation frame. */
+  /** Set the view now (clamped, tilt in whole degrees); React state follows once per animation frame. */
   const commit = useCallback(
     (v: View) => {
-      const [kMin, kMax] = limits()
+      const t = v.t ? Math.round(clamp(v.t, 0, TILT_MAX)) : 0
+      const tv: View = t ? { cx: v.cx, cy: v.cy, k: v.k, t } : { cx: v.cx, cy: v.cy, k: v.k }
+      const [kMin, kMax] = limits(tiltCos(tv))
       const o = optsRef.current
-      viewRef.current = clampView(v, o.bounds, kMin, kMax, o.cover ? sizeRef.current : undefined)
+      viewRef.current = clampView(tv, o.bounds, kMin, kMax, o.cover ? sizeRef.current : undefined)
       if (frame.current == null)
         frame.current = requestAnimationFrame(() => {
           frame.current = null
@@ -143,7 +205,7 @@ export function usePanZoom(opts: PanZoomOptions) {
   const animateTo = useCallback(
     (target: View, animate = true) => {
       cancelAnim()
-      const [kMin, kMax] = limits()
+      const [kMin, kMax] = limits(tiltCos(target))
       const o = optsRef.current
       const to = clampView(target, o.bounds, kMin, kMax, o.cover ? sizeRef.current : undefined)
       const from = viewRef.current
@@ -156,7 +218,13 @@ export function usePanZoom(opts: PanZoomOptions) {
       const step = (t: number) => {
         const p = Math.min(1, (t - t0) / ANIM_MS)
         const e = 1 - (1 - p) ** 3
-        commit({ cx: from.cx + (to.cx - from.cx) * e, cy: from.cy + (to.cy - from.cy) * e, k: from.k * (to.k / from.k) ** e })
+        const tilt0 = from.t ?? 0
+        commit({
+          cx: from.cx + (to.cx - from.cx) * e,
+          cy: from.cy + (to.cy - from.cy) * e,
+          k: from.k * (to.k / from.k) ** e,
+          t: tilt0 + ((to.t ?? 0) - tilt0) * e,
+        })
         anim.current = p < 1 ? requestAnimationFrame(step) : null
       }
       anim.current = requestAnimationFrame(step)
@@ -184,8 +252,10 @@ export function usePanZoom(opts: PanZoomOptions) {
   const fitBounds = useCallback(
     (b: Bounds, o: FitOptions = {}) =>
       whenSized(() => {
-        const v = fitView(b, sizeRef.current, o.padding ?? optsRef.current.padding ?? 16)
+        const t = viewRef.current?.t
+        const v = fitView(b, sizeRef.current, o.padding ?? optsRef.current.padding ?? 16, tiltCos(viewRef.current))
         if (o.minSpan) v.k = Math.min(v.k, Math.min(sizeRef.current.w, sizeRef.current.h) / o.minSpan)
+        if (t) v.t = t
         animateTo(v, o.animate ?? true)
       }),
     [animateTo, whenSized],
@@ -196,7 +266,8 @@ export function usePanZoom(opts: PanZoomOptions) {
       whenSized(() => {
         const s = sizeRef.current
         const k = o.span ? Math.min(s.w, s.h) / o.span : (viewRef.current?.k ?? 1)
-        animateTo({ cx: xy[0], cy: xy[1], k }, o.animate ?? true)
+        const t = viewRef.current?.t
+        animateTo({ cx: xy[0], cy: xy[1], k, ...(t ? { t } : {}) }, o.animate ?? true)
       }),
     [animateTo, whenSized],
   )
@@ -211,6 +282,16 @@ export function usePanZoom(opts: PanZoomOptions) {
   )
 
   const fitAll = useCallback(() => fitBounds(optsRef.current.home ?? optsRef.current.bounds), [fitBounds])
+
+  /** Tilt to t degrees (0: flat) about the screen centre. */
+  const setTilt = useCallback(
+    (t: number, animate = true) =>
+      whenSized(() => {
+        const v = viewRef.current
+        if (v) animateTo({ ...v, t }, animate)
+      }),
+    [animateTo, whenSized],
+  )
 
   // Size tracking. A hidden tab (display:none) reports 0x0: keep the last size.
   useEffect(() => {
@@ -242,13 +323,17 @@ export function usePanZoom(opts: PanZoomOptions) {
     if (!el) return
 
     const pts = new Map<number, XY>()
-    let mode: 'idle' | 'press' | 'pan' | 'pinch' | 'done' = 'idle'
+    let mode: 'idle' | 'press' | 'pan' | 'two' | 'pinch' | 'tilt' | 'done' = 'idle'
     let rect = el.getBoundingClientRect()
     let downAt: XY = [0, 0]
     let downTarget: Element | null = null
     let panFrom: { p: XY; v: View } | null = null
     /** Finger distance, scale and the world point under the midpoint when the pinch began. */
     let pinchFrom: { d: number; k: number; world: XY } | null = null
+    /** Where both fingers went down (and the view then), until the gesture is classified. */
+    let twoFrom: { a: XY; b: XY; v: View } | null = null
+    /** Tilt gesture: the fingers' mean y and the tilt when it began. */
+    let tiltFrom: { y: number; t: number } | null = null
     let lpTimer: ReturnType<typeof setTimeout> | null = null
     let lastTap: { p: XY; t: number } | null = null
 
@@ -272,10 +357,8 @@ export function usePanZoom(opts: PanZoomOptions) {
       const v = viewRef.current
       panFrom = v ? { p, v } : null
     }
-    const startPinch = () => {
-      const [a, b] = [...pts.values()]
-      const v = viewRef.current
-      if (!a || !b || !v) return
+    /** Pinch from finger points a, b over view v (as they were when both fingers went down). */
+    const startPinch = (a: XY, b: XY, v: View) => {
       const mid: XY = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]
       pinchFrom = { d: Math.max(1, Math.hypot(a[0] - b[0], a[1] - b[1])), k: v.k, world: screenToWorld(v, sizeRef.current, mid) }
       mode = 'pinch'
@@ -326,7 +409,12 @@ export function usePanZoom(opts: PanZoomOptions) {
       } else {
         clearLp()
         for (const id of pts.keys()) capture(id)
-        startPinch()
+        // Undecided until the fingers move: a vertical drag together tilts, anything else pinches.
+        const [a, b] = [...pts.values()]
+        const v = viewRef.current
+        if (!a || !b || !v) return
+        twoFrom = { a, b, v }
+        mode = 'two'
       }
     }
 
@@ -340,17 +428,34 @@ export function usePanZoom(opts: PanZoomOptions) {
         capture(e.pointerId)
         mode = 'pan'
       }
-      if (mode === 'pan' && panFrom) {
-        const { v } = panFrom
-        commit({ k: v.k, cx: v.cx - (p[0] - panFrom.p[0]) / v.k, cy: v.cy - (p[1] - panFrom.p[1]) / v.k })
-      } else if (mode === 'pinch' && pinchFrom) {
+      if (mode === 'two' && twoFrom) {
         const [a, b] = [...pts.values()]
         if (!a || !b) return
-        const [kMin, kMax] = limits()
+        const kind = classifyTwoFinger(twoFrom.a, twoFrom.b, a, b)
+        if (kind === 'wait') return
+        if (kind === 'tilt') {
+          mode = 'tilt'
+          tiltFrom = { y: (twoFrom.a[1] + twoFrom.b[1]) / 2, t: twoFrom.v.t ?? 0 }
+        } else startPinch(twoFrom.a, twoFrom.b, twoFrom.v)
+      }
+      if (mode === 'pan' && panFrom) {
+        const { v } = panFrom
+        commit({ ...v, cx: v.cx - (p[0] - panFrom.p[0]) / v.k, cy: v.cy - (p[1] - panFrom.p[1]) / (v.k * tiltCos(v)) })
+      } else if (mode === 'pinch' && pinchFrom) {
+        const [a, b] = [...pts.values()]
+        const v = viewRef.current
+        if (!a || !b || !v) return
+        const c = tiltCos(v)
+        const [kMin, kMax] = limits(c)
         const k = clamp((pinchFrom.k * Math.hypot(a[0] - b[0], a[1] - b[1])) / pinchFrom.d, kMin, kMax)
         const s = sizeRef.current
         const mid: XY = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]
-        commit({ k, cx: pinchFrom.world[0] - (mid[0] - s.w / 2) / k, cy: pinchFrom.world[1] - (mid[1] - s.h / 2) / k })
+        commit({ ...v, k, cx: pinchFrom.world[0] - (mid[0] - s.w / 2) / k, cy: pinchFrom.world[1] - (mid[1] - s.h / 2) / (k * c) })
+      } else if (mode === 'tilt' && tiltFrom) {
+        const [a, b] = [...pts.values()]
+        const v = viewRef.current
+        if (!a || !b || !v) return
+        commit({ ...v, t: tiltAfter(tiltFrom.t, (a[1] + b[1]) / 2 - tiltFrom.y) })
       }
     }
 
@@ -373,7 +478,7 @@ export function usePanZoom(opts: PanZoomOptions) {
           lastTap = null
           const v = viewRef.current
           if (v) {
-            const [, kMax] = limits()
+            const [, kMax] = limits(tiltCos(v))
             animateTo(zoomAt(v, sizeRef.current, Math.min(kMax, v.k * 2), p))
           }
         } else lastTap = { p, t: now }
@@ -381,18 +486,24 @@ export function usePanZoom(opts: PanZoomOptions) {
       }
       if (pts.size === 1) {
         // Pinch -> one finger left: continue as a pan from where that finger is.
+        // A tilt ends there instead: the last finger shouldn't suddenly pan the map.
         const rest = [...pts.values()][0]
-        if (rest && mode === 'pinch') {
+        if (rest && (mode === 'pinch' || mode === 'two')) {
           mode = 'pan'
           startPan(rest)
-        }
+        } else if (mode === 'tilt') mode = 'done'
         return
       }
       if (pts.size === 0) {
         clearLp()
+        // Almost flat after a tilt: settle flat, so 2D is exactly the plain map.
+        const v = viewRef.current
+        if (tiltFrom && v?.t && v.t < TILT_SNAP) animateTo({ ...v, t: 0 })
         mode = 'idle'
         panFrom = null
         pinchFrom = null
+        twoFrom = null
+        tiltFrom = null
       }
     }
 
@@ -405,7 +516,7 @@ export function usePanZoom(opts: PanZoomOptions) {
       const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? rect.height : 1
       // ctrlKey = trackpad pinch on desktop browsers: small deltas, zoom faster.
       const f = Math.exp(-e.deltaY * unit * (e.ctrlKey ? 0.01 : 0.002))
-      const [kMin, kMax] = limits()
+      const [kMin, kMax] = limits(tiltCos(v))
       commit(zoomAt(v, sizeRef.current, clamp(v.k * f, kMin, kMax), local(e)))
     }
     const prevent = (e: Event) => e.preventDefault()
@@ -432,5 +543,5 @@ export function usePanZoom(opts: PanZoomOptions) {
     }
   }, [animateTo, cancelAnim, commit, limits, measure])
 
-  return { svgRef, view, size, fitBounds, fitAll, flyTo, zoomBy }
+  return { svgRef, view, size, fitBounds, fitAll, flyTo, zoomBy, setTilt }
 }
