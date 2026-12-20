@@ -111,7 +111,8 @@ Acceptance for the whole phase: on an iPhone in airplane mode, the installed app
     - イ (E1) and N/O (E7) don't exist on Day 3 (`closedBlocks`, so the app warns);
     - ア89–92 aren't drawn.
   - Known accuracy: the order, side and adjacency of spaces are exact. Absolute position is within a few metres, because the hall shell is drawn near to scale but rows are slightly stretched. ハ sits on the E2/E3 boundary.
-- [ ] **P2.0b West 1/2 and South 1/2** (needs `w12.pdf`/`s12.pdf`; S halls also need hall frames, since OSM has no per-hall polygons).
+- [x] **P2.0b West 1/2** auto-extracted (`tools/layout/extract_c109_west.py`): 1,500 spaces, 34 blocks matching the block index, all inside the L-shaped OSM halls. The page→frame mapping is piecewise linear through the L's inner corner. め62-65 and あ16-21, 62-65 aren't drawn. The map's note "no き on Day 2" is in `closedBlocks`.
+- [ ] **P2.0b' South 1/2** (needs `s12.pdf`, plus S1/S2 hall frames, since OSM has no per-hall polygons). No seed circles there.
 - [x] **P2.0c Corporate booth rectangles** for W3/W4/S3/S4, auto-extracted from the official corporate booth pamphlet (`tools/layout/extract_c109_corporate.py`, D17).
   - 105 booths. Every seed booth target is now an exact spot; every hall already known in `event.json` agrees with the drawing.
   - The hall of 1141/1151/1171/1241/1242 (W) and 2313/2411/2511/2522/2531 (S) now comes from the drawing + OSM, not from research.
@@ -221,3 +222,4 @@ One line per session: date, what changed, anything migrating.
   - Bug: a stored copy of the *bundled* layout was used over the new bundle, so installs from before (n) never got the corporate booths. The store now always loads the bundled layout and only keeps a layout the user imported. WebKit test seeds an old cached layout and checks 105 booths after reload.
   - Group chat is Messenger, not LINE: copy → Paste is the main path (links open in Messenger's in-app browser).
 - 2026-12-20 (p): **iOS/Safari 15 support (D18)**, built by a parallel agent and merged: build-time color-mix/dvh fallbacks, .at() polyfill, compat audit on every build. Simulated Safari 15 matches the new build pixel for pixel; modern Safari is unchanged. 251 tests pass.
+- 2026-12-20 (q): **West 1/2 layout** (P2.0b): 1,500 spaces from the official W1-2 map, same conventions as East; tests resolve sample spaces in every West block family. Day 3's ギャルゲー (W2) and 創作 (W1/W2) circles now get exact spots.

@@ -80,3 +80,27 @@ describe('corporate booths (extracted from the official corporate booth pamphlet
     }
   })
 })
+
+describe('West 1/2 (extracted from the official W1-2 map PDF)', () => {
+  it('has every West block in the index, and places spaces inside the L-shaped halls', async () => {
+    const layout = await bundledLayouts.find((l) => l.id === 'c109.layout')!.load()
+    for (const hall of ['W1', 'W2']) {
+      const idx = model.event.blockIndex.find((e) => e.hall === hall && 'blocks' in e)
+      const blocks = layout.blocks.filter((b) => b.hall === hall).map((b) => b.block)
+      expect(new Set(blocks), hall).toEqual(new Set([...(idx && 'blocks' in idx ? idx.blocks : '')]))
+    }
+    const t = (where: string) => TargetItem.parse({ id: 'x', kind: 'circle', name: 'x', where, day: 3 })
+    for (const where of ['西め-01a', '西め-73b', '西ふ-01a', '西む-52b', '西あ-15a', '西い-01a', '西ち-28b', '西き-52a']) {
+      const r = resolveTarget(t(where), model, layout)
+      expect(r.precision, where).toBe('space')
+      expect(r.warnings, where).toEqual([])
+      expect(pointInPolygon(r.xy!, model.halls.get(r.hall!)!.polygon!), where).toBe(true)
+    }
+  })
+
+  it('warns that block き does not exist on day 2', () => {
+    const t = (where: string) => TargetItem.parse({ id: 'x', kind: 'circle', name: 'x', where })
+    expect(resolveTarget(t('水西き-10a'), model).warnings[0]).toMatch(/doesn't exist on day 2/)
+    expect(resolveTarget(t('木西き-10a'), model).warnings).toEqual([])
+  })
+})

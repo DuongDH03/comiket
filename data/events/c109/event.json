@@ -58,7 +58,8 @@
  "blockIndexNote": "Official ranges are written as イ〜ス, セ〜ハ, ヒ〜ヨ, A〜W, つ〜め, あ〜ち, k〜t, b〜j. The 'blocks' strings expand each range in gojūon / alphabetical order. East halls were checked against the C109 map PDFs on 2026-12-19: every letter is present except ヨ, which is not on the map (E3 has 11 islands, ヒ〜ユ), so it is removed. West/South are not yet checked. Blocks are case-sensitive: 東A (E7) differs from 南a (South).",
  "closedBlocks": [
   { "days": [3], "hall": "E1", "area": "東", "blocks": "イ", "source": "MAPS", "note": "「イ」ブロック3日目はありません (printed on the C109 E1-3 map)" },
-  { "days": [3], "hall": "E7", "area": "東", "blocks": "NO", "source": "MAPS", "note": "「N・O」ブロック3日目はありません (printed on the C109 E7 map)" }
+  { "days": [3], "hall": "E7", "area": "東", "blocks": "NO", "source": "MAPS", "note": "「N・O」ブロック3日目はありません (printed on the C109 E7 map)" },
+  { "days": [2], "hall": "W2", "area": "西", "blocks": "き", "source": "MAPS", "note": "「き」ブロック2日目はありません (printed on the C109 W1-2 map)" }
  ],
  "genres": {
   "111": { "ja": "創作(少年)" },
