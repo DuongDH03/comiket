@@ -48,6 +48,8 @@ type State = {
   openTargetId: string | null
   /** The guide (tutorial) overlay. Opens at launch unless settings.guideHidden. */
   guideOpen: boolean
+  /** Page the guide opens at (e.g. the sharing page from Friends). */
+  guidePage: number
 }
 
 const defaultDay = event.days.at(-1)?.day ?? 1 // C109: we care about Day 3
@@ -63,6 +65,7 @@ const initial: State = {
   focus: null,
   openTargetId: null,
   guideOpen: false,
+  guidePage: 0,
 }
 
 type Action =
@@ -79,7 +82,7 @@ type Action =
   | { type: 'manualPos'; pos: ManualPos | null }
   | { type: 'friend'; spot: Spot }
   | { type: 'friendDel'; name: string }
-  | { type: 'guide'; open: boolean }
+  | { type: 'guide'; open: boolean; page?: number }
   | { type: 'nav'; tab: Tab; focus?: Focus }
   | { type: 'open'; id: string | null }
   | { type: 'reset' }
@@ -119,7 +122,7 @@ function reducer(s: State, a: Action): State {
       return { ...s, friends: [...s.friends.filter((f) => f.n !== a.spot.n), a.spot].sort((x, y) => y.t - x.t) }
     }
     case 'guide':
-      return { ...s, guideOpen: a.open }
+      return { ...s, guideOpen: a.open, guidePage: a.page ?? 0 }
     case 'friendDel':
       return { ...s, friends: s.friends.filter((f) => f.n !== a.name) }
     case 'nav':
@@ -154,7 +157,7 @@ export type AppApi = {
   arriveAt: (id: string) => void
   addFriendSpot: (s: Spot) => void
   removeFriendSpot: (name: string) => void
-  setGuideOpen: (open: boolean) => void
+  setGuideOpen: (open: boolean, page?: number) => void
   /** Planned walk over the day's picked to-do items (only when order is 'route'). */
   route: RoutePlan | null
   navigate: (tab: Tab, focus?: Focus) => void
@@ -304,7 +307,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [])
   const addFriendSpot = useCallback((spot: Spot) => dispatch({ type: 'friend', spot }), [])
   const removeFriendSpot = useCallback((name: string) => dispatch({ type: 'friendDel', name }), [])
-  const setGuideOpen = useCallback((open: boolean) => dispatch({ type: 'guide', open }), [])
+  const setGuideOpen = useCallback((open: boolean, page?: number) => dispatch({ type: 'guide', open, page }), [])
   const navigate = useCallback((tab: Tab, focus?: Focus) => dispatch({ type: 'nav', tab, focus }), [])
   const openTarget = useCallback((id: string | null) => dispatch({ type: 'open', id }), [])
   const resetAll = useCallback(async () => {

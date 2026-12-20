@@ -59,7 +59,7 @@ export default function App() {
         ))}
       </nav>
       <TargetSheet />
-      <Guide open={state.guideOpen} onClose={() => setGuideOpen(false)} />
+      <Guide open={state.guideOpen} startPage={state.guidePage} onClose={() => setGuideOpen(false)} />
     </div>
   )
 }

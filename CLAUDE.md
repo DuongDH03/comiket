@@ -9,6 +9,7 @@ tracking. The first target is **C109 Day 3, Thu 2026-12-31**.
 | File | What it holds |
 |---|---|
 | [docs/PLAN.md](docs/PLAN.md) | Phases, checklists, current status. **Source of truth for progress.** |
+| [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) | How people contribute research (sources, confidence, the seed generator). |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Why things are the way they are (D-numbered). Don't re-litigate without a reason. |
 | [docs/DESIGN.md](docs/DESIGN.md) | **UI contract:** tokens, components, IA, map look, iOS layout rules and the review bar. Every UI change follows it. |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Stack, data flow, offline model, location, deploy. |
@@ -33,7 +34,7 @@ schemas/                   JSON Schemas for the data files (editor validation + 
 data/venue/                venue geometry (generated from OSM, bundled into the app)
 data/events/c109/          event facts (bundled) + seed targets (NOT bundled, imported)
 tools/venue/               build_venue.py: OSM extract -> venue JSON (stdlib only)
-web/                       Vite + React + TS app (P1; currently the stock template)
+web/                       Vite + React + TS app (the PWA)
 ```
 
 ## Commands

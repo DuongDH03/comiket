@@ -5,13 +5,15 @@ Big Sight with a group of 5: a wishlist of circles, corporate booths and
 cosplayers on a real venue map, with "where am I", and later a recommended
 route and group tracking. The first target is C109 Day 3 (2026-12-31).
 
-**Status:** planning done (P0); the app itself isn't built yet. See
-[docs/PLAN.md](docs/PLAN.md).
+**Status:** live at https://duongdh03.github.io/comiket/ (open it on your phone and add it to the Home Screen). The map has exact spots for East 1/2/3/7, West 1/2 and the corporate booths; there's a visit-order route, plain-text spot sharing, a 2.5D tilt and a first-launch guide. See [docs/PLAN.md](docs/PLAN.md).
+
+**Want to help with the research?** Read [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md): no code needed.
 
 | Doc | |
 |---|---|
 | [CLAUDE.md](CLAUDE.md) | Working rules for this repo |
 | [docs/PLAN.md](docs/PLAN.md) | Phases, checklist, status, log |
+| [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) | How to find, check and send research |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Why: PWA, no Rust for now, hosting, privacy, location |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How it fits together |
 | [docs/DATA_FORMAT.md](docs/DATA_FORMAT.md) | File formats and space-code parsing (`木東A-01a`) |

@@ -1674,3 +1674,8 @@
   justify-content: center;
   gap: 8px;
 }
+.fr-how {
+  margin-top: 6px;
+  padding: 0 4px;
+  font-size: 14px;
+}

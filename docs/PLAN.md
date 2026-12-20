@@ -229,3 +229,7 @@ One line per session: date, what changed, anything migrating.
   - D16 revised: no link, no emoji; the message is the data (`parseSpotText`); paste several at once; hand-typed lines work. Phones get Copy + Share…, computers get Copy only.
   - `ui/InstallSteps.tsx`: step-by-step Add to Home Screen for iPhone Safari, iPhone other browsers, Messenger's in-app browser ("Open in Safari/Chrome"), Android (one-tap Install when Chrome offers it) and computers. Used on guide page 6 and in More.
 - 2026-12-20 (t): **Mark & share.** The long-press sheet has "I'm here" and "Mark & share" (marks you and opens the share screen; the name field is focused if empty). Plain "I'm here" shows a toast with a Share action. WebKit-verified.
+- 2026-12-20 (u): **Contributor guide, sharing guide, sheet swipe.**
+  - `docs/CONTRIBUTING.md`: how to find, check and send research (sources + confidence, search tips, space-code check in the app; in-app export, CSV, or the seed generator + tests + PR). README updated (it still said the app wasn't built).
+  - Guide page 6 "Share where you are" (send / pin a friend / typed lines); Friends → "How sharing works" opens it.
+  - Sheets: a downward drag anywhere in the body closes them once the content is at the top (like iOS), and no more page bounce under a sheet with nothing to scroll.

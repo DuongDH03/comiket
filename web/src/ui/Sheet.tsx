@@ -142,6 +142,75 @@ export function Sheet({ open, onClose, title, subtitle, actions, children, foote
     p.style.transform = ''
   }
 
+  // Swipe down anywhere in the body closes it too, like iOS sheets: once the content
+  // is scrolled to the top, a downward drag moves the whole sheet instead of
+  // rubber-banding the page. Native touch listeners, because only a non-passive
+  // touchmove can stop iOS from scrolling/bouncing.
+  const body = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = body.current
+    const p = panel.current
+    if (!open || !el || !p) return
+    let y0 = 0
+    let x0 = 0
+    let t0 = 0
+    let dy = 0
+    let engaged = false
+    let tracking = false
+    const typing = (t: EventTarget | null) => t instanceof HTMLElement && !!t.closest('input, textarea, select, [contenteditable]')
+    const onStart = (e: TouchEvent) => {
+      tracking = e.touches.length === 1 && !typing(e.target)
+      engaged = false
+      dy = 0
+      y0 = e.touches[0]?.clientY ?? 0
+      x0 = e.touches[0]?.clientX ?? 0
+    }
+    const onMove = (e: TouchEvent) => {
+      if (!tracking) return
+      const y = e.touches[0]?.clientY ?? 0
+      if (!engaged) {
+        const atTop = el.scrollTop <= 0
+        const canScroll = el.scrollHeight > el.clientHeight + 1
+        const sideways = Math.abs((e.touches[0]?.clientX ?? 0) - x0) > Math.abs(y - y0)
+        if (atTop && y - y0 > 6 && !sideways) {
+          engaged = true
+          y0 = y
+          t0 = performance.now()
+          p.style.transition = 'none'
+        } else if (!canScroll) {
+          // nothing to scroll: don't let iOS bounce the page under the sheet
+          if (e.cancelable) e.preventDefault()
+          return
+        } else return
+      }
+      if (e.cancelable) e.preventDefault()
+      dy = Math.max(0, y - y0)
+      p.style.transform = `translateY(${dy}px)`
+    }
+    const onEnd = () => {
+      tracking = false
+      if (!engaged) return
+      engaged = false
+      const v = dy / Math.max(1, performance.now() - t0)
+      if (dy > 110 || (dy > 30 && v > 0.5)) {
+        dismiss()
+        return
+      }
+      p.style.transition = 'transform 0.18s ease-out'
+      p.style.transform = ''
+    }
+    el.addEventListener('touchstart', onStart, { passive: true })
+    el.addEventListener('touchmove', onMove, { passive: false })
+    el.addEventListener('touchend', onEnd)
+    el.addEventListener('touchcancel', onEnd)
+    return () => {
+      el.removeEventListener('touchstart', onStart)
+      el.removeEventListener('touchmove', onMove)
+      el.removeEventListener('touchend', onEnd)
+      el.removeEventListener('touchcancel', onEnd)
+    }
+  }, [open, dismiss, panel])
+
   if (!open) return null
   // Portal to <body>: a sheet opened inside the map (or any stacking context)
   // must never end up under the tab bar.
@@ -170,7 +239,7 @@ export function Sheet({ open, onClose, title, subtitle, actions, children, foote
             </button>
           </div>
         </div>
-        <div className="sheet-body" onScroll={collapsed ? (e) => e.currentTarget.scrollTop > 6 && setExpanded(true) : undefined}>
+        <div className="sheet-body" ref={body} onScroll={collapsed ? (e) => e.currentTarget.scrollTop > 6 && setExpanded(true) : undefined}>
           {children}
         </div>
         {footer && <div className="sheet-foot">{footer}</div>}

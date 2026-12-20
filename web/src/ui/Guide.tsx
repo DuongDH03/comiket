@@ -16,9 +16,11 @@ const ZONE_EN: Record<Zone, string> = { east: 'East', west: 'West', south: 'Sout
 const ZONE_OF: Record<string, Zone> = { E: 'east', W: 'west', S: 'south' }
 const WEEKDAY_EN: Record<string, string> = { 月: 'Mon', 火: 'Tue', 水: 'Wed', 木: 'Thu', 金: 'Fri', 土: 'Sat', 日: 'Sun' }
 const USE_EN: Record<string, string> = { corporate: 'Corporate booths', cosplay: 'Cosplay area', closed: 'Closed' }
-const PAGES = 6
+const PAGES = 7
+/** The sharing page, opened from Friends → "How sharing works". */
+export const GUIDE_SHARE_PAGE = 5
 
-export function Guide({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function Guide({ open, onClose, startPage = 0 }: { open: boolean; onClose: () => void; startPage?: number }) {
   const { state, event, model, setSettings } = useApp()
   const [page, setPage] = useState(0)
   const [hide, setHide] = useState(state.settings.guideHidden)
@@ -27,7 +29,7 @@ export function Guide({ open, onClose }: { open: boolean; onClose: () => void })
 
   useEffect(() => {
     if (!open) return
-    setPage(0)
+    setPage(Math.max(0, Math.min(PAGES - 1, startPage)))
     setHide(state.settings.guideHidden)
     dialog.current?.focus()
     // state.settings.guideHidden is read once per opening on purpose
@@ -230,6 +232,39 @@ export function Guide({ open, onClose }: { open: boolean; onClose: () => void })
             The <b>people button</b> copies your spot as one line of text for the group chat (Messenger). Copy friends' lines and <b>Paste</b> them there to pin them.
           </li>
         </ol>
+      ),
+    },
+    {
+      kicker: 'With friends',
+      title: 'Share where you are',
+      body: (
+        <>
+          <p className="gd-lead">Your spot goes to the group chat as one line of plain text. No account, no server, and it works on bad signal.</p>
+          <h3 className="gd-sub">Send yours</h3>
+          <ol className="gd-steps">
+            <li>
+              <b>Long-press the map</b> where you are, then <b>Mark & share</b>. (Ticking <b>Got it</b> on a circle marks you there too.)
+            </li>
+            <li>
+              Add your name the first time, then tap <b>Copy</b> (on a phone you can also tap <b>Share…</b>).
+            </li>
+            <li>Paste it in the group chat. It looks like this:</li>
+          </ol>
+          <p className="gd-example">Duong @ 東1 ア-02 (East 1, 1F) 11:42</p>
+          <h3 className="gd-sub">Pin a friend</h3>
+          <ol className="gd-steps">
+            <li>
+              In Messenger, <b>long-press</b> their message and tap <b>Copy</b>.
+            </li>
+            <li>
+              On the map, tap the <b>people button</b>, then <b>Paste</b>. Their pin appears. You can paste several messages at once.
+            </li>
+          </ol>
+          <p className="gd-note">
+            Typing works too: <b>yuu at 東1ア02</b> pins Yuu. A place on its own (<b>東1ア02</b>) becomes the ★ Meet-up pin. A pin shows where someone was when they
+            shared, not where they are now.
+          </p>
+        </>
       ),
     },
     {

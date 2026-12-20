@@ -519,3 +519,18 @@
   font-weight: 800;
   color: var(--ink);
 }
+.gd-example {
+  margin: 10px 0 4px 42px;
+  padding: 10px 12px;
+  border-radius: var(--r-ctl);
+  background: var(--surface);
+  border: 1px dashed var(--hairline-strong);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+@media (max-width: 359px) {
+  .gd-example {
+    margin-left: 0;
+  }
+}
