@@ -931,14 +931,18 @@ export function MapView({ active }: { active: boolean }) {
             <circle cx={0.5} cy={0.5} r={0.5} />
           </clipPath>
         </defs>
+        {/* Painter's order: the ground (1F) plane, 1F walls, then 4F floating above.
+            One stable group whether tilted or flat: toggling tilt must not remount the
+            paths under a finger (iOS then sends that touch's pointerup to a detached
+            node and the gesture loses it). Decorative layers take no touches at all
+            (.mv-deco): taps only look for data-* elements, so the svg itself is the target. */}
+        <g className={`mv-deco${tilted ? ` mv-lo${floor === 1 ? '' : ' off'}` : ''}`} transform={tilted ? P.matrix(1) : undefined}>
+          {ctxGeo && <ContextLayer geo={ctxGeo} s={s} />}
+          <BaseLayer geo={geometry} floor={tilted ? 1 : floor} />
+          <IslandLayer islands={islands} floor={tilted ? 1 : floor} />
+        </g>
         {tilted ? (
-          <>
-            {/* Painter's order: the ground (1F) plane, 1F walls, then 4F floating above. */}
-            <g className={`mv-lo${floor === 1 ? '' : ' off'}`} transform={P.matrix(1)}>
-              {ctxGeo && <ContextLayer geo={ctxGeo} s={s} />}
-              <BaseLayer geo={geometry} floor={1} />
-              <IslandLayer islands={islands} floor={1} />
-            </g>
+          <g className="mv-deco">
             {/* The 3D model stands on the street, behind the halls' trays and plates (it's north of them).
                 Zoomed out to the whole venue the halls close into buildings too: the model of Big Sight. */}
             {modelSets && <ModelLayer items={zoneMode ? modelSets.shells : modelSets.open} P={P} floor4M={floor4M} off={floor !== 1 && !zoneMode} />}
@@ -948,14 +952,11 @@ export function MapView({ active }: { active: boolean }) {
                 <UpperFloor stack={stack} geo={geometry} islands={islands} P={P} off={floor !== 4} />
               </>
             )}
-          </>
+          </g>
         ) : (
-          <>
-            {ctxGeo && <ContextLayer geo={ctxGeo} s={s} />}
-            <BaseLayer geo={geometry} floor={floor} />
-            <IslandLayer islands={islands} floor={floor} />
+          <g className="mv-deco">
             <GhostLayer geo={geometry} floor={floor} s={s} />
-          </>
+          </g>
         )}
         {showFix && geo.fix && (
           <circle
@@ -1069,9 +1070,10 @@ export function MapView({ active }: { active: boolean }) {
               showToast({ text: 'Tip: drag up or down with two fingers to tilt the map.' })
             }
           }}
-          aria-label={tilted ? 'Flat map (2D)' : 'Tilt the map (3D): 4F stacked above 1F'}
+          aria-pressed={tilted}
+          aria-label="3D view: 4F stacked above 1F"
         >
-          {tilted ? '2D' : '3D'}
+          3D
         </button>
         <button
           type="button"

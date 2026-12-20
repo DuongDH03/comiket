@@ -197,10 +197,24 @@ export function usePanZoom(opts: PanZoomOptions) {
     [limits],
   )
 
+  /** Where the running animation is heading (null when none runs). */
+  const animTo = useRef<View | null>(null)
   const cancelAnim = useCallback(() => {
     if (anim.current != null) cancelAnimationFrame(anim.current)
     anim.current = null
+    animTo.current = null
   }, [])
+  /**
+   * A touch or wheel stops a running animation where it is, except the tilt: 3D/2D is a
+   * mode, so it jumps to where it was heading. Stopped halfway, a map at 3° looks flat
+   * while the 3D toggle (and the tilted layers) say it's tilted.
+   */
+  const interruptAnim = useCallback(() => {
+    const to = animTo.current
+    const v = viewRef.current
+    cancelAnim()
+    if (to && v && (v.t ?? 0) !== (to.t ?? 0)) commit({ ...v, t: to.t ?? 0 })
+  }, [cancelAnim, commit])
 
   const animateTo = useCallback(
     (target: View, animate = true) => {
@@ -214,6 +228,7 @@ export function usePanZoom(opts: PanZoomOptions) {
         commit(to)
         return
       }
+      animTo.current = to
       const t0 = performance.now()
       const step = (t: number) => {
         const p = Math.min(1, (t - t0) / ANIM_MS)
@@ -226,6 +241,7 @@ export function usePanZoom(opts: PanZoomOptions) {
           t: tilt0 + ((to.t ?? 0) - tilt0) * e,
         })
         anim.current = p < 1 ? requestAnimationFrame(step) : null
+        if (p >= 1) animTo.current = null
       }
       anim.current = requestAnimationFrame(step)
     },
@@ -381,10 +397,26 @@ export function usePanZoom(opts: PanZoomOptions) {
       setTimeout(() => document.removeEventListener('click', onClick, true), 650)
     }
 
+    /** Forget every pointer and gesture (a new gesture began, or one was lost). */
+    const reset = () => {
+      clearLp()
+      pts.clear()
+      mode = 'idle'
+      panFrom = null
+      pinchFrom = null
+      twoFrom = null
+      tiltFrom = null
+    }
+
     const onDown = (e: PointerEvent) => {
       if (e.pointerType === 'mouse' && e.button !== 0) return
+      // A primary pointer is the first finger of a new touch: nothing else can still be
+      // down. Pointers left in `pts` are ghosts whose up/cancel never reached us (the
+      // element under the finger was replaced, or a sheet opened over it); left there,
+      // the next swipe would pinch around the ghost and a real pinch would be ignored.
+      if (e.isPrimary && pts.size > 0) reset()
       if (pts.size >= 2) return // third finger: ignore
-      cancelAnim()
+      interruptAnim()
       measure()
       rect = el.getBoundingClientRect()
       const p = local(e)
@@ -496,9 +528,10 @@ export function usePanZoom(opts: PanZoomOptions) {
       }
       if (pts.size === 0) {
         clearLp()
-        // Almost flat after a tilt: settle flat, so 2D is exactly the plain map.
+        // Almost flat (after a tilt, or anything else that left a sliver): settle flat,
+        // so a map that looks flat is flat and the 3D toggle says so.
         const v = viewRef.current
-        if (tiltFrom && v?.t && v.t < TILT_SNAP) animateTo({ ...v, t: 0 })
+        if (v?.t && v.t < TILT_SNAP && anim.current == null) animateTo({ ...v, t: 0 })
         mode = 'idle'
         panFrom = null
         pinchFrom = null
@@ -509,7 +542,7 @@ export function usePanZoom(opts: PanZoomOptions) {
 
     const onWheel = (e: WheelEvent) => {
       e.preventDefault()
-      cancelAnim()
+      interruptAnim()
       const v = viewRef.current
       if (!v) return
       rect = el.getBoundingClientRect()
@@ -525,6 +558,10 @@ export function usePanZoom(opts: PanZoomOptions) {
     el.addEventListener('pointermove', onMove)
     el.addEventListener('pointerup', onUp)
     el.addEventListener('pointercancel', onUp)
+    // Ups that land elsewhere (capture lost, the target removed, a sheet opened under the
+    // finger) still end the pointer. onUp ignores pointers it isn't tracking.
+    window.addEventListener('pointerup', onUp, true)
+    window.addEventListener('pointercancel', onUp, true)
     el.addEventListener('wheel', onWheel, { passive: false })
     // Belt and braces next to touch-action:none: no page scroll / Safari page zoom.
     el.addEventListener('touchmove', prevent, { passive: false })
@@ -536,12 +573,14 @@ export function usePanZoom(opts: PanZoomOptions) {
       el.removeEventListener('pointermove', onMove)
       el.removeEventListener('pointerup', onUp)
       el.removeEventListener('pointercancel', onUp)
+      window.removeEventListener('pointerup', onUp, true)
+      window.removeEventListener('pointercancel', onUp, true)
       el.removeEventListener('wheel', onWheel)
       el.removeEventListener('touchmove', prevent)
       el.removeEventListener('gesturestart', prevent)
       el.removeEventListener('contextmenu', prevent)
     }
-  }, [animateTo, cancelAnim, commit, limits, measure])
+  }, [animateTo, cancelAnim, commit, interruptAnim, limits, measure])
 
   return { svgRef, view, size, fitBounds, fitAll, flyTo, zoomBy, setTilt }
 }

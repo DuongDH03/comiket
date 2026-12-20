@@ -1634,13 +1634,24 @@
 }
 /* The 3D / 2D toggle: lettered like the floor buttons above it. */
 .mapview .mv-tilt {
+  position: relative;
+  isolation: isolate;
   font-family: var(--font-display);
   font-size: 15px;
   font-weight: 800;
   letter-spacing: -0.01em;
 }
 .mapview .mv-tilt.on {
-  color: var(--ink);
+  /* A plain on/off toggle: "3D" lit up while tilted (accent, so it doesn't read as a floor). */
+  color: var(--accent);
+}
+.mapview .mv-tilt.on::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  z-index: -1;
 }
 .fr-msg {
   min-height: 0;
@@ -1684,7 +1695,9 @@
 /* A massing model in paper tones: west faces lit, east faces in shade, hairline
    edges. The Conference Tower's pyramids take their sand metal, its core glass a
    cool tint. Opacity only, so it holds on iOS 15. */
-.mapview .mv-model {
+.mapview .mv-model,
+.mapview .mv-deco {
+  /* Drawing only: touches go to the svg (stable) or to data-* hit elements. */
   pointer-events: none;
 }
 .mapview .mv-model.off {
