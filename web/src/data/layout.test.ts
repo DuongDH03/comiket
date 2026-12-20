@@ -32,11 +32,18 @@ describe('bundled C109 layout (extracted from the official East-hall map PDFs)',
     const layout = await bundledLayouts.find((l) => l.id === 'c109.layout')!.load()
     const seed = TargetsFile.parse(seedJson)
     const circles = seed.items.filter((i) => i.kind === 'circle')
-    expect(circles.length).toBe(49)
+    expect(circles.length).toBe(203)
+    // Halls with a traced layout (East, West 1/2) place every circle exactly; the rest
+    // (South 1/2, not traced yet) fall back to the hall.
+    const traced = new Set(layout.blocks.map((b) => b.hall))
     for (const c of circles) {
       const r = resolveTarget(c, model, layout)
-      expect(r.precision, c.id).toBe('space')
       expect(r.warnings, c.id).toEqual([])
+      if (!traced.has(r.hall!)) {
+        expect(r.precision, c.id).toBe('hall')
+        continue
+      }
+      expect(r.precision, c.id).toBe('space')
       const hall = model.halls.get(r.hall!)!
       expect(pointInPolygon(r.xy!, hall.polygon!), c.id).toBe(true)
     }

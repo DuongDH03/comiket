@@ -2,7 +2,7 @@
  "schema": "targets/1",
  "event": "c109",
  "exportedAt": null,
- "note": "SEED from research on 2026-12-19. Public candidates, bundled behind Load candidates (D4). Check 'likely'/'unverified' entries against the Webカタログ before the event.",
+ "note": "SEED from research on 2026-12-19, extended from circles' own X posts on 2026-12-20. Public candidates, bundled behind Load candidates (D4). Check 'likely'/'unverified' entries against the Webカタログ before the event.",
  "items": [
   {
    "id": "circle-kedama-gyuunyuu",
@@ -20,7 +20,7 @@
     "wall"
    ],
    "times": [],
-   "notes": "",
+   "notes": "Own X: 「玉之けだま😈木曜日東ア01ab」",
    "links": [
     "https://comicmarket-labo.com/c109/circle/24007878/",
     "https://x.com/kedamaa"
@@ -29,9 +29,10 @@
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "likely",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-20",
     "urls": [
+     "https://x.com/kedamaa",
      "https://comicmarket-labo.com/c109/circle/24007878/"
     ]
    }
@@ -52,17 +53,19 @@
     "wall"
    ],
    "times": [],
-   "notes": "Aggregator has no R18 flag for this circle; adult inferred from the artist",
+   "notes": "Aggregator has no R18 flag for this circle; adult inferred from the artist. Own X: 「みちきんぐ@木曜東１ア02ab」",
    "links": [
-    "https://comicmarket-labo.com/c109/circle/24005695/"
+    "https://comicmarket-labo.com/c109/circle/24005695/",
+    "https://x.com/mitibmg20"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "likely",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-20",
     "urls": [
+     "https://x.com/mitibmg20",
      "https://comicmarket-labo.com/c109/circle/24005695/"
     ]
    }
@@ -83,7 +86,7 @@
     "wall"
    ],
    "times": [],
-   "notes": "",
+   "notes": "Own X: 「しらこ🔞C109木曜東ア03ab」",
    "links": [
     "https://comicmarket-labo.com/c109/circle/24010082/",
     "https://x.com/calmwhite_r18"
@@ -92,9 +95,10 @@
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "likely",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-20",
     "urls": [
+     "https://x.com/calmwhite_r18",
      "https://comicmarket-labo.com/c109/circle/24010082/"
     ]
    }
@@ -115,17 +119,19 @@
     "wall"
    ],
    "times": [],
-   "notes": "",
+   "notes": "Own X: 「貴方のサークル「だにまるstudio」は、木曜日 東地区 東１ホール ア04ab に配置されました。 冬コミ受かってた～～～～！！！！良かった～～～～！！！！！」",
    "links": [
-    "https://comicmarket-labo.com/c109/circle/24002701/"
+    "https://comicmarket-labo.com/c109/circle/24002701/",
+    "https://x.com/danidanihatikyu"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "likely",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-20",
     "urls": [
+     "https://x.com/danidanihatikyu/status/2118619324563034178",
      "https://comicmarket-labo.com/c109/circle/24002701/"
     ]
    }
@@ -146,7 +152,7 @@
     "wall"
    ],
    "times": [],
-   "notes": "",
+   "notes": "Own X: 「mignon@3日目東ア05ab」",
    "links": [
     "https://comicmarket-labo.com/c109/circle/24010203/",
     "https://x.com/mignon"
@@ -155,9 +161,10 @@
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "likely",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-20",
     "urls": [
+     "https://x.com/mignon",
      "https://comicmarket-labo.com/c109/circle/24010203/"
     ]
    }
@@ -178,7 +185,7 @@
     "wall"
    ],
    "times": [],
-   "notes": "",
+   "notes": "Own X: 「ComicMarket109 3日目　12/31　ア07ab moco chouchouにてスペースいただきました！ 久々にアヤカの抱き枕も出します！！ 色々準備中ですのでなにとぞ～！」",
    "links": [
     "https://comicmarket-labo.com/c109/circle/24011646/",
     "https://x.com/hisama_kumako"
@@ -187,9 +194,10 @@
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "likely",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-20",
     "urls": [
+     "https://x.com/hisama_kumako/status/2129211714906505336",
      "https://comicmarket-labo.com/c109/circle/24011646/"
     ]
    }
@@ -210,17 +218,19 @@
     "wall"
    ],
    "times": [],
-   "notes": "",
+   "notes": "Own X: 「◎貴方のサークル「PINK CHUCHU」は、木曜日 東地区 東１ホール ア09ab に配置されました。 #C109　㊗️無事当選しました！創作メイド衣装＆ケモミミちゃんいっぱい描きます。頑張るぞー✏️」",
    "links": [
-    "https://comicmarket-labo.com/c109/circle/24002796/"
+    "https://comicmarket-labo.com/c109/circle/24002796/",
+    "https://x.com/mikeou_"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "likely",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-20",
     "urls": [
+     "https://x.com/mikeou_/status/2118617060335063367",
      "https://comicmarket-labo.com/c109/circle/24002796/"
     ]
    }
@@ -241,7 +251,7 @@
     "wall"
    ],
    "times": [],
-   "notes": "Day 3 sales rank #35 (aggregator)",
+   "notes": "Day 3 sales rank #35 (aggregator). Own X: 「konomi(きのこのみ🍄) 冬ｺﾐ3日目東1ｱ19 ちょろぴゅあﾗｲｱｰ･ﾗｲｱｰｱﾆﾒ」",
    "links": [
     "https://comicmarket-labo.com/c109/circle/24003160/",
     "https://x.com/konominoco"
@@ -250,9 +260,10 @@
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "likely",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-20",
     "urls": [
+     "https://x.com/konominoco",
      "https://comicmarket-labo.com/c109/circle/24003160/"
     ]
    }
@@ -273,7 +284,7 @@
     "wall"
    ],
    "times": [],
-   "notes": "",
+   "notes": "Own X: 「TwinBox🎀三日目-東1ア21ab」",
    "links": [
     "https://comicmarket-labo.com/c109/circle/24012010/",
     "https://x.com/twinbox_tb"
@@ -282,9 +293,10 @@
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "likely",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-20",
     "urls": [
+     "https://x.com/twinbox_tb",
      "https://comicmarket-labo.com/c109/circle/24012010/"
     ]
    }
@@ -305,7 +317,7 @@
     "wall"
    ],
    "times": [],
-   "notes": "",
+   "notes": "Own X: 「◎貴方のサークル「いもむや - Singleton」は、木曜日 東地区 東１ホール ア25ab に配置されました。 C109スペースいただけました！ 創作男性向＋αで新刊新作いろいろ頑張りたいです✨ ぜひ遊びに来てくださいねー！」",
    "links": [
     "https://comicmarket-labo.com/c109/circle/24002039/",
     "https://x.com/yuki_azuma"
@@ -314,9 +326,10 @@
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "likely",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-20",
     "urls": [
+     "https://x.com/yuki_azuma/status/2118714270636781970",
      "https://comicmarket-labo.com/c109/circle/24002039/"
     ]
    }
@@ -339,7 +352,8 @@
    "times": [],
    "notes": "Day 3 sales rank #93 (aggregator)",
    "links": [
-    "https://comicmarket-labo.com/c109/circle/24007280/"
+    "https://comicmarket-labo.com/c109/circle/24007280/",
+    "https://x.com/cle_masahiro"
    ],
    "budgetYen": null,
    "status": "todo",
@@ -368,17 +382,19 @@
     "wall"
    ],
    "times": [],
-   "notes": "Day 3 sales rank #63 (aggregator)",
+   "notes": "Day 3 sales rank #63 (aggregator). Own X: 「イチリ（健全）★三日目東１ア27ab」",
    "links": [
-    "https://comicmarket-labo.com/c109/circle/24008065/"
+    "https://comicmarket-labo.com/c109/circle/24008065/",
+    "https://x.com/234itiri"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "likely",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-20",
     "urls": [
+     "https://x.com/234itiri",
      "https://comicmarket-labo.com/c109/circle/24008065/"
     ]
    }
@@ -401,7 +417,9 @@
    "times": [],
    "notes": "",
    "links": [
-    "https://comicmarket-labo.com/c109/circle/24031235/"
+    "https://comicmarket-labo.com/c109/circle/24031235/",
+    "https://x.com/AiueOkaWaon",
+    "https://x.com/aiue_etizenn"
    ],
    "budgetYen": null,
    "status": "todo",
@@ -430,7 +448,7 @@
     "wall"
    ],
    "times": [],
-   "notes": "Day 3 sales rank #30 (aggregator)",
+   "notes": "Day 3 sales rank #30 (aggregator). Own X: 「あなたのサークル「リンゴヤ」は、コミックマーケット109で「木曜日 東地区 “ア”ブロック－31ab (東１ホール)」に配置されました！」",
    "links": [
     "https://comicmarket-labo.com/c109/circle/24032527/",
     "https://x.com/alp315"
@@ -439,9 +457,10 @@
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "likely",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-20",
     "urls": [
+     "https://x.com/alp315/status/2119010642757882344",
      "https://comicmarket-labo.com/c109/circle/24032527/"
     ]
    }
@@ -462,7 +481,7 @@
     "wall"
    ],
    "times": [],
-   "notes": "VictimGirls series",
+   "notes": "VictimGirls series. Own X: 「朝凪@冬コミ3日目東ア-32ab」",
    "links": [
     "https://comicmarket-labo.com/c109/circle/24026392/",
     "https://x.com/Victim_Girls"
@@ -471,9 +490,10 @@
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "likely",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-20",
     "urls": [
+     "https://x.com/Victim_Girls",
      "https://comicmarket-labo.com/c109/circle/24026392/"
     ]
    }
@@ -494,7 +514,7 @@
     "wall"
    ],
    "times": [],
-   "notes": "Day 3 sales rank #18 (aggregator)",
+   "notes": "Day 3 sales rank #18 (aggregator). Own X: 「◎貴方のサークル「Digital Lover」は、木曜日 東地区 東１ホール ア34ab に配置されました。 当選してました！発行予定は孕ませ屋5とカレンダーです。頑張る～～～～💪💪💪💪」",
    "links": [
     "https://comicmarket-labo.com/c109/circle/24007845/",
     "https://x.com/yuka_nakajima"
@@ -503,9 +523,10 @@
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "likely",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-20",
     "urls": [
+     "https://x.com/yuka_nakajima/status/2118616371022217287",
      "https://comicmarket-labo.com/c109/circle/24007845/"
     ]
    }
@@ -526,7 +547,7 @@
     "wall"
    ],
    "times": [],
-   "notes": "Day 3 sales rank #11 (aggregator)",
+   "notes": "Day 3 sales rank #11 (aggregator). Own X: 「三上ミカ🐰3日目ア35ab」",
    "links": [
     "https://comicmarket-labo.com/c109/circle/24005937/",
     "https://x.com/mika_mikami"
@@ -535,9 +556,10 @@
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "likely",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-20",
     "urls": [
+     "https://x.com/mika_mikami",
      "https://comicmarket-labo.com/c109/circle/24005937/"
     ]
    }
@@ -558,7 +580,7 @@
     "wall"
    ],
    "times": [],
-   "notes": "",
+   "notes": "Own X: 「みなせ☻3日目東1ア-37ab」",
    "links": [
     "https://comicmarket-labo.com/c109/circle/24001196/",
     "https://x.com/sslake"
@@ -567,9 +589,10 @@
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "likely",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-20",
     "urls": [
+     "https://x.com/sslake",
      "https://comicmarket-labo.com/c109/circle/24001196/"
     ]
    }
@@ -590,7 +613,7 @@
     "wall"
    ],
    "times": [],
-   "notes": "Day 3 sales rank #24. Not the same circle as 甘噛み (@amagami_ya)",
+   "notes": "Day 3 sales rank #24. Not the same circle as 甘噛み (@amagami_ya). Own X: 「まんの(甘噛本舗) @3日目(木)東2ア40ab」",
    "links": [
     "https://comicmarket-labo.com/c109/circle/24003494/",
     "https://x.com/manno555555"
@@ -599,9 +622,10 @@
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "likely",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-20",
     "urls": [
+     "https://x.com/manno555555",
      "https://comicmarket-labo.com/c109/circle/24003494/"
     ]
    }
@@ -622,17 +646,19 @@
     "wall"
    ],
    "times": [],
-   "notes": "Day 3 sales rank #8 (aggregator)",
+   "notes": "Day 3 sales rank #8 (aggregator). Own X: 「◎貴方のサークル「かみしき」は、木曜日 東地区 東２ホール ア46ab に配置されました。 冬コミ3日目、スペースいただきました🎉🎉」",
    "links": [
-    "https://comicmarket-labo.com/c109/circle/24022770/"
+    "https://comicmarket-labo.com/c109/circle/24022770/",
+    "https://x.com/Kamizuki_S1"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "likely",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-20",
     "urls": [
+     "https://x.com/Kamizuki_S1/status/2118617711479816413",
      "https://comicmarket-labo.com/c109/circle/24022770/"
     ]
    }
@@ -653,7 +679,7 @@
     "wall"
    ],
    "times": [],
-   "notes": "Day 3 sales rank #31 (aggregator)",
+   "notes": "Day 3 sales rank #31 (aggregator). Own X: 「遅ればせながら、もすきーと音。コミケ受かってました‼配置は3日目(木)東ア51ab(東2ホール)です。 間に合えばこういう本出す予定です😋」",
    "links": [
     "https://comicmarket-labo.com/c109/circle/24006933/",
     "https://x.com/mosu_g"
@@ -662,9 +688,10 @@
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "likely",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-20",
     "urls": [
+     "https://x.com/mosu_g/status/2121918621970784735",
      "https://comicmarket-labo.com/c109/circle/24006933/"
     ]
    }
@@ -685,7 +712,7 @@
     "wall"
    ],
    "times": [],
-   "notes": "",
+   "notes": "Own X: 「新堂エル　C109 3日目(木) 東 ア52a Da Hootch」",
    "links": [
     "https://comicmarket-labo.com/c109/circle/24021261/",
     "https://x.com/Shindo_L"
@@ -694,9 +721,10 @@
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "likely",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-20",
     "urls": [
+     "https://x.com/Shindo_L",
      "https://comicmarket-labo.com/c109/circle/24021261/"
     ]
    }
@@ -717,7 +745,7 @@
     "wall"
    ],
    "times": [],
-   "notes": "",
+   "notes": "Own X: 「しおこんぶ/3日目 ア53ab」",
    "links": [
     "https://comicmarket-labo.com/c109/circle/24013279/",
     "https://x.com/siokonbu_lam"
@@ -726,9 +754,10 @@
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "likely",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-20",
     "urls": [
+     "https://x.com/siokonbu_lam",
      "https://comicmarket-labo.com/c109/circle/24013279/"
     ]
    }
@@ -749,7 +778,7 @@
     "wall"
    ],
    "times": [],
-   "notes": "Day 3 sales rank #39 (aggregator)",
+   "notes": "Day 3 sales rank #39 (aggregator). Own X: 「貴方のサークル「陸の孤島亭」は、木曜日 東地区 東３ホール ア57ab に配置されました。 無事受かりましたー！あとは頑張るだけです！」",
    "links": [
     "https://comicmarket-labo.com/c109/circle/24008551/",
     "https://x.com/shayo510"
@@ -758,9 +787,10 @@
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "likely",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-20",
     "urls": [
+     "https://x.com/shayo510/status/2118616036299981100",
      "https://comicmarket-labo.com/c109/circle/24008551/"
     ]
    }
@@ -781,17 +811,19 @@
     "wall"
    ],
    "times": [],
-   "notes": "",
+   "notes": "Own X: 「おぶい❤冬コミ3日目 ア59ab」",
    "links": [
-    "https://comicmarket-labo.com/c109/circle/24011638/"
+    "https://comicmarket-labo.com/c109/circle/24011638/",
+    "https://x.com/ovvv"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "likely",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-20",
     "urls": [
+     "https://x.com/ovvv",
      "https://comicmarket-labo.com/c109/circle/24011638/"
     ]
    }
@@ -812,7 +844,7 @@
     "wall"
    ],
    "times": [],
-   "notes": "East 7",
+   "notes": "East 7. Own X: 「有葉🌱冬ｺﾐ3日目東７A-11ab」",
    "links": [
     "https://comicmarket-labo.com/c109/circle/24019505/",
     "https://x.com/alpha64cat"
@@ -821,9 +853,10 @@
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "likely",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-20",
     "urls": [
+     "https://x.com/alpha64cat",
      "https://comicmarket-labo.com/c109/circle/24019505/"
     ]
    }
@@ -844,7 +877,7 @@
     "wall"
    ],
    "times": [],
-   "notes": "East 7. Day 3 sales rank #59 (aggregator)",
+   "notes": "East 7. Day 3 sales rank #59 (aggregator). Own X: 「GEKO🌟C109 3日目東7 A-15ab / ◆ 12/31 C109 3日目 東 Ａ15ab ◆」",
    "links": [
     "https://comicmarket-labo.com/c109/circle/24018053/",
     "https://x.com/geko_ohoshisama"
@@ -853,9 +886,10 @@
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "likely",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-20",
     "urls": [
+     "https://x.com/geko_ohoshisama",
      "https://comicmarket-labo.com/c109/circle/24018053/"
     ]
    }
@@ -876,7 +910,7 @@
     "wall"
    ],
    "times": [],
-   "notes": "East 7. Day 3 sales rank #21 (aggregator)",
+   "notes": "East 7. Day 3 sales rank #21 (aggregator). Own X: 「藤崎ひかり⋆˙⟡ 3日目 東７ Ａ21ab」",
    "links": [
     "https://comicmarket-labo.com/c109/circle/24012320/",
     "https://x.com/pedori3"
@@ -885,9 +919,10 @@
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "likely",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-20",
     "urls": [
+     "https://x.com/pedori3",
      "https://comicmarket-labo.com/c109/circle/24012320/"
     ]
    }
@@ -908,17 +943,19 @@
     "wall"
    ],
    "times": [],
-   "notes": "East 7",
+   "notes": "East 7. Own X: 「◎貴方のサークル「Horizontal World」は、木曜日 東地区 東７ホール Ａ22ab に配置されました。 冬コミ受かりました。」",
    "links": [
-    "https://comicmarket-labo.com/c109/circle/24002197/"
+    "https://comicmarket-labo.com/c109/circle/24002197/",
+    "https://x.com/kinnotamadx"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "likely",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-20",
     "urls": [
+     "https://x.com/kinnotamadx/status/2118617949649199259",
      "https://comicmarket-labo.com/c109/circle/24002197/"
     ]
    }
@@ -939,7 +976,7 @@
     "wall"
    ],
    "times": [],
-   "notes": "East 7",
+   "notes": "East 7. Own X: 「萌木原ふみたけ＠C109 3日目 東７Ａ41ab」",
    "links": [
     "https://comicmarket-labo.com/c109/circle/24025880/",
     "https://x.com/moetake"
@@ -948,9 +985,10 @@
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "likely",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-20",
     "urls": [
+     "https://x.com/moetake",
      "https://comicmarket-labo.com/c109/circle/24025880/"
     ]
    }
@@ -1034,7 +1072,7 @@
     "wall"
    ],
    "times": [],
-   "notes": "East 7. Day 3 sales rank #54 (aggregator)",
+   "notes": "East 7. Day 3 sales rank #54 (aggregator). Own X: 「天気輪/甘露アメ🔞3日目東7 Ａ48ab」",
    "links": [
     "https://comicmarket-labo.com/c109/circle/24008724/",
     "https://x.com/xxtenkirinxx"
@@ -1043,9 +1081,10 @@
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "likely",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-20",
     "urls": [
+     "https://x.com/xxtenkirinxx",
      "https://comicmarket-labo.com/c109/circle/24008724/"
     ]
    }
@@ -1066,7 +1105,7 @@
     "top-seller"
    ],
    "times": [],
-   "notes": "#1 Day 3 sales rank (aggregator); not a wall circle",
+   "notes": "#1 Day 3 sales rank (aggregator); not a wall circle. Own X: 「コミケ当選しました！ 黒ラバー触手服レズセ悪堕ち本持って行きます（なんだそれ！？） ◎貴方のサークル「聖華快楽書店」は、木曜日 東地区 東２ホール ツ53b に配置されました。」",
    "links": [
     "https://comicmarket-labo.com/c109/circle/24016416/",
     "https://x.com/glanblue_0079"
@@ -1075,9 +1114,10 @@
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "likely",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-20",
     "urls": [
+     "https://x.com/glanblue_0079/status/2118655462874943668",
      "https://comicmarket-labo.com/c109/circle/24016416/"
     ]
    }
@@ -1098,7 +1138,7 @@
     "top-seller"
    ],
    "times": [],
-   "notes": "#2 Day 3 sales rank (aggregator). Own post agrees with the space",
+   "notes": "#2 Day 3 sales rank (aggregator). Own post agrees with the space. Own X: 「コミケ受かりました！　 ３日目　東２ホール　テ01abです！ よろしくお願いいたします！！」",
    "links": [
     "https://comicmarket-labo.com/c109/circle/24010086/",
     "https://x.com/nyu7nyu"
@@ -1107,9 +1147,10 @@
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "likely",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-20",
     "urls": [
+     "https://x.com/nyu7nyu/status/2118687322292232220",
      "https://comicmarket-labo.com/c109/circle/24010086/"
     ]
    }
@@ -1130,17 +1171,19 @@
     "top-seller"
    ],
    "times": [],
-   "notes": "#3 Day 3 sales rank (aggregator)",
+   "notes": "#3 Day 3 sales rank (aggregator). Own X: 「シツジ🦖木曜日 東地区 東２ホール ナ02ab」",
    "links": [
-    "https://comicmarket-labo.com/c109/circle/24016471/"
+    "https://comicmarket-labo.com/c109/circle/24016471/",
+    "https://x.com/shituzhi"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "likely",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-20",
     "urls": [
+     "https://x.com/shituzhi",
      "https://comicmarket-labo.com/c109/circle/24016471/"
     ]
    }
@@ -1161,7 +1204,7 @@
     "top-seller"
    ],
    "times": [],
-   "notes": "#4 Day 3 sales rank (aggregator)",
+   "notes": "#4 Day 3 sales rank (aggregator). Own X: 「青水庵@31日東1オ03a」",
    "links": [
     "https://comicmarket-labo.com/c109/circle/24012461/",
     "https://x.com/ti_jiyuugyou"
@@ -1170,9 +1213,10 @@
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "likely",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-20",
     "urls": [
+     "https://x.com/ti_jiyuugyou",
      "https://comicmarket-labo.com/c109/circle/24012461/"
     ]
    }
@@ -1193,7 +1237,7 @@
     "top-seller"
    ],
    "times": [],
-   "notes": "#6 Day 3 sales rank (aggregator)",
+   "notes": "#6 Day 3 sales rank (aggregator). Own X: 「「KAMINENDO.CORP」は、木曜日 東地区 東２ホール ス23ab に配置されました。 8年ぶりの冬コミ参加になります！」",
    "links": [
     "https://comicmarket-labo.com/c109/circle/24008190/",
     "https://x.com/akazawared"
@@ -1202,9 +1246,10 @@
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "likely",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-20",
     "urls": [
+     "https://x.com/akazawared/status/2118620592748576899",
      "https://comicmarket-labo.com/c109/circle/24008190/"
     ]
    }
@@ -1225,7 +1270,7 @@
     "top-seller"
    ],
    "times": [],
-   "notes": "#7 Day 3 sales rank (aggregator)",
+   "notes": "#7 Day 3 sales rank (aggregator). Own X: 「◎貴方のサークル「Cior」は 木曜日 東地区 東１ホール ウ46ab に配置されました。 スペース頂きました、ありがとうございます！」",
    "links": [
     "https://comicmarket-labo.com/c109/circle/24004114/",
     "https://x.com/Cior2014"
@@ -1234,9 +1279,10 @@
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "likely",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-20",
     "urls": [
+     "https://x.com/Cior2014/status/2118618586239680933",
      "https://comicmarket-labo.com/c109/circle/24004114/"
     ]
    }
@@ -1257,7 +1303,7 @@
     "top-seller"
    ],
    "times": [],
-   "notes": "#10 Day 3 sales rank (aggregator)",
+   "notes": "#10 Day 3 sales rank (aggregator). Own X: 「ShAKe🐤C109 3日目 ヌ-02a」",
    "links": [
     "https://comicmarket-labo.com/c109/circle/24030939/",
     "https://x.com/shake_st"
@@ -1266,9 +1312,10 @@
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "likely",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-20",
     "urls": [
+     "https://x.com/shake_st",
      "https://comicmarket-labo.com/c109/circle/24030939/"
     ]
    }
@@ -1289,7 +1336,7 @@
     "top-seller"
    ],
    "times": [],
-   "notes": "#14 Day 3 sales rank (aggregator)",
+   "notes": "#14 Day 3 sales rank (aggregator). Own X: 「◎貴方のサークル「嘘つき屋」は、木曜日 東地区 東１ホール ウ07ab に配置されました。 冬コミ受かりました～！✌️」",
    "links": [
     "https://comicmarket-labo.com/c109/circle/24007177/",
     "https://x.com/U_S_O"
@@ -1298,9 +1345,10 @@
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "likely",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-20",
     "urls": [
+     "https://x.com/U_S_O/status/2118617359854535031",
      "https://comicmarket-labo.com/c109/circle/24007177/"
     ]
    }
@@ -1353,7 +1401,7 @@
     "top-seller"
    ],
    "times": [],
-   "notes": "#17 Day 3 sales rank (aggregator)",
+   "notes": "#17 Day 3 sales rank (aggregator). Own X: 「まりりん🍆3日目(木)・東2・ス-32b」",
    "links": [
     "https://comicmarket-labo.com/c109/circle/24016603/",
     "https://x.com/maririso"
@@ -1362,9 +1410,10 @@
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "likely",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-20",
     "urls": [
+     "https://x.com/maririso",
      "https://comicmarket-labo.com/c109/circle/24016603/"
     ]
    }
@@ -1481,17 +1530,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "Also on Day 1 at 東ア16ab (ブルーアーカイブ). This entry is the Day 3 男性向 space",
+   "notes": "Also on Day 1 at 東ア16ab (ブルーアーカイブ). This entry is the Day 3 男性向 space. Own X: 「一葉モカ🔞1日目ア16】3日目ス09】冬コミ」",
    "links": [
-    "https://comicmarket-labo.com/c109/ranking/day3/"
+    "https://comicmarket-labo.com/c109/ranking/day3/",
+    "https://x.com/ichimoka"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "likely",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-20",
     "urls": [
+     "https://x.com/ichimoka",
      "https://comicmarket-labo.com/c109/ranking/day3/"
     ]
    }
@@ -2483,6 +2534,4543 @@
     "checkedOn": "2026-12-19",
     "urls": [
      "https://www.comiket.co.jp/info-p/"
+    ]
+   }
+  },
+  {
+   "id": "circle-tanamasa0119",
+   "kind": "circle",
+   "name": "撞球館",
+   "nameAlt": null,
+   "author": "田中将賀",
+   "day": 3,
+   "where": "西あ44b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (read via fxtwitter, 105k followers). Anime character designer (Your Name, Weathering With You, あの花). Own X: 「田中将賀＠冬コミ3日目（木）西2あ44b」",
+   "links": [
+    "https://x.com/tanamasa0119"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/tanamasa0119"
+    ]
+   }
+  },
+  {
+   "id": "circle-ysk-takashima",
+   "kind": "circle",
+   "name": "刑務記録",
+   "nameAlt": null,
+   "author": "髙嶋宏之 (with 野田猛, 須川康太, 中小路佳毅)",
+   "day": 3,
+   "where": "西あ43ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Series: 勇者刑に処す. Animation staff book: 絵コンテ+演出修正集+制作日誌の中編 (#勇者刑に処す). Wall row. Own X: 「木曜日 西地区 “あ”ブロック－43ab (西２ホール)」",
+   "links": [
+    "https://x.com/ysk_takashima",
+    "https://x.com/ysk_takashima/status/2121531185260019723"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/ysk_takashima/status/2121531185260019723"
+    ]
+   }
+  },
+  {
+   "id": "circle-poco",
+   "kind": "circle",
+   "name": "あさひあげ",
+   "nameAlt": null,
+   "author": "室埴ポコ",
+   "day": 3,
+   "where": "西あ45ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "メカ娘本 Own X: 「「あさひあげ」は、木曜日 西地区 西２ホール あ45ab に配置されました。」",
+   "links": [
+    "https://x.com/poco__",
+    "https://x.com/poco__/status/2118615647429206313"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/poco__/status/2118615647429206313"
+    ]
+   }
+  },
+  {
+   "id": "circle-arrg15ayn",
+   "kind": "circle",
+   "name": "Over:Δ",
+   "nameAlt": null,
+   "author": "あららぎあゆね",
+   "day": 3,
+   "where": "西あ51ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Series: 一式さん (original; TV anime Jan 2027). Manga author of 一式さん. Set includes a calendar + signed shikishi; お品書き https://x.com/arrg15ayn/status/2134121544523940245 (C109/DAY3（31日）西2あ51ab) Own X: 「「Over:Δ」は、木曜日 西地区 西２ホール あ51ab に配置されました。」",
+   "links": [
+    "https://x.com/arrg15ayn",
+    "https://x.com/arrg15ayn/status/2118621729631453247"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/arrg15ayn/status/2118621729631453247"
+    ]
+   }
+  },
+  {
+   "id": "circle-oshioshio-info",
+   "kind": "circle",
+   "name": "OSHIOSHIO",
+   "nameAlt": null,
+   "author": "おしおしお",
+   "day": 3,
+   "where": "西あ52ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "お品書き post (1.3k likes). Display name おしおしお@3日目西2あ52ab Own X: 「3日目 西2 あ−52ab［OSHIOSHIO］」",
+   "links": [
+    "https://x.com/oshioshio_info",
+    "https://x.com/oshioshio_info/status/2134259161705951329"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/oshioshio_info/status/2134259161705951329"
+    ]
+   }
+  },
+  {
+   "id": "circle-roro046",
+   "kind": "circle",
+   "name": "flourish",
+   "nameAlt": null,
+   "author": "アシマ",
+   "day": 3,
+   "where": "西あ53ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "創作本とセット Own X: 「「flourish」は、木曜日 西地区 西２ホール あ53ab に配置されました。」",
+   "links": [
+    "https://x.com/roro046",
+    "https://x.com/roro046/status/2118617842245632339"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/roro046/status/2118617842245632339"
+    ]
+   }
+  },
+  {
+   "id": "circle-ponkan-8",
+   "kind": "circle",
+   "name": "vividcolor",
+   "nameAlt": null,
+   "author": "ぽんかん⑧",
+   "day": 3,
+   "where": "西あ54ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Illustrator of 俺ガイル (My Teen Romantic Comedy SNAFU). Popular wall circle Own X: 「「vividcolor」は、木曜日 西地区 西２ホール あ54ab に配置されました。」",
+   "links": [
+    "https://x.com/ponkan_8",
+    "https://x.com/ponkan_8/status/2118647722362454023"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/ponkan_8/status/2118647722362454023"
+    ]
+   }
+  },
+  {
+   "id": "circle-nimono",
+   "kind": "circle",
+   "name": "Molamola",
+   "nameAlt": null,
+   "author": "にもし",
+   "day": 3,
+   "where": "西あ55ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "分厚いまとめ本とグッズセット Own X: 「「Molamola」は、木曜日 西地区 西２ホール あ55ab に配置されました。」",
+   "links": [
+    "https://x.com/nimono_",
+    "https://x.com/nimono_/status/2118623161935864131"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/nimono_/status/2118623161935864131"
+    ]
+   }
+  },
+  {
+   "id": "circle-rag-ragko",
+   "kind": "circle",
+   "name": "三食納豆飯",
+   "nameAlt": null,
+   "author": "美和野らぐ",
+   "day": 3,
+   "where": "西あ56ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Post is the C109 お品書き (美浜北高等学校 映画研究同好会 活動報告誌). She also has a signing at the トリニティ corporate booth on 12/31, by PRE-EVENT LOTTERY: https://x.com/rag_ragko/status/2126937814101274752 Own X: 「美和野らぐ🦋3日目 西あ56ab」",
+   "links": [
+    "https://x.com/rag_ragko",
+    "https://x.com/rag_ragko/status/2134231225489670345"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/rag_ragko/status/2134231225489670345"
+    ]
+   }
+  },
+  {
+   "id": "circle-tiv",
+   "kind": "circle",
+   "name": "atelier Tiv artworks",
+   "nameAlt": null,
+   "author": "Tiv",
+   "day": 3,
+   "where": "西あ57ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Own X: 「「atelier Tiv artworks」は、木曜日 西地区 西２ホール あ57ab に配置されました。」",
+   "links": [
+    "https://x.com/tiv_",
+    "https://x.com/tiv_/status/2118616201807229371"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/tiv_/status/2118616201807229371"
+    ]
+   }
+  },
+  {
+   "id": "circle-masaki-sakura",
+   "kind": "circle",
+   "name": "さくら研究室",
+   "nameAlt": null,
+   "author": "桜真咲",
+   "day": 3,
+   "where": "西あ58ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Also on Day 2 at 東ア20b (display name) Own X: 「スペース：西2ホール あ・内横58ab」",
+   "links": [
+    "https://x.com/masaki_sakura",
+    "https://x.com/masaki_sakura/status/2119699403711930842"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/masaki_sakura/status/2119699403711930842"
+    ]
+   }
+  },
+  {
+   "id": "circle-wakuisouta",
+   "kind": "circle",
+   "name": "オウカソフト & LIMIT",
+   "nameAlt": null,
+   "author": "湧井想太 / 結うき。",
+   "day": 3,
+   "where": "西あ59ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Collab goods Own X: 「オウカソフト&LIMIT 木曜日 西地区 西2ホール あ59ab」",
+   "links": [
+    "https://x.com/wakuisouta_",
+    "https://x.com/wakuisouta_/status/2129625324682150127"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/wakuisouta_/status/2129625324682150127"
+    ]
+   }
+  },
+  {
+   "id": "circle-nistick023",
+   "kind": "circle",
+   "name": "地下魚!",
+   "nameAlt": null,
+   "author": "日向悠二",
+   "day": 3,
+   "where": "西た06ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Game illustrator; collection of recent game work Own X: 「12/31 木曜日 西地区 西2ホール た06ab 『地下魚！』」",
+   "links": [
+    "https://x.com/nistick023",
+    "https://x.com/nistick023/status/2118638211400679904"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/nistick023/status/2118638211400679904"
+    ]
+   }
+  },
+  {
+   "id": "circle-johnny-director",
+   "kind": "circle",
+   "name": "Endlose Reise",
+   "nameAlt": null,
+   "author": "ジョニー監督",
+   "day": 3,
+   "where": "西あ01ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Series: BanG Dream!. Cosplay photo books (4 new: バンドリ / ゆめみた 千石ユノ). Also Day 2 as 監督會 西1-と22b Own X: 「🔵3日目：Endlose Reise 西２-あ01ab」",
+   "links": [
+    "https://x.com/Johnny_Director",
+    "https://x.com/Johnny_Director/status/2132793567198535777"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/Johnny_Director/status/2132793567198535777"
+    ]
+   }
+  },
+  {
+   "id": "circle-ikejun-now",
+   "kind": "circle",
+   "name": "AQUAQUA",
+   "nameAlt": null,
+   "author": "池田淳",
+   "day": 3,
+   "where": "西あ38ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Series: ONE. (Key-era galge). Classic galge fan art (daily analog illustration series) Own X: 「「AQUAQUA」は、コミックマーケット109で「木曜日 西地区 “あ”ブロック－38ab (西２ホール)」に配置されました！」",
+   "links": [
+    "https://x.com/ikejun_now",
+    "https://x.com/ikejun_now/status/2118639402847236473"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/ikejun_now/status/2118639402847236473"
+    ]
+   }
+  },
+  {
+   "id": "circle-chibinon0123",
+   "kind": "circle",
+   "name": "黒猫亭",
+   "nameAlt": null,
+   "author": "チビのん☆",
+   "day": 3,
+   "where": "西あ40ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Series: anemoi. Own X: 「「黒猫亭」は、木曜日 西地区 西２ホール あ40ab に配置されました。」",
+   "links": [
+    "https://x.com/chibinon0123",
+    "https://x.com/chibinon0123/status/2118620618681905573"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/chibinon0123/status/2118620618681905573"
+    ]
+   }
+  },
+  {
+   "id": "circle-kissshotmagia",
+   "kind": "circle",
+   "name": "innocent",
+   "nameAlt": null,
+   "author": "magia",
+   "day": 3,
+   "where": "西あ66ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Own X: 「「innocent」は、コミックマーケット109で「木曜日 西地区 “あ”ブロック－66ab (西２ホール)」に配置されました！」",
+   "links": [
+    "https://x.com/kissshotmagia",
+    "https://x.com/kissshotmagia/status/2118651888455561270"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/kissshotmagia/status/2118651888455561270"
+    ]
+   }
+  },
+  {
+   "id": "circle-minakatasunao",
+   "kind": "circle",
+   "name": "PURE",
+   "nameAlt": null,
+   "author": "南方純",
+   "day": 3,
+   "where": "西あ70ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Series: BanG Dream! Ave Mujica. Own X: 「「PURE」は、木曜日 西地区 西２ホール あ70ab に配置されました。」",
+   "links": [
+    "https://x.com/minakatasunao",
+    "https://x.com/minakatasunao/status/2118661680989372723"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/minakatasunao/status/2118661680989372723"
+    ]
+   }
+  },
+  {
+   "id": "circle-hehe-008",
+   "kind": "circle",
+   "name": "えへへへ",
+   "nameAlt": null,
+   "author": "ロ黒へへ",
+   "day": 3,
+   "where": "西あ10ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "新刊は美少女ゲームのイラスト本 Own X: 「「えへへへ」は、木曜日 西地区 西2ホール あ10ab に配置されました。」",
+   "links": [
+    "https://x.com/hehe_008_",
+    "https://x.com/hehe_008_/status/2125887943516774472"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/hehe_008_/status/2125887943516774472"
+    ]
+   }
+  },
+  {
+   "id": "circle-b-tsuki",
+   "kind": "circle",
+   "name": "X.mM",
+   "nameAlt": null,
+   "author": "びーつき",
+   "day": 3,
+   "where": "西お50ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Also Day 2 as moonMalus 東オ25b Own X: 「「X․mM」は、木曜日 西２ホール お50ab」",
+   "links": [
+    "https://x.com/b_tsuki_",
+    "https://x.com/b_tsuki_/status/2118618841513337180"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/b_tsuki_/status/2118618841513337180"
+    ]
+   }
+  },
+  {
+   "id": "circle-shirase-rin",
+   "kind": "circle",
+   "name": "白瀬稟",
+   "nameAlt": null,
+   "author": "白瀬稟",
+   "day": 3,
+   "where": "西お06ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Own X: 「白瀬稟🎨C109木曜西2お06ab」",
+   "links": [
+    "https://x.com/Shirase_Rin"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/Shirase_Rin"
+    ]
+   }
+  },
+  {
+   "id": "circle-kagimo4",
+   "kind": "circle",
+   "name": "Kagi X Li.E cosplay",
+   "nameAlt": null,
+   "author": "Kagimo",
+   "day": 3,
+   "where": "西え21ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "game"
+   ],
+   "times": [],
+   "notes": "Series: 対魔忍. Cosplay ROM/ASMR circle (秋山凜子). Adult-leaning content but no explicit R18 statement Own X: 「C109 3日目(木曜)西2\"え\"21ab」",
+   "links": [
+    "https://x.com/Kagimo4",
+    "https://x.com/Kagimo4/status/2133968967152926988"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/Kagimo4/status/2133968967152926988"
+    ]
+   }
+  },
+  {
+   "id": "circle-amemiyaluna",
+   "kind": "circle",
+   "name": "対魔忍 雨宮留菜",
+   "nameAlt": null,
+   "author": "雨宮留菜",
+   "day": 3,
+   "where": "西え20ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "game"
+   ],
+   "times": [],
+   "notes": "Series: 対魔忍. Cosplayer. Also Day 2 at 西1 め-07ab (雨宮留菜) Own X: 「🩵12/31(木)3日目：対魔忍 雨宮留菜 西2ホール え-20ab」",
+   "links": [
+    "https://x.com/amemiyaluna",
+    "https://x.com/amemiyaluna/status/2124711536723739045"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/amemiyaluna/status/2124711536723739045"
+    ]
+   }
+  },
+  {
+   "id": "circle-t-memec",
+   "kind": "circle",
+   "name": "ごまざらし",
+   "nameAlt": null,
+   "author": "猫田みん",
+   "day": 3,
+   "where": "西い38ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "アイドルみゃーこ… Own X: 「◾︎12月31日(木)コミックマーケット109 ◾︎ごまざらし【西2ホール　い-38ab】」",
+   "links": [
+    "https://x.com/t_memec",
+    "https://x.com/t_memec/status/2134266845628678320"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/t_memec/status/2134266845628678320"
+    ]
+   }
+  },
+  {
+   "id": "circle-sakura-aki",
+   "kind": "circle",
+   "name": "さくらのまち",
+   "nameAlt": null,
+   "author": "明",
+   "day": 3,
+   "where": "西き42ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "4コマ合同誌 + アオハル goods. 888 likes Own X: 「木曜日 西地区 “き”ブロック－42ab (西２ホール)」",
+   "links": [
+    "https://x.com/sakura__aki",
+    "https://x.com/sakura__aki/status/2120870779625836846"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/sakura__aki/status/2120870779625836846"
+    ]
+   }
+  },
+  {
+   "id": "circle-imoesuki",
+   "kind": "circle",
+   "name": "狐狐呼呼",
+   "nameAlt": null,
+   "author": "Imoe_SUKI",
+   "day": 3,
+   "where": "西い16a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "The artist will NOT be at the venue; 七海の新刊 sold by others Own X: 「木曜日西地区”い”ブロックー16a（西2ホール）」",
+   "links": [
+    "https://x.com/ImoeSuki",
+    "https://x.com/ImoeSuki/status/2122970569545277802"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/ImoeSuki/status/2122970569545277802"
+    ]
+   }
+  },
+  {
+   "id": "circle-bishojo-tkg",
+   "kind": "circle",
+   "name": "多摩科技美少女ゲーム同好会（非公認）",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "西く47a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Original 美少女ゲーム + club zine Own X: 「冬コミC109 ３日目（木）西2く47aで当選しました！」",
+   "links": [
+    "https://x.com/bishojo_tkg",
+    "https://x.com/bishojo_tkg/status/2118665726034948102"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/bishojo_tkg/status/2118665726034948102"
+    ]
+   }
+  },
+  {
+   "id": "circle-luvluvvox",
+   "kind": "circle",
+   "name": "luvluvvox",
+   "nameAlt": null,
+   "author": "Luv (with 汐張神奈)",
+   "day": 3,
+   "where": "西す20b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Own X: 「「luvluvvox」は、木曜日 西地区 西２ホール す20b に配置されました。」",
+   "links": [
+    "https://x.com/luvluvvox",
+    "https://x.com/luvluvvox/status/2120460022719361437"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/luvluvvox/status/2120460022719361437"
+    ]
+   }
+  },
+  {
+   "id": "circle-mikapikazo",
+   "kind": "circle",
+   "name": "MikaPikaZo",
+   "nameAlt": null,
+   "author": "Mika Pikazo",
+   "day": 3,
+   "where": "西め52ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Post: ベーちゃんのアクリルスタンド + 会場限定メイキングミニ本. Very popular illustrator (3.4k likes) Own X: 「Mika Pikazo |コミケ3日西め52ab」",
+   "links": [
+    "https://x.com/MikaPikaZo",
+    "https://x.com/MikaPikaZo/status/2134257052147159503"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/MikaPikaZo/status/2134257052147159503"
+    ]
+   }
+  },
+  {
+   "id": "circle-hitenkei",
+   "kind": "circle",
+   "name": "HitenKei",
+   "nameAlt": null,
+   "author": "Hiten",
+   "day": 3,
+   "where": "西め44ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "新刊セット、グッズ Own X: 「「HitenKei」は、木曜日 西地区 西１ホール め44ab に配置されました。」",
+   "links": [
+    "https://x.com/HitenKei",
+    "https://x.com/HitenKei/status/2118675957938852307"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/HitenKei/status/2118675957938852307"
+    ]
+   }
+  },
+  {
+   "id": "circle-nemuriris",
+   "kind": "circle",
+   "name": "RE:moon",
+   "nameAlt": null,
+   "author": "ねむりねむ",
+   "day": 3,
+   "where": "西め71ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "隣の席の女の子 vol.12 新刊セット Own X: 「「RE:moon」は、木曜日 西地区 西１ホール め71ab に配置されました。」",
+   "links": [
+    "https://x.com/Nemuriris",
+    "https://x.com/Nemuriris/status/2118622947032412301"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/Nemuriris/status/2118622947032412301"
+    ]
+   }
+  },
+  {
+   "id": "circle-mishima-kurone",
+   "kind": "circle",
+   "name": "しろぷろ。",
+   "nameAlt": null,
+   "author": "三嶋くろね",
+   "day": 3,
+   "where": "西め45ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "創作漫画総集編 + アクスタ Own X: 「「しろぷろ」は、木曜日 西地区1ホール め45ab に配置されました。」",
+   "links": [
+    "https://x.com/mishima_kurone",
+    "https://x.com/mishima_kurone/status/2118641856137556443"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/mishima_kurone/status/2118641856137556443"
+    ]
+   }
+  },
+  {
+   "id": "circle-johnhathway",
+   "kind": "circle",
+   "name": "JH科学",
+   "nameAlt": null,
+   "author": "John Hathway",
+   "day": 3,
+   "where": "西め61a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Own X: 「「JH科学」は、木曜日 西地区 “め”ブロック－61a (西１ホール)に配置されました。」",
+   "links": [
+    "https://x.com/JohnHathway",
+    "https://x.com/JohnHathway/status/2122257971556364534"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/JohnHathway/status/2122257971556364534"
+    ]
+   }
+  },
+  {
+   "id": "circle-shikidoji",
+   "kind": "circle",
+   "name": "スタジオdraft",
+   "nameAlt": null,
+   "author": "四季童子",
+   "day": 3,
+   "where": "西ね01a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Mecha/character designer. 新刊セット + グッズセット (Bセット limited) Own X: 「１２月３１日（木曜日） 西地区 “ね”ブロック－01a (西１ホール)」",
+   "links": [
+    "https://x.com/shikidoji",
+    "https://x.com/shikidoji/status/2133865798968184840"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/shikidoji/status/2133865798968184840"
+    ]
+   }
+  },
+  {
+   "id": "circle-keiichisennsei",
+   "kind": "circle",
+   "name": "はぁとふる売国奴",
+   "nameAlt": null,
+   "author": "田中圭一",
+   "day": 3,
+   "where": "西つ09ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Space is from the X display name; the linked post (大晦日にビッグサイト) is the 新刊『藤子ゴッコAとF』 promo. Parody-manga anthology of 藤子不二雄 homages Own X: 「はぁとふる倍国土@3日目（木）西つ-09ab」",
+   "links": [
+    "https://x.com/keiichisennsei",
+    "https://x.com/keiichisennsei/status/2134240408570106053"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/keiichisennsei/status/2134240408570106053"
+    ]
+   }
+  },
+  {
+   "id": "circle-atikix",
+   "kind": "circle",
+   "name": "hanasaku",
+   "nameAlt": null,
+   "author": "Aちき",
+   "day": 3,
+   "where": "西つ07ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "うるはのアクリル色紙 + original goods set Own X: 「「hanasaku」は、コミックマーケット109で「木曜日 西地区 “つ”ブロック－07ab (西１ホール)」に配置されました！」",
+   "links": [
+    "https://x.com/atikix",
+    "https://x.com/atikix/status/2124457239230697887"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/atikix/status/2124457239230697887"
+    ]
+   }
+  },
+  {
+   "id": "circle-itou8",
+   "kind": "circle",
+   "name": "はちしろ",
+   "nameAlt": null,
+   "author": "伊藤ハチ",
+   "day": 3,
+   "where": "西め17b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Own X: 「「はちしろ」は、コミックマーケット109で「木曜日 西地区 “め”ブロック－17b (西１ホール)」に配置されました！」",
+   "links": [
+    "https://x.com/itou8",
+    "https://x.com/itou8/status/2121139049104814088"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/itou8/status/2121139049104814088"
+    ]
+   }
+  },
+  {
+   "id": "circle-sokusekimaou",
+   "kind": "circle",
+   "name": "即席魔王",
+   "nameAlt": null,
+   "author": "梵辛",
+   "day": 3,
+   "where": "西め38ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "くちべた食堂 spin-off; 7 back issues Own X: 「「即席魔王」は、木曜日 西地区 西１ホール め38ab に配置されました。」",
+   "links": [
+    "https://x.com/sokusekimaou",
+    "https://x.com/sokusekimaou/status/2133162422848622882"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/sokusekimaou/status/2133162422848622882"
+    ]
+   }
+  },
+  {
+   "id": "circle-negimapurinn",
+   "kind": "circle",
+   "name": "びんぼー旅レシピ",
+   "nameAlt": null,
+   "author": "ねぎまぷりん",
+   "day": 3,
+   "where": "西め43ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Set sold out online; rest venue-only. No signing this time Own X: 「C109お品書き 【3日目西め43ab】」",
+   "links": [
+    "https://x.com/negimapurinn",
+    "https://x.com/negimapurinn/status/2131678758935642448"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/negimapurinn/status/2131678758935642448"
+    ]
+   }
+  },
+  {
+   "id": "circle-butternuts303",
+   "kind": "circle",
+   "name": "視覚音痴",
+   "nameAlt": null,
+   "author": "バターナッツ",
+   "day": 3,
+   "where": "西め60a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Calendar-illustration collection vol.2 Own X: 「冬コミは3日目「西め60a視覚音痴」で参戦！」",
+   "links": [
+    "https://x.com/butternuts303",
+    "https://x.com/butternuts303/status/2133852321218179191"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/butternuts303/status/2133852321218179191"
+    ]
+   }
+  },
+  {
+   "id": "circle-1021g",
+   "kind": "circle",
+   "name": "1021G",
+   "nameAlt": null,
+   "author": "1021G",
+   "day": 3,
+   "where": "西な23b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Full-colour 40p illustration book Own X: 「木曜日（3日目） 西地区 “な”ブロック－23b (西１ホール)」",
+   "links": [
+    "https://x.com/1021G",
+    "https://x.com/1021G/status/2131357174874210639"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/1021G/status/2131357174874210639"
+    ]
+   }
+  },
+  {
+   "id": "circle-kamen-no-kishi",
+   "kind": "circle",
+   "name": "仮面の騎士",
+   "nameAlt": null,
+   "author": "松田悟志",
+   "day": 3,
+   "where": "南a50ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Series: 仮面ライダー龍騎. Actor Satoshi Matsuda (秋山蓮 / Kamen Rider Knight) runs it himself. Handwritten-manuscript new books x2; more items in お品書き②③ Own X: 「📍南1ホール aブロック 50ab 📚仮面の騎士 松田悟志」",
+   "links": [
+    "https://x.com/kamen_no_kishi_",
+    "https://x.com/kamen_no_kishi_/status/2129442297192550823"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/kamen_no_kishi_/status/2129442297192550823"
+    ]
+   }
+  },
+  {
+   "id": "circle-furumiyakuji",
+   "kind": "circle",
+   "name": "memoriae",
+   "nameAlt": null,
+   "author": "古宮九時",
+   "day": 3,
+   "where": "南s22ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Series: Unnamed Memory. Novelist of Unnamed Memory. New: 『Unnamed Memoryあとがき本』 ¥500. Own X: 「冬コミ3日目　南1/S22ab」",
+   "links": [
+    "https://x.com/furumiyakuji",
+    "https://x.com/furumiyakuji/status/2131410329288761478"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/furumiyakuji/status/2131410329288761478"
+    ]
+   }
+  },
+  {
+   "id": "circle-renopann",
+   "kind": "circle",
+   "name": "れさてん",
+   "nameAlt": null,
+   "author": "れさてん",
+   "day": 3,
+   "where": "南c41b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Viral (12k likes) しゃぶ葉 guide book. Circle name not given in the post; name is the author handle name. Also Day 1 at 東ソ04a Own X: 「スペースは南2ホールc41bで、フルカラー24P 1000円にて頒布予定。」",
+   "links": [
+    "https://x.com/renopann",
+    "https://x.com/renopann/status/2134219769482297790"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/renopann/status/2134219769482297790"
+    ]
+   }
+  },
+  {
+   "id": "circle-punyaritan",
+   "kind": "circle",
+   "name": "青海とぷんやりたん",
+   "nameAlt": null,
+   "author": "ぷんやりたん",
+   "day": 3,
+   "where": "南a26ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "ぷんやりたん 4-koma manga by ぱふぇちゃん (@cream_parfait_) Own X: 「「木曜日 南地区 南2ホール a26ab 」で販売す」",
+   "links": [
+    "https://x.com/punyaritan",
+    "https://x.com/punyaritan/status/2130939936430051541"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/punyaritan/status/2130939936430051541"
+    ]
+   }
+  },
+  {
+   "id": "circle-circletabemoono",
+   "kind": "circle",
+   "name": "さぁくるたべも～の",
+   "nameAlt": null,
+   "author": "よし",
+   "day": 3,
+   "where": "南a21ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Food/dining reviews; 5th-anniversary new project book Own X: 「「さぁくるたべも～の」は、木曜日 南地区 南２ホール ａ21ab に配置されました。」",
+   "links": [
+    "https://x.com/circletabemoono",
+    "https://x.com/circletabemoono/status/2118617863879860516"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/circletabemoono/status/2118617863879860516"
+    ]
+   }
+  },
+  {
+   "id": "circle-dssoc-official",
+   "kind": "circle",
+   "name": "大サトー学会",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "南q09ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Joint with Babylon C@fe幻想出版. Display name says q09a Own X: 「「評論・情報」です。南1 q09ab」",
+   "links": [
+    "https://x.com/DSSoc_official",
+    "https://x.com/DSSoc_official/status/2133547774910333380"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/DSSoc_official/status/2133547774910333380"
+    ]
+   }
+  },
+  {
+   "id": "circle-t-yabuhara",
+   "kind": "circle",
+   "name": "天竺鼠団",
+   "nameAlt": null,
+   "author": "やぶはら太郎",
+   "day": 3,
+   "where": "南p28b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Author is a Musashino city councillor. 国旗損壊罪 books, ¥500 each Own X: 「#C109 3日目(木)南1ｐ28b」",
+   "links": [
+    "https://x.com/t_yabuhara",
+    "https://x.com/t_yabuhara/status/2128562182879359398"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/t_yabuhara/status/2128562182879359398"
+    ]
+   }
+  },
+  {
+   "id": "circle-jena444",
+   "kind": "circle",
+   "name": "フォーマルハウト",
+   "nameAlt": null,
+   "author": "jena444",
+   "day": 3,
+   "where": "南e27a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "『スペース設営を支える技術3』: how to set up a doujin table Own X: 「2026/12/31(木) 3日目 南2 e-27a」",
+   "links": [
+    "https://x.com/jena444",
+    "https://x.com/jena444/status/2133554292539986085"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/jena444/status/2133554292539986085"
+    ]
+   }
+  },
+  {
+   "id": "circle-iris-aoi",
+   "kind": "circle",
+   "name": "Iris Lily",
+   "nameAlt": null,
+   "author": "悠月あおい",
+   "day": 3,
+   "where": "南k08b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "game"
+   ],
+   "times": [],
+   "notes": "Series: 崩壊：スターレイル, 崩壊3rd. Day 1 at 東7 C48ab too. Post lists 崩壊スターレイル, 崩壊3rd 心理検査擬人化 without saying which day Own X: 「「Iris Lily」は、木曜日 南地区 南１ホール ｋ08b に配置されました。」",
+   "links": [
+    "https://x.com/iris_aoi",
+    "https://x.com/iris_aoi/status/2128496746938667298"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/iris_aoi/status/2128496746938667298"
+    ]
+   }
+  },
+  {
+   "id": "circle-shirorokitsune",
+   "kind": "circle",
+   "name": "白い狐の住む社",
+   "nameAlt": null,
+   "author": "しろきつね",
+   "day": 3,
+   "where": "東A02ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "game"
+   ],
+   "times": [],
+   "notes": "Series: 崩壊：スターレイル, ゼンレスゾーンゼロ, 原神. Bunny-girl theme; new-book set + 抱き枕カバー + acrylic stands. 8.3k likes Own X: 「「白い狐の住む社」は、3日目・東7 “ Ａ－02ab ” に配置されました！」",
+   "links": [
+    "https://x.com/shirorokitsune",
+    "https://x.com/shirorokitsune/status/2119758440868495678"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/shirorokitsune/status/2119758440868495678"
+    ]
+   }
+  },
+  {
+   "id": "circle-6u-s",
+   "kind": "circle",
+   "name": "ETERNAL LAND",
+   "nameAlt": null,
+   "author": "6U☆",
+   "day": 3,
+   "where": "東A24a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "game"
+   ],
+   "times": [],
+   "notes": "Series: 原神, ゼンレスゾーンゼロ. Also Day 1 at 東7 A23ab Own X: 「・木曜日 東７ホール Ａ24a」",
+   "links": [
+    "https://x.com/6U_s",
+    "https://x.com/6U_s/status/2118648175586410665"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/6U_s/status/2118648175586410665"
+    ]
+   }
+  },
+  {
+   "id": "circle-eretto",
+   "kind": "circle",
+   "name": "うつらうららか",
+   "nameAlt": null,
+   "author": "えれっと",
+   "day": 3,
+   "where": "東A24b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "game"
+   ],
+   "times": [],
+   "notes": "Series: ゼンレスゾーンゼロ. Own X: 「木曜日 東地区 東７ホール Ａ24b に配置されました。」",
+   "links": [
+    "https://x.com/eretto_",
+    "https://x.com/eretto_/status/2118617524665450504"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/eretto_/status/2118617524665450504"
+    ]
+   }
+  },
+  {
+   "id": "circle-alemateorema",
+   "kind": "circle",
+   "name": "アレマテオレマ",
+   "nameAlt": null,
+   "author": "小林由高",
+   "day": 3,
+   "where": "東A10ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "game"
+   ],
+   "times": [],
+   "notes": "Series: ブルーアーカイブ, キュアアルカナ. Day 2 at 東7 B12b is Touhou Own X: 「■木曜日 東地区 東７ホール Ａ10ab」",
+   "links": [
+    "https://x.com/alemateorema",
+    "https://x.com/alemateorema/status/2118635751940222995"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/alemateorema/status/2118635751940222995"
+    ]
+   }
+  },
+  {
+   "id": "circle-ca-noske",
+   "kind": "circle",
+   "name": "あるるも",
+   "nameAlt": null,
+   "author": "あるるも",
+   "day": 3,
+   "where": "東I05a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "game"
+   ],
+   "times": [],
+   "notes": "Series: ブルーアーカイブ. Explicit-content anthology (114p, ¥2000); also Day 1 東テ46ab. Circle name not in post Own X: 「【3日目東Ｉ05a】」",
+   "links": [
+    "https://x.com/ca_noske",
+    "https://x.com/ca_noske/status/2133879959726739805"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/ca_noske/status/2133879959726739805"
+    ]
+   }
+  },
+  {
+   "id": "circle-midoupenginf",
+   "kind": "circle",
+   "name": "みどうぺんぎん",
+   "nameAlt": null,
+   "author": "みどうぺんぎん",
+   "day": 3,
+   "where": "東G06b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "game"
+   ],
+   "times": [],
+   "notes": "Series: 勝利の女神：NIKKE. Day 1 西1-め22ab is TYPE-MOON Own X: 「▶︎3日目(木) 東7-G06b NIKKE(漫画予定)」",
+   "links": [
+    "https://x.com/MidoupenginF",
+    "https://x.com/MidoupenginF/status/2118686450254479844"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/MidoupenginF/status/2118686450254479844"
+    ]
+   }
+  },
+  {
+   "id": "circle-gonstool",
+   "kind": "circle",
+   "name": "セレンゲティ",
+   "nameAlt": null,
+   "author": "gonster",
+   "day": 3,
+   "where": "東G02a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "game"
+   ],
+   "times": [],
+   "notes": "Series: 勝利の女神：NIKKE. エレグ CG集 Own X: 「3日目（木曜日）：NIKKE 東7ホール “Ｇ”02a」",
+   "links": [
+    "https://x.com/gonstool",
+    "https://x.com/gonstool/status/2118640425133383750"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/gonstool/status/2118640425133383750"
+    ]
+   }
+  },
+  {
+   "id": "circle-shiguneko",
+   "kind": "circle",
+   "name": "しぐにゃん",
+   "nameAlt": null,
+   "author": "しぐにゃん",
+   "day": 3,
+   "where": "東ス48ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "game"
+   ],
+   "times": [],
+   "notes": "Series: ブルーアーカイブ, 艦これ. Post says 東2ホール, but block ス is in E1 per event.json; hall set to E1, check Own X: 「「しぐにゃん」は 🩵木曜日 東地区 東2ホール  ス48ab🩵 に配置されました。」",
+   "links": [
+    "https://x.com/shiguneko",
+    "https://x.com/shiguneko/status/2118619164642586739"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/shiguneko/status/2118619164642586739"
+    ]
+   }
+  },
+  {
+   "id": "circle-katubusikisimen",
+   "kind": "circle",
+   "name": "あげたま神社",
+   "nameAlt": null,
+   "author": "きしめん",
+   "day": 3,
+   "where": "東H41a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "game"
+   ],
+   "times": [],
+   "notes": "Series: ブルーアーカイブ, アズールレーン. Own X: 「「あげたま神社」は、 　木曜日 東地区 東７ホール Ｈ41a に配置されました。」",
+   "links": [
+    "https://x.com/katubusikisimen",
+    "https://x.com/katubusikisimen/status/2118615769248645300"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/katubusikisimen/status/2118615769248645300"
+    ]
+   }
+  },
+  {
+   "id": "circle-hiroto-redstar",
+   "kind": "circle",
+   "name": "HRT7",
+   "nameAlt": null,
+   "author": "ヒロト",
+   "day": 3,
+   "where": "東ソ40b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "game"
+   ],
+   "times": [],
+   "notes": "Series: ウマ娘. Also Day 1 南1 k30b; 2 large Uma Musume books Own X: 「「HRT7」は、木曜日 東地区 東2ホール  東2ソ40bに配置されました。」",
+   "links": [
+    "https://x.com/hiroto_redstar",
+    "https://x.com/hiroto_redstar/status/2118673959705260514"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/hiroto_redstar/status/2118673959705260514"
+    ]
+   }
+  },
+  {
+   "id": "circle-abs17r18",
+   "kind": "circle",
+   "name": "ABSB",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東F16b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "game"
+   ],
+   "times": [],
+   "notes": "Series: Fate/Grand Order. FGO マルタ本 Own X: 「「ABSB」は、木曜日 東地区 東７ホール Ｆ16b に配置されました。」",
+   "links": [
+    "https://x.com/ABS17R18",
+    "https://x.com/ABS17R18/status/2118628483509489753"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/ABS17R18/status/2118628483509489753"
+    ]
+   }
+  },
+  {
+   "id": "circle-fikaiya-ku",
+   "kind": "circle",
+   "name": "かいこうフィット",
+   "nameAlt": null,
+   "author": "KaiFiya",
+   "day": 3,
+   "where": "東F36a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "game"
+   ],
+   "times": [],
+   "notes": "Series: Fate/Grand Order. オルガマリー所長 manga Own X: 「「かいこうフィット」は、木曜日 東地区 東７ホール Ｆ36a に配置されました。」",
+   "links": [
+    "https://x.com/Fikaiya_ku",
+    "https://x.com/Fikaiya_ku/status/2118619792844390770"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/Fikaiya_ku/status/2118619792844390770"
+    ]
+   }
+  },
+  {
+   "id": "circle-aoimanabu",
+   "kind": "circle",
+   "name": "BlueMage",
+   "nameAlt": null,
+   "author": "あおいまなぶ",
+   "day": 3,
+   "where": "東B18ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "game"
+   ],
+   "times": [],
+   "notes": "Series: ブルーアーカイブ. Own X: 「「BlueMage」は、木曜日 東地区 東７ホール Ｂ18ab に配置されました。」",
+   "links": [
+    "https://x.com/aoimanabu",
+    "https://x.com/aoimanabu/status/2121624834182648085"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/aoimanabu/status/2121624834182648085"
+    ]
+   }
+  },
+  {
+   "id": "circle-elhearts",
+   "kind": "circle",
+   "name": "ELHEART'S",
+   "nameAlt": null,
+   "author": "息吹ポン",
+   "day": 3,
+   "where": "東C37b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "game"
+   ],
+   "times": [],
+   "notes": "Series: ブルーアーカイブ. Own X: 「「ELHEART'S」は、木曜日 東地区 東７ホール Ｃ37b に配置されました。」",
+   "links": [
+    "https://x.com/ELHEARTS",
+    "https://x.com/ELHEARTS/status/2118652109415706931"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/ELHEARTS/status/2118652109415706931"
+    ]
+   }
+  },
+  {
+   "id": "circle-fuuna27",
+   "kind": "circle",
+   "name": "SESONALWIND",
+   "nameAlt": null,
+   "author": "風那",
+   "day": 3,
+   "where": "東G23b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "game"
+   ],
+   "times": [],
+   "notes": "Series: ゼンレスゾーンゼロ. Own X: 「2026/12/31(木)3日目 東7ホールG23b SESONALWIND」",
+   "links": [
+    "https://x.com/fuuna27",
+    "https://x.com/fuuna27/status/2133490281047875983"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/fuuna27/status/2133490281047875983"
+    ]
+   }
+  },
+  {
+   "id": "circle-yukihimeharuka",
+   "kind": "circle",
+   "name": "あざらしワルツ",
+   "nameAlt": null,
+   "author": "雪姫はるか",
+   "day": 3,
+   "where": "東I21ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "adult",
+    "game"
+   ],
+   "times": [],
+   "notes": "Series: ブルーアーカイブ, 東方Project. 🔞 in display name. Day 2 at 東B02b Own X: 「3日目 東「Ｉ」21ab　あざらしワルツ」",
+   "links": [
+    "https://x.com/yukihimeharuka",
+    "https://x.com/yukihimeharuka/status/2133017374525907182"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/yukihimeharuka/status/2133017374525907182"
+    ]
+   }
+  },
+  {
+   "id": "circle-minabetetumi",
+   "kind": "circle",
+   "name": "GHOST EMPIRE",
+   "nameAlt": null,
+   "author": "でっどぴーぷる",
+   "day": 3,
+   "where": "東H19a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "adult",
+    "game"
+   ],
+   "times": [],
+   "notes": "Series: ブルーアーカイブ. 音瀬コタマ えっち漫画; 🔞 in display name Own X: 「3日目 東7ホール Ｈ19a 「GHOST EMPIRE」」",
+   "links": [
+    "https://x.com/minabetetumi",
+    "https://x.com/minabetetumi/status/2132810782987767818"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/minabetetumi/status/2132810782987767818"
+    ]
+   }
+  },
+  {
+   "id": "circle-mushiboyhann",
+   "kind": "circle",
+   "name": "paperboy",
+   "nameAlt": null,
+   "author": "mushiboy",
+   "day": 3,
+   "where": "東G07b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "adult",
+    "game"
+   ],
+   "times": [],
+   "notes": "Series: 勝利の女神：NIKKE. ファントム本; 🔞 in display name Own X: 「サークル 『paperboy』   3日目東7 G07b」",
+   "links": [
+    "https://x.com/mushiboyhann",
+    "https://x.com/mushiboyhann/status/2129444743805571435"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/mushiboyhann/status/2129444743805571435"
+    ]
+   }
+  },
+  {
+   "id": "circle-sato-shoutamago",
+   "kind": "circle",
+   "name": "卵かけご飯",
+   "nameAlt": null,
+   "author": "砂糖醤油",
+   "day": 3,
+   "where": "東G12a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "adult",
+    "game"
+   ],
+   "times": [],
+   "notes": "Series: 勝利の女神：NIKKE. Adult (成人向け) NTR novel about Rapi Own X: 「12月31日（3日目）東7ホール 東G12aにて」",
+   "links": [
+    "https://x.com/sato_shoutamago",
+    "https://x.com/sato_shoutamago/status/2133207552003596295"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/sato_shoutamago/status/2133207552003596295"
+    ]
+   }
+  },
+  {
+   "id": "circle-ororiya",
+   "kind": "circle",
+   "name": "むうりあん",
+   "nameAlt": null,
+   "author": "むうりあん",
+   "day": 3,
+   "where": "東L34a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "game"
+   ],
+   "times": [],
+   "notes": "Series: ブルーアーカイブ. Original fantasy book + ブルアカ ウイ book Own X: 「スペースは木曜（3日目）の東7ホール：L34aです。」",
+   "links": [
+    "https://x.com/ororiya",
+    "https://x.com/ororiya/status/2134212461280854310"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/ororiya/status/2134212461280854310"
+    ]
+   }
+  },
+  {
+   "id": "circle-ltamaranl",
+   "kind": "circle",
+   "name": "たまらん亭",
+   "nameAlt": null,
+   "author": "多舞らん",
+   "day": 3,
+   "where": "東ナ47a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "adult",
+    "game"
+   ],
+   "times": [],
+   "notes": "Series: Fate/Grand Order. Post lists Tue 西は41b and Thu 東ナ47a, then 'アスフォルト（FGO）男の娘のR18本'. Which day carries the FGO R18 book is not explicit Own X: 「木曜日 東地区 “ナ”ブロック－47a (東２ホール)」",
+   "links": [
+    "https://x.com/ltamaranl",
+    "https://x.com/ltamaranl/status/2134126081552920668"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/ltamaranl/status/2134126081552920668"
+    ]
+   }
+  },
+  {
+   "id": "circle-doushoku",
+   "kind": "circle",
+   "name": "どうしょく",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東シ54a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "adult"
+   ],
+   "times": [],
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-20. Bio: 「🔞どうしょく＆ぷちしょく告知アカウント。オリジナル作品の企画･編集」. Own X: 「どうしょく🔞12/13新作配信！C109 3日目東1シ54a」",
+   "links": [
+    "https://x.com/doushoku",
+    "https://x.com/doushoku"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/doushoku"
+    ]
+   }
+  },
+  {
+   "id": "circle-bangsom",
+   "kind": "circle",
+   "name": "BANGSOM",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東ケ09b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Illustrator / illustration teacher per bio snippet Own X: 「BANGSOM | C109 木-東1 ケ－09b」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/_bangsom",
+    "https://x.com/_bangsom"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/_bangsom"
+    ]
+   }
+  },
+  {
+   "id": "circle-yatanukikey",
+   "kind": "circle",
+   "name": "やたぬき圭",
+   "nameAlt": null,
+   "author": "やたぬき圭",
+   "day": 3,
+   "where": "東キ23ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Seen via sotwe.com mirror (www.sotwe.com/yatanukikey) in search index; placement notice quoted: 「木曜日 東地区 “キ”ブロック－23ab (東１ホール)」. Well-known adult manga artist (r18 not stated by the circle in the evidence) Own X: 「やたぬき圭@木曜日東1キ－23ab」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/yatanukikey",
+    "https://x.com/yatanukikey"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/yatanukikey"
+    ]
+   }
+  },
+  {
+   "id": "circle-pc-yukie",
+   "kind": "circle",
+   "name": "PeachCandy",
+   "nameAlt": null,
+   "author": "ゆき恵",
+   "day": 3,
+   "where": "東ア10b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Own X: 「ゆき恵🌼C109_3日目東1【ア10b】」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/pc_yukie",
+    "https://x.com/pc_yukie"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/pc_yukie"
+    ]
+   }
+  },
+  {
+   "id": "circle-yukimarun-t",
+   "kind": "circle",
+   "name": "多摩川",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東サ22a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Circle name not given in the evidence; display name used Own X: 「多摩川❄️ C109 3日目 東１ サ22a」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/yukimarun_t",
+    "https://x.com/yukimarun_t"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/yukimarun_t"
+    ]
+   }
+  },
+  {
+   "id": "circle-shihiki",
+   "kind": "circle",
+   "name": "しひき",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東ケ42a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Display name shown on an older status page title; circle name unknown Own X: 「しひき // C109 3日目 東1-ケ42a」",
+   "links": [
+    "https://x.com/SHiHiKi__",
+    "https://x.com/SHiHiKi__/status/1811125186550452586"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/SHiHiKi__/status/1811125186550452586"
+    ]
+   }
+  },
+  {
+   "id": "circle-ponke02",
+   "kind": "circle",
+   "name": "ポンケ",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東キ51b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Circle name unknown Own X: 「ポンケ@C109_3日目_東1_キ51b」",
+   "links": [
+    "https://x.com/ponke02",
+    "https://x.com/ponke02/status/2118292780896408038"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/ponke02/status/2118292780896408038"
+    ]
+   }
+  },
+  {
+   "id": "circle-crocus-jin",
+   "kind": "circle",
+   "name": "じん",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東カ20b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Circle name unknown Own X: 「じん◆C109 3日目 東1 カ-20b」",
+   "links": [
+    "https://x.com/crocus_jin",
+    "https://x.com/crocus_jin/status/2121821926033342655"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/crocus_jin/status/2121821926033342655"
+    ]
+   }
+  },
+  {
+   "id": "circle-huhuhu13422",
+   "kind": "circle",
+   "name": "みじ屋",
+   "nameAlt": null,
+   "author": "ミコジン",
+   "day": 3,
+   "where": "東ス14b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Seen via sotwe.com mirror; a search summary says its notice reads Thursday East ス-14b (East Hall 2). The circle writes 東2, but ス is an East 1 block in our block index (イ〜ス = E1) and in third-party guides; hall set as the circle states (E2). メメ屋 (@meme50) also writes 東ス17ab (東２). Two circles agree that ス is in 東2, so our blockIndex (ス = E1) may be wrong; check against the map PDF Own X: 「ミコジン@C109(木)東2-ス14b」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/huhuhu13422",
+    "https://x.com/huhuhu13422"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/huhuhu13422"
+    ]
+   }
+  },
+  {
+   "id": "circle-kesokeso-keso",
+   "kind": "circle",
+   "name": "けそシロウ",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東ウ13a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Seen via sotwe.com mirror Own X: 「けそシロウ@C109木曜日東ウ13a」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/kesokeso_keso",
+    "https://x.com/kesokeso_keso"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/kesokeso_keso"
+    ]
+   }
+  },
+  {
+   "id": "circle-tentsudan",
+   "kind": "circle",
+   "name": "天通団",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東ノ48ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Series: プラレール. X display name (own profile), as indexed by web search on 2026-12-20. Plarail (toy train) circle, not 男性向 Own X: 「天通団（プラレールサークル）@C109 3日目(木)東2-\"ノ\"48ab」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/tentsudan",
+    "https://x.com/tentsudan"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/tentsudan"
+    ]
+   }
+  },
+  {
+   "id": "circle-kaiz-jp",
+   "kind": "circle",
+   "name": "坐",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東ヌ42b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Circle name unknown Own X: 「坐@C109 3日目（木）東2 ヌ-42b」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/Kaiz_JP",
+    "https://x.com/Kaiz_JP"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/Kaiz_JP"
+    ]
+   }
+  },
+  {
+   "id": "circle-nankyu-info",
+   "kind": "circle",
+   "name": "南速急行電鉄",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東ネ03a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Railway/anime themed circle. A note post by the circle also says Day 3 (12/31) East 2 ネ03a Own X: 「南速急行電鉄@C109 3日目 東2 ネ03a」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/nankyu_info",
+    "https://x.com/nankyu_info"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/nankyu_info"
+    ]
+   }
+  },
+  {
+   "id": "circle-date-sen",
+   "kind": "circle",
+   "name": "DATE",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東テ09b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Seen via sotwe.com mirror Own X: 「DATE ＠C109 3日目 東2 テ-09b」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/date_sen",
+    "https://x.com/date_sen"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/date_sen"
+    ]
+   }
+  },
+  {
+   "id": "circle-yozora1902",
+   "kind": "circle",
+   "name": "よぞら",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東ナ03a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Pinned post reportedly gives 東２ホール ナ03a Own X: 「よぞら@C109 3日目 東 ナ-03a」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/Yozora1902",
+    "https://x.com/Yozora1902"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/Yozora1902"
+    ]
+   }
+  },
+  {
+   "id": "circle-trrc-editorship",
+   "kind": "circle",
+   "name": "交通法規研究会",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東ノ24ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. 評論・情報 type circle (traffic law) Own X: 「交通法規研究会@C109大晦日 東ノ24ab(東2)」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/trrc_editorship",
+    "https://x.com/trrc_editorship"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/trrc_editorship"
+    ]
+   }
+  },
+  {
+   "id": "circle-jnruchiura",
+   "kind": "circle",
+   "name": "国鉄内浦鉄道管理局",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東ノ25ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Railway circle Own X: 「国鉄内浦鉄道管理局@C109木曜東ノ25ab」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/JNRuchiura",
+    "https://x.com/JNRuchiura"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/JNRuchiura"
+    ]
+   }
+  },
+  {
+   "id": "circle-l-bucephalus",
+   "kind": "circle",
+   "name": "Peθ",
+   "nameAlt": null,
+   "author": "もず",
+   "day": 3,
+   "where": "東タ01a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Seen via sotwe.com mirror Own X: 「もず🐤12/31C109東2タ01a【Peθ】」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/l_bucephalus",
+    "https://x.com/l_bucephalus"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/l_bucephalus"
+    ]
+   }
+  },
+  {
+   "id": "circle-10sakuramochi",
+   "kind": "circle",
+   "name": "十月桜餅",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東フ40a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Fireworks photo books / calendars Own X: 「十月桜餅🎆C109 3日目 東3 フ40a」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/10sakuramochi",
+    "https://x.com/10sakuramochi"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/10sakuramochi"
+    ]
+   }
+  },
+  {
+   "id": "circle-big-5g",
+   "kind": "circle",
+   "name": "基地局沼",
+   "nameAlt": null,
+   "author": "Big",
+   "day": 3,
+   "where": "東メ14b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Mobile base-station (評論・情報) circle Own X: 「Big＠C109(3日目)東3メ-14b」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/Big_5G",
+    "https://x.com/Big_5G"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/Big_5G"
+    ]
+   }
+  },
+  {
+   "id": "circle-yukino-h37",
+   "kind": "circle",
+   "name": "ゆきのした",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東フ21b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Own X: 「ゆきのした＠C109 3日目東フ-21b」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/Yukino_H37",
+    "https://x.com/Yukino_H37"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/Yukino_H37"
+    ]
+   }
+  },
+  {
+   "id": "circle-gunziotaku",
+   "kind": "circle",
+   "name": "ぐんはっく",
+   "nameAlt": null,
+   "author": "軍手",
+   "day": 3,
+   "where": "東ア79ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Series: リコリス・リコイル. X display name (own profile), as indexed by web search on 2026-12-20. Also on Day 2 at 東カ07ab Own X: 「軍手@C109 2日目 東1カ-07ab/3日目 東3ア-79ab/新刊リコリコ本第3弾！」",
+   "links": [
+    "https://x.com/gunziotaku",
+    "https://x.com/gunziotaku/status/2127541073304326653"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/gunziotaku/status/2127541073304326653"
+    ]
+   }
+  },
+  {
+   "id": "circle-taiki-uryu",
+   "kind": "circle",
+   "name": "雨竜大樹",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東モ44ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Camera (East German cameras) interest; circle name unknown Own X: 「雨竜大樹@C109 3日目(木)東3モ44ab」",
+   "links": [
+    "https://x.com/taiki_uryu",
+    "https://x.com/taiki_uryu/status/2133312228350628323"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/taiki_uryu/status/2133312228350628323"
+    ]
+   }
+  },
+  {
+   "id": "circle-alice-herb",
+   "kind": "circle",
+   "name": "TAKA",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東ヤ10a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Aviation/Blue Impulse photos; circle name unknown Own X: 「TAKA@C109 3日目 東3ホール ヤ10a」",
+   "links": [
+    "https://x.com/alice_herb",
+    "https://x.com/alice_herb/status/2134242802615849321"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/alice_herb/status/2134242802615849321"
+    ]
+   }
+  },
+  {
+   "id": "circle-atmtrain",
+   "kind": "circle",
+   "name": "あときち",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東ヤ06a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Circle name unknown Own X: 「あときち C109 木曜(31日) 東地区 東３ホール ヤ06a」",
+   "links": [
+    "https://x.com/atmtrain",
+    "https://x.com/atmtrain/status/2126521399082992080"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/atmtrain/status/2126521399082992080"
+    ]
+   }
+  },
+  {
+   "id": "circle-raysato",
+   "kind": "circle",
+   "name": "Digital Cloud",
+   "nameAlt": "Digital Cloud",
+   "author": "佐藤玲 (R SATO)",
+   "day": 3,
+   "where": "東ヘ02a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Own X: 「R SATO / 佐藤 玲＠C109 12/31(木) 東3 ヘ02a Digital Cloud」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/raysato",
+    "https://x.com/raysato"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/raysato"
+    ]
+   }
+  },
+  {
+   "id": "circle-naze1940-erica",
+   "kind": "circle",
+   "name": "Erica 1940",
+   "nameAlt": null,
+   "author": "Erica",
+   "day": 3,
+   "where": "東ア82b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Own X: 「Erica- C109「木曜日 “ア” ブロック－82b ( 東３ホール)」」",
+   "links": [
+    "https://x.com/Naze1940_Erica",
+    "https://x.com/Naze1940_Erica/status/1775213379197833515"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/Naze1940_Erica/status/1775213379197833515"
+    ]
+   }
+  },
+  {
+   "id": "circle-shiratamacaron",
+   "kind": "circle",
+   "name": "しらたまこ",
+   "nameAlt": null,
+   "author": "しらたま",
+   "day": 3,
+   "where": "東ア65ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Own X: 「しらたま❄️C109 3日目東3【ア65ab】🍰🍫🤍」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/shiratamacaron",
+    "https://x.com/shiratamacaron"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/shiratamacaron"
+    ]
+   }
+  },
+  {
+   "id": "circle-moehime-union",
+   "kind": "circle",
+   "name": "萌姫連合",
+   "nameAlt": null,
+   "author": "Xin",
+   "day": 3,
+   "where": "東A25ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Wall (A block). Also Day 1 at 東A33ab Own X: 「Xin@萌姫連合C109木曜日東A25ab」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/moehime_union",
+    "https://x.com/moehime_union"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/moehime_union"
+    ]
+   }
+  },
+  {
+   "id": "circle-asleisureto",
+   "kind": "circle",
+   "name": "ASLE",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東B40a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Full-colour illustration books Own X: 「ASLE@C109木曜 東Ｂ40a」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/asleisureto",
+    "https://x.com/asleisureto"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/asleisureto"
+    ]
+   }
+  },
+  {
+   "id": "circle-xoxomelon",
+   "kind": "circle",
+   "name": "ぺけ",
+   "nameAlt": null,
+   "author": "ぺけ",
+   "day": 3,
+   "where": "東H25ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Commercial manga author (イマリさんは旅上戸) Own X: 「ぺけ🍎C109(3日目)東7【Ｈ25ab】イマリさんは旅上戸1巻発売中！」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/xoxomelon",
+    "https://x.com/xoxomelon"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/xoxomelon"
+    ]
+   }
+  },
+  {
+   "id": "circle-komugirakko",
+   "kind": "circle",
+   "name": "小麦らっこ",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東G25ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Also Day 1 at 東B13ab. Post: 「１日目、３日目冬コミ（コミックマーケット109）スペース無事当選しました」 Own X: 「小麦らっこ@C109 1日目 東7 B13-ab / 3日目 東7 G25-ab」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/komugirakko",
+    "https://x.com/komugirakko"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/komugirakko"
+    ]
+   }
+  },
+  {
+   "id": "circle-elfk-live",
+   "kind": "circle",
+   "name": "elf.k",
+   "nameAlt": null,
+   "author": "elf.k",
+   "day": 3,
+   "where": "東F47a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Own X: 「elf.k(えるふけい) C109 3日目 東7 F47a」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/elfk_live",
+    "https://x.com/elfk_live"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/elfk_live"
+    ]
+   }
+  },
+  {
+   "id": "circle-7xnqm",
+   "kind": "circle",
+   "name": "ぐるぐるわたあめ",
+   "nameAlt": null,
+   "author": "松田奈々",
+   "day": 3,
+   "where": "東U19b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Post: 「受かってました！箔押しの新刊に、豪華な新刊セット予定」. Circle name from the quoted web-catalog notice Own X: 「松田奈々@c109（木）東7 U19b」",
+   "links": [
+    "https://x.com/7XNQM",
+    "https://x.com/7XNQM/status/2118651462985367880"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/7XNQM/status/2118651462985367880"
+    ]
+   }
+  },
+  {
+   "id": "circle-kur-3dcg",
+   "kind": "circle",
+   "name": "kur",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東I09a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. 3DCG artist; circle name unknown Own X: 「kur@C109 木曜日 東7 I09a」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/kur_3dcg",
+    "https://x.com/kur_3dcg"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/kur_3dcg"
+    ]
+   }
+  },
+  {
+   "id": "circle-wolf250",
+   "kind": "circle",
+   "name": "wolf",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東W16b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Own X: 「wolf（うるふ） C109 木曜日 東地区 “Ｗ”－16b (東７ホール)」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/wolf250",
+    "https://x.com/wolf250"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/wolf250"
+    ]
+   }
+  },
+  {
+   "id": "circle-9tyon",
+   "kind": "circle",
+   "name": "てょんてょん",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東K29b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Writes K29b without 東; K is an East 7 block Own X: 「てょんてょん▶︎C109木曜K29b」",
+   "links": [
+    "https://x.com/9tyon",
+    "https://x.com/9tyon/status/2133313722882122158"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/9tyon/status/2133313722882122158"
+    ]
+   }
+  },
+  {
+   "id": "circle-tangkeke2356",
+   "kind": "circle",
+   "name": "Waage",
+   "nameAlt": null,
+   "author": "shift",
+   "day": 3,
+   "where": "東I02a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Own X: 「shift@C109 三日目 東7 I-02a」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/tangkeke2356",
+    "https://x.com/tangkeke2356"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/tangkeke2356"
+    ]
+   }
+  },
+  {
+   "id": "circle-kobaji",
+   "kind": "circle",
+   "name": "こばじ",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東T36ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Also Day 1 at 西け12a Own X: 「こばじ c109 3日目東Ｔ36ab (東７)/ 1日目西け12a (西２)」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/_kobaji",
+    "https://x.com/_kobaji"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/_kobaji"
+    ]
+   }
+  },
+  {
+   "id": "circle-donkubota1",
+   "kind": "circle",
+   "name": "くぼけん",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東H32a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Also Day 1 at 東ス08b Own X: 「くぼけんC109 1日目 東「ス」08b 3日目 東「Ｈ」32a」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/donkubota1",
+    "https://x.com/donkubota1"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/donkubota1"
+    ]
+   }
+  },
+  {
+   "id": "circle-seigo-kakima",
+   "kind": "circle",
+   "name": "垣間人間",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東I24a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "game"
+   ],
+   "times": [],
+   "notes": "Series: ブルーアーカイブ. X display name (own profile), as indexed by web search on 2026-12-20. Display name seen on an older #ブルアカ post page; Blue Archive is inferred from their posts, not from a C109 book announcement Own X: 「垣間人間◆C109 3日目東7Ｉ-24a」",
+   "links": [
+    "https://x.com/Seigo_kakima",
+    "https://twitter.com/Seigo_kakima/status/1707319248207675447"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://twitter.com/Seigo_kakima/status/1707319248207675447"
+    ]
+   }
+  },
+  {
+   "id": "circle-comonun",
+   "kind": "circle",
+   "name": "こも",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東P09b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Seen via sotwe.com mirror. Also Day 2 at 西の46ab Own X: 「こも🍓 C109 2日目西1の46ab☃️3日目 東７P09b ☃️」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/comonun",
+    "https://x.com/comonun"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/comonun"
+    ]
+   }
+  },
+  {
+   "id": "circle-yamabukiiro-r6",
+   "kind": "circle",
+   "name": "アヴラ身",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東ム25a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Circle name unknown Own X: 「アヴラ身@C109 3日目 東3 ム 25a」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/yamabukiiro_r6",
+    "https://x.com/yamabukiiro_r6"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/yamabukiiro_r6"
+    ]
+   }
+  },
+  {
+   "id": "circle-dio-nand",
+   "kind": "circle",
+   "name": "だいおん",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東オ01b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Also Day 1 at 東ア08ab Own X: 「だいおん☁️①東ア08ab③東オ01b」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/dio_nand",
+    "https://x.com/dio_nand"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/dio_nand"
+    ]
+   }
+  },
+  {
+   "id": "circle-samaru-asgl",
+   "kind": "circle",
+   "name": "ガルガンデポ",
+   "nameAlt": null,
+   "author": "Samaru",
+   "day": 3,
+   "where": "東ア93b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Own X: 「Samaru_ASGL@C109_3日目_東3_ア-93b」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/Samaru_ASGL",
+    "https://x.com/Samaru_ASGL"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/Samaru_ASGL"
+    ]
+   }
+  },
+  {
+   "id": "circle-t-nozomi",
+   "kind": "circle",
+   "name": "希望つばめ",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東ウ13b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Circle name unknown Own X: 「希望つばめ🦊C109冬コミ3日目/東ウ13b」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/t_nozomi",
+    "https://x.com/t_nozomi"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/t_nozomi"
+    ]
+   }
+  },
+  {
+   "id": "circle-tomoe-kamiya",
+   "kind": "circle",
+   "name": "神谷ともえ",
+   "nameAlt": null,
+   "author": "神谷ともえ",
+   "day": 3,
+   "where": "東セ32b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Circle name unknown Own X: 「神谷ともえ@C109→3日目(木)東2セ32b 東2ホール」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/tomoe_kamiya",
+    "https://x.com/tomoe_kamiya"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/tomoe_kamiya"
+    ]
+   }
+  },
+  {
+   "id": "circle-jk1fnl",
+   "kind": "circle",
+   "name": "Nao (JK1FNL)",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東メ10a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Amateur radio; circle name unknown Own X: 「Nao, JK1FNL NA8O C109 3日目(木)東3メ10a」",
+   "links": [
+    "https://x.com/JK1FNL",
+    "https://x.com/JK1FNL/status/2030589978275938430"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/JK1FNL/status/2030589978275938430"
+    ]
+   }
+  },
+  {
+   "id": "circle-whity-lie",
+   "kind": "circle",
+   "name": "しらじらしぃ",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東F19a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Also Day 1 at 西は17a Own X: 「しらじらしぃ@C109【1日目西1 は-17a】【3日目東7 F-19a】」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/whity_lie",
+    "https://x.com/whity_lie"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/whity_lie"
+    ]
+   }
+  },
+  {
+   "id": "circle-manda-tetra",
+   "kind": "circle",
+   "name": "万田てとら",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東E31b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "adult"
+   ],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Post: 「成⚪︎向け🔞です！がっつり本番あります。…頑張り次第でもう一冊新刊が出ます」 Own X: 「万田てとら@C109 三日目東7_E31b」",
+   "links": [
+    "https://x.com/manda_tetra",
+    "https://x.com/manda_tetra/status/2125547771516326044"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/manda_tetra/status/2125547771516326044"
+    ]
+   }
+  },
+  {
+   "id": "circle-glico-happy",
+   "kind": "circle",
+   "name": "ぐりこ",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東P13a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Weaker: display name says only 'C109全日程参加'; the Day 3 space comes from a post snippet without a URL Own X: 「3日目(木)東7Ｐ13a 東7ホール (post text per search snippet); display name 「🍬✨ぐりこ✨🍬C109全日程参加」」",
+   "links": [
+    "https://x.com/Glico_happy",
+    "https://x.com/Glico_happy"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "reported",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/Glico_happy"
+    ]
+   }
+  },
+  {
+   "id": "circle-aputo3900",
+   "kind": "circle",
+   "name": "美大生",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東ヘ23a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Display name seen on an older reply page; circle name unknown Own X: 「美大生@C109 木曜日 東3 へ-23a」",
+   "links": [
+    "https://x.com/aputo3900",
+    "https://x.com/aputo3900/status/1628709934417481729"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/aputo3900/status/1628709934417481729"
+    ]
+   }
+  },
+  {
+   "id": "circle-y-dslra900",
+   "kind": "circle",
+   "name": "稔ル田探査機関",
+   "nameAlt": null,
+   "author": "雪波",
+   "day": 3,
+   "where": "東ヘ12b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Own X: 「雪波 C109 木曜日 東地区 “ヘ”ブロック－12b (東３ホール)『稔ル田探査機関』」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/y_dslra900",
+    "https://x.com/y_dslra900"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/y_dslra900"
+    ]
+   }
+  },
+  {
+   "id": "circle-ssin-n",
+   "kind": "circle",
+   "name": "SsinN",
+   "nameAlt": null,
+   "author": "色雲シン",
+   "day": 3,
+   "where": "東ヘ15b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Own X: 「色雲シン ☁️ SsinN-C109 木曜日 東ヘ15b (東３ホール)」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/ssin_n",
+    "https://x.com/ssin_n"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/ssin_n"
+    ]
+   }
+  },
+  {
+   "id": "circle-pace2587",
+   "kind": "circle",
+   "name": "GrafPace",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東ユ40a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Own X: 「GrafPace｜@C109 木曜日 東3 ユ40a」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/pace2587",
+    "https://x.com/pace2587"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/pace2587"
+    ]
+   }
+  },
+  {
+   "id": "circle-gaitoou",
+   "kind": "circle",
+   "name": "gaitoou",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東G11ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Also Day 1 at 東A39ab (wall) Own X: 「gaitoou💙C109(火)東7Ａ39ab💙(木)東7Ｇ11ab」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/gaitoou",
+    "https://x.com/gaitoou"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/gaitoou"
+    ]
+   }
+  },
+  {
+   "id": "circle-honshironikori",
+   "kind": "circle",
+   "name": "本白にこり",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東オ34a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Post: 「木曜日 東地区 東１ホール オ34a に配置されました」 Own X: 「本白にこり@C109木曜東1オ34a」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/honshironikori",
+    "https://x.com/honshironikori"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/honshironikori"
+    ]
+   }
+  },
+  {
+   "id": "circle-shimeneko2",
+   "kind": "circle",
+   "name": "しめったねこ",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東M28a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. No 'C109' in the display name; day is 木曜日 and C109 is the only Thursday event in play Own X: 「しめったねこ🎨🐈️🐈️＠木曜日 東7 M28a」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/shimeneko2",
+    "https://x.com/shimeneko2"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/shimeneko2"
+    ]
+   }
+  },
+  {
+   "id": "circle-gothicfrill",
+   "kind": "circle",
+   "name": "Gothic Frill",
+   "nameAlt": null,
+   "author": "ねーろ",
+   "day": 3,
+   "where": "東コ30b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Own X: 「ねーろ＠C109,3日目,東コ30ｂ」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/gothicfrill",
+    "https://x.com/gothicfrill"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/gothicfrill"
+    ]
+   }
+  },
+  {
+   "id": "circle-wato-oriue",
+   "kind": "circle",
+   "name": "織上ワト",
+   "nameAlt": null,
+   "author": "織上ワト",
+   "day": 3,
+   "where": "東ク20b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Circle name unknown Own X: 「織上ワト＠C１０９【木曜日 東ク20b】」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/wato_oriue",
+    "https://x.com/wato_oriue"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/wato_oriue"
+    ]
+   }
+  },
+  {
+   "id": "circle-mikaze-oto",
+   "kind": "circle",
+   "name": "緑風マルト",
+   "nameAlt": null,
+   "author": "緑風マルト",
+   "day": 3,
+   "where": "東ク43ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Pinned post: mail-order pre-orders for the winter illustration book 「Irodori Nekomidori」. Circle name unknown Own X: 「緑風マルト🌿C109 3日目 東ク43ab」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/mikaze_oto",
+    "https://x.com/mikaze_oto"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/mikaze_oto"
+    ]
+   }
+  },
+  {
+   "id": "circle-lnhb5ptubujxvyp",
+   "kind": "circle",
+   "name": "そふぁー♡神",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東サ11a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Circle name unknown Own X: 「そふぁー♡神@木曜日C109東1-サ11a」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "links": [
+    "https://x.com/LNHB5pTUBujXVYp",
+    "https://x.com/LNHB5pTUBujXVYp"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/LNHB5pTUBujXVYp"
+    ]
+   }
+  },
+  {
+   "id": "circle-kisaragi-mic",
+   "kind": "circle",
+   "name": "PASTEL WING",
+   "nameAlt": null,
+   "author": "如月みっく",
+   "day": 3,
+   "where": "東キ01ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "adult"
+   ],
+   "times": [],
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-20. Bio: 「サークル PASTEL WING で活動中 / いちゃラブH絵」. Followers ~57k Own X: 「如月みっく🔞冬コミ3日目東1ホール キ-01ab」",
+   "links": [
+    "https://x.com/kisaragi_mic",
+    "https://x.com/kisaragi_mic"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/kisaragi_mic"
+    ]
+   }
+  },
+  {
+   "id": "circle-ke-ta-gekidoku",
+   "kind": "circle",
+   "name": "劇毒少女",
+   "nameAlt": null,
+   "author": "ke-ta",
+   "day": 3,
+   "where": "東ア06ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Series: 東方Project. X display name/bio via api.fxtwitter.com on 2026-12-20. Wall. Bio: 「C109は東方総集編４冊目と新刊とグッズ予定。」 Own X: 「ke-ta＠C109木曜日ア06ab」",
+   "links": [
+    "https://x.com/ke_ta_gekidoku",
+    "https://x.com/ke_ta_gekidoku"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/ke_ta_gekidoku"
+    ]
+   }
+  },
+  {
+   "id": "circle-sakula-yuki",
+   "kind": "circle",
+   "name": "Clochette",
+   "nameAlt": null,
+   "author": "咲良ゆき",
+   "day": 3,
+   "where": "東ア54ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-20. Wall. Illustrator/manga artist, ~388k followers. FANBOX marked 🔞 in bio, book rating not stated Own X: 「咲良ゆき✦3日目東ア54ab✦사쿠라 유키」",
+   "links": [
+    "https://x.com/sakula_yuki",
+    "https://x.com/sakula_yuki"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/sakula_yuki"
+    ]
+   }
+  },
+  {
+   "id": "circle-maidoll",
+   "kind": "circle",
+   "name": "MAIDOLL",
+   "nameAlt": null,
+   "author": "飛燕",
+   "day": 3,
+   "where": "東ア60ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-20. Wall. Maid-themed; ~258k followers Own X: 「飛燕@MAIDOLL / C109三日目 東ア60ab」",
+   "links": [
+    "https://x.com/maidoll",
+    "https://x.com/maidoll"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/maidoll"
+    ]
+   }
+  },
+  {
+   "id": "circle-syunichill",
+   "kind": "circle",
+   "name": "しゅにち関数",
+   "nameAlt": null,
+   "author": "しゅにち",
+   "day": 3,
+   "where": "東ア41ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-20. Wall. Manga artist (コミックガルド serial; アークナイツ anthology); ~248k followers Own X: 「しゅにち@3日目東ア-41ab」",
+   "links": [
+    "https://x.com/syunichill_",
+    "https://x.com/syunichill_"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/syunichill_"
+    ]
+   }
+  },
+  {
+   "id": "circle-nanaca-box",
+   "kind": "circle",
+   "name": "NANACAN",
+   "nameAlt": null,
+   "author": "ななかまい",
+   "day": 3,
+   "where": "東ア61ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-20. Wall Own X: 「ななかまい🌸冬コミ31日東３-ア61ab」",
+   "links": [
+    "https://x.com/nanaca_box",
+    "https://x.com/nanaca_box"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/nanaca_box"
+    ]
+   }
+  },
+  {
+   "id": "circle-sakerukito",
+   "kind": "circle",
+   "name": "カムリズム",
+   "nameAlt": null,
+   "author": "鬼頭サケル",
+   "day": 3,
+   "where": "東A12ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-20. Wall (A block). Manga artist, ~176k followers Own X: 「鬼頭サケル@C109三日目 A-12ab」",
+   "links": [
+    "https://x.com/SakeruKito",
+    "https://x.com/SakeruKito"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/SakeruKito"
+    ]
+   }
+  },
+  {
+   "id": "circle-kaguyuzu",
+   "kind": "circle",
+   "name": "純情ハリネズミ",
+   "nameAlt": null,
+   "author": "カグユヅ",
+   "day": 3,
+   "where": "東A13ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "adult"
+   ],
+   "times": [],
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-20. Wall (A block). Bio: 「成人向内容あり」 (account-level). ~176k followers Own X: 「カグユヅ🦔C109 3日目東7【A13ab】/ ｺﾐﾃｨｱ158【欠席】」",
+   "links": [
+    "https://x.com/kaguyuzu",
+    "https://x.com/kaguyuzu"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/kaguyuzu"
+    ]
+   }
+  },
+  {
+   "id": "circle-w-takahiro",
+   "kind": "circle",
+   "name": "PrivateGarden",
+   "nameAlt": null,
+   "author": "鶴崎貴大",
+   "day": 3,
+   "where": "東A14a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-20. Wall (A block). Illustrator (異世界魔王と召喚少女の奴隷魔術); ~121k followers. Day given as 31日, no 'C109' in the name Own X: 「鶴崎貴大：31日東7Ａ14a」",
+   "links": [
+    "https://x.com/w_takahiro",
+    "https://x.com/w_takahiro"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/w_takahiro"
+    ]
+   }
+  },
+  {
+   "id": "circle-organ70",
+   "kind": "circle",
+   "name": "70年式悠久機関",
+   "nameAlt": null,
+   "author": "袁藤沖人 (おはぎさん)",
+   "day": 3,
+   "where": "東A04ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-20. Wall (A block). ~122k followers Own X: 「袁藤沖人@冬コミ31日 東7Ａ-04ab」",
+   "links": [
+    "https://x.com/organ70",
+    "https://x.com/organ70"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/organ70"
+    ]
+   }
+  },
+  {
+   "id": "circle-shian-shining",
+   "kind": "circle",
+   "name": "SHINING",
+   "nameAlt": null,
+   "author": "しゃいあん",
+   "day": 3,
+   "where": "東A37b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-20. Separate R18 account @SHIAN_R18 Own X: 「しゃいあん☀Ｃ109,3日目東7 A-37b☀アルカナ・シャドウ新刊販売中❢」",
+   "links": [
+    "https://x.com/SHIAN_SHINING",
+    "https://x.com/SHIAN_SHINING"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/SHIAN_SHINING"
+    ]
+   }
+  },
+  {
+   "id": "circle-momoge911",
+   "kind": "circle",
+   "name": "藤屋本店",
+   "nameAlt": null,
+   "author": "藤ます",
+   "day": 3,
+   "where": "東ウ37a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "adult"
+   ],
+   "times": [],
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-20. Bio: 「イラストレーター、成人向漫画家の藤ます」. Own X: 「藤ます🐡Vtuberうさます12/31ウ37a藤屋本店　コミケC109」",
+   "links": [
+    "https://x.com/momoge911",
+    "https://x.com/momoge911"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/momoge911"
+    ]
+   }
+  },
+  {
+   "id": "circle-08kenji01",
+   "kind": "circle",
+   "name": "焼酎MAC",
+   "nameAlt": null,
+   "author": "ほずみけんじ",
+   "day": 3,
+   "where": "東オ16b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-20. Own X: 「ほずみけんじ＠コミケ3日目東1オ16ｂ」",
+   "links": [
+    "https://x.com/08kenji01",
+    "https://x.com/08kenji01"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/08kenji01"
+    ]
+   }
+  },
+  {
+   "id": "circle-fuetakishi",
+   "kind": "circle",
+   "name": "シュート・ザ・ムーン",
+   "nameAlt": null,
+   "author": "フエタキシ",
+   "day": 3,
+   "where": "東オ53a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-20. Own X: 「フエタキシ3日目(木)東1オ53a」",
+   "links": [
+    "https://x.com/fuetakishi",
+    "https://x.com/fuetakishi"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/fuetakishi"
+    ]
+   }
+  },
+  {
+   "id": "circle-matatabi0291010",
+   "kind": "circle",
+   "name": "CHARAN PORAN",
+   "nameAlt": null,
+   "author": "猫乃またたび",
+   "day": 3,
+   "where": "東L24a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-20. Own X: 「🧊猫乃またたび🧊3日目 東７ホール Ｌ24a」",
+   "links": [
+    "https://x.com/matatabi0291010",
+    "https://x.com/matatabi0291010"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/matatabi0291010"
+    ]
+   }
+  },
+  {
+   "id": "circle-meme50",
+   "kind": "circle",
+   "name": "メメ屋",
+   "nameAlt": null,
+   "author": "メメ50",
+   "day": 3,
+   "where": "東ス17ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "adult"
+   ],
+   "times": [],
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-20. Bio: 「未成年はフォローしないでね🔞」. HALL CONFLICT: the circle writes (東２) for ス, while our blockIndex puts ス in E1. Hall set as the circle states; see the ミコジン/みじ屋 entry, which also says ス = 東2 Own X: 「メメ50●C109木曜東ス－17ab (東２)」",
+   "links": [
+    "https://x.com/meme50",
+    "https://x.com/meme50"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/meme50"
+    ]
+   }
+  },
+  {
+   "id": "circle-benzou-r18",
+   "kind": "circle",
+   "name": "クラムボン",
+   "nameAlt": null,
+   "author": "べんぞう",
+   "day": 3,
+   "where": "東I39b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-20. Handle ends in _R18 but the profile text does not label the book Own X: 「クラムボン　三日目　東7 Ｉ39b」",
+   "links": [
+    "https://x.com/benzou_R18",
+    "https://x.com/benzou_R18"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/benzou_R18"
+    ]
+   }
+  },
+  {
+   "id": "circle-jackallllllllll",
+   "kind": "circle",
+   "name": "三万三千こいきんぐ",
+   "nameAlt": null,
+   "author": "ティラヌー",
+   "day": 3,
+   "where": "東カ46a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "adult"
+   ],
+   "times": [],
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-20. Bio: 「成人向け漫画家です」. Own X: 「ティラヌー＠C109木曜【東カ-46a】」",
+   "links": [
+    "https://x.com/jackallllllllll",
+    "https://x.com/jackallllllllll"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/jackallllllllll"
+    ]
+   }
+  },
+  {
+   "id": "circle-kawaisaw",
+   "kind": "circle",
+   "name": "ぷっぷくぷー",
+   "nameAlt": null,
+   "author": "可哀想",
+   "day": 3,
+   "where": "東シ46b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "adult"
+   ],
+   "times": [],
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-20. Bio: 「🔞商業&同人でエロ漫画家」. Own X: 「可哀想@3日目シ46b」",
+   "links": [
+    "https://x.com/kawaisaw",
+    "https://x.com/kawaisaw"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/kawaisaw"
+    ]
+   }
+  },
+  {
+   "id": "circle-circlename-ao",
+   "kind": "circle",
+   "name": "サークル名ao",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東V35b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-20. Bio: new work, back catalogue and goods; limited signed shikishi by 神代そら as a purchase bonus. Own X: 「サークル名ao✂️C109 / 3日目(東7-V-35b)」",
+   "links": [
+    "https://x.com/Circlename_ao_",
+    "https://x.com/Circlename_ao_"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/Circlename_ao_"
+    ]
+   }
+  },
+  {
+   "id": "circle-simaji02",
+   "kind": "circle",
+   "name": "しまじや",
+   "nameAlt": null,
+   "author": "しまじ",
+   "day": 3,
+   "where": "東セ25a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "adult"
+   ],
+   "times": [],
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-20. Bio: 「🔞サークルしまじや」. Own X: 「しまじ🐰C109 3日目セ25a「しまじや」」",
+   "links": [
+    "https://x.com/simaji02",
+    "https://x.com/simaji02"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-19",
+    "urls": [
+     "https://x.com/simaji02"
     ]
    }
   }
