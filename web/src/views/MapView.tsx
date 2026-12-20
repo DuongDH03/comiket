@@ -4,10 +4,11 @@
 // Tapping a marker selects it and shows a peek card; "Details" opens the full sheet.
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type RefObject } from 'react'
 import { avatarsVersion, handleOf, profileFor, subscribeAvatars } from '../data/avatars'
-import { loadContext } from '../data/bundled'
+import { loadAccess, loadContext } from '../data/bundled'
+import { buildWalkGraph, stepFreeAlternative, walkEffort, walkMinutes, walkRoute, type WalkRoute } from '../data/walk'
 import { boundsOf, pointInPolygon } from '../data/geo'
 import type { Resolved } from '../data/resolve'
-import type { TargetItem, TargetStatus, XY } from '../data/schemas'
+import type { AccessFile, TargetItem, TargetStatus, XY } from '../data/schemas'
 import type { Floor, HallInfo } from '../data/venueModel'
 import { useGeolocation } from '../hooks/useGeolocation'
 import { screenToWorld, tiltCos, usePanZoom, viewBoxOf, worldToScreen, type PointInfo } from '../hooks/usePanZoom'
@@ -15,7 +16,9 @@ import { useApp, type Focus } from '../store/store'
 import { hallName, isDone, nextSlot, nowInTokyo, PRIORITY_LABEL, STATUS_LABEL } from '../ui/format'
 import { IconShare, Sheet } from '../ui/Sheet'
 import { buildGeometry, buildIslands, nearestSpace, r1 } from './map/geometry'
-import { IconArrow, IconCheck, IconChevron, IconFit, IconPeople } from './map/icons'
+import { IconArrow, IconCheck, IconChevron, IconClose, IconFit, IconPeople, IconStairs, IconTrain } from './map/icons'
+import { buildModel, modelZ, projectWalk } from './map/model3d'
+import { ModelLayer, WalkLine } from './map/modelLayers'
 import { FriendsSheet, initialOf, MEETUP } from './map/FriendsSheet'
 import type { Spot } from '../data/spot'
 import { AV_CLIP_ID, HALL_PX, hallTier, HATCH_ID, PRI_CLASS, Z } from './map/constants'
@@ -137,6 +140,29 @@ export function MapView({ active }: { active: boolean }) {
   }, [])
   const nearFn = useCallback((p: XY) => nearbyPlace(ctxGeo, p), [ctxGeo])
 
+  // The 3D model and the walking network (D20): their own chunk too, built once.
+  const [access, setAccess] = useState<AccessFile | null>(null)
+  useEffect(() => {
+    let live = true
+    loadAccess()
+      .then((a) => live && setAccess(a))
+      .catch((e: unknown) => console.error('3D model failed to load', e))
+    return () => {
+      live = false
+    }
+  }, [])
+  /** The model with the halls open (their trays and plates show) and closed (whole-venue view). */
+  const modelSets = useMemo(() => {
+    if (!access) return null
+    const blds = model.features.filter((f) => f.kind === 'building' && f.polygon)
+    const zoneAt = (p: XY) => {
+      const b = blds.find((f) => pointInPolygon(p, f.polygon!))
+      return b ? zoneOf(b) : null
+    }
+    return { open: buildModel(access), shells: buildModel(access, { zoneAt }) }
+  }, [access, model])
+  const walkGraph = useMemo(() => (access ? buildWalkGraph(access) : null), [access])
+
   const [selected, setSelected] = useState<string | null>(null)
   const focusId = state.focus?.targetId ?? null
 
@@ -256,6 +282,60 @@ export function MapView({ active }: { active: boolean }) {
     routeRef.current = walk
   })
 
+  // ---- the walk in from a station (D20): pick a station and a hall building
+  /** Tapping a station on the map opens its walk sheet (set below, once the files are in). */
+  const onStationRef = useRef<(contextStationId: string) => void>(() => {})
+  const [stationOpen, setStationOpen] = useState(false)
+  const [stationFrom, setStationFrom] = useState('u11')
+  const [inWalk, setInWalk] = useState<{ start: string; goal: string; stepFree: boolean } | null>(null)
+  /** Fastest walk to each hall building from the station picked in the sheet (for its rows). */
+  const stationRows = useMemo(() => {
+    if (!access || !walkGraph) return []
+    return access.goals.map((g) => {
+      const fast = walkRoute(walkGraph, stationFrom, g.id)
+      return { goal: g, fast, alt: fast ? stepFreeAlternative(walkGraph, fast) : null }
+    })
+  }, [access, walkGraph, stationFrom])
+  const inFast = useMemo(() => (inWalk && walkGraph ? walkRoute(walkGraph, inWalk.start, inWalk.goal) : null), [inWalk, walkGraph])
+  const inAlt = useMemo(() => (inFast && walkGraph ? stepFreeAlternative(walkGraph, inFast) : null), [inFast, walkGraph])
+  const inRoute: WalkRoute | null = inWalk?.stepFree && inAlt ? inAlt : inFast
+  const walkFrom = (inWalk && access?.starts.find((x) => x.id === inWalk.start)?.name.ja) || ''
+  const walkTo = (inWalk && access?.goals.find((x) => x.id === inWalk.goal)?.name.en) || ''
+  const walkTitle = `${walkFrom} → ${walkTo}`
+  /** Which hall building most of today's picks are in: that row comes first. */
+  const likelyGoal = useMemo(() => {
+    const n: Record<string, number> = {}
+    for (const t of dayTargets) {
+      if (!t.picked) continue
+      const h = resolved.get(t.id)?.hall
+      const hall = h ? model.halls.get(h) : undefined
+      const z = hall ? zoneOf(hall) : null
+      if (z) n[z] = (n[z] ?? 0) + 1
+    }
+    const best = Object.entries(n).sort((a, b) => b[1] - a[1])[0]
+    return best ? best[0] : null
+  }, [dayTargets, resolved, model])
+  /** Basemap stations that have a walk (matched to the access file's starts by position). */
+  const walkStarts = useMemo(() => {
+    const m = new Map<string, string>()
+    if (!access || !ctxGeo) return m
+    for (const st of ctxGeo.stations) {
+      const start = access.starts.find((x) => Math.hypot(x.at[0] - st.at[0], x.at[1] - st.at[1]) < 40)
+      if (start) m.set(st.id, start.id)
+    }
+    return m
+  }, [access, ctxGeo])
+  const walkable = useMemo(() => [...walkStarts.keys()], [walkStarts])
+  useEffect(() => {
+    onStationRef.current = (id: string) => {
+      const start = walkStarts.get(id)
+      if (!start) return
+      setSelected(null)
+      setStationFrom(start)
+      setStationOpen(true)
+    }
+  })
+
   // ---- friends' spots (P4-lite)
   const [friendsOpen, setFriendsOpen] = useState(false)
   /** Set below (needs showToast): tapping a friend's pin says who/when, with Remove. */
@@ -315,7 +395,7 @@ export function MapView({ active }: { active: boolean }) {
 
   const onTap = useCallback(
     (p: PointInfo) => {
-      const el = p.target?.closest('[data-target],[data-badge],[data-friend],[data-floor]')
+      const el = p.target?.closest('[data-target],[data-badge],[data-friend],[data-floor],[data-station]')
       if (!el) {
         setSelected(null) // tap on empty map deselects (and may still double-tap zoom)
         return false
@@ -334,6 +414,9 @@ export function MapView({ active }: { active: boolean }) {
       if (key) onBadge(key)
       const fr = el.getAttribute('data-friend')
       if (fr) onFriendRef.current(fr)
+      // A station with a walk in: open "From the station" on it.
+      const st = el.getAttribute('data-station')
+      if (st) onStationRef.current(st)
       // A floor tag on the tilted map: go to that floor.
       const fl = Number(el.getAttribute('data-floor'))
       if ((fl === 1 || fl === 4) && fl !== floorRef.current) {
@@ -359,6 +442,33 @@ export function MapView({ active }: { active: boolean }) {
   })
   const { flyTo, fitBounds, fitAll, setTilt } = pz
 
+  /**
+   * Frame a station walk, tilted so its decks and stairs stand up. The frame is
+   * padded unevenly: the control stack is on the right, the walk's card at the
+   * bottom and the top bar above.
+   */
+  const fitWalk = useCallback(
+    (r: WalkRoute) => {
+      const b = boundsOf(r.pts.map((p) => p.xy))
+      const w = Math.max(80, b.maxX - b.minX)
+      const h = Math.max(80, b.maxY - b.minY)
+      fitBounds({ minX: b.minX - w * 0.06, maxX: b.maxX + w * 0.3, minY: b.minY - h * 0.12, maxY: b.maxY + h * 0.4 }, { padding: 24, t: TILT_3D })
+    },
+    [fitBounds],
+  )
+  const showWalk = useCallback(
+    (start: string, goal: string, stepFree = false) => {
+      setStationOpen(false)
+      setSelected(null)
+      setInWalk({ start, goal, stepFree })
+      // The walk is on the street and the decks: look at it from 1F.
+      if (floorRef.current !== 1) setSettings({ floor: 1 })
+      const r = walkGraph ? walkRoute(walkGraph, start, goal, stepFree) : null
+      if (r) fitWalk(r)
+    },
+    [walkGraph, setSettings, fitWalk],
+  )
+
   // Constant-size overlays: 1/k in metres per screen px, quantised (~3 % steps) so
   // the marker layer re-renders only when the zoom really changed, never on a pan.
   const s = pz.view ? 2 ** (-Math.round(Math.log2(pz.view.k) * 24) / 24) : 1
@@ -374,6 +484,17 @@ export function MapView({ active }: { active: boolean }) {
   const geoDraw = useMemo(() => projectGeometry(geometry, P), [geometry, P])
   const ctxDraw = useMemo(() => (ctxGeo ? projectContext(ctxGeo, P) : null), [ctxGeo, P])
   const routeDraw = useMemo(() => routeRuns(routePts, P), [routePts, P])
+  const floor4M = access?.floor4M ?? 15
+  const walkDraw = useMemo(
+    () =>
+      inRoute
+        ? {
+            pts: projectWalk(inRoute.pts, P, floor4M),
+            stairs: inRoute.stairsAt.map((p) => (P.flat ? p.xy : P.pt(p.xy, 1, modelZ(p.z, P.s, floor4M)))),
+          }
+        : null,
+    [inRoute, P, floor4M],
+  )
   const offDraw = useMemo(() => (tilted ? offDots.map((d) => ({ ...d, xy: P.pt(d.xy, d.floor) })) : []), [tilted, offDots, P])
   const selInAll = selected ? markers.find((m) => m.id === selected) : undefined
   const baseMarkers = useMemo(() => (compact ? (selInAll ? [selInAll] : []) : markers), [compact, markers, selInAll])
@@ -445,9 +566,16 @@ export function MapView({ active }: { active: boolean }) {
   const peekOpen = !!(selMarker && selTarget)
   useElementHeight(peekRef, peekOpen, setPeekH)
   useElementHeight(toastRef, active && toast?.id, setToastH)
+  // The station walk's banner is a card too (when no marker's card is open).
+  const walkbarRef = useRef<HTMLDivElement>(null)
+  const [walkbarH, setWalkbarH] = useState(0)
+  const walkbarShown = !peekOpen && !!inWalk && !!access
+  useElementHeight(walkbarRef, walkbarShown && inWalk, setWalkbarH)
+  const cardOpen = peekOpen || walkbarShown
+  const cardH = peekOpen ? peekH : walkbarShown ? walkbarH : 0
   const toastShown = !!toast && active
-  // With the card open a toast sits above the card (has-peek), and the stack above both.
-  const liftH = (peekOpen ? peekH : 0) + (toastShown ? toastH + (peekOpen ? 8 : 0) : 0)
+  // With a card open a toast sits above the card (has-peek), and the stack above both.
+  const liftH = cardH + (toastShown ? toastH + (cardOpen ? 8 : 0) : 0)
   const stackRef = useRef<HTMLDivElement>(null)
   const [stackH, setStackH] = useState(0)
   useElementHeight(stackRef, true, setStackH)
@@ -590,6 +718,7 @@ export function MapView({ active }: { active: boolean }) {
   }
   const closePress = useCallback(() => setPress(null), [])
   const closeBadge = useCallback(() => setBadgeSheet(null), [])
+  const closeStation = useCallback(() => setStationOpen(false), [])
 
   // ---- peek card actions
   const deselect = useCallback(() => setSelected(null), [])
@@ -778,8 +907,8 @@ export function MapView({ active }: { active: boolean }) {
 
   return (
     <div
-      className={`mapview${liftH ? ' lifted' : ''}${peekOpen ? ' has-peek' : ''}`}
-      style={{ '--peek-h': `${liftH}px`, '--card-h': `${peekOpen ? peekH : 0}px` } as CSSProperties}
+      className={`mapview${liftH ? ' lifted' : ''}${cardOpen ? ' has-peek' : ''}`}
+      style={{ '--peek-h': `${liftH}px`, '--card-h': `${cardH}px` } as CSSProperties}
     >
       <svg
         ref={pz.svgRef}
@@ -805,8 +934,15 @@ export function MapView({ active }: { active: boolean }) {
               <BaseLayer geo={geometry} floor={1} />
               <IslandLayer islands={islands} floor={1} />
             </g>
-            <LowerWalls stack={stack} P={P} off={floor !== 1} />
-            <UpperFloor stack={stack} geo={geometry} islands={islands} P={P} off={floor !== 4} />
+            {/* The 3D model stands on the street, behind the halls' trays and plates (it's north of them).
+                Zoomed out to the whole venue the halls close into buildings too: the model of Big Sight. */}
+            {modelSets && <ModelLayer items={zoneMode ? modelSets.shells : modelSets.open} P={P} floor4M={floor4M} off={floor !== 1 && !zoneMode} />}
+            {!(zoneMode && modelSets) && (
+              <>
+                <LowerWalls stack={stack} P={P} off={floor !== 1} />
+                <UpperFloor stack={stack} geo={geometry} islands={islands} P={P} off={floor !== 4} />
+              </>
+            )}
           </>
         ) : (
           <>
@@ -826,11 +962,12 @@ export function MapView({ active }: { active: boolean }) {
           />
         )}
         <LabelLayer geo={geoDraw} floor={floor} s={s} pilled={pilled} pillBoxes={pillBoxes} />
-        {ctxDraw && ctxPlaced && <ContextLabelLayer geo={ctxDraw} placed={ctxPlaced} s={s} showEntrances={s <= Z.entrances} />}
+        {ctxDraw && ctxPlaced && <ContextLabelLayer geo={ctxDraw} placed={ctxPlaced} s={s} showEntrances={s <= Z.entrances} walkable={walkable} />}
         <BlockLabelLayer labels={shownBlocks} s={s} />
         {tilted && !compact && <OffFloorDots dots={offDraw} s={s} />}
         {tilted && routeDraw.off.length > 0 && <RouteLine segments={routeDraw.off} s={s} faint />}
         {routeDraw.on.length > 0 && <RouteLine segments={routeDraw.on} s={s} />}
+        {walkDraw && <WalkLine pts={walkDraw.pts} stairs={walkDraw.stairs} s={s} />}
         {/* Zoomed far out the zone stamps say enough; the tags would sit on them. */}
         {tilted && !zoneMode && <FloorTags stack={stack} P={P} current={floor} avoid={tagAvoid} />}
         <TargetLayer markers={markersDraw} badges={badgesDraw} pillAt={pillAt} s={s} selected={selected} onMarker={onMarker} onBadge={onBadge} />
@@ -933,6 +1070,16 @@ export function MapView({ active }: { active: boolean }) {
         </button>
         <button
           type="button"
+          className={`mv-ctl mv-station${inWalk ? ' on' : ''}`}
+          onClick={() => setStationOpen(true)}
+          disabled={!access}
+          aria-label="From the station: the walk to the halls"
+          aria-haspopup="dialog"
+        >
+          <IconTrain />
+        </button>
+        <button
+          type="button"
           className={`mv-ctl mv-locate gps-${geo.enabled ? geo.status : 'off'}`}
           onClick={toggleGps}
           aria-pressed={geo.enabled}
@@ -963,7 +1110,51 @@ export function MapView({ active }: { active: boolean }) {
         />
       )}
 
-      {!peekOpen && nextTarget && nextId && (
+      {!peekOpen && inWalk && access && (
+        <div className="mv-walkbar" ref={walkbarRef} role="status">
+          <button type="button" className="mv-walkbar-main" onClick={() => inRoute && fitWalk(inRoute)} aria-label={`${walkTitle}. ${inRoute ? `${walkMinutes(inRoute)}, ${walkEffort(inRoute)}. Show the whole walk` : 'No walk found'}`}>
+            <span className="mv-walkbar-ico" aria-hidden="true">
+              <IconTrain />
+            </span>
+            <span className="mv-walkbar-text">
+              <span className="mv-walkbar-cap">From {walkFrom}</span>
+              <span className="mv-walkbar-title">{walkTo}</span>
+              <span className="mv-walkbar-sub">
+                {inRoute ? (
+                  <>
+                    <b>{walkMinutes(inRoute)}</b> · {walkEffort(inRoute)}
+                    {inWalk.stepFree && inRoute.stairs === 0 && walkEffort(inRoute) !== 'no stairs' && ' · no stairs'}
+                  </>
+                ) : (
+                  'No walk found in the map data'
+                )}
+              </span>
+            </span>
+          </button>
+          {inAlt && (
+            <button
+              type="button"
+              className="mv-walkbar-alt"
+              aria-pressed={inWalk.stepFree}
+              onClick={() => {
+                const next = !inWalk.stepFree
+                setInWalk({ ...inWalk, stepFree: next })
+                const r = next ? inAlt : inFast
+                if (r) fitWalk(r)
+              }}
+              aria-label={inWalk.stepFree ? 'No stairs: on. Show the fastest walk instead' : `No stairs: ${walkMinutes(inAlt)}, ${walkEffort(inAlt)}`}
+            >
+              <IconStairs />
+              No stairs
+            </button>
+          )}
+          <button type="button" className="mv-walkbar-x" onClick={() => setInWalk(null)} aria-label="Close the walk">
+            <IconClose />
+          </button>
+        </div>
+      )}
+
+      {!peekOpen && !inWalk && nextTarget && nextId && (
         <button
           type="button"
           className="mv-next"
@@ -1087,6 +1278,51 @@ export function MapView({ active }: { active: boolean }) {
           >
             Clear current mark ({manual.label}, {agoShort(manual.ts, now)})
           </button>
+        )}
+      </Sheet>
+
+      <Sheet open={stationOpen} onClose={closeStation} title="From the station">
+        {access && (
+          <>
+            <div className="seg mv-st-seg" role="group" aria-label="Which station">
+              {access.starts.map((st) => (
+                <button key={st.id} type="button" aria-pressed={stationFrom === st.id} onClick={() => setStationFrom(st.id)}>
+                  {st.name.ja}
+                </button>
+              ))}
+            </div>
+            <ul className="mv-rows mv-st-rows">
+              {[...stationRows]
+                .sort((a, b) => Number(b.goal.id === likelyGoal) - Number(a.goal.id === likelyGoal))
+                .map(({ goal, fast, alt }) => (
+                  <li key={goal.id}>
+                    <button type="button" className="mv-row-btn" disabled={!fast} onClick={() => showWalk(stationFrom, goal.id)}>
+                      <span className={`hall-stamp zone-${goal.id}`} aria-hidden="true">
+                        {goal.name.ja.slice(0, 1)}
+                      </span>
+                      <span className="mv-row-main">
+                        <span className="mv-row-name">
+                          {goal.name.en}
+                          {goal.id === likelyGoal && <span className="mv-st-mine">Most of your list</span>}
+                        </span>
+                        <span className="mv-row-code">
+                          {fast ? (
+                            <>
+                              {walkMinutes(fast)} · {walkEffort(fast)}
+                              {alt && ` · no stairs ${walkMinutes(alt)}`}
+                            </>
+                          ) : (
+                            'No walk in the map data'
+                          )}
+                        </span>
+                      </span>
+                      <IconChevron className="mv-row-chev" />
+                    </button>
+                  </li>
+                ))}
+            </ul>
+            <p className="mv-sheet-note">Walking at a crowd's pace (about 1 m/s), from the station exit to the first door of the building. Paths, decks and stairs from OpenStreetMap; some heights are inferred.</p>
+          </>
         )}
       </Sheet>
 

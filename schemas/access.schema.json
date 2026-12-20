@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "access.schema.json",
+  "title": "access/1: the venue in 3D and the walking network from the stations (generated from OpenStreetMap)",
+  "description": "Written by tools/venue/build_access.py. Same metric frame as the venue file (x east, y south, metres); z is metres above the street. See docs/DATA_FORMAT.md section 1c.",
+  "type": "object",
+  "required": ["schema", "venue", "attribution", "origin", "floor4M", "deckM", "volumes", "nodes", "ways", "starts", "goals"],
+  "properties": {
+    "schema": { "const": "access/1" },
+    "venue": { "type": "string", "description": "The venue file's id; the app refuses a mismatch." },
+    "attribution": { "type": "string" },
+    "generated": { "type": "object" },
+    "origin": { "type": "object", "required": ["lat", "lng"], "properties": { "lat": { "type": "number" }, "lng": { "type": "number" } } },
+    "floor4M": { "type": "number", "exclusiveMinimum": 0, "description": "Height of the 4F exhibition floor, metres." },
+    "deckM": { "type": "number", "exclusiveMinimum": 0, "description": "One pedestrian-deck storey, metres." },
+    "volumes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "role", "z0", "z1", "poly"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^way/[0-9]+$" },
+          "role": { "enum": ["tower", "hall", "deck", "building"] },
+          "part": { "enum": ["pyramid", "column", "glass", "podium", "roof"] },
+          "name": { "type": "string" },
+          "z0": { "type": "number" },
+          "z1": { "type": "number" },
+          "est": { "type": "boolean", "description": "Height estimated, not tagged in OSM." },
+          "poly": { "$ref": "#/$defs/flat", "description": "One ring as [x0, y0, x1, y1, ...], implicitly closed." }
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": { "type": "number" },
+      "description": "Network nodes as [x, y, z, x, y, z, ...]."
+    },
+    "inferred": { "type": "array", "items": { "$ref": "#/$defs/node" }, "description": "Nodes whose height was inferred through steps." },
+    "ways": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["k", "n"],
+        "properties": {
+          "k": { "enum": ["foot", "road", "steps", "esc", "lift"] },
+          "n": { "type": "array", "items": { "$ref": "#/$defs/node" }, "minItems": 2 },
+          "inf": { "const": 1, "description": "The height change across this way is inferred." },
+          "dir": { "enum": ["up", "down"] }
+        }
+      }
+    },
+    "starts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "at", "nodes"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "$ref": "#/$defs/names" },
+          "at": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+          "nodes": { "type": "array", "items": { "$ref": "#/$defs/node" }, "minItems": 1 }
+        }
+      }
+    },
+    "goals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "nodes"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "$ref": "#/$defs/names" },
+          "nodes": { "type": "array", "items": { "$ref": "#/$defs/node" }, "minItems": 1 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "node": { "type": "integer", "minimum": 0 },
+    "flat": { "type": "array", "items": { "type": "number" }, "minItems": 6 },
+    "names": { "type": "object", "required": ["ja", "en"], "properties": { "ja": { "type": "string" }, "en": { "type": "string" } } }
+  }
+}

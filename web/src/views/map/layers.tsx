@@ -82,8 +82,10 @@ export const ContextLabelLayer = memo(function ContextLabelLayer(props: {
   geo: ContextGeometry
   s: number
   showEntrances: boolean
+  /** Stations with a walk to the halls: tapping one opens it (a transparent 44 px hit area). */
+  walkable?: readonly string[]
 }) {
-  const { placed, geo, s, showEntrances } = props
+  const { placed, geo, s, showEntrances, walkable } = props
   return (
     <g className="mv-ctx-labels" aria-hidden="true">
       {placed.labels.map(({ l, text }) => (
@@ -105,7 +107,8 @@ export const ContextLabelLayer = memo(function ContextLabelLayer(props: {
         const p = placed.stations.find((x) => x.st.id === st.id)
         const [x, y, anchor] = p ? STATION_TEXT[p.side] : STATION_TEXT.r
         return (
-          <g key={st.id} transform={at(st.at, s)} className="cx-stn">
+          <g key={st.id} transform={at(st.at, s)} className="cx-stn" data-station={walkable?.includes(st.id) ? st.id : undefined}>
+            {walkable?.includes(st.id) && <rect className="mv-hit cx-stn-hit" x={-22} y={-22} width={44} height={44} />}
             <rect className="cx-stn-ic" x={-9} y={-9} width={18} height={18} rx={5} />
             <path className="cx-stn-glyph" d={TRAIN} />
             {p && (

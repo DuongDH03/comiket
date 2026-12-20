@@ -2,7 +2,7 @@
 // traced layouts. Validated at load; a bad file fails loudly in dev/tests.
 import eventJson from '@data/events/c109/event.json'
 import venueJson from '@data/venue/tokyo-big-sight.venue.json'
-import { EventInfo, LayoutFile, TargetsFile, Venue, VenueContext } from './schemas'
+import { AccessFile, EventInfo, LayoutFile, TargetsFile, Venue, VenueContext } from './schemas'
 import { buildVenueModel } from './venueModel'
 
 export const venue = Venue.parse(venueJson)
@@ -23,7 +23,21 @@ let contextPromise: Promise<VenueContext> | null = null
 export const loadContext = () =>
   (contextPromise ??= import('@data/venue/tokyo-big-sight.context.json').then((m) => parseContext(m.default)))
 
-export type SeedInfo = { id: string; label: string; load: () => Promise<TargetsFile> }
+/** Parse the 3D venue + walking network and check it shares the venue's metric frame. */
+export function parseAccess(json: unknown, v: Venue = venue): AccessFile {
+  const a = AccessFile.parse(json)
+  const o = v.frame.origin
+  if (a.venue !== v.id || Math.abs(a.origin.lat - o.lat) > 1e-9 || Math.abs(a.origin.lng - o.lng) > 1e-9)
+    throw new Error(`access file is for ${a.venue} @ ${a.origin.lat},${a.origin.lng}, not this venue frame`)
+  return a
+}
+
+let accessPromise: Promise<AccessFile> | null = null
+/** The 3D model and the station walk: a separate chunk, precached like the rest. */
+export const loadAccess = () =>
+  (accessPromise ??= import('@data/venue/tokyo-big-sight.access.json').then((m) => parseAccess(m.default)))
+
+export type SeedInfo ={ id: string; label: string; load: () => Promise<TargetsFile> }
 
 // Lazy so they're separate chunks (still precached by the service worker).
 const seedModules = import.meta.glob<{ default: unknown }>('../../../data/events/c109/targets.seed-*.json')

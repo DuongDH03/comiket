@@ -93,6 +93,63 @@ export const VenueContext = z.object({
 })
 export type VenueContext = z.infer<typeof VenueContext>
 
+/** A walking-network way kind: footway, street, steps, escalator, lift. */
+export const WalkKind = z.enum(['foot', 'road', 'steps', 'esc', 'lift'])
+export type WalkKind = z.infer<typeof WalkKind>
+
+const NodeIdx = z.number().int().nonnegative()
+
+/**
+ * The venue in 3D and the walk in from the stations (tools/venue/build_access.py,
+ * OSM). Same metric frame as the venue; z is metres above the street.
+ */
+export const AccessFile = z
+  .object({
+    schema: z.literal('access/1'),
+    venue: z.string(),
+    attribution: z.string(),
+    origin: z.object({ lat: z.number(), lng: z.number() }),
+    /** Height of the 4F exhibition floor, metres: the app maps real heights onto its 4F diagram with it. */
+    floor4M: z.number().positive(),
+    /** One deck storey, metres. */
+    deckM: z.number().positive(),
+    volumes: z.array(
+      z.object({
+        id: z.string(),
+        role: z.enum(['tower', 'hall', 'deck', 'building']),
+        /** Tower parts: what they are (the landmark is drawn part by part). */
+        part: z.enum(['pyramid', 'column', 'glass', 'podium', 'roof']).optional(),
+        name: z.string().optional(),
+        z0: z.number(),
+        z1: z.number(),
+        /** Height estimated (from building:levels or a default), not tagged. */
+        est: z.boolean().optional(),
+        poly: Flat,
+      }),
+    ),
+    /** Network nodes as [x, y, z, x, y, z, ...]. */
+    nodes: z.array(z.number()).refine((a) => a.length % 3 === 0, 'nodes are x,y,z triples'),
+    /** Nodes whose height was inferred (through steps), not anchored by tags. */
+    inferred: z.array(NodeIdx).default([]),
+    ways: z.array(
+      z.object({
+        k: WalkKind,
+        n: z.array(NodeIdx).min(2),
+        /** The height change across this way is inferred. */
+        inf: z.literal(1).optional(),
+        dir: z.enum(['up', 'down']).optional(),
+      }),
+    ),
+    starts: z.array(z.object({ id: z.string(), name: Names, at: XY, nodes: z.array(NodeIdx).min(1) })),
+    goals: z.array(z.object({ id: z.string(), name: Names, nodes: z.array(NodeIdx).min(1) })),
+  })
+  .refine((a) => {
+    const n = a.nodes.length / 3
+    const ok = (i: number) => i < n
+    return a.ways.every((w) => w.n.every(ok)) && a.starts.every((s) => s.nodes.every(ok)) && a.goals.every((g) => g.nodes.every(ok)) && a.inferred.every(ok)
+  }, 'a node index is out of range')
+export type AccessFile = z.infer<typeof AccessFile>
+
 export const Confidence = z.enum(['confirmed', 'likely', 'reported', 'unverified'])
 export type Confidence = z.infer<typeof Confidence>
 
