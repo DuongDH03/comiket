@@ -140,11 +140,11 @@ Format: context → decision → consequences. Newest at the bottom. Status is
   - Each new hall group, such as W12 and S12, needs its own orientation check.
 
 
-## D12: Circle avatars come from X via public proxies, online only, cached for offline (accepted, 2026-12-20)
+## D12: Circle avatars come from X via public proxies, online only, cached for offline (accepted, 2026-12-20; amended by D21)
 - **Context:** The owner wants circle avatars "if there's internet". X has no free, keyless API. A browser can call `api.fxtwitter.com/{handle}` (CORS `*`; it returns `avatar_url` and the current display name) and `unavatar.io/x/{handle}` (an image, rate-limited).
 - **Decision:**
   - The handle comes from an item's X/Twitter link.
-  - Look up the profile through fxtwitter, falling back to the unavatar image URL. The lookup is stored in IndexedDB; the image bytes are cached by the service worker (`avatars`, CacheFirst, 60 days).
+  - Look up the profile through fxtwitter, falling back to the unavatar image URL (dropped in D21). The lookup is stored in IndexedDB; the image bytes are cached by the service worker (`avatars`, CacheFirst, 60 days).
   - When offline or unknown, show a coloured monogram.
   - More → "Download avatars for offline" warms the cache at home.
 - **Consequences:**
@@ -246,3 +246,18 @@ Format: context → decision → consequences. Newest at the bottom. Status is
   - No new dependency; works offline and on iOS 15. The access data is a ~50 KB lazy chunk, and the flat map is unchanged.
   - About a fifth of flights have no direction that can be inferred (they still count as stairs). Hall roofs are an estimated 20 m (dashed edge), and the surrounding buildings stay flat.
   - The walk ends at a building's first door or the 2F bridge, not at a specific hall.
+
+## D21: Avatars accept only real X profile pictures; unavatar is dropped (accepted, 2026-12-20; amends D12)
+- **Context:** On a real phone some avatars showed X's logged-out "See what's happening" banner. Probing the seed handles (2026-12-20):
+  - `unavatar.io/x/{handle}?fallback=false` answers **200 image/jpeg with X's login-wall banner** (1202x634, 117,124 bytes, sha256 `a2e144f0…`) for `kedamaa` (a live account with a picture) and `ishi_kei` (suspended). `fallback=false` doesn't stop it. It also allows only 25 requests per IP (`x-rate-limit-limit: 25`).
+  - fxtwitter returned a real `pbs.twimg.com/profile_images/…` URL for 44 of 45 handles when called slowly, and `404 {reason: "suspended"}` for `ishi_kei`. Under load it also answers **404 "User not found" for live accounts** (seen for `mignon` and most handles after ~100 lookups in a few minutes).
+  - The old code sent every failed fxtwitter lookup to unavatar, stored that URL for 6 hours, and the service worker cached the banner for 60 days. A stale profile re-queued itself on every re-render, so lookups piled up and made fxtwitter fail more.
+- **Decision:**
+  - Only a `https://pbs.twimg.com/profile_images/…` URL is ever shown, stored or cached; anything else (default egg, banner, proxy) means "no picture", so the monogram shows. unavatar is not used.
+  - Only `404 reason: suspended` is a final "no picture". Everything else that isn't a profile (429, 5xx, 404 "User not found", HTML, network, timeout) is a retry: the last good picture is kept and the next try backs off (15 min, 1 h, 4 h, 16 h, then daily).
+  - Lookups run one at a time, 1 s apart, at most once per handle at a time. After a 429 or three failures in a row, all lookups pause for 10 minutes (longer if `Retry-After` says so).
+  - Healing: stored profiles with a non-profile URL are treated as unknown and looked up again; non-profile entries are deleted from the `avatars` cache. The service worker caches only `pbs.twimg.com/profile_images/`. "Avatars for offline" fetches images with CORS and stores only a 200 `image/*`.
+- **Consequences:**
+  - Phones heal by themselves the next time they're online; no reset needed.
+  - A handle that fxtwitter can't see (suspended, deleted, or fxtwitter down) shows the monogram. We can't do better without logging in to X.
+  - A first full lookup of 45 handles takes about a minute in the background.
