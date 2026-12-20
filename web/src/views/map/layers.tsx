@@ -127,15 +127,18 @@ export const ContextLabelLayer = memo(function ContextLabelLayer(props: {
 
 // ---------------------------------------------------------------- static
 
-export const BaseLayer = memo(function BaseLayer({ geo, floor }: { geo: Geometry; floor: Floor }) {
+/** ground=false (the tilted map's 4F plane): only this floor's areas and halls, no buildings or corridors. */
+export const BaseLayer = memo(function BaseLayer({ geo, floor, ground = true }: { geo: Geometry; floor: Floor; ground?: boolean }) {
   return (
     <g aria-hidden="true">
-      {geo.buildings.map((b) => (
-        <path key={b.id} d={b.d} className={`mv-building${zc(b.zone)}`} />
-      ))}
-      {geo.corridors.map((c) => (
-        <path key={c.id} d={c.d} className="mv-corridor" />
-      ))}
+      {ground &&
+        geo.buildings.map((b) => (
+          <path key={b.id} d={b.d} className={`mv-building${zc(b.zone)}`} />
+        ))}
+      {ground &&
+        geo.corridors.map((c) => (
+          <path key={c.id} d={c.d} className="mv-corridor" />
+        ))}
       {geo.areas
         .filter((a) => a.floor === floor)
         .map((a) => (
@@ -511,9 +514,9 @@ export function GpsDot({ xy, s, stale }: { xy: XY; s: number; stale: boolean }) 
 }
 
 /** The planned walk (D15): a dotted riso-blue trail through the stops on this floor. */
-export const RouteLine = memo(function RouteLine({ segments, s }: { segments: XY[][]; s: number }) {
+export const RouteLine = memo(function RouteLine({ segments, s, faint }: { segments: XY[][]; s: number; faint?: boolean }) {
   return (
-    <g className="mv-route" aria-hidden="true">
+    <g className={`mv-route${faint ? ' faint' : ''}`} aria-hidden="true">
       {segments.map((seg, i) => (
         <polyline
           key={i}
