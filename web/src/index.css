@@ -256,6 +256,7 @@ textarea {
 #root {
   position: fixed;
   inset: 0;
+  height: auto; /* iOS < 15.4 has no dvh: inset: 0 alone sizes it */
   height: 100dvh;
 }
 .app {
