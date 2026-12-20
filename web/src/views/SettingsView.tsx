@@ -9,7 +9,7 @@ import { useApp } from '../store/store'
 import { hallName } from '../ui/format'
 import { LogoMark } from '../ui/Brand'
 import { IconExternal } from '../ui/icons'
-import { IconCheck, IconChevronDown, IconInfo, Sheet } from '../ui/Sheet'
+import { IconCheck, IconChevronDown, IconChevronRight, IconInfo, Sheet } from '../ui/Sheet'
 import './ImportSettings.css'
 
 const REPO_URL = 'https://github.com/DuongDH03/comiket'
@@ -88,7 +88,7 @@ function Check({ mark, title, children }: { mark: Mark; title: ReactNode; childr
 }
 
 export function SettingsSections({ onExport }: { onExport: () => void }) {
-  const { state, event, setSettings, navigate, resetAll } = useApp()
+  const { state, event, setSettings, navigate, resetAll, setGuideOpen } = useApp()
   const day = state.settings.day
 
   // --- install checklist state -------------------------------------------
@@ -188,6 +188,17 @@ export function SettingsSections({ onExport }: { onExport: () => void }) {
 
   return (
     <>
+      <h2 className="grp-cap">Guide</h2>
+      <div className="grp">
+        <button type="button" className="grp-row mo-link" onClick={() => setGuideOpen(true)}>
+          <span className="grp-main mo-stack">
+            How it works
+            <span className="grp-sub">Comiket, the venue layout, space codes, this app</span>
+          </span>
+          <IconChevronRight className="grp-chev" />
+        </button>
+      </div>
+
       <h2 className="grp-cap">Event day</h2>
       <div className="grp">
         <div className="grp-block">

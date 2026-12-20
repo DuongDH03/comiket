@@ -95,7 +95,7 @@ Format: context → decision → consequences. Newest at the bottom. Status is
     - Language is open: Rust/Axum here would be a legitimate use of Rust.
     - Hosting: a cheap VPS or Fly.io.
   - **(b) Managed realtime:** Cloudflare Durable Objects/PartyKit, Supabase Realtime or Firebase.
-  - **(c) No server:** "share my status" produces a short text or URL to paste in the group's LINE chat, and the app parses everyone's pastes.
+  - **(c) No server:** "share my status" produces a short text or URL to paste in the group chat (Messenger), and the app parses everyone's pastes.
 - **Constraints that apply to all three:**
   - iOS PWAs report location only while open.
   - Mobile data at the venue is congested, so messages must be tiny, queued and retried.
@@ -188,10 +188,10 @@ Format: context → decision → consequences. Newest at the bottom. Status is
 - **Consequences:** it ignores walls and doors, so a leg across a hall wall is underestimated. The order is good for sweeping a hall and fine between halls. P3.1 replaces the cost function, not the UI.
 
 ## D16: "Share my spot" is a chat message with a link, no server (accepted, 2026-12-20; D8 option (c))
-- **Context:** there are 11 days left, mobile data at the venue is congested, and a server for 5 people is a burden. LINE messages usually get through, slowly.
+- **Context:** there are 11 days left, mobile data at the venue is congested, and a server for 5 people is a burden. Chat messages (the group uses Messenger) usually get through, slowly.
 - **Decision:**
   - Sharing sends a readable message ("📍 Name @ 東1 ア-02 (East 1, 1F) · 11:42") plus `<site>#spot=<base64url JSON {n,c,x,y,f,h,t}>` through the OS share sheet, or copies it.
-  - The receiver pastes the message into Friends (the main path on iOS: links from chat apps open in Safari, not in the home-screen app), or opens the link.
+  - The receiver pastes the message into Friends (the main path: Messenger opens links in its in-app browser, and iOS opens others in Safari; neither is the home-screen app), or opens the link.
   - Pins are kept per name, the newest wins, and a name is required to share. A typed space code becomes the ★ Meet-up pin.
 - **Consequences:** this is not live tracking, only the last thing someone chose to share. The payload carries coordinates, so it pins correctly even if the receiver has no layout. A broken link is ignored silently.
 

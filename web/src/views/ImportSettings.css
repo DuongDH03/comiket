@@ -530,3 +530,17 @@
 .mo-destroy:active {
   background: var(--must-text);
 }
+
+/* Two-line row (title + small description), e.g. More → Guide. */
+.mo-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 0;
+}
+.grp-sub {
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 400;
+  color: var(--ink-2);
+}

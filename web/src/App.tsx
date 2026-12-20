@@ -3,6 +3,7 @@ import { useApp, type Tab } from './store/store'
 import { LogoMark } from './ui/Brand'
 import { IconList, IconMap } from './ui/icons'
 import { IconMore } from './ui/icons-extra'
+import { Guide } from './ui/Guide'
 import { Onboarding } from './ui/Onboarding'
 import { UpdateBanner } from './ui/UpdateBanner'
 import { ListView } from './views/ListView'
@@ -17,7 +18,7 @@ const TAB_META: { id: Tab; label: string; Icon: typeof IconMap }[] = [
 ]
 
 export default function App() {
-  const { state, navigate, dayTargets } = useApp()
+  const { state, navigate, dayTargets, setGuideOpen } = useApp()
   const todo = useMemo(() => dayTargets.filter((t) => t.picked && t.status === 'todo').length, [dayTargets])
   const firstRun = state.ready && state.targets.length === 0
 
@@ -58,6 +59,7 @@ export default function App() {
         ))}
       </nav>
       <TargetSheet />
+      <Guide open={state.guideOpen} onClose={() => setGuideOpen(false)} />
     </div>
   )
 }

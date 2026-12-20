@@ -4,7 +4,7 @@
 - **Updated:** 2026-12-20
 - **Phase:** P1 complete and browser-verified. **P2 East and corporate booths done**: every seed target (49 circles + 26 booth items) is an exact spot. **P3-lite visit order** and **P4-lite share my spot** are built and WebKit-verified. Live at https://duongdh03.github.io/comiket/.
 - **Next:**
-  - The owner tests on a real iPhone and Android (P1.11), including Share → LINE → Paste between two phones.
+  - The owner tests on a real iPhone and Android (P1.11), including Share → Messenger → Copy → Paste between two phones, and the guide.
   - Optional: West 1/2 + South 1/2 circle layouts (P2.0b; no seed circles there), S1/S2 frames.
   - Then polish from real-device feedback; freeze by 12/27.
 - **Deadline pressure:** C109 Day 3 is **Thu 12/31**, 11 days away. Phones need the app installed and data imported by **Mon 12/28**. See "Timeline".
@@ -83,6 +83,7 @@ Acceptance for the whole phase: on an iPhone in airplane mode, the installed app
 - [x] **P1.9 Deploy (pipeline):** the Actions workflow runs tests and builds with `BASE_PATH`; first deploy is green.
 - [x] **P1.10 Browser E2E:** headless Edge at a 390×844 touch viewport drove the built app through import → preview → apply, star in Browse, My list, target sheet, quick add parse, map 1F/4F, hall badge sheet, settings, reload persistence and offline reload (service worker). Found and fixed two bugs: (1) rapid ☆ taps lost updates (now applied in the reducer); (2) a ghost click after a map tap opened the wrong item (a capture-phase guard now swallows it).
 - [ ] **P1.11 Real-device check** by the owner: iPhone Safari (installed) and Android Chrome.
+- [x] **P1.13 Guide (tutorial):** 6 swipeable pages at launch: what Comiket is, Big Sight in three regions (sketch from venue data, Day-N hall use from event.json), reading a space code, planning in List, walking with Map, offline setup. Skip closes it for now; "Don't show this again" is saved in settings; More → How it works reopens it.
 - [ ] **P1.12 Redesign v2** ([DESIGN.md](DESIGN.md)). The owner found v1 hard to use, ugly and lacking taste, and couldn't import on iPhone.
   - [x] Design direction, tokens, components and IA written down.
   - [x] Shell:
@@ -215,3 +216,7 @@ One line per session: date, what changed, anything migrating.
   - P2.0c (D17): `tools/layout/extract_c109_corporate.py` + shared `tools/layout/layout_io.py` (the East tool now keeps booths/frames); 105 booths, S3/S4 frames; booths drawn on 4F.
   - A tough UI review found 6 majors (hall-only first stop, order flip after a tick, name collisions, untappable pins, iOS link handling, stale-mark mismatch); all fixed.
   - 240 tests pass.
+- 2026-12-20 (o): **Guide + stale layout fix.**
+  - P1.13 guide (`ui/Guide.tsx`).
+  - Bug: a stored copy of the *bundled* layout was used over the new bundle, so installs from before (n) never got the corporate booths. The store now always loads the bundled layout and only keeps a layout the user imported. WebKit test seeds an old cached layout and checks 105 booths after reload.
+  - Group chat is Messenger, not LINE: copy → Paste is the main path (links open in Messenger's in-app browser).

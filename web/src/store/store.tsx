@@ -25,6 +25,8 @@ export type Settings = {
   order: 'hall' | 'route'
   /** Name on shared spots. */
   myName: string
+  /** "Don't show this again" on the guide. */
+  guideHidden: boolean
 }
 export type ManualPos = { xy: XY; floor: Floor; hall: string | null; label: string; ts: number }
 /** One-shot navigation hints (map focus, list filter). */
@@ -44,6 +46,8 @@ type State = {
   tab: Tab
   focus: Focus
   openTargetId: string | null
+  /** The guide (tutorial) overlay. Opens at launch unless settings.guideHidden. */
+  guideOpen: boolean
 }
 
 const defaultDay = event.days.at(-1)?.day ?? 1 // C109: we care about Day 3
@@ -52,12 +56,13 @@ const initial: State = {
   targets: [],
   layout: null,
   layoutSource: null,
-  settings: { day: defaultDay, floor: 1, listView: 'mine', order: 'hall', myName: '' },
+  settings: { day: defaultDay, floor: 1, listView: 'mine', order: 'hall', myName: '', guideHidden: false },
   manualPos: null,
   friends: [],
   tab: 'map',
   focus: null,
   openTargetId: null,
+  guideOpen: false,
 }
 
 type Action =
@@ -74,6 +79,7 @@ type Action =
   | { type: 'manualPos'; pos: ManualPos | null }
   | { type: 'friend'; spot: Spot }
   | { type: 'friendDel'; name: string }
+  | { type: 'guide'; open: boolean }
   | { type: 'nav'; tab: Tab; focus?: Focus }
   | { type: 'open'; id: string | null }
   | { type: 'reset' }
@@ -112,6 +118,8 @@ function reducer(s: State, a: Action): State {
       if (old && old.t > a.spot.t) return s
       return { ...s, friends: [...s.friends.filter((f) => f.n !== a.spot.n), a.spot].sort((x, y) => y.t - x.t) }
     }
+    case 'guide':
+      return { ...s, guideOpen: a.open }
     case 'friendDel':
       return { ...s, friends: s.friends.filter((f) => f.n !== a.name) }
     case 'nav':
@@ -146,6 +154,7 @@ export type AppApi = {
   arriveAt: (id: string) => void
   addFriendSpot: (s: Spot) => void
   removeFriendSpot: (name: string) => void
+  setGuideOpen: (open: boolean) => void
   /** Planned walk over the day's picked to-do items (only when order is 'route'). */
   route: RoutePlan | null
   navigate: (tab: Tab, focus?: Focus) => void
@@ -175,9 +184,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
       const tp = TargetItem.array().safeParse(t)
       if (tp.success) patch.targets = tp.data
       const lp = l && typeof l === 'object' && 'layout' in l ? LayoutFile.safeParse((l as { layout: unknown }).layout) : null
-      if (lp?.success) {
+      const storedSource = String((l as { source?: unknown } | undefined)?.source ?? 'stored')
+      // A stored copy of a *bundled* layout is just a cache: always take the bundle
+      // shipped with this version, so app updates (e.g. new booth positions) arrive.
+      // Only a layout the user imported themselves is kept over the bundle.
+      if (lp?.success && !storedSource.startsWith('bundled:')) {
         patch.layout = lp.data
-        patch.layoutSource = String((l as { source?: unknown }).source ?? 'stored')
+        patch.layoutSource = storedSource
       } else if (bundledLayouts.length) {
         const last = bundledLayouts[bundledLayouts.length - 1]!
         try {
@@ -202,6 +215,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
         patch.tab = 'map'
         patch.focus = { spot: shared.n }
       }
+      // The guide opens at launch until "Don't show this again".
+      patch.guideOpen = !(patch.settings ?? initial.settings).guideHidden
       if (alive) dispatch({ type: 'loaded', patch })
       // Ask the browser not to evict our data (installed PWAs usually get it).
       navigator.storage?.persist?.().catch(() => {})
@@ -305,6 +320,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [])
   const addFriendSpot = useCallback((spot: Spot) => dispatch({ type: 'friend', spot }), [])
   const removeFriendSpot = useCallback((name: string) => dispatch({ type: 'friendDel', name }), [])
+  const setGuideOpen = useCallback((open: boolean) => dispatch({ type: 'guide', open }), [])
   const navigate = useCallback((tab: Tab, focus?: Focus) => dispatch({ type: 'nav', tab, focus }), [])
   const openTarget = useCallback((id: string | null) => dispatch({ type: 'open', id }), [])
   const resetAll = useCallback(async () => {
@@ -338,6 +354,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     arriveAt,
     addFriendSpot,
     removeFriendSpot,
+    setGuideOpen,
     route,
     navigate,
     openTarget,
