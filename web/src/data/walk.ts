@@ -47,22 +47,41 @@ export function buildWalkGraph(a: AccessFile): WalkGraph {
   return { a, adj }
 }
 
-export type WalkPoint = { xy: XY; z: number; kind: WalkKind }
+/** One point of the walk. `kind`: the way leading to it (the first is 'foot'); `d`: plan metres from the start; `inf`: its height is inferred, not tagged. */
+export type WalkPoint = { xy: XY; z: number; kind: WalkKind; d: number; inf: boolean }
+export type FlightKind = Extract<WalkKind, 'steps' | 'esc' | 'lift'>
+/**
+ * A level change on the walk (D23): a flight of stairs (consecutive steps ways
+ * count once), an escalator or a lift. Numbered in walking order: the map badge,
+ * the card's chips and the elevation strip all say "1↑", "2↓".
+ */
+export type WalkFlight = {
+  n: number
+  kind: FlightKind
+  /** Which way the walker goes, when the data says so. null: unknown (the height change is inferred, or the ends are level). */
+  dir: 'up' | 'down' | null
+  /** Indices into `pts`: where the walker steps on, and off. */
+  i0: number
+  i1: number
+  /** The access-file ways it uses (to light them on the 3D model). */
+  ways: number[]
+}
 export type WalkRoute = {
   start: string
   goal: string
   stepFree: boolean
-  /** The path; each point's kind is that of the way leading to it (the first is 'foot'). */
   pts: WalkPoint[]
   secs: number
   metres: number
-  /** Flights of stairs (consecutive steps ways count once). */
+  /** Flights of stairs, escalators and lifts, counted from `flights`. */
   stairs: number
   escalators: number
   lifts: number
-  /** Where each flight of stairs is (its middle), for markers. */
-  stairsAt: { xy: XY; z: number }[]
+  flights: WalkFlight[]
 }
+
+/** A rise smaller than this (m) is no direction at all. */
+const LEVEL_M = 0.5
 
 /** A tiny binary heap on [cost, node]. */
 function heapPush(h: [number, number][], v: [number, number]) {
@@ -144,45 +163,56 @@ export function walkRoute(g: WalkGraph, startId: string, goalId: string, stepFre
   nodes.reverse()
   edges.reverse()
 
+  const inferred = new Set(a.inferred)
   const pts: WalkPoint[] = []
+  const flights: WalkFlight[] = []
   let secs = 0
   let metres = 0
-  let stairs = 0
-  let escalators = 0
-  let lifts = 0
-  const stairsAt: { xy: XY; z: number }[] = []
-  let run: number[] = []
-  const flushRun = () => {
-    if (!run.length) return
-    // The middle of the flight (by vertex), for its marker.
-    const i0 = run[0]!
-    const i1 = run[run.length - 1]!
-    const p = P3(a, i0)
-    const q = P3(a, i1)
-    stairsAt.push({ xy: [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], z: (p[2] + q[2]) / 2 })
-    run = []
-  }
   nodes.forEach((u, i) => {
     const e = i ? edges[i - 1]! : null
-    const kind: WalkKind = e ? a.ways[e.way]!.k : 'foot'
-    if (e) {
+    const w = e ? a.ways[e.way]! : null
+    const kind: WalkKind = w ? w.k : 'foot'
+    if (e && w) {
       secs += e.secs
       metres += e.len
-      if (kind === 'steps') {
-        if (!run.length) {
-          stairs++
-          run.push(nodes[i - 1]!)
-        }
-        run.push(u)
-      } else flushRun()
-      if (kind === 'esc') escalators++
-      if (kind === 'lift') lifts++
+      if (kind === 'steps' || kind === 'esc' || kind === 'lift') {
+        const last = flights[flights.length - 1]
+        // Consecutive ways of one kind are one flight (a staircase mapped in pieces).
+        if (last && last.kind === kind && last.i1 === i - 1) {
+          last.i1 = i
+          if (!last.ways.includes(e.way)) last.ways.push(e.way)
+        } else flights.push({ n: flights.length + 1, kind, dir: null, i0: i - 1, i1: i, ways: [e.way] })
+      }
     }
     const [x, y, z] = P3(a, u)
-    pts.push({ xy: [x, y], z, kind })
+    pts.push({ xy: [x, y], z, kind, d: metres, inf: inferred.has(u) })
   })
-  flushRun()
-  return { start: startId, goal: goalId, stepFree, pts, secs, metres, stairs, escalators, lifts, stairsAt }
+  for (const f of flights) {
+    const rise = pts[f.i1]!.z - pts[f.i0]!.z
+    const guessed = f.ways.some((w) => a.ways[w]!.inf)
+    f.dir = guessed || Math.abs(rise) < LEVEL_M ? null : rise > 0 ? 'up' : 'down'
+  }
+  const count = (k: FlightKind) => flights.filter((f) => f.kind === k).length
+  return { start: startId, goal: goalId, stepFree, pts, secs, metres, stairs: count('steps'), escalators: count('esc'), lifts: count('lift'), flights }
+}
+
+/** The walk seen from the side (D23): `x` is the share of the walk's length done (0..1), `z` metres up. */
+export type WalkProfile = {
+  /** Top of the height axis: at least one deck storey, so a flat walk stays on the ground. */
+  zMax: number
+  /** `guess`: the rise from the previous point is inferred (drawn dashed, like every estimate). */
+  pts: { x: number; z: number; guess: boolean }[]
+  flights: (Pick<WalkFlight, 'n' | 'kind' | 'dir'> & { x0: number; x1: number; z0: number; z1: number })[]
+}
+
+export function walkProfile(r: Pick<WalkRoute, 'pts' | 'flights' | 'metres'>, deckM: number): WalkProfile {
+  const x = (d: number) => (r.metres > 0 ? Math.min(1, d / r.metres) : 0)
+  const pts = r.pts.map((p, i) => ({ x: x(p.d), z: p.z, guess: i > 0 && (p.inf || r.pts[i - 1]!.inf) }))
+  return {
+    zMax: Math.max(deckM, ...r.pts.map((p) => p.z)),
+    pts,
+    flights: r.flights.map((f) => ({ n: f.n, kind: f.kind, dir: f.dir, x0: pts[f.i0]!.x, x1: pts[f.i1]!.x, z0: pts[f.i0]!.z, z1: pts[f.i1]!.z })),
+  }
 }
 
 /** "~9 min" (never under a minute). */

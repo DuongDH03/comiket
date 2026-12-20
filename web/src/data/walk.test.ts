@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import accessJson from '@data/venue/tokyo-big-sight.access.json'
 import { loadAccess, parseAccess, venue } from './bundled'
 import { AccessFile } from './schemas'
-import { buildWalkGraph, edgeSecs, stepFreeAlternative, walkEffort, walkMinutes, walkRoute, walkSummary, WALK_MPS } from './walk'
+import { buildWalkGraph, edgeSecs, stepFreeAlternative, walkEffort, walkMinutes, walkProfile, walkRoute, walkSummary, WALK_MPS } from './walk'
 
 /**
  * A fixture station deck at 6 m with two ways down to a hall door at street level:
@@ -70,7 +70,7 @@ describe('walkRoute', () => {
     expect(r.stairs).toBe(1)
     expect(r.metres).toBeCloseTo(72)
     expect(r.secs).toBeCloseTo(40 / WALK_MPS + edgeSecs('steps', 12, 6) + 20 / WALK_MPS)
-    expect(r.stairsAt).toEqual([{ xy: [46, 0], z: 3 }])
+    expect(r.flights).toEqual([{ n: 1, kind: 'steps', dir: null, i0: 1, i1: 2, ways: [1] }]) // inferred: no direction
     expect(r.pts[2]).toMatchObject({ kind: 'steps', z: 0 })
   })
 
@@ -88,6 +88,70 @@ describe('walkRoute', () => {
     expect(walkMinutes(r)).toBe('~1 min') // 90 s
     expect(walkSummary(r)).toBe('~1 min · 1 set of stairs')
     expect(walkEffort({ stairs: 2, escalators: 1, lifts: 1 })).toBe('2 sets of stairs · 1 escalator · 1 lift')
+  })
+
+  it('numbers flights in walking order and says up or down only when the data does', () => {
+    const f = fixture()
+    // Tag the flight's heights (not inferred), and add an escalator back up after the door.
+    const tagged = AccessFile.parse({
+      ...f,
+      nodes: [...f.nodes, 92, 0, 6],
+      inferred: [],
+      ways: [{ k: 'foot', n: [0, 1] }, { k: 'steps', n: [1, 2] }, { k: 'foot', n: [2, 3] }, { k: 'esc', n: [3, 5] }],
+      goals: [{ id: 'hall', name: { ja: 'ホール', en: 'Hall' }, nodes: [5] }],
+    })
+    const r = walkRoute(buildWalkGraph(tagged), 'stn', 'hall')!
+    expect(r.flights.map((x) => [x.n, x.kind, x.dir])).toEqual([
+      [1, 'steps', 'down'],
+      [2, 'esc', 'up'],
+    ])
+    expect([r.stairs, r.escalators, r.lifts]).toEqual([1, 1, 0])
+    expect(r.pts.map((p) => p.d)).toEqual([0, 40, 52, 72, 92])
+  })
+
+  it('counts a staircase mapped in pieces once', () => {
+    const f = fixture()
+    const split = AccessFile.parse({
+      ...f,
+      nodes: [...f.nodes, 46, 0, 3],
+      inferred: [],
+      ways: [{ k: 'foot', n: [0, 1] }, { k: 'steps', n: [1, 5] }, { k: 'steps', n: [5, 2] }, { k: 'foot', n: [2, 3] }],
+    })
+    const r = walkRoute(buildWalkGraph(split), 'stn', 'hall')!
+    expect(r.flights).toEqual([{ n: 1, kind: 'steps', dir: 'down', i0: 1, i1: 3, ways: [1, 2] }])
+    expect(r.stairs).toBe(1)
+  })
+
+  it('profiles the walk from the side: share of the way across, metres up, guesses marked', () => {
+    const r = walkRoute(g, 'stn', 'hall')!
+    const p = walkProfile(r, 6)
+    expect(p.zMax).toBe(6)
+    expect(p.pts.map((q) => [q.x, q.z])).toEqual([
+      [0, 6],
+      [40 / 72, 6],
+      [52 / 72, 0],
+      [1, 0],
+    ])
+    // Node 2 (the stair foot) is inferred: the stair and the walk on from it are dashed.
+    expect(p.pts.map((q) => q.guess)).toEqual([false, false, true, true])
+    expect(p.flights).toEqual([{ n: 1, kind: 'steps', dir: null, x0: 40 / 72, x1: 52 / 72, z0: 6, z1: 0 }])
+    // A flat walk keeps a deck storey of headroom; the step-free ramp has no flights.
+    const alt = walkProfile(stepFreeAlternative(g, r)!, 6)
+    expect(alt.flights).toEqual([])
+    expect(alt.zMax).toBe(6)
+  })
+
+  it('numbers the real walks: chips match the counts, and No stairs drops the stairs', () => {
+    const a = parseAccess(accessJson)
+    const rg = buildWalkGraph(a)
+    for (const s of a.starts)
+      for (const goal of a.goals) {
+        const r = walkRoute(rg, s.id, goal.id)!
+        expect(r.flights.map((x) => x.n)).toEqual(r.flights.map((_, i) => i + 1))
+        expect(r.stairs + r.escalators + r.lifts).toBe(r.flights.length)
+        const alt = stepFreeAlternative(rg, r)
+        if (alt) expect(alt.flights.some((x) => x.kind === 'steps')).toBe(false)
+      }
   })
 
   it('returns null for an unknown station or hall', () => {

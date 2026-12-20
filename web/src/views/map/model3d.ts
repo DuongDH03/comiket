@@ -1,6 +1,6 @@
 // The tilted map's 3D model (D20): Big Sight's buildings as extruded footprints
 // (the Conference Tower's inverted pyramids as tagged in OSM), the walking decks
-// floating at their height, and stairs as stepped ramps between levels.
+// floating at their height, and stairs as ribbons between levels (one per flight, D23).
 //
 // Real heights meet D19's diagram here: the 4F floor (floor4M metres up) sits
 // exactly on the 4F plate, everything below it scales with it, and above it the
@@ -28,8 +28,8 @@ export type ModelItem =
   | { t: 'vol'; id: string; tone: VolTone; zone: Zone | null; poly: XY[]; z0: number; z1: number; est: boolean; b: Bbox }
   /** A piece of elevated walkway: consecutive network nodes with a height. */
   | { t: 'deck'; pts: { xy: XY; z: number }[]; b: Bbox; z1: number }
-  /** Steps / escalator / lift, as a whole way. */
-  | { t: 'flight'; kind: WalkKind; pts: { xy: XY; z: number }[]; b: Bbox; z1: number; inf: boolean }
+  /** Steps / escalator / lift, as a whole way, low end first. `ways`: this way plus the parallel flights merged into it (mergeParallel). */
+  | { t: 'flight'; kind: WalkKind; pts: { xy: XY; z: number }[]; b: Bbox; z1: number; inf: boolean; ways: number[]; rise: number }
 
 const bboxOf = (pts: readonly XY[]): Bbox => {
   let x0 = Infinity
@@ -172,12 +172,14 @@ export function buildModel(a: AccessFile, shells?: { zoneAt: (p: XY) => Zone | n
     items.push(vol(v.id, tone, v.z0, v.part === 'podium' ? Math.min(v.z1, a.deckM) : v.z1))
   }
   const P3 = (i: number) => ({ xy: [a.nodes[3 * i]!, a.nodes[3 * i + 1]!] as XY, z: a.nodes[3 * i + 2]! })
-  for (const w of a.ways) {
+  const flights: Extract<ModelItem, { t: 'flight' }>[] = []
+  a.ways.forEach((w, wi) => {
     const pts = w.n.map(P3)
     if (w.k === 'steps' || w.k === 'esc' || w.k === 'lift') {
+      if (pts[0]!.z > pts[pts.length - 1]!.z) pts.reverse()
       const xy = pts.map((p) => p.xy)
-      items.push({ t: 'flight', kind: w.k, pts, b: bboxOf(xy), z1: Math.max(...pts.map((p) => p.z)), inf: !!w.inf })
-      continue
+      flights.push({ t: 'flight', kind: w.k, pts, b: bboxOf(xy), z1: Math.max(...pts.map((p) => p.z)), inf: !!w.inf, ways: [wi], rise: pts[pts.length - 1]!.z - pts[0]!.z })
+      return
     }
     // Elevated runs only: the street level is the basemap's.
     let cur: { xy: XY; z: number }[] = []
@@ -205,16 +207,75 @@ export function buildModel(a: AccessFile, shells?: { zoneAt: (p: XY) => Zone | n
       }
     })
     flush()
-  }
+  })
+  items.push(...mergeParallel(flights))
   return painterSort(items, a.floor4M)
+}
+
+/**
+ * One glyph per staircase: OSM often maps a wide stair as several parallel ways
+ * (five side by side on the East promenade). Flights of one kind whose middles are
+ * within 8 m, running within 20° of each other and of similar length, merge into
+ * the one nearest their centre; it keeps every way id so a walk over any of them
+ * still lights it.
+ */
+export function mergeParallel<T extends Extract<ModelItem, { t: 'flight' }>>(fl: T[]): T[] {
+  const ends = (f: T) => [f.pts[0]!.xy, f.pts[f.pts.length - 1]!.xy] as const
+  const mid = (f: T): XY => {
+    const [p, q] = ends(f)
+    return [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]
+  }
+  const len = (f: T) => {
+    const [p, q] = ends(f)
+    return Math.hypot(q[0] - p[0], q[1] - p[1])
+  }
+  const ang = (f: T) => {
+    const [p, q] = ends(f)
+    return Math.atan2(q[1] - p[1], q[0] - p[0])
+  }
+  const parent = fl.map((_, i) => i)
+  const find = (i: number): number => (parent[i] === i ? i : (parent[i] = find(parent[i]!)))
+  for (let i = 0; i < fl.length; i++)
+    for (let j = i + 1; j < fl.length; j++) {
+      const a = fl[i]!
+      const b = fl[j]!
+      if (a.kind !== b.kind || a.kind === 'lift') continue
+      const [ma, mb] = [mid(a), mid(b)]
+      if (Math.hypot(ma[0] - mb[0], ma[1] - mb[1]) > 8) continue
+      const la = len(a)
+      const lb = len(b)
+      if (Math.min(la, lb) < 0.6 * Math.max(la, lb)) continue
+      let d = Math.abs(ang(a) - ang(b)) % Math.PI
+      if (d > Math.PI / 2) d = Math.PI - d
+      if (d > (20 * Math.PI) / 180) continue
+      parent[find(j)] = find(i)
+    }
+  const groups = new Map<number, T[]>()
+  fl.forEach((f, i) => groups.set(find(i), [...(groups.get(find(i)) ?? []), f]))
+  return [...groups.values()].map((g) => {
+    if (g.length === 1) return g[0]!
+    const c = g.map(mid).reduce((s, m) => [s[0] + m[0] / g.length, s[1] + m[1] / g.length] as XY, [0, 0] as XY)
+    const off = (f: T) => Math.hypot(mid(f)[0] - c[0], mid(f)[1] - c[1])
+    const keep = g.reduce((best, f) => (off(f) < off(best) ? f : best))
+    return { ...keep, ways: g.flatMap((f) => f.ways) }
+  })
 }
 
 // ---------------------------------------------------------------- projection (per zoom step / tilt)
 
 export type VolDraw = { k: 'vol'; id: string; tone: VolTone; zone: Zone | null; est: boolean; west: string; east: string; roof: string }
-export type LineDraw = { k: 'deck' | 'flight'; kind?: WalkKind; inf?: boolean; d: string }
-export type ModelDraw = VolDraw | LineDraw
+export type LineDraw = { k: 'deck'; d: string }
+/**
+ * One flight (D23): its path, and a mark at its middle (plane coords, angle in
+ * degrees along it, low end to high): an uphill chevron when the data says
+ * which way is up, two neutral treads when it doesn't (the rise is inferred, or
+ * the ends are level). Lifts have no mark. `n`: parallel flights merged into it.
+ */
+export type FlightDraw = { k: 'flight'; kind: WalkKind; d: string; ways: number[]; n: number; mark: { at: XY; deg: number; up: boolean } | null }
+export type ModelDraw = VolDraw | LineDraw | FlightDraw
 
+/** A rise smaller than this (m) gives no direction. */
+const LEVEL_M = 0.5
 const r2 = (n: number) => Math.round(n * 100) / 100
 const lineD = (pts: readonly XY[]) => `M${pts.map(([x, y]) => `${r2(x)} ${r2(y)}`).join('L')}`
 
@@ -256,8 +317,11 @@ export function projectModel(items: readonly ModelItem[], P: Projector, floor4M:
       if (last && last.k === 'deck') last.d += d
       else out.push({ k: 'deck', d })
     } else {
-      if (last && last.k === 'flight' && last.kind === it.kind && last.inf === it.inf) last.d += d
-      else out.push({ k: 'flight', kind: it.kind, inf: it.inf, d })
+      const lo = pts[0]!
+      const hi = pts[pts.length - 1]!
+      const up = !it.inf && Math.abs(it.rise) >= LEVEL_M
+      const mark = it.kind === 'lift' ? null : { at: [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2] as XY, deg: (Math.atan2(hi[1] - lo[1], hi[0] - lo[0]) * 180) / Math.PI, up }
+      out.push({ k: 'flight', kind: it.kind, d, ways: it.ways, n: it.ways.length, mark })
     }
   }
   return out

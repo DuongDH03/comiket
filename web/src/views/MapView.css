@@ -1,4 +1,4 @@
-/* Map tab (DESIGN §5). Scoped under .mapview; colours are index.css tokens only.
+/* Map tab (DESIGN Â§5). Scoped under .mapview; colours are index.css tokens only.
    Quiet, paper-like ground; colour is reserved for priority, status and you. */
 .mapview {
   --peek-h: 0px;
@@ -242,7 +242,7 @@
   paint-order: stroke;
   stroke-linejoin: round;
 }
-/* Hall stamps (DESIGN §3.1): the hall name printed on its zone ink, display face
+/* Hall stamps (DESIGN Â§3.1): the hall name printed on its zone ink, display face
    800 with tabular figures, like the list's section heads. Closed halls get a
    quiet paper plate; approximate halls (no outline) a dashed one. */
 .mapview .mv-hl {
@@ -308,7 +308,7 @@
 .mapview .mv-hl.approx .mv-hl-sub {
   stroke: var(--map-building);
 }
-/* Zone labels (zoomed far out): 東 / 西 / 南 stamps, caption EAST / WEST / SOUTH in the zone ink. */
+/* Zone labels (zoomed far out): æ± / è¥¿ / å— stamps, caption EAST / WEST / SOUTH in the zone ink. */
 .mapview .mv-hl.is-zone .mv-hl-sub {
   fill: var(--zc);
   stroke: var(--map-bg);
@@ -904,7 +904,7 @@
   gap: 12px;
   padding-right: 32px;
 }
-/* Avatar (photo or monogram) with a priority-coloured ring; done: muted with a ✓ badge. */
+/* Avatar (photo or monogram) with a priority-coloured ring; done: muted with a âœ“ badge. */
 .mapview .mv-peek-av {
   --ring: var(--maybe);
   position: relative;
@@ -1283,7 +1283,7 @@
   }
 }
 
-/* 320 px: drop "You: " (the pink dot says it) and tighten, so "東1 キ-45 · 3 min" fits. */
+/* 320 px: drop "You: " (the pink dot says it) and tighten, so "æ±1 ã‚­-45 Â· 3 min" fits. */
 @media (max-width: 359px) {
   .mapview .mv-status-pre {
     display: none;
@@ -1759,20 +1759,34 @@
   stroke: var(--map-deck);
   stroke-linecap: round;
 }
+/* Flights (D23): one quiet ribbon each, a light uphill chevron on it (two for an
+   escalator) or two neutral treads when the direction is unknown. No treads
+   hatching (it read as a crossing) and no blue (that's the railway). */
 .mapview .mv-flight-base {
   stroke: var(--map-stairs-bg);
   stroke-linecap: butt;
 }
-.mapview .mv-flight-treads {
+.mapview .mv-flight-top {
   stroke: var(--map-stairs);
   stroke-linecap: butt;
 }
-.mapview .mv-flight.kind-esc .mv-flight-treads,
-.mapview .mv-flight-lift {
-  stroke: var(--accent-2);
-}
-.mapview .mv-flight-lift {
+.mapview .mv-flight.kind-lift path {
   stroke-linecap: round;
+}
+.mapview .mv-flight-mark {
+  stroke: var(--map-stairs-bg);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+/* The walk's own flights (the only ones drawn while it's shown): amber, under its amber legs. */
+.mapview .mv-flight.on .mv-flight-top {
+  stroke: var(--want);
+}
+.mapview .mv-flight.on .mv-flight-base {
+  stroke: var(--ink);
+}
+.mapview .mv-flight.on .mv-flight-mark {
+  stroke: var(--on-want);
 }
 
 /* The walk from the station: ink dots on a paper band, distinct from the visit
@@ -1789,20 +1803,42 @@
   stroke: var(--map-walk-band);
   opacity: 0.9;
 }
+.mapview .mv-walk-legs {
+  fill: none;
+  stroke: var(--want);
+  stroke-linecap: round;
+}
 .mapview .mv-walk-dots {
   stroke: var(--map-walk);
 }
-.mapview .mv-walk-stairs rect {
+/* Numbered flight chips (D23): stairs filled amber, escalators and lifts (you
+   ride them) amber-ringed. The card's HTML chips (.walk-chip) are their twins. */
+.mapview .mv-walk-chip rect {
   fill: var(--want);
   stroke: var(--surface);
   stroke-width: 1.5;
 }
-.mapview .mv-walk-stairs path {
+.mapview .mv-walk-chip text {
+  fill: var(--on-want);
+  font: 800 12px/1 var(--font-display);
+}
+.mapview .mv-walk-chip path {
   fill: none;
-  stroke: var(--ink);
+  stroke: var(--on-want);
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+.mapview .mv-walk-chip:not(.kind-steps) rect {
+  fill: var(--surface);
+  stroke: var(--want);
+  stroke-width: 2.5;
+}
+.mapview .mv-walk-chip:not(.kind-steps) text {
+  fill: var(--ink);
+}
+.mapview .mv-walk-chip:not(.kind-steps) path {
+  stroke: var(--ink);
 }
 .mapview .mv-walk-end circle {
   fill: var(--ink);
@@ -1835,6 +1871,7 @@
 
 /* The walk's card: what it is, how long, how many stairs; a no-stairs toggle and close. */
 .mapview .mv-walkbar {
+  flex-wrap: wrap;
   position: absolute;
   left: calc(env(safe-area-inset-left) + var(--gutter));
   right: calc(env(safe-area-inset-right) + var(--gutter));
@@ -1965,6 +2002,121 @@
 .mapview .mv-walkbar-x:active,
 .mapview .mv-walkbar-alt:active {
   background: var(--surface-2);
+}
+/* Card text chips and the elevation strip (D23). */
+.mapview .walk-chips {
+  white-space: nowrap;
+}
+.mapview .walk-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  height: 18px;
+  margin-left: 4px;
+  padding: 0 4px 0 5px;
+  border-radius: var(--r-tag);
+  background: var(--want);
+  color: var(--on-want);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  vertical-align: 1px;
+}
+.mapview .walk-chip svg {
+  width: 11px;
+  height: 11px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mapview .walk-chip:not(.kind-steps) {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 2px var(--want);
+  color: var(--ink);
+}
+.mapview .walk-strip {
+  position: relative;
+  flex: 1 0 100%;
+  margin: 0 2px 2px;
+  overflow: hidden;
+}
+.mapview .walk-strip svg {
+  display: block;
+}
+.mapview .walk-strip-area {
+  fill: var(--surface-2);
+}
+.mapview .walk-strip-ground,
+.mapview .walk-strip-deck {
+  stroke: var(--hairline-strong);
+  stroke-width: 1;
+}
+.mapview .walk-strip-deck {
+  stroke-dasharray: 2 3;
+}
+.mapview .walk-strip-line {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+/* Heights inferred, not tagged: dashed, like every estimate on the map. */
+.mapview .walk-strip-line.guess {
+  stroke-dasharray: 3 2.5;
+}
+.mapview .walk-strip-tick {
+  fill: none;
+  stroke: var(--want);
+  stroke-width: 1.5;
+}
+.mapview .walk-strip-legs {
+  fill: none;
+  stroke: var(--want);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.mapview .walk-strip .walk-chip {
+  position: absolute;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 1.5px var(--surface);
+}
+.mapview .walk-strip .walk-chip:not(.kind-steps) {
+  box-shadow: inset 0 0 0 2px var(--want), 0 0 0 1.5px var(--surface);
+}
+.mapview .walk-strip-deck-label {
+  position: absolute;
+  right: 4px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+  pointer-events: none;
+}
+.mapview .walk-strip-deck-label.left {
+  right: auto;
+  left: 4px;
+}
+.mapview .walk-strip-end {
+  position: absolute;
+  bottom: 0;
+  max-width: 50%;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mapview .walk-strip-end.from {
+  left: 4px;
+}
+.mapview .walk-strip-end.to {
+  right: 4px;
+  text-align: right;
 }
 /* iPhone SE: the words need the room more than the icon does. */
 @media (max-width: 359px) {

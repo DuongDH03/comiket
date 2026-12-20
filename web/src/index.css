@@ -760,6 +760,8 @@ textarea.input {
   --map-deck-edge: #b5a78f;
   --map-stairs: #5c5247;
   --map-stairs-bg: #efe5d3;
+  /* Ink on the amber of a walk's flight chips (D23): dark on both themes, the amber is light on both. */
+  --on-want: #1d1813;
   --map-walk: var(--ink);
   --map-walk-band: var(--surface);
 }
@@ -797,6 +799,7 @@ textarea.input {
     --map-deck-edge: #5b4f41;
     --map-stairs: #d8ccb9;
     --map-stairs-bg: #2c251f;
+    --on-want: #1d1813;
     --map-walk: var(--ink);
     --map-walk-band: var(--surface);
   }

@@ -3,7 +3,7 @@ import accessJson from '@data/venue/tokyo-big-sight.access.json'
 import { parseAccess } from '../../data/bundled'
 import type { XY } from '../../data/schemas'
 import type { WalkPoint } from '../../data/walk'
-import { buildModel, modelZ, painterSort, projectModel, projectWalk, type ModelItem } from './model3d'
+import { buildModel, mergeParallel, modelZ, painterSort, projectModel, projectWalk, type ModelItem } from './model3d'
 import { floorZ, makeProjector } from './tilt'
 
 const box = (x0: number, y0: number, x1: number, y1: number): XY[] => [
@@ -108,10 +108,63 @@ describe('the Big Sight model', () => {
   })
 })
 
+type Flight = Extract<ModelItem, { t: 'flight' }>
+const flight = (way: number, from: XY, to: XY, rise = 6, inf = false, kind: Flight['kind'] = 'steps'): Flight => ({
+  t: 'flight',
+  kind,
+  pts: [
+    { xy: from, z: 0 },
+    { xy: to, z: rise },
+  ],
+  b: { x0: Math.min(from[0], to[0]), y0: Math.min(from[1], to[1]), x1: Math.max(from[0], to[0]), y1: Math.max(from[1], to[1]) },
+  z1: rise,
+  inf,
+  ways: [way],
+  rise,
+})
+
+describe('flights (D23)', () => {
+  it('merges a wide stair mapped as parallel ways into the middle one, keeping every way', () => {
+    const five = [0, 2, 4, 6, 8].map((y, i) => flight(10 + i, [0, y], [12, y]))
+    const out = mergeParallel(five)
+    expect(out).toHaveLength(1)
+    expect(out[0]!.pts[0]!.xy).toEqual([0, 4])
+    expect(out[0]!.ways.sort()).toEqual([10, 11, 12, 13, 14])
+  })
+
+  it('keeps flights apart that are far, crossing, of another length or another kind', () => {
+    const base = flight(1, [0, 0], [12, 0])
+    expect(mergeParallel([base, flight(2, [0, 20], [12, 20])])).toHaveLength(2) // 20 m apart
+    expect(mergeParallel([base, flight(3, [6, -6], [6, 6])])).toHaveLength(2) // at right angles
+    expect(mergeParallel([base, flight(4, [0, 2], [30, 2])])).toHaveLength(2) // much longer
+    expect(mergeParallel([base, flight(5, [0, 2], [12, 2], 6, false, 'esc')])).toHaveLength(2)
+    // Reversed in plan is still parallel.
+    expect(mergeParallel([base, flight(6, [12, 2], [0, 2])])).toHaveLength(1)
+  })
+
+  it('marks known flights with an uphill chevron and the rest with neutral treads', () => {
+    const P = makeProjector(50, 1, 1)
+    const draws = projectModel([flight(1, [0, 0], [12, 0]), flight(2, [0, 40], [12, 40], 6, true), flight(3, [0, 80], [12, 80], 0), flight(4, [30, 0], [30, 0.1], 6, true, 'lift')], P, 15)
+    const marks = draws.map((d) => (d.k === 'flight' ? d.mark : undefined))
+    expect(marks[0]).toMatchObject({ up: true })
+    expect(marks[0]!.deg).toBeLessThan(0) // east and climbing: up the screen to the right
+    expect(marks[1]).toMatchObject({ up: false }) // rise inferred
+    expect(marks[2]).toMatchObject({ up: false }) // level ends
+    expect(marks[3]).toBeNull() // a lift has no mark
+  })
+
+  it('stores every flight low end first, so the chevron points uphill', () => {
+    const a = parseAccess(accessJson)
+    for (const it of buildModel(a)) if (it.t === 'flight') expect(it.pts[0]!.z).toBeLessThanOrEqual(it.pts[it.pts.length - 1]!.z)
+    const n = buildModel(a).filter((it) => it.t === 'flight').length
+    expect(n).toBeLessThan(a.ways.filter((w) => w.k === 'steps' || w.k === 'esc' || w.k === 'lift').length) // parallel ways merged
+  })
+})
+
 describe('projectWalk', () => {
   const pts: WalkPoint[] = [
-    { xy: [0, 100], z: 6, kind: 'foot' },
-    { xy: [0, 120], z: 0, kind: 'steps' },
+    { xy: [0, 100], z: 6, kind: 'foot', d: 0, inf: false },
+    { xy: [0, 120], z: 0, kind: 'steps', d: 20, inf: false },
   ]
   it('is the plan when flat', () => {
     expect(projectWalk(pts, makeProjector(0, 1, 1), 15)).toEqual([

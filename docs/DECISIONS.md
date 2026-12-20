@@ -269,3 +269,17 @@ Format: context → decision → consequences. Newest at the bottom. Status is
   - `data/bundled.test.ts` proves it's safe: for every bundled file, every value `schema.parse(raw)` keeps must already be in `raw` unchanged (no defaults, transforms or coercion). Keys the schema doesn't declare (e.g. `polygonLatLng`) stay in the object unparsed; nothing reads them. A file that fails it fails CI, not the phone.
   - Everything that comes from outside the bundle (imports, pasted text, IndexedDB state, fxtwitter) is still parsed at the boundary.
 - **Consequences:** faster start. zod stays in the main chunk (imports and storage need it), so the download is the same. Adding a `.default()` or `.transform()` to a bundled schema makes the test fail: then either keep the data in its parsed form or parse that file at runtime again.
+
+## D23: Stairs read as one glyph per flight, and the walk numbers its level changes (accepted, 2026-12-20; amends D20)
+- **Context:** the owner found the 3D map's stairs "way too convoluted". All 53 flights drew at every zoom, with or without a walk (44 on screen in a framed walk, of which 0–2 were on it). Each was a ladder of 1.3 px treads that read as a zebra crossing. Escalators were hatched in the railway's blue. A ladder has no direction. OSM maps one wide stair as several parallel ways (five on the East promenade). The walk's badge covered the flight it marked and had no number, so "2 sets of stairs" couldn't be matched to the map. The owner picked option C of the proposal.
+- **Decision:**
+  - **One glyph per flight.** A solid ribbon in the stairs ink with a light uphill chevron (two for an escalator). Flights are stored low end first so the chevron points uphill. When the direction isn't known (the way's rise is inferred, `inf`, or its ends are level) the ribbon gets two neutral treads instead of an arrow: we don't show a direction the data doesn't give (hard rule 4 in spirit). Lifts get no mark.
+  - **Parallel flights merge** (`mergeParallel`): same kind, middles within 8 m, within 20°, lengths within 60 %. The one nearest the group's centre stays, drawn wider, and keeps every way id.
+  - **Where they show.** Never at venue zoom. Without a walk, only zoomed in (`Z.stairs`, 1 m/px). With a walk, only the walk's own flights; every other stair, escalator and lift is hidden in 3D.
+  - **The walk numbers its level changes** (`WalkRoute.flights`): stairs (consecutive steps ways count once), escalators and lifts, 1, 2, 3… in walking order, each with `dir` up/down or null. The same chip appears on the map (where you step on), in the card text ("stairs 1↑ 2↓ · escalator 3↑") and in the strip. The stairs/escalator/lift counts come from the same list, so they always agree.
+  - **Side-elevation strip** in the walk card (`walkProfile`): distance against height, inferred rises dashed, level changes amber. It follows the No stairs toggle.
+- **Consequences:**
+  - A framed walk shows 0–2 flights instead of 44; zoomed in with no walk the stairs are still there, quietly.
+  - Today most walk flights show the neutral glyph, because their rise is inferred (D20: OSM rarely tags it). Better OSM tags turn them into arrows with no code change.
+  - The walk card is about 60 px taller (the strip). The control stack lifts with it as before.
+  - No new dependency. Plain SVG and HTML (ResizeObserver for the strip's width), safe on iOS 15. Nothing re-renders on pan. The access file format is unchanged.

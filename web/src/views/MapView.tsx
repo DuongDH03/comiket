@@ -18,8 +18,10 @@ import { IconShare, Sheet } from '../ui/Sheet'
 import { buildGeometry, buildIslands, nearestSpace, r1 } from './map/geometry'
 import { HelpButton } from '../ui/HelpButton'
 import { IconArrow, IconCheck, IconChevron, IconClose, IconFit, IconPeople, IconStairs, IconTrain } from './map/icons'
-import { buildModel, modelZ, projectWalk } from './map/model3d'
+import { buildModel, projectWalk } from './map/model3d'
 import { ModelLayer, WalkLine } from './map/modelLayers'
+import { flightWords } from './map/flightGlyph'
+import { WalkChips, WalkStrip } from './map/walkStrip'
 import { FriendsSheet, initialOf, MEETUP } from './map/FriendsSheet'
 import type { Spot } from '../data/spot'
 import { AV_CLIP_ID, HALL_PX, hallTier, HATCH_ID, PRI_CLASS, Z } from './map/constants'
@@ -491,16 +493,17 @@ export function MapView({ active }: { active: boolean }) {
   const ctxDraw = useMemo(() => (ctxGeo ? projectContext(ctxGeo, P) : null), [ctxGeo, P])
   const routeDraw = useMemo(() => routeRuns(routePts, P), [routePts, P])
   const floor4M = access?.floor4M ?? 15
-  const walkDraw = useMemo(
-    () =>
-      inRoute
-        ? {
-            pts: projectWalk(inRoute.pts, P, floor4M),
-            stairs: inRoute.stairsAt.map((p) => (P.flat ? p.xy : P.pt(p.xy, 1, modelZ(p.z, P.s, floor4M)))),
-          }
-        : null,
-    [inRoute, P, floor4M],
-  )
+  // The walk (D20, D23): its line, its level changes as amber legs, and a numbered chip where each starts.
+  const walkDraw = useMemo(() => {
+    if (!inRoute) return null
+    const pts = projectWalk(inRoute.pts, P, floor4M)
+    const seg = (i: number) => `M${r1(pts[i - 1]![0])} ${r1(pts[i - 1]![1])}L${r1(pts[i]![0])} ${r1(pts[i]![1])}`
+    const legs = inRoute.flights.map((f) => Array.from({ length: f.i1 - f.i0 }, (_, k) => seg(f.i0 + k + 1)).join('')).join('')
+    const chips = inRoute.flights.map((f) => ({ n: f.n, kind: f.kind, dir: f.dir, xy: pts[f.i0]! }))
+    return { pts, legs, chips }
+  }, [inRoute, P, floor4M])
+  /** The walk's flights light on the model; every other flight hides while it's shown. */
+  const walkWays = useMemo(() => (inRoute ? new Set(inRoute.flights.flatMap((f) => f.ways)) : null), [inRoute])
   const offDraw = useMemo(() => (tilted ? offDots.map((d) => ({ ...d, xy: P.pt(d.xy, d.floor) })) : []), [tilted, offDots, P])
   const selInAll = selected ? markers.find((m) => m.id === selected) : undefined
   const baseMarkers = useMemo(() => (compact ? (selInAll ? [selInAll] : []) : markers), [compact, markers, selInAll])
@@ -950,7 +953,7 @@ export function MapView({ active }: { active: boolean }) {
           <g className="mv-deco">
             {/* The 3D model stands on the street, behind the halls' trays and plates (it's north of them).
                 Zoomed out to the whole venue the halls close into buildings too: the model of Big Sight. */}
-            {modelSets && <ModelLayer items={zoneMode ? modelSets.shells : modelSets.open} P={P} floor4M={floor4M} off={floor !== 1 && !zoneMode} />}
+            {modelSets && <ModelLayer items={zoneMode ? modelSets.shells : modelSets.open} P={P} floor4M={floor4M} off={floor !== 1 && !zoneMode} walkWays={walkWays} stairs={!zoneMode && s <= Z.stairs} />}
             {!(zoneMode && modelSets) && (
               <>
                 <LowerWalls stack={stack} P={P} off={floor !== 1} />
@@ -978,7 +981,7 @@ export function MapView({ active }: { active: boolean }) {
         {tilted && !compact && <OffFloorDots dots={offDraw} s={s} />}
         {tilted && routeDraw.off.length > 0 && <RouteLine segments={routeDraw.off} s={s} faint />}
         {routeDraw.on.length > 0 && <RouteLine segments={routeDraw.on} s={s} />}
-        {walkDraw && <WalkLine pts={walkDraw.pts} stairs={walkDraw.stairs} s={s} />}
+        {walkDraw && <WalkLine pts={walkDraw.pts} legs={walkDraw.legs} chips={walkDraw.chips} s={s} />}
         {/* Zoomed far out the zone stamps say enough; the tags would sit on them. */}
         {tilted && !zoneMode && <FloorTags stack={stack} P={P} current={floor} avoid={tagAvoid} />}
         <TargetLayer markers={markersDraw} badges={badgesDraw} pillAt={pillAt} s={s} selected={selected} onMarker={onMarker} onBadge={onBadge} />
@@ -1125,7 +1128,7 @@ export function MapView({ active }: { active: boolean }) {
 
       {!peekOpen && inWalk && access && (
         <div className="mv-walkbar" ref={walkbarRef} role="status">
-          <button type="button" className="mv-walkbar-main" onClick={() => inRoute && fitWalk(inRoute)} aria-label={`${walkTitle}. ${inRoute ? `${walkMinutes(inRoute)}, ${walkEffort(inRoute)}. Show the whole walk` : 'No walk found'}`}>
+          <button type="button" className="mv-walkbar-main" onClick={() => inRoute && fitWalk(inRoute)} aria-label={`${walkTitle}. ${inRoute ? `${walkMinutes(inRoute)}, ${walkEffort(inRoute)}${inRoute.flights.map((f) => `; ${flightWords(f)}`).join('')}. Show the whole walk` : 'No walk found'}`}>
             <span className="mv-walkbar-ico" aria-hidden="true">
               <IconTrain />
             </span>
@@ -1135,8 +1138,9 @@ export function MapView({ active }: { active: boolean }) {
               <span className="mv-walkbar-sub">
                 {inRoute ? (
                   <>
-                    <b>{walkMinutes(inRoute)}</b> · {walkEffort(inRoute)}
-                    {inWalk.stepFree && inRoute.stairs === 0 && walkEffort(inRoute) !== 'no stairs' && ' · no stairs'}
+                    <b>{walkMinutes(inRoute)}</b>
+                    {inRoute.flights.length ? <WalkChips flights={inRoute.flights} /> : ' · no stairs'}
+                    {inWalk.stepFree && inRoute.stairs === 0 && inRoute.flights.length > 0 && ' · no stairs'}
                   </>
                 ) : (
                   'No walk found in the map data'
@@ -1164,6 +1168,7 @@ export function MapView({ active }: { active: boolean }) {
           <button type="button" className="mv-walkbar-x" onClick={() => setInWalk(null)} aria-label="Close the walk">
             <IconClose />
           </button>
+          {inRoute && <WalkStrip route={inRoute} deckM={access.deckM} from={walkFrom} to={`${walkTo} entrance`} />}
         </div>
       )}
 

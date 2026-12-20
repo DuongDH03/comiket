@@ -26,6 +26,8 @@ export const Z = {
   footpaths: 1.4,
   /** Station entrances from here. */
   entrances: 0.9,
+  /** The 3D model's stairs, escalators and lifts from here when no walk is shown (D23). */
+  stairs: 1.0,
 } as const
 
 /** Constant screen size: draw in px inside translate(world) scale(s). */
