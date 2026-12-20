@@ -219,3 +219,15 @@ Format: context → decision → consequences. Newest at the bottom. Status is
   - A `color-mix()` on a token that is set per element (other than refinements of the same selector) fails the build. Use a `:root` token instead.
   - On iOS 15, `:has()` press tints, `:focus-visible` rings, `text-wrap` and `overscroll-behavior` quietly do nothing.
   - Not yet run on a real iOS 15 device; it was checked by simulating Safari 15 in WebKit.
+
+## D19: The map tilts as a 2.5D view of the existing SVG (accepted, 2026-12-20; amends D9)
+- **Context:** the owner wants a Google-Maps-style tilt so "the booth is upstairs" reads at a glance. D9 planned a lazy three.js view, but runtime dependencies over ~20 kB need approval, three.js needs newer WebGL than some phones have (D18), and CSS 3D blurs text on iOS.
+- **Decision:**
+  - Tilt the existing SVG with an orthographic camera pitched 0–55° (the 3D button goes to 50°; a two-finger vertical drag tilts; lifting under 8° snaps flat).
+  - Each floor is a flat, transformed plane relative to the current floor. Heights are drawn in screen px as a diagram, so 4F always floats above 1F.
+  - 4F halls without an outline (S3/S4) use their building, dashed.
+  - Taps map back exactly. Only current-floor markers are tappable; the other floor is drawn lighter with small dots.
+- **Consequences:**
+  - No new dependency; works offline and on iOS 15. At tilt 0 the map is pixel-identical to before, and nothing re-renders on pan.
+  - There's no perspective. While tilted, GPS sits on the floor being viewed and the route shows other-floor legs faintly. Zoomed into West on 1F, the faint 4F slab overlaps W1/W2 a little.
+  - three.js stays an option for a real 3D view later.

@@ -146,6 +146,7 @@ Input: **My list** (P1.5), meaning `picked && status == 'todo'` for the selected
 - [~] **P4.3 Meetup:** the ★ Meet-up pin exists (typed space code). "Everyone's last known hall" is the pins list.
 
 ## P5: 3D map (after the 2D map is solid; D9)
+- [x] **P5.0 2.5D tilt (D19):** two-finger drag or the 3D button tilts the map; 4F floats above 1F; taps stay exact. Built by a parallel agent, merged after the guide, iOS 15 and West work.
 - [ ] **P5.1 3D scene:** a lazy-loaded tab using three.js through react-three-fiber.
   - It downloads only when opened, so the 2D app stays light.
   - The scene is built from the same `venue.json` polygons: halls extruded by floor (1F, 2F concourse, 4F), plus buildings, bridge and galleria.
@@ -223,3 +224,4 @@ One line per session: date, what changed, anything migrating.
   - Group chat is Messenger, not LINE: copy → Paste is the main path (links open in Messenger's in-app browser).
 - 2026-12-20 (p): **iOS/Safari 15 support (D18)**, built by a parallel agent and merged: build-time color-mix/dvh fallbacks, .at() polyfill, compat audit on every build. Simulated Safari 15 matches the new build pixel for pixel; modern Safari is unchanged. 251 tests pass.
 - 2026-12-20 (q): **West 1/2 layout** (P2.0b): 1,500 spaces from the official W1-2 map, same conventions as East; tests resolve sample spaces in every West block family. Day 3's ギャルゲー (W2) and 創作 (W1/W2) circles now get exact spots.
+- 2026-12-20 (r): **Map tilt merged** (D19, `views/map/tilt.ts`, `tiltLayers.tsx`). All regression flows pass on the merged build (route, booths, guide, stale-layout); compat audit clean. 273 tests pass.
