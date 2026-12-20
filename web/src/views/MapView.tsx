@@ -152,16 +152,18 @@ export function MapView({ active }: { active: boolean }) {
       live = false
     }
   }, [])
+  /** Set the first time the map tilts: the 3D model (and its painter's sort) is built only then. */
+  const [used3d, setUsed3d] = useState(false)
   /** The model with the halls open (their trays and plates show) and closed (whole-venue view). */
   const modelSets = useMemo(() => {
-    if (!access) return null
+    if (!access || !used3d) return null
     const blds = model.features.filter((f) => f.kind === 'building' && f.polygon)
     const zoneAt = (p: XY) => {
       const b = blds.find((f) => pointInPolygon(p, f.polygon!))
       return b ? zoneOf(b) : null
     }
     return { open: buildModel(access), shells: buildModel(access, { zoneAt }) }
-  }, [access, model])
+  }, [access, model, used3d])
   const walkGraph = useMemo(() => (access ? buildWalkGraph(access) : null), [access])
 
   const [selected, setSelected] = useState<string | null>(null)
@@ -480,6 +482,9 @@ export function MapView({ active }: { active: boolean }) {
   // each projected copy is its input, so the layers see no change at all.
   const tilt = pz.view?.t ?? 0
   const tilted = tilt > 0
+  useEffect(() => {
+    if (tilted) setUsed3d(true)
+  }, [tilted])
   const P = useMemo(() => makeProjector(tilt, s, floor), [tilt, s, floor])
   const stack = useMemo(() => buildStack(model), [model])
   const geoDraw = useMemo(() => projectGeometry(geometry, P), [geometry, P])

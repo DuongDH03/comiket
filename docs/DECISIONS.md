@@ -261,3 +261,11 @@ Format: context → decision → consequences. Newest at the bottom. Status is
   - Phones heal by themselves the next time they're online; no reset needed.
   - A handle that fxtwitter can't see (suspended, deleted, or fxtwitter down) shows the monogram. We can't do better without logging in to X.
   - A first full lookup of 45 handles takes about a minute in the background.
+
+## D22: Production builds trust their own bundled data (accepted, 2026-12-20; amends the "validate every imported file" convention)
+- **Context:** startup on an old iPhone (measured at 6× CPU) spent ~0.12–0.2 s in zod parsing the venue, event, context, access, seed and layout JSON that the app ships itself. Those files never change after the build.
+- **Decision:**
+  - `data/bundled.ts` parses our own bundled JSON with zod in dev and tests only; a production build uses it as-is.
+  - `data/bundled.test.ts` proves it's safe: for every bundled file, every value `schema.parse(raw)` keeps must already be in `raw` unchanged (no defaults, transforms or coercion). Keys the schema doesn't declare (e.g. `polygonLatLng`) stay in the object unparsed; nothing reads them. A file that fails it fails CI, not the phone.
+  - Everything that comes from outside the bundle (imports, pasted text, IndexedDB state, fxtwitter) is still parsed at the boundary.
+- **Consequences:** faster start. zod stays in the main chunk (imports and storage need it), so the download is the same. Adding a `.default()` or `.transform()` to a bundled schema makes the test fail: then either keep the data in its parsed form or parse that file at runtime again.

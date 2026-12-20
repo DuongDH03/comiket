@@ -52,7 +52,7 @@ web/                       Vite + React + TS app (the PWA)
 Toolchain on the dev machine: Node 20.19 (so **Vitest 4.1.x**, not 5, which needs Node 22), Vite 8, React 19, TS 7, Python 3.11.
 
 ## Conventions
-- TypeScript strict. Validate every imported file with zod at the boundary; inside the app trust the types.
+- TypeScript strict. Validate every imported file with zod at the boundary; inside the app trust the types. Our own bundled JSON is validated by `bundled.test.ts` instead of at runtime in production (D22).
 - Venue coordinates: local metres, `x` east / `y` south (SVG-style), origin in `venue.frame.origin`. Hall-relative positions are `u,v ∈ [0,1]` in the hall's `frame`. Never mix lat/lng into rendering code; convert at the edge.
 - Block letters are **case-sensitive** (`東A` = East 7, `南a` = South). Normalise input with NFKC before parsing.
 - Japanese names stay in Japanese; add romaji alongside when known. Don't machine-translate circle names.

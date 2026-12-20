@@ -1,17 +1,22 @@
 // Data bundled into the app (D4): venue geometry, event facts, research seeds,
-// traced layouts. Validated at load; a bad file fails loudly in dev/tests.
+// traced layouts. Validated in dev and tests (a bad file fails loudly there, and
+// bundled.test.ts proves parsing changes nothing); production builds trust their own
+// bundle and skip zod at startup (D22). Files from users (import, storage) are always parsed.
 import eventJson from '@data/events/c109/event.json'
 import venueJson from '@data/venue/tokyo-big-sight.venue.json'
 import { AccessFile, EventInfo, LayoutFile, TargetsFile, Venue, VenueContext } from './schemas'
 import { buildVenueModel } from './venueModel'
 
-export const venue = Venue.parse(venueJson)
-export const event = EventInfo.parse(eventJson)
+/** Our own bundled JSON: parsed in dev/tests, trusted as-is in production (D22). */
+const own = <T,>(schema: { parse: (x: unknown) => T }, json: unknown): T => (import.meta.env.PROD ? (json as T) : schema.parse(json))
+
+export const venue = own(Venue, venueJson)
+export const event = own(EventInfo, eventJson)
 export const model = buildVenueModel(venue, event)
 
 /** Parse the surroundings basemap and check it shares the venue's metric frame. */
 export function parseContext(json: unknown, v: Venue = venue): VenueContext {
-  const ctx = VenueContext.parse(json)
+  const ctx = own(VenueContext, json)
   const o = v.frame.origin
   if (ctx.venue !== v.id || Math.abs(ctx.origin.lat - o.lat) > 1e-9 || Math.abs(ctx.origin.lng - o.lng) > 1e-9)
     throw new Error(`context file is for ${ctx.venue} @ ${ctx.origin.lat},${ctx.origin.lng}, not this venue frame`)
@@ -25,7 +30,7 @@ export const loadContext = () =>
 
 /** Parse the 3D venue + walking network and check it shares the venue's metric frame. */
 export function parseAccess(json: unknown, v: Venue = venue): AccessFile {
-  const a = AccessFile.parse(json)
+  const a = own(AccessFile, json)
   const o = v.frame.origin
   if (a.venue !== v.id || Math.abs(a.origin.lat - o.lat) > 1e-9 || Math.abs(a.origin.lng - o.lng) > 1e-9)
     throw new Error(`access file is for ${a.venue} @ ${a.origin.lat},${a.origin.lng}, not this venue frame`)
@@ -49,13 +54,13 @@ export const seeds: SeedInfo[] = Object.entries(seedModules).map(([path, load]) 
   return {
     id,
     label: `${event.name.ja}${day ? ` ${day}日目` : ''} candidates`,
-    load: async () => TargetsFile.parse((await load()).default),
+    load: async () => own(TargetsFile, (await load()).default),
   }
 })
 
 export const bundledLayouts: { id: string; load: () => Promise<LayoutFile> }[] = Object.entries(layoutModules).map(
   ([path, load]) => ({
     id: path.split('/').pop()!.replace(/\.json$/, ''),
-    load: async () => LayoutFile.parse((await load()).default),
+    load: async () => own(LayoutFile, (await load()).default),
   }),
 )

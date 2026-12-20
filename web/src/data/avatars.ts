@@ -130,9 +130,20 @@ let tail: Promise<unknown> = Promise.resolve()
 let healed = false
 const listeners = new Set<() => void>()
 let version = 0
+/**
+ * One notification per frame at most: profiles arrive one by one (each IndexedDB read,
+ * each lookup), and every notification re-renders the map and each avatar. Batched,
+ * opening the List with 45 avatars is ~2 renders instead of ~45.
+ */
+let emitQueued = false
 const emit = () => {
-  version++
-  for (const l of listeners) l()
+  if (emitQueued) return
+  emitQueued = true
+  setTimeout(() => {
+    emitQueued = false
+    version++
+    for (const l of listeners) l()
+  }, 32)
 }
 export const subscribeAvatars = (fn: () => void) => {
   listeners.add(fn)
