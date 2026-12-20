@@ -1668,3 +1668,9 @@
 .fr-add {
   align-items: flex-start;
 }
+.mv-press-share {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}

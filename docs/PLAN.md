@@ -228,3 +228,4 @@ One line per session: date, what changed, anything migrating.
 - 2026-12-20 (s): **Plain-text spot sharing + install walkthrough.**
   - D16 revised: no link, no emoji; the message is the data (`parseSpotText`); paste several at once; hand-typed lines work. Phones get Copy + Share…, computers get Copy only.
   - `ui/InstallSteps.tsx`: step-by-step Add to Home Screen for iPhone Safari, iPhone other browsers, Messenger's in-app browser ("Open in Safari/Chrome"), Android (one-tap Install when Chrome offers it) and computers. Used on guide page 6 and in More.
+- 2026-12-20 (t): **Mark & share.** The long-press sheet has "I'm here" and "Mark & share" (marks you and opens the share screen; the name field is focused if empty). Plain "I'm here" shows a toast with a Share action. WebKit-verified.

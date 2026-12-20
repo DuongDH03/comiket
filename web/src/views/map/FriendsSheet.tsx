@@ -2,7 +2,7 @@
 // ("Duong @ 東1 ア-02 (East 1, 1F) 11:42"), and pin what friends share by pasting their
 // lines here. No server, no links (they'd open a browser, not this app). A bare place
 // ("東1ア02") becomes the ★ Meet-up pin.
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { resolveTarget } from '../../data/resolve'
 import { TargetItem } from '../../data/schemas'
 import { copyText, isHandheld, parseSpotText, spotMessage, type PlaceResolver, type Spot } from '../../data/spot'
@@ -38,6 +38,15 @@ export function FriendsSheet({
   const [copied, setCopied] = useState(false)
   const msgRef = useRef<HTMLTextAreaElement>(null)
   const handheld = useMemo(isHandheld, [])
+  const nameRef = useRef<HTMLInputElement>(null)
+  // Opened to share (e.g. "Mark & share") without a name yet: that's the one thing to do.
+  useEffect(() => {
+    if (!open || myName.trim()) return
+    const id = setTimeout(() => nameRef.current?.focus(), 350) // after the sheet's rise
+    return () => clearTimeout(id)
+    // only when the sheet opens
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open])
 
   /** A written place (space code, booth, hall) -> where it is, via the bundled layout. */
   const resolvePlace = useMemo<(place: string) => (NonNullable<ReturnType<PlaceResolver>> & { exact: boolean }) | null>(
@@ -119,6 +128,7 @@ export function FriendsSheet({
         <label className="fr-name">
           <span className="fr-name-lbl">Your name</span>
           <input
+            ref={nameRef}
             className="input"
             value={myName}
             maxLength={40}

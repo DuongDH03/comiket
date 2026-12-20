@@ -13,7 +13,7 @@ import { useGeolocation } from '../hooks/useGeolocation'
 import { screenToWorld, tiltCos, usePanZoom, viewBoxOf, worldToScreen, type PointInfo } from '../hooks/usePanZoom'
 import { useApp, type Focus } from '../store/store'
 import { hallName, isDone, nextSlot, nowInTokyo, PRIORITY_LABEL, STATUS_LABEL } from '../ui/format'
-import { Sheet } from '../ui/Sheet'
+import { IconShare, Sheet } from '../ui/Sheet'
 import { buildGeometry, buildIslands, nearestSpace, r1 } from './map/geometry'
 import { IconArrow, IconCheck, IconChevron, IconFit, IconPeople } from './map/icons'
 import { FriendsSheet, initialOf, MEETUP } from './map/FriendsSheet'
@@ -578,12 +578,15 @@ export function MapView({ active }: { active: boolean }) {
     const b = buildingsWithShapes.find((f) => f.polygon && pointInPolygon(press.xy, f.polygon))
     return b ? `${b.name.ja} ${press.floor}F` : `Outside`
   })()
-  const confirmPress = () => {
+  /** Mark yourself here; `share` goes straight on to the share screen (Friends). */
+  const confirmPress = (share = false) => {
     if (!press) return
     const ts = Date.now()
     setManualPos({ xy: press.xy, floor: press.floor, hall: pressHall?.id ?? null, label: pressLabel, ts })
     setNow(ts)
     setPress(null)
+    if (share) setFriendsOpen(true)
+    else showToast({ text: `You're at ${pressLabel}`, action: { label: 'Share', run: () => setFriendsOpen(true) } })
   }
   const closePress = useCallback(() => setPress(null), [])
   const closeBadge = useCallback(() => setBadgeSheet(null), [])
@@ -1055,11 +1058,12 @@ export function MapView({ active }: { active: boolean }) {
         title="Mark where you are"
         footer={
           <>
-            <button type="button" className="btn" onClick={closePress}>
-              Cancel
-            </button>
-            <button type="button" className="btn btn-primary" style={{ flex: 1 }} onClick={confirmPress}>
+            <button type="button" className="btn" style={{ flex: 1 }} onClick={() => confirmPress()}>
               I'm here
+            </button>
+            <button type="button" className="btn btn-primary mv-press-share" style={{ flex: 1 }} onClick={() => confirmPress(true)}>
+              <IconShare width={18} height={18} />
+              Mark & share
             </button>
           </>
         }
