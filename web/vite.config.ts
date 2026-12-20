@@ -68,10 +68,11 @@ export default defineConfig(({ command, mode }) => ({
         // on the very first visit. Updates still wait for the user (prompt).
         clientsClaim: true,
         // Circle avatars (online-only, low priority): cache the images the first
-        // time they're seen so they still show at the venue with no signal.
+        // time they're seen so they still show at the venue with no signal. Only
+        // real profile pictures: never unavatar.io, which can serve X's login wall (D21).
         runtimeCaching: [
           {
-            urlPattern: ({ url }) => url.hostname === 'pbs.twimg.com' || url.hostname === 'unavatar.io',
+            urlPattern: ({ url }) => url.hostname === 'pbs.twimg.com' && url.pathname.startsWith('/profile_images/'),
             handler: 'CacheFirst',
             options: {
               cacheName: 'avatars',
