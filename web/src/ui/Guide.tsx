@@ -1,6 +1,6 @@
 // The guide (tutorial): what Comiket is, how Big Sight is laid out, how to read a
 // space code, and how to use the app before and on the day. Shown at launch until
-// "Don't show this again"; Skip closes it for now; More → "How it works" reopens it.
+// "Don't show this again"; Skip closes it for now; the "Guide" pill in More and the "?" buttons reopen it.
 // Venue facts come from the bundled venue/event data (CLAUDE.md rule 5), not from here.
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'

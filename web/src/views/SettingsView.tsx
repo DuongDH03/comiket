@@ -1,4 +1,4 @@
-// More → Day, install & offline checklist, About, Reset (ARCHITECTURE "Screens"
+// More â†’ Day, install & offline checklist, About, Reset (ARCHITECTURE "Screens"
 // 4, "Offline and update model"). Browser capability checks are feature-detected:
 // iOS lacks some of them.
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
@@ -11,7 +11,7 @@ import { LogoMark } from '../ui/Brand'
 import { InstallSteps } from '../ui/InstallSteps'
 import '../ui/guide.css'
 import { IconExternal } from '../ui/icons'
-import { IconCheck, IconChevronDown, IconChevronRight, IconInfo, Sheet } from '../ui/Sheet'
+import { IconCheck, IconChevronDown, IconInfo, Sheet } from '../ui/Sheet'
 import './ImportSettings.css'
 
 const REPO_URL = 'https://github.com/DuongDH03/comiket'
@@ -49,10 +49,10 @@ async function probe(): Promise<{ persisted: boolean | null; geo: string }> {
   return { persisted, geo: await geoPermission() }
 }
 
-/** "1日目" / "12/29 (火)" */
+/** "1æ—¥ç›®" / "12/29 (ç«)" */
 function dayLabel(d: EventDay): { top: string; bottom: string } {
   const [, m, dd] = d.date.split('-')
-  return { top: `${d.day}日目`, bottom: `${Number(m)}/${Number(dd)} (${d.weekdayJa})` }
+  return { top: `${d.day}æ—¥ç›®`, bottom: `${Number(m)}/${Number(dd)} (${d.weekdayJa})` }
 }
 
 const HOURS_LABEL: Record<string, string> = {
@@ -90,7 +90,7 @@ function Check({ mark, title, children }: { mark: Mark; title: ReactNode; childr
 }
 
 export function SettingsSections({ onExport }: { onExport: () => void }) {
-  const { state, event, setSettings, navigate, resetAll, setGuideOpen } = useApp()
+  const { state, event, setSettings, navigate, resetAll } = useApp()
   const day = state.settings.day
 
   // --- install checklist state -------------------------------------------
@@ -190,17 +190,6 @@ export function SettingsSections({ onExport }: { onExport: () => void }) {
 
   return (
     <>
-      <h2 className="grp-cap">Guide</h2>
-      <div className="grp">
-        <button type="button" className="grp-row mo-link" onClick={() => setGuideOpen(true)}>
-          <span className="grp-main mo-stack">
-            How it works
-            <span className="grp-sub">Comiket, the venue layout, space codes, this app</span>
-          </span>
-          <IconChevronRight className="grp-chev" />
-        </button>
-      </div>
-
       <h2 className="grp-cap">Event day</h2>
       <div className="grp">
         <div className="grp-block">
@@ -219,7 +208,7 @@ export function SettingsSections({ onExport }: { onExport: () => void }) {
         {hours.map((h, i) => (
           <div key={i} className="grp-row mo-kv">
             <span className="grp-main">{HOURS_LABEL[h.what] ?? h.what.replace(/-/g, ' ')}</span>
-            <span className="grp-value mo-time">{h.open ? `${h.open}–${h.close}` : `until ${h.close}`}</span>
+            <span className="grp-value mo-time">{h.open ? `${h.open}â€“${h.close}` : `until ${h.close}`}</span>
           </div>
         ))}
         {(['circles', 'corporate', 'cosplay', 'closed'] as const).map((u) =>
@@ -281,7 +270,7 @@ export function SettingsSections({ onExport }: { onExport: () => void }) {
                 </div>
               ) : mine === 0 ? (
                 <div className="mo-check-act">
-                  <p className="mo-check-text">{total} loaded. ☆ the ones you want.</p>
+                  <p className="mo-check-text">{total} loaded. â˜† the ones you want.</p>
                   <button
                     type="button"
                     className="btn mo-small"
@@ -313,8 +302,8 @@ export function SettingsSections({ onExport }: { onExport: () => void }) {
                     <summary>If it's blocked</summary>
                     <p className="mo-check-text">
                       {ios
-                        ? 'iPhone Settings → Privacy & Security → Location Services → Safari Websites → While Using the App. Then Settings → Apps → Safari → Location → Ask.'
-                        : 'Chrome → ⋮ → Settings → Site settings → Location → allow this site.'}
+                        ? 'iPhone Settings â†’ Privacy & Security â†’ Location Services â†’ Safari Websites â†’ While Using the App. Then Settings â†’ Apps â†’ Safari â†’ Location â†’ Ask.'
+                        : 'Chrome â†’ â‹® â†’ Settings â†’ Site settings â†’ Location â†’ allow this site.'}
                     </p>
                   </details>
                 </>
@@ -367,7 +356,7 @@ export function SettingsSections({ onExport }: { onExport: () => void }) {
             setResetOpen(true)
           }}
         >
-          Reset all data on this phone…
+          Reset all data on this phoneâ€¦
         </button>
       </div>
       {resetDone ? (
@@ -385,7 +374,7 @@ export function SettingsSections({ onExport }: { onExport: () => void }) {
         footer={
           <div className="sh-foot-col">
             <button type="button" className="btn mo-destroy" onClick={() => void doReset()} disabled={resetBusy}>
-              {resetBusy ? 'Deleting…' : 'Delete everything'}
+              {resetBusy ? 'Deletingâ€¦' : 'Delete everything'}
             </button>
             <button
               type="button"
