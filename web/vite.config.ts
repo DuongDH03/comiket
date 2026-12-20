@@ -4,9 +4,13 @@ import basicSsl from '@vitejs/plugin-basic-ssl'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import ios15Fallbacks from './scripts/postcss-ios15.ts'
 
 // GitHub Pages serves the site under /<repo>/ (D3); CI sets BASE_PATH. Local dev uses '/'.
 const base = process.env.BASE_PATH ?? '/'
+
+// Vite's "baseline-widely-available" with Safari lowered to 15.0 (D18).
+const BUILD_TARGET = ['chrome111', 'edge111', 'firefox114', 'safari15', 'ios15']
 
 export default defineConfig(({ command, mode }) => ({
   base,
@@ -16,6 +20,18 @@ export default defineConfig(({ command, mode }) => ({
   server: {
     host: true, // reachable from phones on the LAN
     fs: { allow: ['..'] }, // ../data is outside the Vite root
+  },
+  build: {
+    // Browser floor (D18): iOS/Safari 15.0, one of us has an older iPhone. Vite's
+    // default floor is Safari 16.4. Also sets the CSS target (prefixes) and is
+    // checked after every build by scripts/compat-audit.mjs.
+    target: BUILD_TARGET,
+  },
+  css: {
+    postcss: {
+      // color-mix()/dvh fallbacks for Safari < 16.2 / 15.4, resolved from the tokens (D18)
+      plugins: [ios15Fallbacks({ tokens: [fileURLToPath(new URL('src/index.css', import.meta.url))] })],
+    },
   },
   plugins: [
     react(),
@@ -69,6 +85,6 @@ export default defineConfig(({ command, mode }) => ({
   ],
   test: {
     environment: 'node',
-    include: ['src/**/*.test.ts'],
+    include: ['src/**/*.test.ts', 'scripts/**/*.test.ts'],
   },
 }))
