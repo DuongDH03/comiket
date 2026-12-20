@@ -220,3 +220,4 @@ One line per session: date, what changed, anything migrating.
   - P1.13 guide (`ui/Guide.tsx`).
   - Bug: a stored copy of the *bundled* layout was used over the new bundle, so installs from before (n) never got the corporate booths. The store now always loads the bundled layout and only keeps a layout the user imported. WebKit test seeds an old cached layout and checks 105 booths after reload.
   - Group chat is Messenger, not LINE: copy → Paste is the main path (links open in Messenger's in-app browser).
+- 2026-12-20 (p): **iOS/Safari 15 support (D18)**, built by a parallel agent and merged: build-time color-mix/dvh fallbacks, .at() polyfill, compat audit on every build. Simulated Safari 15 matches the new build pixel for pixel; modern Safari is unchanged. 251 tests pass.

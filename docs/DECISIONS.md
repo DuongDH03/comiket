@@ -207,3 +207,15 @@ Format: context → decision → consequences. Newest at the bottom. Status is
   - South positions are less certain: there is no per-hall OSM polygon, and the 4F extent is assumed to match the body. The confidence is "likely".
   - Re-run order doesn't matter: both extractors keep each other's keys (`layout_io.py`). The PDF is never committed.
 
+
+## D18: Browser support floor is iOS/Safari 15.0 (accepted, 2026-12-20)
+- **Context:** one of the 5 phones is an older iPhone (6s or newer, so it can run iOS 15+). The app used `color-mix()` (Safari 16.2), `dvh` (15.4), `Array.prototype.at` (15.4) and Vite's modern build target. On iOS < 15.4 it rendered a blank screen.
+- **Decision:**
+  - Vite build target `safari15`/`ios15`.
+  - `web/scripts/postcss-ios15.ts` generates `@supports not (...)` fallbacks at build time for `color-mix()` and `dvh`, resolved from the `index.css` tokens for light and dark. Modern engines render unchanged (screenshots pixel-identical).
+  - New built-ins need a polyfill in `src/polyfills.ts`. `tsconfig.app.json` allows only ES2021 built-ins in `src`.
+  - `web/scripts/compat-audit.mjs` runs after every build and fails on regressions.
+- **Consequences:**
+  - A `color-mix()` on a token that is set per element (other than refinements of the same selector) fails the build. Use a `:root` token instead.
+  - On iOS 15, `:has()` press tints, `:focus-visible` rings, `text-wrap` and `overscroll-behavior` quietly do nothing.
+  - Not yet run on a real iOS 15 device; it was checked by simulating Safari 15 in WebKit.
