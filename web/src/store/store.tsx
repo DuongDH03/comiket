@@ -74,6 +74,8 @@ type Action =
   // Item-level updates are applied by the reducer against the *latest* state, so
   // rapid taps (several ☆ before a re-render) never overwrite each other.
   | { type: 'patch'; id: string; patch: Partial<TargetItem> }
+  // Many items in one update (a drag over the List's stars or ticks): one re-render.
+  | { type: 'patchMany'; patches: ReadonlyArray<{ id: string; patch: Partial<TargetItem> }> }
   | { type: 'upsert'; item: TargetItem }
   | { type: 'delete'; id: string }
   | { type: 'merge'; incoming: TargetItem[]; mode?: MergeMode; report: { current: MergeReport | null } }
@@ -95,6 +97,11 @@ function reducer(s: State, a: Action): State {
       return { ...s, targets: a.targets }
     case 'patch':
       return { ...s, targets: s.targets.map((t) => (t.id === a.id ? { ...t, ...a.patch } : t)) }
+    case 'patchMany': {
+      if (!a.patches.length) return s
+      const by = new Map(a.patches.map((p) => [p.id, p.patch]))
+      return { ...s, targets: s.targets.map((t) => { const p = by.get(t.id); return p ? { ...t, ...p } : t }) }
+    }
     case 'upsert': {
       const i = s.targets.findIndex((t) => t.id === a.item.id)
       return { ...s, targets: i < 0 ? [...s.targets, a.item] : s.targets.map((t) => (t.id === a.item.id ? a.item : t)) }
@@ -147,6 +154,8 @@ export type AppApi = {
   dayTargets: TargetItem[]
   setTargets: (t: TargetItem[]) => void
   patchTarget: (id: string, patch: Partial<TargetItem>) => void
+  /** Several items in one store update (one re-render, one save). */
+  patchTargets: (patches: ReadonlyArray<{ id: string; patch: Partial<TargetItem> }>) => void
   upsertTarget: (t: TargetItem) => void
   deleteTarget: (id: string) => void
   mergeIn: (incoming: TargetItem[], mode?: MergeMode) => MergeReport
@@ -283,6 +292,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const setTargets = useCallback((targets: TargetItem[]) => dispatch({ type: 'targets', targets }), [])
   const patchTarget = useCallback((id: string, patch: Partial<TargetItem>) => dispatch({ type: 'patch', id, patch }), [])
+  const patchTargets = useCallback(
+    (patches: ReadonlyArray<{ id: string; patch: Partial<TargetItem> }>) => dispatch({ type: 'patchMany', patches }),
+    [],
+  )
   const upsertTarget = useCallback((item: TargetItem) => dispatch({ type: 'upsert', item }), [])
   const deleteTarget = useCallback((id: string) => dispatch({ type: 'delete', id }), [])
   const mergeIn = useCallback((incoming: TargetItem[], mode?: MergeMode) => {
@@ -332,6 +345,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     dayTargets,
     setTargets,
     patchTarget,
+    patchTargets,
     upsertTarget,
     deleteTarget,
     mergeIn,

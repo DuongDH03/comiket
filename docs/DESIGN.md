@@ -175,10 +175,10 @@ the avatar stays the loudest colour in a row.
 - **Chips (filters):** 34 high with an invisible 44 px hit area and a 1.5 px `--hairline-strong` border. Selected is an ink "stamp": ink fill with paper text.
 - **List row:**
   - [avatar 34 px with a priority ring: Must red 2.5 px, Want yellow 1.5 px, Maybe a hairline] · **Name** (headline), with the code in blue display type under it · [trailing action].
-  - The trailing action is ☆ in Browse and a ✓ ring in My list.
+  - The trailing action is ☆ in Browse and a ✓ ring in My list. Pressing it and dragging up or down the column sets many rows at once (§5.3).
   - Done rows: the name is struck through in ink-2, the code goes ink-2, and the avatar is greyscale at 45%.
   - Rows show at most 2 small badges (`wall`, `timed`), square-ish tags with a hairline border; other tags only appear in detail.
-- **Section header (list):** sticky and 44 high. It has the **hall stamp** (東1 on its zone ink), `EAST 1` as a label, a `4F` outline tag when relevant, and the count right-aligned in display 800.
+- **Section header (list):** sticky and 44 high, pinned right under the search and filter chips (§5.3). It has the **hall stamp** (東1 on its zone ink), `EAST 1` as a label, a `4F` outline tag when relevant, and the count right-aligned in display 800.
 - **Captions (sheet and More sections):** label type followed by a hairline rule that runs to the edge, like a printed section line. Sheet sections have no separators of their own.
 - **Sheet:** a handle, a title row (display 22 px title + ✕), sections with captions, and pinned actions at the bottom. It opens at about 60% with internal scroll; a swipe down closes it.
   - **Item sheet header:** a 56 px avatar with the priority ring, then the name, the alt name or author, and **"On X: …"** (the circle's current X display name, which often carries their space; hidden when it matches the name).
@@ -251,6 +251,18 @@ the avatar stays the loudest colour in a row.
 - **Quick Add detects an existing item at the same spot,** e.g. a researched candidate, and offers to ☆ it instead of creating a nameless duplicate.
 - **The status bar is `default`,** with light and dark `theme-color` (#F3EDE2 / #15120F). The manifest colours match `--bg`.
 - **Avatars replace the priority dot in rows** (v3). The priority moved to the avatar's ring, so a row still shows priority at a glance without a separate dot.
+
+### 5.3 List: drag the stars, pinned filters (2026-12-20)
+- **Drag down the stars (owner's design).** In Browse, the press on a ☆ flips it at once (empty to starred, or starred to empty) and that sets the stroke: add or remove. Keep the finger down and drag up or down the star column; every row between the first star and the finger gets the same action, live. Dragging back restores the rows you leave to how they were before the stroke. A plain tap is a stroke of one row, so it works as before, with no hold delay.
+  - **The same gesture on the ✓ ring in My list:** drag to mark several as got, or, starting on a ticked row, back to to do. Rows stay in place while the finger is down and move to Done when it lifts. A bulk tick doesn't move "you are here" (a single tick still does).
+  - **Only the 60 px trailing column is a drag** (`touch-action: none`); a touch anywhere else on the row scrolls the list as usual.
+  - **Auto-scroll:** holding the finger over the pinned hall header (or above it) scrolls up, and holding it in the bottom 48 px of the list scrolls down, faster the deeper you go. Rows passed while it scrolls count.
+  - **Feedback:** each row updates as it's passed, new stars pop, and Android gives an 8 ms buzz per row (iOS has no web vibration).
+  - **Commit and undo:** the store gets one update when the finger lifts. A stroke that changed 2 or more rows shows a toast in plain words ("Added 9 to My list", "Removed 4 from My list", "Marked 5 as got") with **Undo**, which restores all of them.
+  - **Keyboard and screen readers:** a click with no press before it (Enter, Space, VoiceOver, TalkBack) toggles one row, as before.
+  - **Discoverability:** the first time someone stars a second row by hand within 5 s, a one-time toast says "Tip: drag down the stars to add many at once." It never shows again once seen or once a stroke has been used.
+- **The filter chips are pinned.** The pinned stack is segment, search and the filter chip row; the hall headers ("East 1", …) stick right under it and never slide under or over it. The stack is 157 px.
+- **Compact stack on short screens.** On a screen 740 px tall or less (iPhone SE, or any iPhone in Safari with its bars), once the list is scrolled past the title plus one fold, the My list / Browse segment folds away and the pinned stack is search plus chips (105 px). Scroll back to the top to switch views. Measured in WebKit: an SE (375×667) shows about 7 rows under the pinned stack and header, instead of about 6; an SE in Safari (375×548) shows about 5 instead of 4. The fold keeps the stack's place in the flow, so the list doesn't jump. A 390×844 installed iPhone 13 never folds.
 
 ## 6. Layout and viewport (iOS)
 - **The app shell is `position: fixed; inset: 0` with `height: 100dvh`.** The tab bar is part of the flex column and always on screen. Never rely on `height: 100%` of html/body: in iOS Safari, the browser toolbar can hide the bottom of the page.

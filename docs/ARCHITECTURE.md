@@ -76,7 +76,7 @@ Bottom tab bar, thumb-reachable:
    - The GPS dot plus accuracy circle, and a "you're in E2" chip.
    - Tapping a marker opens a bottom sheet. Tapping an empty block offers "add here".
 2. **List.**
-   - Two views: **My list** (`picked`, the route input, D10) and **Browse** (all candidates). ☆ moves an item between them.
+   - Two views: **My list** (`picked`, the route input, D10) and **Browse** (all candidates). ☆ moves an item between them; dragging down the ☆ (or ✓) column sets many rows in one store update (DESIGN §5.3).
    - Quick add: type a space code and see a live parse preview.
    - Grouped by hall then block, or by priority. Filters for day, tags, status and kind.
    - Large status buttons (todo / got / sold out / skip).

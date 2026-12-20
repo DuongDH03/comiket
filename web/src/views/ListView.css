@@ -4,7 +4,10 @@
 
 /* ================= list ================= */
 .listview {
-  --lv-sticky-h: 112px;
+  /* pinned stack: 8 + segment 44 + 8 + search 47 + 4 + chips 44 + 2 */
+  --lv-seg-fold: 52px; /* segment + its gap, folded away by the compact stack */
+  --lv-sticky-full: 157px;
+  --lv-sticky-h: var(--lv-sticky-full);
   position: relative;
   height: 100%;
 }
@@ -88,13 +91,14 @@
   background: color-mix(in srgb, var(--accent) 22%, transparent);
 }
 
-/* segmented + search stay pinned; section headers stick below them */
+/* segmented + search + filter chips stay pinned; section headers stick below them */
 .lv-sticky {
   position: sticky;
   top: 0;
   z-index: 6;
+  box-sizing: border-box;
   height: var(--lv-sticky-h);
-  padding: 8px 16px;
+  padding: 8px 16px 2px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -103,6 +107,23 @@
 }
 .is-scrolled > .lv-sticky {
   box-shadow: 0 1px 0 var(--hairline-strong);
+}
+/* Compact stack on short screens (iPhone SE, Safari with its bars): once the
+   list is scrolled well past the title, the My list / Browse segment folds away
+   so the pinned stack is search + chips only. The stack keeps its place in the
+   flow (a margin replaces the folded height), so nothing below it jumps, and the
+   folded band is already under the pinned stack when the fold happens
+   (COMPACT_AT in ListView.tsx >= title row + fold). Scroll to the top for it. */
+@media (max-height: 740px) {
+  .lv-scroll.is-compact {
+    --lv-sticky-h: calc(var(--lv-sticky-full) - var(--lv-seg-fold));
+  }
+  .is-compact > .lv-sticky {
+    margin-bottom: var(--lv-seg-fold);
+  }
+  .is-compact > .lv-sticky > .lv-seg {
+    display: none;
+  }
 }
 
 .lv-seg > button,
@@ -226,9 +247,12 @@
   color: var(--surface);
 }
 
+/* Inside the pinned stack: bleeds to the screen edges for horizontal scroll; the
+   5 px padding keeps each chip's 44 px hit area inside the scroll box. */
 .lv-chips {
-  margin: 0;
-  padding: 6px 16px 8px;
+  flex: none;
+  margin: -4px -16px 0;
+  padding: 5px 16px;
 }
 .lv-chips .chip svg {
   flex: none;
@@ -257,6 +281,12 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px 8px;
+}
+
+.lv-toast-tip .toast-text {
+  white-space: normal;
+  line-height: 20px;
+  padding: 6px 0;
 }
 
 /* ---- groups: a hall stamp heads each block, like a catalogue section ---- */
@@ -356,7 +386,7 @@
   display: flex;
   align-items: stretch;
   min-height: 66px;
-  scroll-margin: 170px 0 120px;
+  scroll-margin: calc(var(--lv-sticky-full) + 52px) 0 120px;
 }
 .lv-row + .lv-row::before {
   content: '';
@@ -513,6 +543,12 @@
   display: grid;
   place-items: center;
   cursor: pointer;
+  /* Drag down the column to set many rows (DESIGN §5.3): the press is ours, not
+     a scroll. Rows still scroll from anywhere left of this column. */
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 .lv-star {
   color: var(--ink-3);

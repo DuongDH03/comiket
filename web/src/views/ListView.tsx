@@ -1,7 +1,18 @@
 // List screen (P1.5, D10; DESIGN §4): "My list" (picked) vs "Browse" (candidates),
 // grouped by hall then block/number, with search, filter chips, quick add, a
-// one-tap ✓ on My list rows and ☆ on Browse rows.
-import { memo, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+// one-tap ✓ on My list rows and ☆ on Browse rows; press and drag down that column to
+// set many rows at once (DESIGN §5.3).
+import {
+  memo,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type PointerEvent as ReactPointerEvent,
+  type ReactNode,
+} from 'react'
 import { seeds } from '../data/bundled'
 import type { Resolved } from '../data/resolve'
 import { walkLabel } from '../data/route'
@@ -16,6 +27,7 @@ import { IconPlus, IconSearch, IconStar } from '../ui/icons'
 import { ActionSheet, IconCheck, IconChevronDown, IconClock, IconClose, IconEllipsis, IconShare, IconSliders, IconSparkle, Sheet } from '../ui/Sheet'
 import './ListView.css'
 import { QuickAdd } from './QuickAdd'
+import { autoScrollStep, beginStroke, createOverlay, indexAtY, moveStroke, strokeChanged, type Overlay, type Stroke } from './stroke'
 
 /** Venue order for hall groups; anything else follows, then "Hall unknown". */
 const HALL_ORDER = ['E1', 'E2', 'E3', 'E7', 'E8', 'W1', 'W2', 'W3', 'W4', 'S1', 'S2', 'S3', 'S4']
@@ -28,6 +40,46 @@ const tagLabel = (g: string) => TAG_LABEL[g] ?? g
 const WEEKDAY_EN: Record<string, string> = { 月: 'Mon', 火: 'Tue', 水: 'Wed', 木: 'Thu', 金: 'Fri', 土: 'Sat', 日: 'Sun' }
 /** Ignore row-button taps this soon after a scroll (momentum-scroll safety). */
 const SCROLL_GUARD_MS = 150
+/** Past this scroll the stack is pinned; past COMPACT_AT short screens fold the segment away (CSS). */
+const SCROLLED_AT = 52
+const COMPACT_AT = 112
+/** A pinned section header covers the top row under the stack; the finger's row is found below it. */
+const GH_H = 44
+/** Auto-scroll zones: from the stack's bottom edge (so the pinned hall header is the top zone) and from the list's bottom. */
+const AUTO_ZONE = 48
+/** Drag-the-stars tip (DESIGN §5.3): shown once, when a second star is tapped this soon after the first. */
+const TIP_KEY = 'ariake.tip.dragStars'
+const TIP_WINDOW_MS = 5000
+
+/** localStorage can throw (private mode, blocked storage): a hint must never break the list. */
+function storageGet(key: string): string | null {
+  try {
+    return localStorage.getItem(key)
+  } catch {
+    return null
+  }
+}
+function storageSet(key: string, value: string) {
+  try {
+    localStorage.setItem(key, value)
+  } catch {
+    /* the tip may show again; harmless */
+  }
+}
+
+/** A live drag over the star (Browse) or tick (My list) column. */
+type Paint = {
+  kind: 'star' | 'check'
+  pointerId: number
+  /** Trailing buttons in visual order, and their items (index-aligned). */
+  els: HTMLElement[]
+  items: (TargetItem | undefined)[]
+  s: Stroke
+  /** Latest finger y (client px). */
+  y: number
+  raf: number
+  detach: () => void
+}
 
 type Filters = { q: string; kinds: TargetKind[]; tags: string[]; hideDone: boolean; mustOnly: boolean }
 const NO_FILTERS: Filters = { q: '', kinds: [], tags: [], hideDone: false, mustOnly: false }
@@ -45,7 +97,7 @@ function fold(s: string): string {
 type Row = { t: TargetItem; r: Resolved | undefined }
 /** In route order a hall can come back later, so groups carry their own key and stop range. */
 type Group = { key: string; hall: string | null; rows: Row[]; walk?: number; first?: number; last?: number }
-type Toast = { text: string; tone?: 'done'; undo?: () => void }
+type Toast = { text: string; tone?: 'done' | 'tip'; undo?: () => void }
 
 function hallRank(h: string | null | undefined): number {
   if (!h) return 1000
@@ -85,7 +137,7 @@ function useNowHHMM(enabled: boolean): string {
 const toggleIn = <T,>(arr: T[], v: T) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v])
 
 export function ListView() {
-  const { state, event, model, dayTargets, resolved, patchTarget, setSettings, navigate, openTarget, mergeIn, route, arriveAt } = useApp()
+  const { state, event, model, dayTargets, resolved, patchTarget, patchTargets, setSettings, navigate, openTarget, mergeIn, route, arriveAt } = useApp()
   const view = state.settings.listView
   /** My list in walking order (D15). */
   const routed = view === 'mine' && state.settings.order === 'route' && !!route
@@ -103,7 +155,8 @@ export function ListView() {
   const [addOpen, setAddOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [filtersOpen, setFiltersOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
+  /** 0 top, 1 the stack is pinned, 2 far enough down for the compact stack (short screens). */
+  const [scrolled, setScrolled] = useState<0 | 1 | 2>(0)
   const [flashId, setFlashId] = useState<string | null>(() => state.focus?.targetId ?? null)
   const [toast, setToast] = useState<Toast | null>(null)
   // Items toggled with ☆ stay visible in the current view until you switch views,
@@ -253,27 +306,39 @@ export function ListView() {
 
   useEffect(() => {
     if (!toast) return
-    const id = setTimeout(() => setToast(null), 6000)
+    const id = setTimeout(() => setToast(null), toast.tone === 'tip' ? 9000 : 6000)
     return () => clearTimeout(id)
   }, [toast])
 
-  /** Returns true when the tap counted (not swallowed by the scroll guard). */
-  const onStar = useCallback(
-    (t: TargetItem) => {
-      if (scrolledRecently()) return false
-      patchTarget(t.id, { picked: !t.picked })
+  const keepVisible = useCallback(
+    (add: string[]) =>
       setSticky((s) => {
         const ids = new Set(s.view === view ? s.ids : [])
-        ids.add(t.id)
+        for (const id of add) ids.add(id)
         return { view, ids }
-      })
-      return true
-    },
-    [patchTarget, view, scrolledRecently],
+      }),
+    [view],
   )
-  const onCheck = useCallback(
+
+  // One ☆ by hand, then another within a few seconds: show the drag tip, once ever.
+  const lastHandStar = useRef(-Infinity)
+  const starOne = useCallback(
     (t: TargetItem) => {
-      if (scrolledRecently()) return
+      patchTarget(t.id, { picked: !t.picked })
+      keepVisible([t.id])
+      if (t.picked) return
+      const now = performance.now()
+      const soon = now - lastHandStar.current < TIP_WINDOW_MS
+      lastHandStar.current = now
+      if (soon && storageGet(TIP_KEY) !== '1') {
+        storageSet(TIP_KEY, '1')
+        setToast({ text: 'Tip: drag down the stars to add many at once.', tone: 'tip' })
+      }
+    },
+    [patchTarget, keepVisible],
+  )
+  const checkOne = useCallback(
+    (t: TargetItem) => {
       if (t.status !== 'todo') {
         patchTarget(t.id, { status: 'todo' })
         setToast(null)
@@ -283,7 +348,190 @@ export function ListView() {
       arriveAt(t.id)
       setToast({ text: `Got ${t.name}`, tone: 'done', undo: () => patchTarget(t.id, { status: t.status }) })
     },
-    [patchTarget, scrolledRecently, arriveAt],
+    [patchTarget, arriveAt],
+  )
+
+  // A press on ☆/✓ is handled by the drag code below (it flips on the press); the
+  // click that follows it is swallowed here. Clicks with no press before them
+  // (keyboard, screen readers) toggle a single row as before.
+  const ownClick = useRef<{ id: string; until: number } | null>(null)
+  const swallowClick = useCallback((id: string) => {
+    const c = ownClick.current
+    if (!c || c.id !== id || performance.now() > c.until) return false
+    ownClick.current = null
+    return true
+  }, [])
+
+  /** Returns true when the tap counted (not swallowed by the scroll guard). */
+  const onStar = useCallback(
+    (t: TargetItem) => {
+      if (swallowClick(t.id) || scrolledRecently()) return false
+      starOne(t)
+      return true
+    },
+    [starOne, swallowClick, scrolledRecently],
+  )
+  const onCheck = useCallback(
+    (t: TargetItem) => {
+      if (swallowClick(t.id) || scrolledRecently()) return
+      checkOne(t)
+    },
+    [checkOne, swallowClick, scrolledRecently],
+  )
+
+  // ---- drag down the ☆ (Browse) or ✓ (My list) column to set many rows (DESIGN §5.3) ----
+  const scrollRef = useRef<HTMLDivElement>(null)
+  const stackRef = useRef<HTMLDivElement>(null)
+  const overlay = useMemo(() => createOverlay(), [])
+  const paintRef = useRef<Paint | null>(null)
+  const byId = useMemo(() => new Map(dayTargets.map((t) => [t.id, t])), [dayTargets])
+  const latest = useRef({ byId, starOne, checkOne, patchTargets, keepVisible })
+  useEffect(() => {
+    latest.current = { byId, starOne, checkOne, patchTargets, keepVisible }
+  })
+  // Leaving the screen mid-drag: drop the drag, change nothing.
+  useEffect(
+    () => () => {
+      paintRef.current?.detach()
+      paintRef.current = null
+    },
+    [],
+  )
+
+  const onPaint = useCallback(
+    (e: ReactPointerEvent<HTMLButtonElement>, t: TargetItem) => {
+      if (paintRef.current || !e.isPrimary || e.button !== 0) return
+      const btn = e.currentTarget
+      const scroller = scrollRef.current
+      ownClick.current = { id: t.id, until: performance.now() + 1000 }
+      // A touch that stops a momentum scroll is not a tap (same guard as before).
+      if (!scroller || scrolledRecently()) return
+      const els = Array.from(scroller.querySelectorAll<HTMLElement>('.lv-trail[data-id]'))
+      const anchor = els.indexOf(btn)
+      if (anchor < 0) return
+      const kind: Paint['kind'] = btn.classList.contains('lv-star') ? 'star' : 'check'
+      const items = els.map((el) => latest.current.byId.get(el.dataset.id ?? ''))
+      const isOn = (x: TargetItem | undefined) => (!x ? false : kind === 'star' ? x.picked : x.status !== 'todo')
+      try {
+        btn.setPointerCapture(e.pointerId)
+      } catch {
+        /* window listeners still see the moves */
+      }
+
+      const paint = (p: Paint, entered: number[], left: number[]) => {
+        for (const i of entered) {
+          const id = p.items[i]?.id
+          if (id) overlay.set(id, p.s.value)
+          if (kind === 'star' && p.s.value) {
+            const el = p.els[i]
+            if (el) el.dataset.pop = ''
+          }
+        }
+        for (const i of left) {
+          const id = p.items[i]?.id
+          if (id) overlay.set(id, undefined)
+        }
+        overlay.flush()
+        if (entered.length || left.length) navigator.vibrate?.(8)
+      }
+      /** Re-hit-test the finger; returns the auto-scroll step for this frame. */
+      const update = (p: Paint) => {
+        const sr = scroller.getBoundingClientRect()
+        const stackBottom = stackRef.current?.getBoundingClientRect().bottom ?? sr.top
+        const bottom = sr.bottom
+        // Rows hidden under the pinned hall header can't be hit; it is the scroll-up zone.
+        const y = Math.min(bottom - 1, Math.max(stackBottom + GH_H + 1, p.y))
+        const idx = indexAtY(p.els.length, (i) => p.els[i]?.getBoundingClientRect().top ?? 0, y)
+        const r = moveStroke(p.s, idx)
+        if (r.stroke !== p.s) {
+          p.s = r.stroke
+          paint(p, r.entered, r.left)
+        }
+        return autoScrollStep(p.y, stackBottom, bottom, AUTO_ZONE)
+      }
+      const tick = () => {
+        const p = paintRef.current
+        if (!p) return
+        p.raf = 0
+        const step = update(p)
+        if (!step) return
+        const was = scroller.scrollTop
+        scroller.scrollTop = was + step
+        // Keep going while held in the zone and the list can still move.
+        if (scroller.scrollTop !== was) p.raf = requestAnimationFrame(tick)
+      }
+      const onMove = (ev: PointerEvent) => {
+        const p = paintRef.current
+        if (!p || ev.pointerId !== p.pointerId) return
+        p.y = ev.clientY
+        if (!p.raf) p.raf = requestAnimationFrame(tick)
+      }
+      const onEnd = (ev: PointerEvent) => {
+        const p = paintRef.current
+        if (!p || ev.pointerId !== p.pointerId) return
+        const cancelled = ev.type === 'pointercancel'
+        p.detach()
+        paintRef.current = null
+        if (!cancelled) {
+          p.y = ev.clientY
+          update(p)
+        }
+        ownClick.current = { id: t.id, until: performance.now() + 1000 }
+        const changed = strokeChanged(p.s)
+          .map((i) => p.items[i])
+          .filter((x): x is TargetItem => !!x)
+        const L = latest.current
+        // Rows keep their override until the store has the same value (same render).
+        overlay.clear()
+        if (changed.length < 2) {
+          // A plain tap (or a drag that only touched rows already set): one toggle.
+          const one = changed[0]
+          if (!cancelled && one) (kind === 'star' ? L.starOne : L.checkOne)(one)
+          return
+        }
+        const v = p.s.value
+        const n = changed.length
+        lastHandStar.current = -Infinity
+        if (kind === 'star') {
+          storageSet(TIP_KEY, '1') // they found it; no tip needed
+          L.patchTargets(changed.map((x) => ({ id: x.id, patch: { picked: v } })))
+          L.keepVisible(changed.map((x) => x.id))
+          setToast({
+            text: v ? `Added ${n} to My list` : `Removed ${n} from My list`,
+            undo: () => latest.current.patchTargets(changed.map((x) => ({ id: x.id, patch: { picked: x.picked } }))),
+          })
+        } else {
+          L.patchTargets(changed.map((x) => ({ id: x.id, patch: { status: v ? 'got' : 'todo' } })))
+          setToast({
+            text: v ? `Marked ${n} as got` : `Marked ${n} as to do`,
+            tone: v ? 'done' : undefined,
+            undo: () => latest.current.patchTargets(changed.map((x) => ({ id: x.id, patch: { status: x.status } }))),
+          })
+        }
+      }
+      const p: Paint = {
+        kind,
+        pointerId: e.pointerId,
+        els,
+        items,
+        s: beginStroke(items.map(isOn), anchor),
+        y: e.clientY,
+        raf: 0,
+        detach: () => {
+          window.removeEventListener('pointermove', onMove)
+          window.removeEventListener('pointerup', onEnd)
+          window.removeEventListener('pointercancel', onEnd)
+          if (p.raf) cancelAnimationFrame(p.raf)
+          p.raf = 0
+        },
+      }
+      paintRef.current = p
+      window.addEventListener('pointermove', onMove)
+      window.addEventListener('pointerup', onEnd)
+      window.addEventListener('pointercancel', onEnd)
+      paint(p, [anchor], [])
+    },
+    [overlay, scrolledRecently],
   )
   const onOpen = useCallback((id: string) => openTarget(id), [openTarget])
   const closeAdd = useCallback(() => setAddOpen(false), [])
@@ -332,6 +580,8 @@ export function ListView() {
       onOpen={onOpen}
       onStar={onStar}
       onCheck={onCheck}
+      onPaint={onPaint}
+      overlay={overlay}
     />
   )
 
@@ -420,8 +670,12 @@ export function ListView() {
   return (
     <div className="listview">
       <div
-        className={`lv-scroll${scrolled ? ' is-scrolled' : ''}`}
-        onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 52)}
+        ref={scrollRef}
+        className={`lv-scroll${scrolled ? ' is-scrolled' : ''}${scrolled === 2 ? ' is-compact' : ''}`}
+        onScroll={(e) => {
+          const y = e.currentTarget.scrollTop
+          setScrolled(y > COMPACT_AT ? 2 : y > SCROLLED_AT ? 1 : 0)
+        }}
       >
         <header className="lv-titlerow">
           <h1 className="lv-title">List</h1>
@@ -435,7 +689,8 @@ export function ListView() {
           </button>
         </header>
 
-        <div className="lv-sticky">
+        {/* Segment, search and filter chips stay pinned; hall headers stick under them. */}
+        <div className="lv-sticky" ref={stackRef}>
           <div className="seg lv-seg" role="group" aria-label="List view">
             <button type="button" aria-pressed={view === 'mine'} onClick={() => setSettings({ listView: 'mine' })}>
               My list <span className="lv-seg-n">{counts.mine}</span>
@@ -474,55 +729,55 @@ export function ListView() {
               <IconPlus width={22} height={22} strokeWidth={2.6} />
             </button>
           </div>
-        </div>
 
-        <div className="chips lv-chips" role="toolbar" aria-label="Filters">
-          <button
-            type="button"
-            className={`chip lv-chip-filters${hiddenActive ? ' is-active' : ''}`}
-            aria-haspopup="dialog"
-            onClick={() => setFiltersOpen(true)}
-          >
-            <IconSliders width={16} height={16} strokeWidth={2.2} />
-            Filters
-            {hiddenActive > 0 && <span className="lv-chip-n">{hiddenActive}</span>}
-          </button>
-          {focusHalls && (
-            <button type="button" className="chip" aria-pressed="true" onClick={() => navigate('list')} aria-label="Remove hall filter">
-              {[...focusHalls].map(hallName).join(' ')}
-              <IconClose width={12} height={12} strokeWidth={3} />
+          <div className="chips lv-chips" role="toolbar" aria-label="Filters">
+            <button
+              type="button"
+              className={`chip lv-chip-filters${hiddenActive ? ' is-active' : ''}`}
+              aria-haspopup="dialog"
+              onClick={() => setFiltersOpen(true)}
+            >
+              <IconSliders width={16} height={16} strokeWidth={2.2} />
+              Filters
+              {hiddenActive > 0 && <span className="lv-chip-n">{hiddenActive}</span>}
             </button>
-          )}
-          <button type="button" className="chip" aria-pressed={filters.mustOnly} onClick={() => setFilters((f) => ({ ...f, mustOnly: !f.mustOnly }))}>
-            <span className="dot dot-1 lv-chip-dot" aria-hidden />
-            Must
-          </button>
-          {barKinds.length > 1 &&
-            barKinds.map((k) => (
+            {focusHalls && (
+              <button type="button" className="chip" aria-pressed="true" onClick={() => navigate('list')} aria-label="Remove hall filter">
+                {[...focusHalls].map(hallName).join(' ')}
+                <IconClose width={12} height={12} strokeWidth={3} />
+              </button>
+            )}
+            <button type="button" className="chip" aria-pressed={filters.mustOnly} onClick={() => setFilters((f) => ({ ...f, mustOnly: !f.mustOnly }))}>
+              <span className="dot dot-1 lv-chip-dot" aria-hidden />
+              Must
+            </button>
+            {barKinds.length > 1 &&
+              barKinds.map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  className="chip"
+                  aria-pressed={filters.kinds.includes(k)}
+                  onClick={() => setFilters((f) => ({ ...f, kinds: toggleIn(f.kinds, k) }))}
+                >
+                  {KIND_CHIP[k]}
+                </button>
+              ))}
+            {barTags.map((g) => (
               <button
-                key={k}
+                key={g}
                 type="button"
                 className="chip"
-                aria-pressed={filters.kinds.includes(k)}
-                onClick={() => setFilters((f) => ({ ...f, kinds: toggleIn(f.kinds, k) }))}
+                aria-pressed={filters.tags.includes(g)}
+                onClick={() => setFilters((f) => ({ ...f, tags: toggleIn(f.tags, g) }))}
               >
-                {KIND_CHIP[k]}
+                {tagLabel(g)}
               </button>
             ))}
-          {barTags.map((g) => (
-            <button
-              key={g}
-              type="button"
-              className="chip"
-              aria-pressed={filters.tags.includes(g)}
-              onClick={() => setFilters((f) => ({ ...f, tags: toggleIn(f.tags, g) }))}
-            >
-              {tagLabel(g)}
+            <button type="button" className="chip" aria-pressed={filters.hideDone} onClick={() => setFilters((f) => ({ ...f, hideDone: !f.hideDone }))}>
+              Hide done
             </button>
-          ))}
-          <button type="button" className="chip" aria-pressed={filters.hideDone} onClick={() => setFilters((f) => ({ ...f, hideDone: !f.hideDone }))}>
-            Hide done
-          </button>
+          </div>
         </div>
 
         {view === 'mine' && counts.mine > 0 && (
@@ -549,7 +804,7 @@ export function ListView() {
       </div>
 
       {toast && (
-        <div className="toast" role="status" key={toast.text}>
+        <div className={`toast${toast.tone === 'tip' ? ' lv-toast-tip' : ''}`} role="status" key={toast.text}>
           {toast.tone === 'done' && (
             <span className="toast-check" aria-hidden>
               <IconCheck width={15} height={15} strokeWidth={3.2} />
@@ -700,7 +955,13 @@ type RowProps = {
   onOpen: (id: string) => void
   onStar: (t: TargetItem) => boolean
   onCheck: (t: TargetItem) => void
+  /** Press on ☆/✓: starts a drag over the column (a plain tap is a drag of one row). */
+  onPaint: (e: ReactPointerEvent<HTMLButtonElement>, t: TargetItem) => void
+  /** Values shown while a drag is live, before the store has them. */
+  overlay: Overlay
 }
+
+const noMenu = (e: { preventDefault: () => void }) => e.preventDefault()
 
 const STATUS_GLYPH: Record<TargetStatus, ReactNode> = {
   todo: null,
@@ -709,9 +970,14 @@ const STATUS_GLYPH: Record<TargetStatus, ReactNode> = {
   skipped: <span className="lv-check-dash" />,
 }
 
-const ListRow = memo(function ListRow({ t, r, mode, now, floor4, step, showHall, flash, onOpen, onStar, onCheck }: RowProps) {
+const ListRow = memo(function ListRow({ t, r, mode, now, floor4, step, showHall, flash, onOpen, onStar, onCheck, onPaint, overlay }: RowProps) {
+  // Only the rows a drag passes re-render while it is live.
+  const over = useSyncExternalStore(overlay.subscribe, () => overlay.get(t.id))
+  const picked = mode === 'browse' && over !== undefined ? over : t.picked
+  const status: TargetStatus =
+    mode === 'mine' && over !== undefined ? (over ? (t.status === 'todo' ? 'got' : t.status) : 'todo') : t.status
   const slot = t.times.length ? nextSlot(t, now) : null
-  const isTodo = t.status === 'todo'
+  const isTodo = status === 'todo'
   const display = r?.display || t.where
   const hall = showHall && r?.hall ? `${hallName(r.hall)}${floor4 ? ' 4F' : ''}` : null
   // At most two tiny badges: wall, then timed (with the next time).
@@ -728,9 +994,9 @@ const ListRow = memo(function ListRow({ t, r, mode, now, floor4, step, showHall,
     else if (t.tags.includes('timed')) badges.push(<span key="t" className="lv-badge">Timed</span>)
   }
   return (
-    <li className={`lv-row${isTodo ? '' : ` is-done is-${t.status}`}${flash ? ' is-flash' : ''}`} data-row-id={t.id}>
+    <li className={`lv-row${isTodo ? '' : ` is-done is-${status}`}${flash ? ' is-flash' : ''}`} data-row-id={t.id}>
       <button type="button" className="lv-main" onClick={() => onOpen(t.id)}>
-        <span className={`lv-av prio-${t.picked ? t.priority : 'none'}`} role="img" aria-label={t.picked ? PRIORITY_LABEL[t.priority] : 'Not in My list'}>
+        <span className={`lv-av prio-${picked ? t.priority : 'none'}`} role="img" aria-label={picked ? PRIORITY_LABEL[t.priority] : 'Not in My list'}>
           <Avatar item={t} size={34} />
           {step !== undefined && <span className="lv-step">{step}</span>}
         </span>
@@ -745,16 +1011,19 @@ const ListRow = memo(function ListRow({ t, r, mode, now, floor4, step, showHall,
               <span className="lv-hall">{hall}</span>
             </>
           )}
-          {!isTodo && <span className="lv-status">{STATUS_LABEL[t.status]}</span>}
+          {!isTodo && <span className="lv-status">{STATUS_LABEL[status]}</span>}
           {badges.slice(0, 2)}
         </span>
       </button>
       {mode === 'browse' ? (
         <button
           type="button"
-          className={`lv-trail lv-star${t.picked ? ' is-on' : ''}`}
-          aria-pressed={t.picked}
-          aria-label={t.picked ? `Remove ${t.name} from My list` : `Add ${t.name} to My list`}
+          className={`lv-trail lv-star${picked ? ' is-on' : ''}`}
+          data-id={t.id}
+          onPointerDown={(e) => onPaint(e, t)}
+          onContextMenu={noMenu}
+          aria-pressed={picked}
+          aria-label={picked ? `Remove ${t.name} from My list` : `Add ${t.name} to My list`}
           onClick={(e) => {
             const el = e.currentTarget
             // pick animation: a data attribute, so React's className updates keep it
@@ -764,17 +1033,20 @@ const ListRow = memo(function ListRow({ t, r, mode, now, floor4, step, showHall,
             if (e.animationName === 'star-pop') delete e.currentTarget.dataset.pop
           }}
         >
-          <IconStar filled={t.picked} width={26} height={26} strokeWidth={1.9} />
+          <IconStar filled={picked} width={26} height={26} strokeWidth={1.9} />
         </button>
       ) : (
         <button
           type="button"
           className="lv-trail lv-check"
+          data-id={t.id}
+          onPointerDown={(e) => onPaint(e, t)}
+          onContextMenu={noMenu}
           aria-pressed={!isTodo}
           aria-label={isTodo ? `Got it: ${t.name}` : `Mark ${t.name} as to do`}
           onClick={() => onCheck(t)}
         >
-          <span className="lv-check-ring">{STATUS_GLYPH[t.status]}</span>
+          <span className="lv-check-ring">{STATUS_GLYPH[status]}</span>
         </button>
       )}
     </li>
