@@ -1070,11 +1070,10 @@ export function MapView({ active }: { active: boolean }) {
               showToast({ text: 'Tip: drag up or down with two fingers to tilt the map.' })
             }
           }}
-          aria-label={tilted ? 'Flat map (2D)' : 'Tilt the map (3D): 4F stacked above 1F'}
+          aria-label={tilted ? 'Showing 3D. Switch to the flat map (2D)' : 'Showing 2D. Switch to 3D: 4F stacked above 1F'}
         >
-          {/* Says what a tap switches to. (D19; a half-finished tilt used to leave a flat-looking
-              map reading "2D". Tilt now never stops in between, so the label always matches.) */}
-          {tilted ? '2D' : '3D'}
+          {/* Shows the mode you're in (owner's call): flat map "2D", tilted "3D". */}
+          {tilted ? '3D' : '2D'}
         </button>
         <button
           type="button"
