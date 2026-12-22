@@ -42,9 +42,9 @@
  ],
  "blockIndex": [
   { "hall": "E1", "area": "東", "block": "ア", "from": 1, "to": 39 },
-  { "hall": "E1", "area": "東", "blocks": "イウエオカキクケコサシス" },
+  { "hall": "E1", "area": "東", "blocks": "イウエオカキクケコサシ" },
   { "hall": "E2", "area": "東", "block": "ア", "from": 40, "to": 56 },
-  { "hall": "E2", "area": "東", "blocks": "セソタチツテトナニヌネノハ" },
+  { "hall": "E2", "area": "東", "blocks": "スセソタチツテトナニヌネノハ" },
   { "hall": "E3", "area": "東", "block": "ア", "from": 57, "to": 95 },
   { "hall": "E3", "area": "東", "blocks": "ヒフヘホマミムメモヤユ" },
   { "hall": "E7", "area": "東", "blocks": "ABCDEFGHIJKLMNOPQRSTUVW" },
@@ -55,7 +55,7 @@
   { "hall": "S2", "area": "南", "block": "a", "from": 1, "to": 32 },
   { "hall": "S2", "area": "南", "blocks": "bcdefghij" }
  ],
- "blockIndexNote": "Official ranges are written as イ〜ス, セ〜ハ, ヒ〜ヨ, A〜W, つ〜め, あ〜ち, k〜t, b〜j. The 'blocks' strings expand each range in gojūon / alphabetical order. East halls were checked against the C109 map PDFs on 2026-12-19: every letter is present except ヨ, which is not on the map (E3 has 11 islands, ヒ〜ユ), so it is removed. West/South are not yet checked. Blocks are case-sensitive: 東A (E7) differs from 南a (South).",
+ "blockIndexNote": "Official ranges are written as イ〜ス, セ〜ハ, but C109's placement notices put ス in 東2 (「“ス”ブロック－NN (東２ホール)」 for ス01-ス42), so ス is listed in E2; ヒ〜ヨ, A〜W, つ〜め, あ〜ち, k〜t, b〜j. The 'blocks' strings expand each range in gojūon / alphabetical order. East halls were checked against the C109 map PDFs on 2026-12-19: every letter is present except ヨ, which is not on the map (E3 has 11 islands, ヒ〜ユ), so it is removed. West/South are not yet checked. Blocks are case-sensitive: 東A (E7) differs from 南a (South).",
  "closedBlocks": [
   { "days": [3], "hall": "E1", "area": "東", "blocks": "イ", "source": "MAPS", "note": "「イ」ブロック3日目はありません (printed on the C109 E1-3 map)" },
   { "days": [3], "hall": "E7", "area": "東", "blocks": "NO", "source": "MAPS", "note": "「N・O」ブロック3日目はありません (printed on the C109 E7 map)" },

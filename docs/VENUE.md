@@ -40,14 +40,16 @@ Hours: circles 10:30–16:00 every day. Corporate booths 10:30–17:00 on days 1
 ### Block → hall (C109) [official, genre page "ホール別ジャンル配置"]
 | Hall | Blocks |
 |---|---|
-| E1 | ア01–39, イ〜ス |
-| E2 | ア40–56, セ〜ハ |
+| E1 | ア01–39, イ〜シ (official range イ〜ス, but see ス below) |
+| E2 | ア40–56, ス〜ハ (official range セ〜ハ) |
 | E3 | ア57–95, ヒ〜ヨ |
 | E7 | A〜W (uppercase) |
 | W1 | つ〜め |
 | W2 | あ〜ち |
 | S1 | a33–54, k〜t (lowercase) |
 | S2 | a01–32, b〜j |
+
+Block ス sits under the E1/E2 partition. The genre page lists it in the E1 range (イ〜ス), but C109's placement notices print 「“ス”ブロック－NN (東２ホール)」 for ス01–ス42, so we list it in E2 (D26).
 
 `ア` (East) and `a` (South) are wall blocks split across halls by number.
 `A` (East 7) and `a` (South) are different blocks, so parsing must be case-sensitive.

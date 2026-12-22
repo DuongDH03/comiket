@@ -3,14 +3,14 @@
 ## Status
 - **Updated:** 2026-12-20 (evening)
 - **Phase:** P1 done and deployed (https://duongdh03.github.io/comiket/). Layouts traced for East, West 1/2 and the corporate booths (W3/W4/S3/S4); South 1/2 is hall-level only. P3-lite route order, P4-lite spot sharing, the 2.5D/3D map with the station walk (D19, D20, D23), the guide with "?" help, and the List's drag-to-star, pinned filters and plain-text list sharing (D24) are built and WebKit-verified.
-- **Data:** 516 Day 3 candidates (490 circles, 446 confirmed), after the X display-name pass (log (al)).
+- **Data:** 549 Day 3 candidates (523 circles, 479 confirmed), after the X post pass (log (ap)). Block ス is in East 2 (D26).
 - **Next:**
   - The owner tests on real phones (P1.11): installed app, Messenger copy/paste of spots and lists between two phones, drag-to-star, GPS, the guide.
   - Candidates for the last build days (owner picks): split the list between members (P4.1), smarter route order (P3.2: sell-out and timed items first), skip/sold-out re-plan (P3.3), budget, South 1/2 layout, build-time avatar URLs.
   - Freeze by 12/27; install and load on all 5 phones by 12/28.
 - **Deadline pressure:** C109 Day 3 is **Thu 12/31**, 11 days away.
 - **Blockers / owner input needed:**
-  - Recheck items in [research/C109.md](research/C109.md) → "Recheck before the event" (46 `likely` circles, block ス East 1 vs 2, お品書き posts from 12/24).
+  - Recheck items in [research/C109.md](research/C109.md) → "Recheck before the event" (`likely` circles, お品書き posts from 12/24).
 
 ## Timeline (proposal)
 | By | Milestone | Must-have for C109? |
@@ -256,3 +256,4 @@ One line per session: date, what changed, anything migrating.
 - 2026-12-22 (am): **Avatar URLs baked at build time (D25).** fxtwitter answered "not found" for every account today and vxtwitter refuses browser requests, so phone lookups (one per second, long backoff) couldn't load new avatars and "Avatars for offline" took 10+ minutes. New `tools/research/bake_avatars.py` looks up every seed handle from a script (rotating fxtwitter v1/v2 and vxtwitter, short timeout, second pass) → `data/events/c109/c109.avatars.json` (`avatars/1`: 497 pictures for 498 handles, the 499th is suspended; 46.6 kB, 14.4 kB gzip, lazy chunk). The app uses a stored picture first, else the baked one, and never looks baked handles up (`withBaked`); "Avatars for offline" downloads six at once. WebKit iPhone 13: list avatars with no proxy calls; offline download 497 pictures in 42 s with one lookup (the suspended handle). Schema `schemas/avatars.schema.json`, DATA_FORMAT §8, CLAUDE.md command. Tests: baked path, stored-wins, case-insensitive handles; bundled.test covers the file.
 - 2026-12-22 (an): **Merged two circles listed twice** (two X accounts of one circle at one space: NRノワール/NRNOIR 東G07a, わくら/わくらスケベ絵 東A32a). `SAME_CIRCLE` in the seed generator keeps one entry and carries the other's links and tags. Seed 517 → 515.
 - 2026-12-22 (ao): **Added せの (東ウ33b)**, a locked X account the display-name pass had skipped; its display name and bio are public. Avatar baked (496 of 497 handles). Seed 515 → 516.
+- 2026-12-23 (ap): **+33 Day 3 circles from X posts, 102 circle names, block ス to East 2 (D26).** Yahoo!リアルタイム検索 (batched `ID:` queries over about 2,500 artist accounts, posts read in full via fxtwitter/vxtwitter) found circles that give their Day 3 space only in a post (33 entries; 全角14字 has two member accounts), the circle name for 102 entries that only had a pen name (pen name moves to author), and J9歌劇団's own post (now confirmed). Judgement entries carry notes: 紳士の教養 (東V34a, via voice actress 乙倉ゆい), 人間ごっこ (東H12ab, anthology contributor), ケンソウオガワ (東ス42a, `likely`, link card only). Ten placement notices print ス as 東２ホール, so ス moves from E1 to E2 in `event.json` and the layout (shifted about 4 m into E2, under the partition; the East extractor now shifts such blocks whole instead of clamping each cell). Avatars baked: 529 of 530 handles. Seed 516 → 549.

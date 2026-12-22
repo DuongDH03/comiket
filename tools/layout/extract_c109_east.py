@@ -65,14 +65,16 @@ DEFAULT_OUT = REPO / "data" / "events" / "c109" / "c109.layout.json"
 # e123.pdf (one page, halls left->right = 東3, 東2, 東1). Evidence: the block letters
 # printed in the central cross aisle (y ~ 318-345 pt) sit directly under these islands:
 #   ユ87 ヤ111 モ134 メ157 | ム200 ミ223 マ244 ホ266 ヘ288 フ309 ヒ331            (E3)
-#   ハ365 | ノ397 ネ421 ヌ444 ニ467 ナ489 | ト525 テ547 ツ570 チ592 タ614 ソ637 セ660 (E2)
-#   ス692 | シ722 サ744 コ767 ケ788 | ク822 キ845 カ867 オ890 エ913 ウ936 イ959      (E1)
+#   ハ365 | ノ397 ネ421 ヌ444 ニ467 ナ489 | ト525 テ547 ツ570 チ592 タ614 ソ637 セ660 | ス692 (E2)
+#   シ722 サ744 コ767 ケ788 | ク822 キ845 カ867 オ890 エ913 ウ936 イ959              (E1)
 # ハ, ノ, セ, ス are the short islands (24 rows per column) next to the hall partitions.
+# ス is drawn under the E1/E2 partition housing, but the official placement notices
+# (「木曜日 東地区 “ス”ブロック－NN (東２ホール)」, ス01-ス42) put it in 東2, so it is E2.
 # There is no ヨ anywhere on the C109 map (E3 has only 11 islands: ユ…メ, ム…ヒ).
 E123_ISLANDS = {
     "E3": "ユヤモメムミマホヘフヒ",
-    "E2": "ハノネヌニナトテツチタソセ",
-    "E1": "スシサコケクキカオエウイ",
+    "E2": "ハノネヌニナトテツチタソセス",
+    "E1": "シサコケクキカオエウイ",
 }
 # e7.pdf. Upper band (above the dotted cross line at y ~ 370) and lower band.
 # Evidence: letters printed under each island: M141 L173 K204 J235 I276 H308 G338 F380
@@ -131,9 +133,11 @@ WALL_RANGES = {
 #     centres of the partition housings drawn top and bottom (x 355.5-389.8 and
 #     665.6-699.9). Page/real scale is then 3.59, 3.51, 3.46 pt/m across E3, E2, E1 and
 #     3.43 pt/m along u, i.e. the shell is drawn nearly to scale.
-#   * ハ is drawn under the E2/E3 partition housing (its columns at x 361 and 370 are
-#     left of the partition at 372.6) but is listed in 東2 by the event blockIndex, so it
-#     ends up at v < 0 in E2 and is clamped to v = 0 (about 1-3 m). Reported by --check.
+#   * ハ and ス are drawn under the partition housings (ハ's columns at x 361 and 370 are
+#     left of the E2/E3 partition at 372.6; ス's at x 687 and 696 are right of the E1/E2
+#     partition at 682.8) but both are 東2, so their v falls just outside E2's 0..1.
+#     Such a block is shifted whole along v until its outer column is on the frame edge
+#     (about 1-4 m), so its two columns stay apart. Reported by --check.
 # E7 (e7.pdf). Orientation evidence: the page outline is a right trapezoid: long top
 # wall, long left wall, short bottom wall, slanted right wall. The OSM polygon in frame
 # coords has the same shape only with u = page x and v = page y (non-mirrored). Matching
@@ -384,12 +388,18 @@ def build_layout(blocks):
     out_blocks = []
     for (hall, letter), runs in blocks.items():
         out_runs = []
+        # A block drawn under a partition: shift it whole along v into the frame.
+        vs = [to_uv(hall, x, y)[1] for run in runs for _, x, y in run]
+        dv = (0.999 - max(vs)) if max(vs) > 1.0 else (0.001 - min(vs)) if min(vs) < 0.0 else 0.0
         for run in runs:
             run = sorted(run)
             uvs = []
             for n, x, y in run:
                 u, v = to_uv(hall, x, y)
+                v += dv
                 cu, cv = min(1.0, max(0.0, u)), min(1.0, max(0.0, v))
+                if dv and n == run[0][0]:
+                    clamped.append((hall, letter, f"shifted v by {dv:+.4f}"))
                 if (cu, cv) != (u, v):
                     clamped.append((hall, letter, n, round(u, 4), round(v, 4)))
                 uvs.append((cu, cv))

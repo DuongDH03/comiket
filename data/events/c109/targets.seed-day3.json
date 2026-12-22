@@ -2,7 +2,7 @@
  "schema": "targets/1",
  "event": "c109",
  "exportedAt": null,
- "note": "SEED from research on 2026-12-19, extended from circles' own X posts on 2026-12-20 and their X display names on 2026-12-22. Public candidates, bundled behind Load candidates (D4). Check 'likely'/'unverified' entries against the Webカタログ before the event.",
+ "note": "SEED from research on 2026-12-19, extended from circles' own X posts (2026-12-20, 2026-12-23) and their X display names (2026-12-22). Public candidates, bundled behind Load candidates (D4). Check 'likely'/'unverified' entries against the Webカタログ before the event.",
  "items": [
   {
    "id": "circle-kedama-gyuunyuu",
@@ -1369,7 +1369,7 @@
     "top-seller"
    ],
    "times": [],
-   "notes": "#16 Day 3 sales rank (aggregator)",
+   "notes": "#16 Day 3 sales rank (aggregator). Own X: 「J9歌劇団、冬コミ 3日目(木)東1ホール ウ49abです。」",
    "links": [
     "https://comicmarket-labo.com/c109/circle/24011523/",
     "https://x.com/JAKE_jsck"
@@ -1378,9 +1378,10 @@
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "likely",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/JAKE_jsck/status/2118664352354197925",
      "https://comicmarket-labo.com/c109/circle/24011523/"
     ]
    }
@@ -4246,7 +4247,7 @@
     "game"
    ],
    "times": [],
-   "notes": "Series: ブルーアーカイブ, 艦これ. Post says 東2ホール, but block ス is in E1 per event.json; hall set to E1, check Own X: 「「しぐにゃん」は 🩵木曜日 東地区 東2ホール  ス48ab🩵 に配置されました。」",
+   "notes": "Series: ブルーアーカイブ, 艦これ. Own X: 「「しぐにゃん」は 🩵木曜日 東地区 東2ホール  ス48ab🩵 に配置されました。」",
    "links": [
     "https://x.com/shiguneko",
     "https://x.com/shiguneko/status/2118619164642586739"
@@ -4917,7 +4918,7 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Seen via sotwe.com mirror; a search summary says its notice reads Thursday East ス-14b (East Hall 2). The circle writes 東2, but ス is an East 1 block in our block index (イ〜ス = E1) and in third-party guides; hall set as the circle states (E2). メメ屋 (@meme50) also writes 東ス17ab (東２). Two circles agree that ス is in 東2, so our blockIndex (ス = E1) may be wrong; check against the map PDF Own X: 「ミコジン@C109(木)東2-ス14b」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
+   "notes": "X display name (own profile), as indexed by web search on 2026-12-20. Seen via sotwe.com mirror; a search summary says its notice reads Thursday East ス-14b (East Hall 2). Own X: 「ミコジン@C109(木)東2-ス14b」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)",
    "links": [
     "https://x.com/huhuhu13422",
     "https://x.com/huhuhu13422"
@@ -6930,7 +6931,7 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-20. Bio: 「未成年はフォローしないでね🔞」. HALL CONFLICT: the circle writes (東２) for ス, while our blockIndex puts ス in E1. Hall set as the circle states; see the ミコジン/みじ屋 entry, which also says ス = 東2 Own X: 「メメ50●C109木曜東ス－17ab (東２)」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-20. Bio: 「未成年はフォローしないでね🔞」. Own X: 「メメ50●C109木曜東ス－17ab (東２)」",
    "links": [
     "https://x.com/meme50",
     "https://x.com/meme50"
@@ -7158,7 +7159,7 @@
   {
    "id": "circle-jovejun",
    "kind": "circle",
-   "name": "じょぶじゅん。JoveJun",
+   "name": "じゃじゅじょ",
    "nameAlt": null,
    "author": "じょぶじゅん。JoveJun",
    "day": 3,
@@ -7168,17 +7169,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「じょぶじゅん。𝕁𝕠𝕧𝕖𝕁𝕦𝕟＠コミケ3日目”東ス05ab”」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「じょぶじゅん。𝕁𝕠𝕧𝕖𝕁𝕦𝕟＠コミケ3日目”東ス05ab”」 Circle name from own X post: 「◎貴方のサークル「じゃじゅじょ」は、木曜日 東地区 東２ホール ス05ab に配置されました。」",
    "links": [
-    "https://x.com/JoveJun"
+    "https://x.com/JoveJun",
+    "https://x.com/JoveJun/status/2118615445599305922"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/JoveJun/status/2118615445599305922",
      "https://x.com/JoveJun"
     ]
    }
@@ -7387,7 +7390,7 @@
   {
    "id": "circle-toku-dosukebe",
    "kind": "circle",
-   "name": "とく",
+   "name": "でんきねこ",
    "nameAlt": null,
    "author": "とく",
    "day": 3,
@@ -7397,17 +7400,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「とく@３日目-東1シ60a」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「とく@３日目-東1シ60a」 Circle name from own X post: 「◎貴方のサークル「でんきねこ」は、木曜日 東地区 東１ホール シ60a に配置されました。」",
    "links": [
-    "https://x.com/toku_dosukebe"
+    "https://x.com/toku_dosukebe",
+    "https://x.com/toku_dosukebe/status/2118665225067208910"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/toku_dosukebe/status/2118665225067208910",
      "https://x.com/toku_dosukebe"
     ]
    }
@@ -7415,7 +7420,7 @@
   {
    "id": "circle-sq-kyomu",
    "kind": "circle",
-   "name": "しるばれ",
+   "name": "冷凍カフェテラス",
    "nameAlt": null,
    "author": "しるばれ",
    "day": 3,
@@ -7427,17 +7432,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Also on Day 1: 東タ45b. Own X: 「しるばれ🎨🔞C109東2タ45b(火)/東7H01b(木)」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Also on Day 1: 東タ45b. Own X: 「しるばれ🎨🔞C109東2タ45b(火)/東7H01b(木)」 Circle name from own X post: 「◎貴方のサークル「冷凍カフェテラス」は、火曜日 東地区 東２ホール タ45b に配置されました。 ◎貴方のサークル「冷凍カフェテラス」は、木曜日 東地区 東７ホール Ｈ01b に配置されました。」",
    "links": [
-    "https://x.com/sq_kyomu"
+    "https://x.com/sq_kyomu",
+    "https://x.com/sq_kyomu/status/2118675514290508070"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/sq_kyomu/status/2118675514290508070",
      "https://x.com/sq_kyomu"
     ]
    }
@@ -7589,7 +7596,7 @@
   {
    "id": "circle-mega-muska",
    "kind": "circle",
-   "name": "メツブシ",
+   "name": "metu",
    "nameAlt": null,
    "author": "メツブシ",
    "day": 3,
@@ -7601,17 +7608,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「メツブシ🐏3日目東1サ37a」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「メツブシ🐏3日目東1サ37a」 Circle name from own X post: 「あなたのサークル「metu」は、コミックマーケット109で「木曜日 東地区 “サ”ブロック－37a (東１ホール)」に配置されました！コミケWebカタログにてサークル情報ページ公開中です！ https://webcatalog-auth.circle.ms/Perma/Circle/10506008/ #C109Web…」",
    "links": [
-    "https://x.com/mega_muska"
+    "https://x.com/mega_muska",
+    "https://x.com/mega_muska/status/2119717637085429965"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/mega_muska/status/2119717637085429965",
      "https://x.com/mega_muska"
     ]
    }
@@ -7647,7 +7656,7 @@
   {
    "id": "circle-osunudesu",
    "kind": "circle",
-   "name": "おすぬ",
+   "name": "おすぬ屋",
    "nameAlt": null,
    "author": "おすぬ",
    "day": 3,
@@ -7659,17 +7668,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「おすぬ🔞C109_３日目東２_ナ10b」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「おすぬ🔞C109_３日目東２_ナ10b」 Circle name from own X post: 「◎貴方のサークル「おすぬ屋」は、木曜日 東地区 東２ホール ナ10b に配置されました。」",
    "links": [
-    "https://x.com/Osunudesu"
+    "https://x.com/Osunudesu",
+    "https://x.com/Osunudesu/status/2118616470687305898"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/Osunudesu/status/2118616470687305898",
      "https://x.com/Osunudesu"
     ]
    }
@@ -7737,7 +7748,7 @@
   {
    "id": "circle-mitarashikousei",
    "kind": "circle",
-   "name": "みたらし侯成",
+   "name": "みたらし倶楽部",
    "nameAlt": null,
    "author": "みたらし侯成",
    "day": 3,
@@ -7749,17 +7760,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「みたらし侯成＠3日目(木)西あ-37ab」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「みたらし侯成＠3日目(木)西あ-37ab」 Circle name from own X post: 「あなたのサークル「みたらし倶楽部」は、コミックマーケット109で「木曜日 西地区 “あ”ブロック－37ab (西２ホール)」に配置されました！」",
    "links": [
-    "https://x.com/mitarashikousei"
+    "https://x.com/mitarashikousei",
+    "https://x.com/mitarashikousei/status/2118647196971405487"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/mitarashikousei/status/2118647196971405487",
      "https://x.com/mitarashikousei"
     ]
    }
@@ -7767,7 +7780,7 @@
   {
    "id": "circle-creamiyabi-0303",
    "kind": "circle",
-   "name": "成瀬みやび",
+   "name": "砂肝ショートケーキ",
    "nameAlt": null,
    "author": "成瀬みやび",
    "day": 3,
@@ -7777,17 +7790,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「成瀬みやび💜 C109 12/31 西1【て06ab】」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「成瀬みやび💜 C109 12/31 西1【て06ab】」 Circle name from own X post: 「あなたのサークル「砂肝ショートケーキ」は、コミックマーケット109で「木曜日 西地区 “て”ブロック－06ab (西１ホール)」に配置されました！コミケWebカタログにてサークル情報ページ公開中です！ https://webcatalog-auth.circle.ms/Perma/Circle/10479114/ #C…」",
    "links": [
-    "https://x.com/creamiyabi_0303"
+    "https://x.com/creamiyabi_0303",
+    "https://x.com/creamiyabi_0303/status/2118645084149424416"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/creamiyabi_0303/status/2118645084149424416",
      "https://x.com/creamiyabi_0303"
     ]
    }
@@ -7795,7 +7810,7 @@
   {
    "id": "circle-sirokuma-shake",
    "kind": "circle",
-   "name": "白クマシェイク",
+   "name": "北極大陸",
    "nameAlt": null,
    "author": "白クマシェイク",
    "day": 3,
@@ -7805,17 +7820,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Also on Day 1: 西の27ab. Own X: 「白クマシェイク🐻‍❄️C109 1日目西1の27ab / 3日目西1め70ab」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Also on Day 1: 西の27ab. Own X: 「白クマシェイク🐻‍❄️C109 1日目西1の27ab / 3日目西1め70ab」 Circle name from own X post: 「◎貴方のサークル「北極大陸」は、木曜日 西地区 西１ホール め70ab に配置されました。」",
    "links": [
-    "https://x.com/sirokuma_shake"
+    "https://x.com/sirokuma_shake",
+    "https://x.com/sirokuma_shake/status/2118619169860317592"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/sirokuma_shake/status/2118619169860317592",
      "https://x.com/sirokuma_shake"
     ]
    }
@@ -7823,7 +7840,7 @@
   {
    "id": "circle-ijnw",
    "kind": "circle",
-   "name": "ももみゃ",
+   "name": "ももみゃー部",
    "nameAlt": null,
    "author": "ももみゃ",
    "day": 3,
@@ -7835,17 +7852,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「ももみゃ🍑🔞@木曜日東1サ12a」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「ももみゃ🍑🔞@木曜日東1サ12a」 Circle name from own X post: 「◎貴方のサークル「ももみゃー部」は、木曜日 東地区 東１ホール サ12a に配置されました。」",
    "links": [
-    "https://x.com/_ijnw"
+    "https://x.com/_ijnw",
+    "https://x.com/_ijnw/status/2118615848529351066"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/_ijnw/status/2118615848529351066",
      "https://x.com/_ijnw"
     ]
    }
@@ -7853,7 +7872,7 @@
   {
    "id": "circle-tamagonoumami",
    "kind": "circle",
-   "name": "にえたまご",
+   "name": "煮卵御膳",
    "nameAlt": null,
    "author": "にえたまご",
    "day": 3,
@@ -7865,17 +7884,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Bio: 「🔞主に長身女性優位漫画を描いています。18以下フォロー❌️ 【連絡✉️・実績・電子書籍リンク】https://lit.link/nietamago  【FANBOX】https://nietamago.fanbox.cc/」. Own X: 「にえたまご🥚3日目 東2 テ-53a」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Bio: 「🔞主に長身女性優位漫画を描いています。18以下フォロー❌️ 【連絡✉️・実績・電子書籍リンク】https://lit.link/nietamago  【FANBOX】https://nietamago.fanbox.cc/」. Own X: 「にえたまご🥚3日目 東2 テ-53a」 Circle name from own X post: 「◎貴方のサークル「煮卵御膳」は、木曜日 東地区 東２ホール テ53a に配置されました。」",
    "links": [
-    "https://x.com/tamagonoumami"
+    "https://x.com/tamagonoumami",
+    "https://x.com/tamagonoumami/status/2118622611693601238"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/tamagonoumami/status/2118622611693601238",
      "https://x.com/tamagonoumami"
     ]
    }
@@ -7911,7 +7932,7 @@
   {
    "id": "circle-hokuwasu",
    "kind": "circle",
-   "name": "siu",
+   "name": "ホクロを忘れるな.",
    "nameAlt": null,
    "author": "siu",
    "day": 3,
@@ -7923,17 +7944,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「siu@冬コミ3日目 東1カ55b」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「siu@冬コミ3日目 東1カ55b」 Circle name from own X post: 「◎貴方のサークル「ホクロを忘れるな.」は、木曜日 東地区 東１ホール カ55b に配置されました。」",
    "links": [
-    "https://x.com/hokuwasu"
+    "https://x.com/hokuwasu",
+    "https://x.com/hokuwasu/status/2118623670298169690"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/hokuwasu/status/2118623670298169690",
      "https://x.com/hokuwasu"
     ]
    }
@@ -7969,7 +7992,7 @@
   {
    "id": "circle-kisa-kishowto",
    "kind": "circle",
-   "name": "KI紗",
+   "name": "稀少灯",
    "nameAlt": null,
    "author": "KI紗",
    "day": 3,
@@ -7979,17 +8002,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「KI紗🕊️C109三日目東7U-17b」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「KI紗🕊️C109三日目東7U-17b」 Circle name from own X post: 「あなたのサークル「稀少灯」は、コミックマーケット109で「木曜日 東地区 “Ｕ”ブロック－17b (東７ホール)」に配置されました！」",
    "links": [
-    "https://x.com/KIsa_kishowto"
+    "https://x.com/KIsa_kishowto",
+    "https://x.com/KIsa_kishowto/status/2118647932618711105"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/KIsa_kishowto/status/2118647932618711105",
      "https://x.com/KIsa_kishowto"
     ]
    }
@@ -8115,7 +8140,7 @@
   {
    "id": "circle-7thslv",
    "kind": "circle",
-   "name": "浅妃",
+   "name": "純銀星",
    "nameAlt": null,
    "author": "浅妃",
    "day": 3,
@@ -8125,17 +8150,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「浅妃🌸冬ｺﾐ3日目【ヌ01b】」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「浅妃🌸冬ｺﾐ3日目【ヌ01b】」 Circle name from own X post: 「◎貴方のサークル「純銀星」は、木曜日 東地区 東２ホール ヌ01b に配置されました。」",
    "links": [
-    "https://x.com/7thslv"
+    "https://x.com/7thslv",
+    "https://x.com/7thslv/status/2118626036648915087"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/7thslv/status/2118626036648915087",
      "https://x.com/7thslv"
     ]
    }
@@ -8201,7 +8228,7 @@
   {
    "id": "circle-amidosansyoku",
    "kind": "circle",
-   "name": "三色網戸。",
+   "name": "乙女気分",
    "nameAlt": null,
    "author": "三色網戸。",
    "day": 3,
@@ -8211,17 +8238,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「三色網戸。3日目東ウ01ab」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「三色網戸。3日目東ウ01ab」 Circle name from own X post: 「◎貴方のサークル「乙女気分」は、木曜日 東地区 東１ホール ウ01ab に配置されました。」",
    "links": [
-    "https://x.com/amidosansyoku"
+    "https://x.com/amidosansyoku",
+    "https://x.com/amidosansyoku/status/2118615520740270197"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/amidosansyoku/status/2118615520740270197",
      "https://x.com/amidosansyoku"
     ]
    }
@@ -8229,7 +8258,7 @@
   {
    "id": "circle-gomieros",
    "kind": "circle",
-   "name": "えっちな肉棒大回転祭",
+   "name": "流刑地",
    "nameAlt": null,
    "author": "えっちな肉棒大回転祭",
    "day": 3,
@@ -8241,17 +8270,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「えっちな肉棒大回転祭＠3日目東２ テ08b」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「えっちな肉棒大回転祭＠3日目東２ テ08b」 Circle name from own X post: 「◎貴方のサークル「流刑地」は、木曜日 東地区 東２ホール テ08b に配置されました。」",
    "links": [
-    "https://x.com/gomieros"
+    "https://x.com/gomieros",
+    "https://x.com/gomieros/status/2118672847275192424"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/gomieros/status/2118672847275192424",
      "https://x.com/gomieros"
     ]
    }
@@ -8349,7 +8380,7 @@
   {
    "id": "circle-namakomoon",
    "kind": "circle",
-   "name": "黒なまこ",
+   "name": "海のあとりえ",
    "nameAlt": null,
    "author": "黒なまこ",
    "day": 3,
@@ -8359,17 +8390,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「黒なまこ🔸C109(木)西1な07ab」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「黒なまこ🔸C109(木)西1な07ab」 Circle name from own X post: 「◎貴方のサークル「海のあとりえ」は、木曜日 西地区 西１ホール な07ab に配置されました。」",
    "links": [
-    "https://x.com/NamakoMoon"
+    "https://x.com/NamakoMoon",
+    "https://x.com/NamakoMoon/status/2118644585576780215"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/NamakoMoon/status/2118644585576780215",
      "https://x.com/NamakoMoon"
     ]
    }
@@ -8433,7 +8466,7 @@
   {
    "id": "circle-sumiya103",
    "kind": "circle",
-   "name": "スミヤ",
+   "name": "furuike",
    "nameAlt": null,
    "author": "スミヤ",
    "day": 3,
@@ -8443,17 +8476,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「スミヤ✒︎3日目東1【エ01b】」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「スミヤ✒︎3日目東1【エ01b】」 Circle name from own X post: 「◎貴方のサークル「furuike」は、木曜日 東地区 東１ホール エ01b に配置されました。」",
    "links": [
-    "https://x.com/sumiya103"
+    "https://x.com/sumiya103",
+    "https://x.com/sumiya103/status/2118618213454066033"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/sumiya103/status/2118618213454066033",
      "https://x.com/sumiya103"
     ]
    }
@@ -8491,7 +8526,7 @@
   {
    "id": "circle-eight110",
    "kind": "circle",
-   "name": "伊藤エイト",
+   "name": "エイトビート",
    "nameAlt": null,
    "author": "伊藤エイト",
    "day": 3,
@@ -8501,17 +8536,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「伊藤エイト@C109 3日目(木)東カ-30b」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「伊藤エイト@C109 3日目(木)東カ-30b」 Circle name from own X post: 「貴方のサークル「エイトビート」は、木曜日 東地区 東１ホール カ30b に配置されました。」",
    "links": [
-    "https://x.com/eight110"
+    "https://x.com/eight110",
+    "https://x.com/eight110/status/2118625305590137015"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/eight110/status/2118625305590137015",
      "https://x.com/eight110"
     ]
    }
@@ -8519,7 +8556,7 @@
   {
    "id": "circle-taketatetakeya",
    "kind": "circle",
-   "name": "竹掛竹や",
+   "name": "竹立掛屋",
    "nameAlt": null,
    "author": "竹掛竹や",
    "day": 3,
@@ -8529,17 +8566,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「竹掛竹や＠3日目(木) 西２ち01a」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「竹掛竹や＠3日目(木) 西２ち01a」 Circle name from own X post: 「◎貴方のサークル「竹立掛屋」は、木曜日 西地区 西２ホール ち01a に配置されました。」",
    "links": [
-    "https://x.com/taketatetakeya"
+    "https://x.com/taketatetakeya",
+    "https://x.com/taketatetakeya/status/2118624511952400769"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/taketatetakeya/status/2118624511952400769",
      "https://x.com/taketatetakeya"
     ]
    }
@@ -8663,7 +8702,7 @@
   {
    "id": "circle-toin-oekaki",
    "kind": "circle",
-   "name": "といん",
+   "name": "いーといん",
    "nameAlt": null,
    "author": "といん",
    "day": 3,
@@ -8675,17 +8714,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「といん🔞c109三日目東キ52ab」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「といん🔞c109三日目東キ52ab」 Circle name from own X post: 「◎あなたのサークル「いーといん」は、コミックマーケット109で「木曜日 東地区 “キ” ブロック 52ab(東1ホール)」に配置されました！」",
    "links": [
-    "https://x.com/toin_oekaki"
+    "https://x.com/toin_oekaki",
+    "https://x.com/toin_oekaki/status/2118651536398315686"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/toin_oekaki/status/2118651536398315686",
      "https://x.com/toin_oekaki"
     ]
    }
@@ -8693,7 +8734,7 @@
   {
    "id": "circle-muronagachashu",
    "kind": "circle",
-   "name": "室永叉焼",
+   "name": "ハイブリッド事務室",
    "nameAlt": null,
    "author": "室永叉焼",
    "day": 3,
@@ -8703,17 +8744,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「室永叉焼＠冬コミ 3日目 東１ キ13a」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「室永叉焼＠冬コミ 3日目 東１ キ13a」 Circle name from own X post: 「◎貴方のサークル「ハイブリッド事務室」は、木曜日 東地区 東１ホール キ13a に配置されました。」",
    "links": [
-    "https://x.com/muronagachashu"
+    "https://x.com/muronagachashu",
+    "https://x.com/muronagachashu/status/2118684202216644840"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/muronagachashu/status/2118684202216644840",
      "https://x.com/muronagachashu"
     ]
    }
@@ -8833,7 +8876,7 @@
   {
    "id": "circle-oosawarasadao",
    "kind": "circle",
-   "name": "さだお",
+   "name": "んほぉおおおぉおおおおおおお",
    "nameAlt": null,
    "author": "さだお",
    "day": 3,
@@ -8843,17 +8886,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Wall (ア block). Circle name unknown; pen name used. Own X: 「さだお　三日目 東地区 “ア”56ab (東２ホール)」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Wall (ア block). Own X: 「さだお　三日目 東地区 “ア”56ab (東２ホール)」 Circle name from own X post: 「あなたのサークル「んほぉおおおぉおおおおおおお」は、コミックマーケット109で「木曜日 東地区 “ア”ブロック－56ab (東２ホール)」に配置されました！」",
    "links": [
-    "https://x.com/oosawarasadao"
+    "https://x.com/oosawarasadao",
+    "https://x.com/oosawarasadao/status/2118678343717707893"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/oosawarasadao/status/2118678343717707893",
      "https://x.com/oosawarasadao"
     ]
    }
@@ -8903,17 +8948,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「しっとりボウズ🔞C109 3日目東テ22b」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「しっとりボウズ🔞C109 3日目東テ22b」 Circle name from own X post: 「◎貴方のサークル「しっとりボウズ」は、木曜日 東地区 東２ホール テ22b に配置されました。」",
    "links": [
-    "https://x.com/bouzu220"
+    "https://x.com/bouzu220",
+    "https://x.com/bouzu220/status/2118626427914625370"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/bouzu220/status/2118626427914625370",
      "https://x.com/bouzu220"
     ]
    }
@@ -8951,7 +8998,7 @@
   {
    "id": "circle-antyobi0720",
    "kind": "circle",
-   "name": "けーしむ",
+   "name": "砂丘将軍",
    "nameAlt": null,
    "author": "けーしむ",
    "day": 3,
@@ -8961,17 +9008,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「けーしむ /C109 3日目 東1 “ク” -18b / FANZA新作配信中」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「けーしむ /C109 3日目 東1 “ク” -18b / FANZA新作配信中」 Circle name from own X post: 「◎貴方のサークル「砂丘将軍」は、木曜日 東地区 東１ホール ク18b に配置されました。」",
    "links": [
-    "https://x.com/antyobi0720"
+    "https://x.com/antyobi0720",
+    "https://x.com/antyobi0720/status/2119812160503402627"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/antyobi0720/status/2119812160503402627",
      "https://x.com/antyobi0720"
     ]
    }
@@ -9093,7 +9142,7 @@
   {
    "id": "circle-chinetsu15",
    "kind": "circle",
-   "name": "ちねつ",
+   "name": "全自動下ネタ製造マシーン",
    "nameAlt": null,
    "author": "ちねつ",
    "day": 3,
@@ -9105,17 +9154,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「ちねつ🔞C109-3日目(木) 東カ38ab」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「ちねつ🔞C109-3日目(木) 東カ38ab」 Circle name from own X post: 「◎貴方のサークル「全自動下ネタ製造マシーン」は、木曜日 東地区１東１ホールカ38abに配置されました。」",
    "links": [
-    "https://x.com/chinetsu15"
+    "https://x.com/chinetsu15",
+    "https://x.com/chinetsu15/status/2118678642201149756"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/chinetsu15/status/2118678642201149756",
      "https://x.com/chinetsu15"
     ]
    }
@@ -9163,17 +9214,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Bio: 「漫画、音声作品などを作っています。🔞です pixiv　http://pixiv.net/users/44701148 ご依頼などは下記かDMでお願いします e-mail:grandkick0050☆http://gmail.com」. Own X: 「ふわふわらいどう＠C109三日目東７\"J\"13a」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Bio: 「漫画、音声作品などを作っています。🔞です pixiv　http://pixiv.net/users/44701148 ご依頼などは下記かDMでお願いします e-mail:grandkick0050☆http://gmail.com」. Own X: 「ふわふわらいどう＠C109三日目東７\"J\"13a」 Circle name from own X post: 「あなたのサークル「ふわふわらいどう」は、コミックマーケット109で「木曜日 東地区 “Ｊ”ブロック－13a (東７ホール)」に配置されました！コミケWebカタログにてサークル情報ページ公開中です！ https://webcatalog-auth.circle.ms/Perma/Circle/10455746/ #C10…」",
    "links": [
-    "https://x.com/huwahuwa_raidou"
+    "https://x.com/huwahuwa_raidou",
+    "https://x.com/huwahuwa_raidou/status/2118619295253143946"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/huwahuwa_raidou/status/2118619295253143946",
      "https://x.com/huwahuwa_raidou"
     ]
    }
@@ -9295,7 +9348,7 @@
   {
    "id": "circle-eruuman",
    "kind": "circle",
-   "name": "えるう",
+   "name": "えるうなぎ",
    "nameAlt": null,
    "author": "えるう",
    "day": 3,
@@ -9307,17 +9360,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「えるう🔞3日目 東オ-06a」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「えるう🔞3日目 東オ-06a」 Circle name from own X post: 「◎貴方のサークル「えるうなぎ」は、木曜日 東地区 東１ホール オ06a に配置されました。」",
    "links": [
-    "https://x.com/eruuman"
+    "https://x.com/eruuman",
+    "https://x.com/eruuman/status/2118631321169985799"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/eruuman/status/2118631321169985799",
      "https://x.com/eruuman"
     ]
    }
@@ -9363,7 +9418,7 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. HALL CONFLICT: the circle writes 東2 for ス, while our blockIndex puts ス in E1. Own X: 「トモゼロ🌱C109木3日東2ス19ab」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「トモゼロ🌱C109木3日東2ス19ab」",
    "links": [
     "https://x.com/tmzr_ovo_"
    ],
@@ -9381,7 +9436,7 @@
   {
    "id": "circle-enjigen",
    "kind": "circle",
-   "name": "源",
+   "name": "ENJI",
    "nameAlt": null,
    "author": "源",
    "day": 3,
@@ -9393,17 +9448,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Bio: 「ゲーム＆プロ野球＆アイドルが好き💪🔞漫画描いてます✨g.kyao.wan3369@gmail.com AI学習、無断転載厳禁 ※個人様からの✉️は返信を控えています」. Own X: 「源🦎3日目東1【サ25ab 】」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Bio: 「ゲーム＆プロ野球＆アイドルが好き💪🔞漫画描いてます✨g.kyao.wan3369@gmail.com AI学習、無断転載厳禁 ※個人様からの✉️は返信を控えています」. Own X: 「源🦎3日目東1【サ25ab 】」 Circle name from own X post: 「◎貴方のサークル「ENJI」は、木曜日 東地区 東１ホール サ25ab に配置されました。」",
    "links": [
-    "https://x.com/enjiGEN"
+    "https://x.com/enjiGEN",
+    "https://x.com/enjiGEN/status/2118618567436574836"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/enjiGEN/status/2118618567436574836",
      "https://x.com/enjiGEN"
     ]
    }
@@ -9421,17 +9478,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「MCR💗3日目東2テ14b」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「MCR💗3日目東2テ14b」 Circle name from own X post: 「あなたのサークル「MCR」は、コミックマーケット109で「木曜日 東地区 “テ”ブロック－14b (東２ホール)」に配置されました！」",
    "links": [
-    "https://x.com/chirong559"
+    "https://x.com/chirong559",
+    "https://x.com/chirong559/status/2118666345877504204"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/chirong559/status/2118666345877504204",
      "https://x.com/chirong559"
     ]
    }
@@ -9439,7 +9498,7 @@
   {
    "id": "circle-noripachidead",
    "kind": "circle",
-   "name": "のりパチ",
+   "name": "ジャックとニコルソン",
    "nameAlt": null,
    "author": "のりパチ",
    "day": 3,
@@ -9449,17 +9508,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「のりパチ＠コミケ３１日東１ ウ05b」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「のりパチ＠コミケ３１日東１ ウ05b」 Circle name from own X post: 「あなたのサークル「ジャックとニコルソン」は、コミックマーケット109で「木曜日 東地区 “ウ”ブロック－05b (東１ホール)」に配置されました！コミケWebカタログ： https://webcatalog-auth.circle.ms/Perma/Circle/10127408/ #C109WebCatalog」",
    "links": [
-    "https://x.com/noripachidead"
+    "https://x.com/noripachidead",
+    "https://x.com/noripachidead/status/2118630190993777022"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/noripachidead/status/2118630190993777022",
      "https://x.com/noripachidead"
     ]
    }
@@ -9497,7 +9558,7 @@
   {
    "id": "circle-kuutamo19",
    "kind": "circle",
-   "name": "クウタモ",
+   "name": "MOONPIE FACTORY",
    "nameAlt": null,
    "author": "クウタモ",
    "day": 3,
@@ -9509,17 +9570,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「クウタモ/KUUTAMO🌙🔞@C109(木)東シ－59b」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「クウタモ/KUUTAMO🌙🔞@C109(木)東シ－59b」 Circle name from own X post: 「◎貴方のサークル「MOONPIE FACTORY」は、木曜日 東地区 東１ホール シ59b に配置されました。」",
    "links": [
-    "https://x.com/KUUTAMO19"
+    "https://x.com/KUUTAMO19",
+    "https://x.com/KUUTAMO19/status/2118640674396676519"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/KUUTAMO19/status/2118640674396676519",
      "https://x.com/KUUTAMO19"
     ]
    }
@@ -9539,7 +9602,7 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. HALL CONFLICT: the circle writes 東2 for ス, while our blockIndex puts ス in E1. Own X: 「Kawasaki🔞3日目東2ス26ab」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「Kawasaki🔞3日目東2ス26ab」",
    "links": [
     "https://x.com/Studiokwsk"
    ],
@@ -9615,7 +9678,7 @@
   {
    "id": "circle-kon-morishima",
    "kind": "circle",
-   "name": "森島コン",
+   "name": "紺色ドロップス",
    "nameAlt": null,
    "author": "森島コン",
    "day": 3,
@@ -9625,17 +9688,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「森島コン@3日目東ト-31ab」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「森島コン@3日目東ト-31ab」 Circle name from own X post: 「◎貴方のサークル「紺色ドロップス」は、木曜日 東地区 東２ホール ト31ab に配置されました。」",
    "links": [
-    "https://x.com/kon_morishima"
+    "https://x.com/kon_morishima",
+    "https://x.com/kon_morishima/status/2118683507228836133"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/kon_morishima/status/2118683507228836133",
      "https://x.com/kon_morishima"
     ]
    }
@@ -9643,7 +9708,7 @@
   {
    "id": "circle-yumemi-teer2",
    "kind": "circle",
-   "name": "夢見てぇる",
+   "name": "ゆめのつづき",
    "nameAlt": null,
    "author": "夢見てぇる",
    "day": 3,
@@ -9655,17 +9720,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「🔞夢見てぇる/c109木曜東2-ナ23a」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「🔞夢見てぇる/c109木曜東2-ナ23a」 Circle name from own X post: 「◎貴方のサークル「ゆめのつづき」は、木曜日 東地区 東２ホール ナ23a に配置されました。」",
    "links": [
-    "https://x.com/yumemi_teer2"
+    "https://x.com/yumemi_teer2",
+    "https://x.com/yumemi_teer2/status/2118616473925263609"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/yumemi_teer2/status/2118616473925263609",
      "https://x.com/yumemi_teer2"
     ]
    }
@@ -9801,17 +9868,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. HALL CONFLICT: the circle writes 東2 for ス, while our blockIndex puts ス in E1. Own X: 「雲呑めお🍥3日目東2【ス30ab】」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「雲呑めお🍥3日目東2【ス30ab】」 Circle name from own X post: 「◎貴方のサークル「雲呑めお」は、木曜日 東地区 東２ホール ス30ab に配置されました。」",
    "links": [
-    "https://x.com/wantan_meo"
+    "https://x.com/wantan_meo",
+    "https://x.com/wantan_meo/status/2118635358267293822"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/wantan_meo/status/2118635358267293822",
      "https://x.com/wantan_meo"
     ]
    }
@@ -9859,17 +9928,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「パイレーツキャット●C109木曜-東ス28ab(東2)」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「パイレーツキャット●C109木曜-東ス28ab(東2)」 Circle name from own X post: 「◎貴方のサークル「パイレーツキャット」は、コミックマーケット109で「木曜日 東地区 ス ブロック-28ab(東1ホール)」に配置されました！」",
    "links": [
-    "https://x.com/piratescat01"
+    "https://x.com/piratescat01",
+    "https://x.com/piratescat01/status/2119026265235595290"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/piratescat01/status/2119026265235595290",
      "https://x.com/piratescat01"
     ]
    }
@@ -9945,7 +10016,7 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. HALL CONFLICT: the circle writes 東2 for ス, while our blockIndex puts ス in E1. Own X: 「Onedoo🔞C109 (3日目(木))東2ス45b」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「Onedoo🔞C109 (3日目(木))東2ス45b」",
    "links": [
     "https://x.com/_ONEDOO"
    ],
@@ -10077,7 +10148,7 @@
   {
    "id": "circle-yzh-mogumogu",
    "kind": "circle",
-   "name": "ユズハ",
+   "name": "ゆずや",
    "nameAlt": null,
    "author": "ユズハ",
    "day": 3,
@@ -10087,17 +10158,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「ユズハ@3日目東ス08b」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「ユズハ@3日目東ス08b」 Circle name from own X post: 「◎貴方のサークル「ゆずや」は、木曜日 東地区 東２ホール ス08b に配置されました。」",
    "links": [
-    "https://x.com/yzh_mogumogu"
+    "https://x.com/yzh_mogumogu",
+    "https://x.com/yzh_mogumogu/status/2118625705475047769"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/yzh_mogumogu/status/2118625705475047769",
      "https://x.com/yzh_mogumogu"
     ]
    }
@@ -10219,7 +10292,7 @@
   {
    "id": "circle-circle-nananana",
    "kind": "circle",
-   "name": "なんなる",
+   "name": "なななな",
    "nameAlt": null,
    "author": "なんなる",
    "day": 3,
@@ -10229,17 +10302,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「なんなる@3日目東キ-12b」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「なんなる@3日目東キ-12b」 Circle name from own X post: 「あなたのサークル「なななな」は、コミックマーケット109で「木曜日 東地区 “キ”ブロック－12b (東１ホール)」に配置されました！コミケWebカタログにてサークル情報ページ公開中です！ https://webcatalog.circle.ms/Circle/Map/24015997/1 #C109WebCatalo…」",
    "links": [
-    "https://x.com/circle_nananana"
+    "https://x.com/circle_nananana",
+    "https://x.com/circle_nananana/status/2118825868667818303"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/circle_nananana/status/2118825868667818303",
      "https://x.com/circle_nananana"
     ]
    }
@@ -10275,7 +10350,7 @@
   {
    "id": "circle-bonnie-3404",
    "kind": "circle",
-   "name": "ぼに",
+   "name": "仔馬牧場",
    "nameAlt": null,
    "author": "ぼに",
    "day": 3,
@@ -10285,17 +10360,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「ぼに～@3日目(木)東 ウ-08ab」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「ぼに～@3日目(木)東 ウ-08ab」 Circle name from own X post: 「◎貴方のサークル「仔馬牧場」は、木曜日 東地区 東１ホール ウ08ab に配置されました。」",
    "links": [
-    "https://x.com/bonnie_3404"
+    "https://x.com/bonnie_3404",
+    "https://x.com/bonnie_3404/status/2118622029893239174"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/bonnie_3404/status/2118622029893239174",
      "https://x.com/bonnie_3404"
     ]
    }
@@ -10303,7 +10380,7 @@
   {
    "id": "circle-themidnight",
    "kind": "circle",
-   "name": "真夜中 足穂",
+   "name": "夜のバンド",
    "nameAlt": null,
    "author": "真夜中 足穂",
    "day": 3,
@@ -10313,17 +10390,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「真夜中 足穂＠C109木曜東1ク15ab」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「真夜中 足穂＠C109木曜東1ク15ab」 Circle name from own X post: 「あなたのサークル「夜のバンド」は、コミックマーケット109で「木曜日 東地区 “ク”ブロック－15ab (東１ホール)」に配置されました！コミケWebカタログにてサークル情報ページ公開中です！ https://webcatalog-auth.circle.ms/Perma/Circle/10374295/ #C109W…」",
    "links": [
-    "https://x.com/TheMidnight"
+    "https://x.com/TheMidnight",
+    "https://x.com/TheMidnight/status/2125475899403587940"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/TheMidnight/status/2125475899403587940",
      "https://x.com/TheMidnight"
     ]
    }
@@ -10343,16 +10422,18 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「雲丹ピアノ🔞3日目 東7M02b」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「雲丹ピアノ🔞3日目 東7M02b」 A second account, ウニピアノ君 (@ohokoreyabe1919), posts: 「木曜日 東地区 東7ホール M02b に配置」",
    "links": [
-    "https://x.com/uniunipiano"
+    "https://x.com/uniunipiano",
+    "https://x.com/ohokoreyabe1919",
+    "https://x.com/ohokoreyabe1919/status/2118862499395338390"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
      "https://x.com/uniunipiano"
     ]
@@ -10361,7 +10442,7 @@
   {
    "id": "circle-satoumogumogu",
    "kind": "circle",
-   "name": "SG",
+   "name": "Sugar Eats",
    "nameAlt": null,
    "author": "SG",
    "day": 3,
@@ -10371,17 +10452,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「SG@3日目 東1ク-55ab」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「SG@3日目 東1ク-55ab」 Circle name from own X post: 「◎貴方のサークル「Sugar Eats」は、木曜日 東地区 東１ホール ク55ab に配置されました。」",
    "links": [
-    "https://x.com/satoumogumogu"
+    "https://x.com/satoumogumogu",
+    "https://x.com/satoumogumogu/status/2118639264527270283"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/satoumogumogu/status/2118639264527270283",
      "https://x.com/satoumogumogu"
     ]
    }
@@ -10419,7 +10502,7 @@
   {
    "id": "circle-ayameshoubu",
    "kind": "circle",
-   "name": "菖蒲",
+   "name": "シンセカイセット",
    "nameAlt": null,
    "author": "菖蒲",
    "day": 3,
@@ -10431,17 +10514,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「菖蒲（しょうぶ）🔞3日目東エ-54ab」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「菖蒲（しょうぶ）🔞3日目東エ-54ab」 Circle name from own X post: 「あなたのサークル「シンセカイセット」は、コミックマーケット109で「木曜日 東地区 “エ”ブロック－54ab (東１ホール)」に配置されました！コミケWebカタログにてサークル情報ページ公開中です！」",
    "links": [
-    "https://x.com/ayameshoubu"
+    "https://x.com/ayameshoubu",
+    "https://x.com/ayameshoubu/status/2118709802306306190"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/ayameshoubu/status/2118709802306306190",
      "https://x.com/ayameshoubu"
     ]
    }
@@ -10519,17 +10604,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「バケツプリン🔞@三日目東1カ-54a」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「バケツプリン🔞@三日目東1カ-54a」 Circle name from own X post: 「あなたのサークル「バケツプリン」は、コミックマーケット109で「木曜日 東地区 “カ”ブロック－54a (東１ホール)」に配置されました！コミケWebカタログにてサークル情報ページ公開中です！」",
    "links": [
-    "https://x.com/purin_eromanga"
+    "https://x.com/purin_eromanga",
+    "https://x.com/purin_eromanga/status/2118634926824452097"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/purin_eromanga/status/2118634926824452097",
      "https://x.com/purin_eromanga"
     ]
    }
@@ -10595,7 +10682,7 @@
   {
    "id": "circle-kappa-kptr",
    "kind": "circle",
-   "name": "かぱたろー",
+   "name": "シーサイド協会",
    "nameAlt": null,
    "author": "かぱたろー",
    "day": 3,
@@ -10605,17 +10692,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「かぱたろー＠c109 木曜日西１ホール ふ31b」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「かぱたろー＠c109 木曜日西１ホール ふ31b」 Circle name from own X post: 「◎貴方のサークル「シーサイド協会」は、木曜日 西地区 西１ホール ふ31b に配置されました。」",
    "links": [
-    "https://x.com/kappa_kptr"
+    "https://x.com/kappa_kptr",
+    "https://x.com/kappa_kptr/status/2118621522453762464"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/kappa_kptr/status/2118621522453762464",
      "https://x.com/kappa_kptr"
     ]
    }
@@ -10633,7 +10722,7 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. HALL CONFLICT: the circle writes 東2 for ス, while our blockIndex puts ス in E1. Own X: 「郁(IKU)◯3日目東2ス03ab」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「郁(IKU)◯3日目東2ス03ab」",
    "links": [
     "https://x.com/ikuchan_kaoru"
    ],
@@ -10679,7 +10768,7 @@
   {
    "id": "circle-pkenshiq",
    "kind": "circle",
-   "name": "はらけんし",
+   "name": "はらけん誌",
    "nameAlt": null,
    "author": "はらけんし",
    "day": 3,
@@ -10689,17 +10778,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「はらけんし@C109三日目西そ23ab」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「はらけんし@C109三日目西そ23ab」 Circle name from own X post: 「貴方のサークル「はらけん誌」は、木曜日 西地区 西２ホール そ23ab に配置されました。」",
    "links": [
-    "https://x.com/pkenshiq"
+    "https://x.com/pkenshiq",
+    "https://x.com/pkenshiq/status/2118624500162211934"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/pkenshiq/status/2118624500162211934",
      "https://x.com/pkenshiq"
     ]
    }
@@ -10737,7 +10828,7 @@
   {
    "id": "circle-ku-re-ha",
    "kind": "circle",
-   "name": "クレハ",
+   "name": "@ KU_RE_HA",
    "nameAlt": null,
    "author": "クレハ",
    "day": 3,
@@ -10749,17 +10840,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「クレハ_12/31西2さ27a」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「クレハ_12/31西2さ27a」 Circle name from own X post: 「◎貴方のサークル「@ KU_RE_HA」は、木曜日 西地区 西２ホール さ27a に配置されました。」",
    "links": [
-    "https://x.com/KU_RE_HA"
+    "https://x.com/KU_RE_HA",
+    "https://x.com/KU_RE_HA/status/2118679286173557150"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/KU_RE_HA/status/2118679286173557150",
      "https://x.com/KU_RE_HA"
     ]
    }
@@ -10825,7 +10918,7 @@
   {
    "id": "circle-power-pengin",
    "kind": "circle",
-   "name": "発電ペンギン",
+   "name": "すけべ発電所",
    "nameAlt": null,
    "author": "発電ペンギン",
    "day": 3,
@@ -10837,17 +10930,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「🔞発電ペンギン@C109 3日目東2ナ03b」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「🔞発電ペンギン@C109 3日目東2ナ03b」 Circle name from own X post: 「◎貴方のサークル「すけべ発電所」は、木曜日 東地区 東２ホール ナ03b に配置されました。」",
    "links": [
-    "https://x.com/power_pengin"
+    "https://x.com/power_pengin",
+    "https://x.com/power_pengin/status/2118661176309735725"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/power_pengin/status/2118661176309735725",
      "https://x.com/power_pengin"
     ]
    }
@@ -10855,7 +10950,7 @@
   {
    "id": "circle-enji-works",
    "kind": "circle",
-   "name": "Enji",
+   "name": "タイムトリップ",
    "nameAlt": null,
    "author": "Enji",
    "day": 3,
@@ -10865,17 +10960,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「Enji＠C109/3日目 西2し13ab」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「Enji＠C109/3日目 西2し13ab」 Circle name from own X post: 「◎貴方のサークル「タイムトリップ」は、木曜日 西地区 西２ホール し13ab に配置されました。」",
    "links": [
-    "https://x.com/enji_works"
+    "https://x.com/enji_works",
+    "https://x.com/enji_works/status/2118616073390153881"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/enji_works/status/2118616073390153881",
      "https://x.com/enji_works"
     ]
    }
@@ -11055,7 +11152,7 @@
   {
    "id": "circle-railgunky",
    "kind": "circle",
-   "name": "ぺんたごん",
+   "name": "ぺったごった",
    "nameAlt": null,
    "author": "ぺんたごん",
    "day": 3,
@@ -11065,17 +11162,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「ぺんたごん🍃🌸@C109 3日目ふ-10ab」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「ぺんたごん🍃🌸@C109 3日目ふ-10ab」 Circle name from own X post: 「◎貴方のサークル「ぺったごった」は、木曜日 西地区 西１ホール ふ10ab に配置されました。」",
    "links": [
-    "https://x.com/RailgunKy"
+    "https://x.com/RailgunKy",
+    "https://x.com/RailgunKy/status/2118664856928944376"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/RailgunKy/status/2118664856928944376",
      "https://x.com/RailgunKy"
     ]
    }
@@ -11113,7 +11212,7 @@
   {
    "id": "circle-iamtaddd",
    "kind": "circle",
-   "name": "TADD",
+   "name": "頑張れ田手川君２号",
    "nameAlt": null,
    "author": "TADD",
    "day": 3,
@@ -11125,17 +11224,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「TADD@冬コミ3日目東2ナ-44b」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「TADD@冬コミ3日目東2ナ-44b」 Circle name from own X post: 「あなたのサークル「頑張れ田手川君２号」は、コミックマーケット109で「木曜日 東地区 “ナ”ブロック－44b (東２ホール)」に配置されました！コミケWebカタログにてサークル情報ページ公開中です！ https://webcatalog.circle.ms/Circle/Map/24001069/1 #C109WebC…」",
    "links": [
-    "https://x.com/iamtaddd"
+    "https://x.com/iamtaddd",
+    "https://x.com/iamtaddd/status/2123718212688966063"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/iamtaddd/status/2123718212688966063",
      "https://x.com/iamtaddd"
     ]
    }
@@ -11143,7 +11244,7 @@
   {
    "id": "circle-udonalium",
    "kind": "circle",
-   "name": "うどん。",
+   "name": "おうどん屋さん",
    "nameAlt": null,
    "author": "うどん。",
    "day": 3,
@@ -11153,17 +11254,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「うどん。🍑 3日目西２そ27b」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「うどん。🍑 3日目西２そ27b」 Circle name from own X post: 「◎貴方のサークル「おうどん屋さん」は、木曜日 西地区 西２ホール そ27b に配置されました。」",
    "links": [
-    "https://x.com/udonalium"
+    "https://x.com/udonalium",
+    "https://x.com/udonalium/status/2118653104774406396"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/udonalium/status/2118653104774406396",
      "https://x.com/udonalium"
     ]
    }
@@ -11181,17 +11284,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「piyopoyo@3日目東ウ27ab 東1」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「piyopoyo@3日目東ウ27ab 東1」 Circle name from own X post: 「あなたのサークル「piyopoyo」は、コミックマーケット109で「木曜日 東地区 “ウ”ブロック－27ab (東１ホール)」に配置されました！」",
    "links": [
-    "https://x.com/piyopoyo8"
+    "https://x.com/piyopoyo8",
+    "https://x.com/piyopoyo8/status/2118641299419172896"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/piyopoyo8/status/2118641299419172896",
      "https://x.com/piyopoyo8"
     ]
    }
@@ -11259,7 +11364,7 @@
   {
    "id": "circle-i-kitsugi",
    "kind": "circle",
-   "name": "きつぎ",
+   "name": "きつぎの星",
    "nameAlt": null,
    "author": "きつぎ",
    "day": 3,
@@ -11271,17 +11376,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「きつぎ🔞3日目-東チ06a」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「きつぎ🔞3日目-東チ06a」 Circle name from own X post: 「🙌あなたのサークル「きつぎの星」は、C109で「木曜日 東地区 “チ”ブロック－06a (東２ホール)」に配置されました！🙌」",
    "links": [
-    "https://x.com/i_kitsugi"
+    "https://x.com/i_kitsugi",
+    "https://x.com/i_kitsugi/status/2119355864209588573"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/i_kitsugi/status/2119355864209588573",
      "https://x.com/i_kitsugi"
     ]
    }
@@ -11289,7 +11396,7 @@
   {
    "id": "circle-gggrande",
    "kind": "circle",
-   "name": "ぐらんで",
+   "name": "ぐらんでサイズ",
    "nameAlt": null,
    "author": "ぐらんで",
    "day": 3,
@@ -11299,17 +11406,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「ぐらんで🎨３日目(木)東ケ25b」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「ぐらんで🎨３日目(木)東ケ25b」 Circle name from own X post: 「◎貴方のサークル「ぐらんでサイズ」は、木曜日 東地区 東１ホール ケ25bに配置されました。」",
    "links": [
-    "https://x.com/gggrande"
+    "https://x.com/gggrande",
+    "https://x.com/gggrande/status/2118614638871072814"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/gggrande/status/2118614638871072814",
      "https://x.com/gggrande"
     ]
    }
@@ -11373,7 +11482,7 @@
   {
    "id": "circle-eraraema",
    "kind": "circle",
-   "name": "雨あられ",
+   "name": "AMAM",
    "nameAlt": null,
    "author": "雨あられ",
    "day": 3,
@@ -11383,17 +11492,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「雨あられ☔️C109３日目東カ60ab」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「雨あられ☔️C109３日目東カ60ab」 Circle name from own X post: 「あなたのサークル「AMAM」は、コミックマーケット109で「木曜日 東地区 “カ”ブロック－60ab (東１ホール)」に配置されました！」",
    "links": [
-    "https://x.com/eraraema"
+    "https://x.com/eraraema",
+    "https://x.com/eraraema/status/2118636626792595701"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/eraraema/status/2118636626792595701",
      "https://x.com/eraraema"
     ]
    }
@@ -11401,7 +11512,7 @@
   {
    "id": "circle-14kkk3",
    "kind": "circle",
-   "name": "やまこんぶ",
+   "name": "山紺屋",
    "nameAlt": null,
    "author": "やまこんぶ",
    "day": 3,
@@ -11413,17 +11524,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「やまこんぶ🔞３日目東1コ45ab」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「やまこんぶ🔞３日目東1コ45ab」 Circle name from own X post: 「◎貴方のサークル「山紺屋」は、木曜日 東地区 東１ホール コ45ab に配置されました。」",
    "links": [
-    "https://x.com/14kkk3"
+    "https://x.com/14kkk3",
+    "https://x.com/14kkk3/status/2118615075628212610"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/14kkk3/status/2118615075628212610",
      "https://x.com/14kkk3"
     ]
    }
@@ -11431,7 +11544,7 @@
   {
    "id": "circle-chewinggom",
    "kind": "circle",
-   "name": "ゴム",
+   "name": "ごむはち",
    "nameAlt": null,
    "author": "ゴム",
    "day": 3,
@@ -11441,17 +11554,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「ゴムc109三日目(木曜)東1キ-42a」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「ゴムc109三日目(木曜)東1キ-42a」 Circle name from own X post: 「◎貴方のサークル「ごむはち」は、木曜日 東地区 東１ホール キ42a に配置されました。」",
    "links": [
-    "https://x.com/chewinggom"
+    "https://x.com/chewinggom",
+    "https://x.com/chewinggom/status/2118616561225453884"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/chewinggom/status/2118616561225453884",
      "https://x.com/chewinggom"
     ]
    }
@@ -11497,17 +11612,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「Tランドルト@新作12月22日🍑 東１- シ30a 3日目」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「Tランドルト@新作12月22日🍑 東１- シ30a 3日目」 Circle name from own X post: 「◎貴方のサークル「Tランドルト」は、木曜日 東地区 東１ホール シ30a に配置されました。」",
    "links": [
-    "https://x.com/Tlandolt69"
+    "https://x.com/Tlandolt69",
+    "https://x.com/Tlandolt69/status/2118616785901723876"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/Tlandolt69/status/2118616785901723876",
      "https://x.com/Tlandolt69"
     ]
    }
@@ -11543,7 +11660,7 @@
   {
    "id": "circle-bukky-kancolle",
    "kind": "circle",
-   "name": "季結ふゆき",
+   "name": "2D→ays",
    "nameAlt": null,
    "author": "季結ふゆき",
    "day": 3,
@@ -11553,17 +11670,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「季結ふゆき☕️C109木曜西た-14ab」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「季結ふゆき☕️C109木曜西た-14ab」 Circle name from own X post: 「◎貴方のサークル「2D→ays」は、木曜日 西地区 西２ホール た14ab に配置されました。」",
    "links": [
-    "https://x.com/bukky_kancolle"
+    "https://x.com/bukky_kancolle",
+    "https://x.com/bukky_kancolle/status/2118618719299793232"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/bukky_kancolle/status/2118618719299793232",
      "https://x.com/bukky_kancolle"
     ]
    }
@@ -11601,7 +11720,7 @@
   {
    "id": "circle-kaiman-800",
    "kind": "circle",
-   "name": "800",
+   "name": "カイマンSB",
    "nameAlt": null,
    "author": "800",
    "day": 3,
@@ -11613,17 +11732,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「🔞800🔞12/31東エ06a」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「🔞800🔞12/31東エ06a」 Circle name from own X post: 「あなたのサークル「カイマンSB」は、コミックマーケット109で「木曜日 東地区 “エ”ブロック－06a (東１ホール)」に配置されました！コミケWebカタログにてサークル情報ページ公開中です！ https://webcatalog-auth.circle.ms/Perma/Circle/10457632/ #C109W…」",
    "links": [
-    "https://x.com/Kaiman_800"
+    "https://x.com/Kaiman_800",
+    "https://x.com/Kaiman_800/status/2118635109436006537"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/Kaiman_800/status/2118635109436006537",
      "https://x.com/Kaiman_800"
     ]
    }
@@ -11673,7 +11794,7 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. HALL CONFLICT: the circle writes 東2 for ス, while our blockIndex puts ス in E1. Own X: 「只野めざし🔞木曜東２ス15ab」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「只野めざし🔞木曜東２ス15ab」",
    "links": [
     "https://x.com/a_mezashi"
    ],
@@ -11721,7 +11842,7 @@
   {
    "id": "circle-miku7zu7",
    "kind": "circle",
-   "name": "7zu7",
+   "name": "薺屋本舗",
    "nameAlt": null,
    "author": "7zu7",
    "day": 3,
@@ -11733,17 +11854,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「7zu7@C109木曜日💀東ス-01a」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「7zu7@C109木曜日💀東ス-01a」 Circle name from own X post: 「◎貴方のサークル「薺屋本舗」は、木曜日 東地区 東２ホール ス01a に配置されました。https://webcatalog.circle.ms/Circle/Map/24003578/1 #C109WebCatalog」",
    "links": [
-    "https://x.com/miku7zu7"
+    "https://x.com/miku7zu7",
+    "https://x.com/miku7zu7/status/2118679046724997183"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/miku7zu7/status/2118679046724997183",
      "https://x.com/miku7zu7"
     ]
    }
@@ -11751,7 +11874,7 @@
   {
    "id": "circle-sensiya-sensya",
    "kind": "circle",
-   "name": "千氏夜",
+   "name": "恋紙屋",
    "nameAlt": null,
    "author": "千氏夜",
    "day": 3,
@@ -11761,17 +11884,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「千氏夜☃C109木曜つ11ab」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「千氏夜☃C109木曜つ11ab」 Circle name from own X post: 「◎貴方のサークル「恋紙屋」は、木曜日 西地区 西１ホール つ11ab に配置されました。」",
    "links": [
-    "https://x.com/sensiya_sensya"
+    "https://x.com/sensiya_sensya",
+    "https://x.com/sensiya_sensya/status/2118615913243271528"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/sensiya_sensya/status/2118615913243271528",
      "https://x.com/sensiya_sensya"
     ]
    }
@@ -11779,7 +11904,7 @@
   {
    "id": "circle-dishwasher1910",
    "kind": "circle",
-   "name": "DISH",
+   "name": "DISHWASHER1910",
    "nameAlt": null,
    "author": "DISH",
    "day": 3,
@@ -11789,17 +11914,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Wall (A block). Circle name unknown; pen name used. Own X: 「DISH🫧 C109 三日目(木)東7-A01ab」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Wall (A block). Own X: 「DISH🫧 C109 三日目(木)東7-A01ab」 Circle name from own X post: 「あなたのサークル「DISHWASHER1910」は、木曜日 東地区 東７ホール Ａ01ab に配置されました。」",
    "links": [
-    "https://x.com/Dishwasher1910"
+    "https://x.com/Dishwasher1910",
+    "https://x.com/Dishwasher1910/status/2118657063446511981"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/Dishwasher1910/status/2118657063446511981",
      "https://x.com/Dishwasher1910"
     ]
    }
@@ -11807,7 +11934,7 @@
   {
    "id": "circle-rinaka-moruchi",
    "kind": "circle",
-   "name": "モルチ",
+   "name": "モルんち",
    "nameAlt": null,
    "author": "モルチ",
    "day": 3,
@@ -11819,17 +11946,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「モルチ🔞新作発売開始‼️3日目ス38a」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「モルチ🔞新作発売開始‼️3日目ス38a」 Circle name from own X post: 「◎貴方のサークル「モルんち」は、木曜日 東地区 東２ホール ス38a に配置されました🥳🥳」",
    "links": [
-    "https://x.com/rinaka_moruchi"
+    "https://x.com/rinaka_moruchi",
+    "https://x.com/rinaka_moruchi/status/2118662792681320666"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/rinaka_moruchi/status/2118662792681320666",
      "https://x.com/rinaka_moruchi"
     ]
    }
@@ -11923,7 +12052,7 @@
   {
    "id": "circle-onmo37",
    "kind": "circle",
-   "name": "しの",
+   "name": "しのクマ商店街",
    "nameAlt": null,
    "author": "しの",
    "day": 3,
@@ -11933,17 +12062,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「しの♡C109♡3日目東1ク51ab」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「しの♡C109♡3日目東1ク51ab」 Circle name from own X post: 「◎貴方のサークル「しのクマ商店街」は、木曜日 東地区 東１ホール ク51ab に配置されました。」",
    "links": [
-    "https://x.com/ONMO37"
+    "https://x.com/ONMO37",
+    "https://x.com/ONMO37/status/2118620056271888431"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/ONMO37/status/2118620056271888431",
      "https://x.com/ONMO37"
     ]
    }
@@ -11963,7 +12094,7 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. HALL CONFLICT: the circle writes 東2 for ス, while our blockIndex puts ス in E1. Own X: 「桃雲🔞3日目東2【ス14a】」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「桃雲🔞3日目東2【ス14a】」",
    "links": [
     "https://x.com/momokumo_"
    ],
@@ -12095,7 +12226,7 @@
   {
    "id": "circle-yue-niconico",
    "kind": "circle",
-   "name": "ユエ",
+   "name": "タナバタミルキーウェイ",
    "nameAlt": null,
    "author": "ユエ",
    "day": 3,
@@ -12105,17 +12236,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「ユエ🌙＠C109三日目【東1キ08a】」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「ユエ🌙＠C109三日目【東1キ08a】」 Circle name from own X post: 「◎貴方のサークル「タナバタミルキーウェイ」は、木曜日 東地区 東１ホール キ08a に配置されました。」",
    "links": [
-    "https://x.com/yue_niconico"
+    "https://x.com/yue_niconico",
+    "https://x.com/yue_niconico/status/2118633792915255544"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/yue_niconico/status/2118633792915255544",
      "https://x.com/yue_niconico"
     ]
    }
@@ -12161,7 +12294,7 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. HALL CONFLICT: the circle writes 東2 for ス, while our blockIndex puts ス in E1. Own X: 「月ノ輪ガモ3日目(木)東2ス31b 東2ホール」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「月ノ輪ガモ3日目(木)東2ス31b 東2ホール」",
    "links": [
     "https://x.com/tukinowagamo"
    ],
@@ -12323,7 +12456,7 @@
   {
    "id": "circle-knhouuuuu",
    "kind": "circle",
-   "name": "カノン砲",
+   "name": "Kanon'sNovember",
    "nameAlt": null,
    "author": "カノン砲",
    "day": 3,
@@ -12333,17 +12466,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「カノン砲@C109木曜東7 E09b」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「カノン砲@C109木曜東7 E09b」 Circle name from own X post: 「あなたのサークル「Kanon'sNovember」は、コミックマーケット109で「木曜日 東地区 “Ｅ”ブロック－09b (東７ホール)」に配置されました！」",
    "links": [
-    "https://x.com/KNHouuuuu"
+    "https://x.com/KNHouuuuu",
+    "https://x.com/KNHouuuuu/status/2118618184328847806"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/KNHouuuuu/status/2118618184328847806",
      "https://x.com/KNHouuuuu"
     ]
    }
@@ -12351,7 +12486,7 @@
   {
    "id": "circle-nk-s-m383838",
    "kind": "circle",
-   "name": "絞結ぽち",
+   "name": "えっぐぷらんと",
    "nameAlt": null,
    "author": "絞結ぽち",
    "day": 3,
@@ -12363,17 +12498,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「絞結ぽち🔞 3日目東１キ51a」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「絞結ぽち🔞 3日目東１キ51a」 Circle name from own X post: 「◎貴方のサークル「えっぐぷらんと」は、木曜日 東地区 東１ホール キ51a に配置されました。」",
    "links": [
-    "https://x.com/nk_s_m383838"
+    "https://x.com/nk_s_m383838",
+    "https://x.com/nk_s_m383838/status/2118618462562271329"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/nk_s_m383838/status/2118618462562271329",
      "https://x.com/nk_s_m383838"
     ]
    }
@@ -12409,7 +12546,7 @@
   {
    "id": "circle-butachang-zatu",
    "kind": "circle",
-   "name": "ぶたちゃんぐ",
+   "name": "キレイナブタ",
    "nameAlt": null,
    "author": "ぶたちゃんぐ",
    "day": 3,
@@ -12419,17 +12556,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「ぶたちゃんぐ@3日目東2-チ07b」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「ぶたちゃんぐ@3日目東2-チ07b」 Circle name from own X post: 「◎貴方のサークル「キレイナブタ」は、木曜日 東地区 東２ホール チ07b に配置されました。」",
    "links": [
-    "https://x.com/butachang_zatu"
+    "https://x.com/butachang_zatu",
+    "https://x.com/butachang_zatu/status/2118678698794901954"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/butachang_zatu/status/2118678698794901954",
      "https://x.com/butachang_zatu"
     ]
    }
@@ -12581,7 +12720,7 @@
   {
    "id": "circle-poron53",
    "kind": "circle",
-   "name": "ぽろん",
+   "name": "こねこ組",
    "nameAlt": null,
    "author": "ぽろん",
    "day": 3,
@@ -12591,17 +12730,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「ぽろん@3日目東２二37a」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「ぽろん@3日目東２二37a」 Circle name from own X post: 「あなたのサークル「こねこ組」は、コミックマーケット109で「木曜日 東地区 “ニ”ブロック－37a (東2ホール)」に配置されました！」",
    "links": [
-    "https://x.com/poron53"
+    "https://x.com/poron53",
+    "https://x.com/poron53/status/2118631096267255928"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/poron53/status/2118631096267255928",
      "https://x.com/poron53"
     ]
    }
@@ -12667,7 +12808,7 @@
   {
    "id": "circle-gyozababy-0214",
    "kind": "circle",
-   "name": "笑笑餃子",
+   "name": "餃子部支店",
    "nameAlt": null,
    "author": "笑笑餃子",
    "day": 3,
@@ -12679,17 +12820,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「🔞笑笑餃子🥟木曜東P02b」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「🔞笑笑餃子🥟木曜東P02b」 Circle name from own X post: 「あなたのサークル「餃子部支店」は、コミックマーケット109で「木曜日 東地区 “Ｐ”ブロック－02b (東７ホール)」に配置されました！」",
    "links": [
-    "https://x.com/GyozaBaby_0214"
+    "https://x.com/GyozaBaby_0214",
+    "https://x.com/GyozaBaby_0214/status/2118636110624784538"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/GyozaBaby_0214/status/2118636110624784538",
      "https://x.com/GyozaBaby_0214"
     ]
    }
@@ -12727,7 +12870,7 @@
   {
    "id": "circle-haishima-lov",
    "kind": "circle",
-   "name": "灰島XV",
+   "name": "零式ハンマー",
    "nameAlt": null,
    "author": "灰島XV",
    "day": 3,
@@ -12737,17 +12880,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「灰島XV＠三日目東ニ-58a」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「灰島XV＠三日目東ニ-58a」 Circle name from own X post: 「あなたのサークル「零式ハンマー」は、コミックマーケット109で「木曜日 東地区 “ニ”ブロック－58a (東２ホール)」に配置されました！」",
    "links": [
-    "https://x.com/haishima_LoV"
+    "https://x.com/haishima_LoV",
+    "https://x.com/haishima_LoV/status/2119370848104837355"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/haishima_LoV/status/2119370848104837355",
      "https://x.com/haishima_LoV"
     ]
    }
@@ -13017,7 +13162,7 @@
   {
    "id": "circle-kitiroku",
    "kind": "circle",
-   "name": "キチロク",
+   "name": "第６基地",
    "nameAlt": null,
    "author": "キチロク",
    "day": 3,
@@ -13027,17 +13172,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「キチロク@C109 3日目 ウ-38b」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「キチロク@C109 3日目 ウ-38b」 Circle name from own X post: 「あなたのサークル「第６基地」は、コミックマーケット109で「木曜日 東地区 “ウ”ブロック－38b (東１ホール)」に配置されました！コミケWebカタログにてサークル情報ページ公開中です！ https://webcatalog-auth.circle.ms/Perma/Circle/10128934/ #C109Web…」",
    "links": [
-    "https://x.com/kitiroku"
+    "https://x.com/kitiroku",
+    "https://x.com/kitiroku/status/2135291831244165526"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/kitiroku/status/2135291831244165526",
      "https://x.com/kitiroku"
     ]
    }
@@ -13131,7 +13278,7 @@
   {
    "id": "circle-zekkyon",
    "kind": "circle",
-   "name": "ぜっきょ",
+   "name": "TKSpower",
    "nameAlt": null,
    "author": "ぜっきょ",
    "day": 3,
@@ -13141,17 +13288,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Wall (ア block). Circle name unknown; pen name used. Own X: 「ぜっきょ@C109 ３日目（木）東3ア-58b」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Wall (ア block). Own X: 「ぜっきょ@C109 ３日目（木）東3ア-58b」 Circle name from own X post: 「◎貴方のサークル「TKSpower」は、木曜日 東地区 東３ホール ア58b に配置されました。」",
    "links": [
-    "https://x.com/zekkyon"
+    "https://x.com/zekkyon",
+    "https://x.com/zekkyon/status/2118617244192415812"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/zekkyon/status/2118617244192415812",
      "https://x.com/zekkyon"
     ]
    }
@@ -13245,7 +13394,7 @@
   {
    "id": "circle-lealorg",
    "kind": "circle",
-   "name": "アレグロ",
+   "name": "アイソカーブ",
    "nameAlt": null,
    "author": "アレグロ",
    "day": 3,
@@ -13255,17 +13404,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「アレグロ【C109三日目_東1ﾎｰﾙカ31a】」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「アレグロ【C109三日目_東1ﾎｰﾙカ31a】」 Circle name from own X post: 「◎貴方のサークル「アイソカーブ」は、木曜日 東地区 東１ホール カ31a に配置されました。」",
    "links": [
-    "https://x.com/lealorg"
+    "https://x.com/lealorg",
+    "https://x.com/lealorg/status/2118660641842245801"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/lealorg/status/2118660641842245801",
      "https://x.com/lealorg"
     ]
    }
@@ -13303,7 +13454,7 @@
   {
    "id": "circle-noize-ip",
    "kind": "circle",
-   "name": "支倉ノイズ",
+   "name": "禍葬現実",
    "nameAlt": null,
    "author": "支倉ノイズ",
    "day": 3,
@@ -13313,17 +13464,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「支倉ノイズ@c109三日目_Ｉ22b」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「支倉ノイズ@c109三日目_Ｉ22b」 Circle name from own X post: 「◎貴方のサークル「禍葬現実」は 木曜日 東地区 東７ホール Ｉ22b に 配置されました。」",
    "links": [
-    "https://x.com/noize_ip"
+    "https://x.com/noize_ip",
+    "https://x.com/noize_ip/status/2118669870493782147"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/noize_ip/status/2118669870493782147",
      "https://x.com/noize_ip"
     ]
    }
@@ -13399,17 +13552,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「ゆもび🔞@C109 3日目(木) 東1サ-24b」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「ゆもび🔞@C109 3日目(木) 東1サ-24b」 Circle name from own X post: 「あなたのサークル「ゆもび」は、コミックマーケット109で「木曜日 東地区 “サ”ブロック－24b (東１ホール)」に配置されました！」",
    "links": [
-    "https://x.com/yumobi18"
+    "https://x.com/yumobi18",
+    "https://x.com/yumobi18/status/2118650639865790867"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/yumobi18/status/2118650639865790867",
      "https://x.com/yumobi18"
     ]
    }
@@ -13417,7 +13572,7 @@
   {
    "id": "circle-rei-9146",
    "kind": "circle",
-   "name": "水瀬レイ",
+   "name": "Second Bloom",
    "nameAlt": null,
    "author": "水瀬レイ",
    "day": 3,
@@ -13427,17 +13582,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「水瀬レイ｜3日目(木)西2し06b」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「水瀬レイ｜3日目(木)西2し06b」 Circle name from own X post: 「◎貴方のサークル「Second Bloom」は、木曜日 西地区 西２ホール“し”ブロック－06b に配置されました！」",
    "links": [
-    "https://x.com/Rei_9146"
+    "https://x.com/Rei_9146",
+    "https://x.com/Rei_9146/status/2118632602647306437"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/Rei_9146/status/2118632602647306437",
      "https://x.com/Rei_9146"
     ]
    }
@@ -13445,7 +13602,7 @@
   {
    "id": "circle-aisumo-chi",
    "kind": "circle",
-   "name": "あいすもち",
+   "name": "あいすもちもち",
    "nameAlt": null,
    "author": "あいすもち",
    "day": 3,
@@ -13457,17 +13614,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「あいすもち🔞C109木曜東1カ34a」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「あいすもち🔞C109木曜東1カ34a」 Circle name from own X post: 「◎貴方のサークル「あいすもちもち」は、「木曜日 東地区 “カ”ブロック－34a (東１ホール)」に配置されました。」",
    "links": [
-    "https://x.com/aisumo_chi"
+    "https://x.com/aisumo_chi",
+    "https://x.com/aisumo_chi/status/2118661811633631423"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/aisumo_chi/status/2118661811633631423",
      "https://x.com/aisumo_chi"
     ]
    }
@@ -13505,7 +13664,7 @@
   {
    "id": "circle-41yonjuichi",
    "kind": "circle",
-   "name": "41",
+   "name": "Lv.41",
    "nameAlt": null,
    "author": "41",
    "day": 3,
@@ -13515,17 +13674,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「41🐣C109 3日目東１ク08b」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「41🐣C109 3日目東１ク08b」 Circle name from own X post: 「◎貴方のサークル「Lv.41」は、木曜日 東地区 東１ホール ク08b に配置されました。」",
    "links": [
-    "https://x.com/41yonjuichi"
+    "https://x.com/41yonjuichi",
+    "https://x.com/41yonjuichi/status/2118617362169741549"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/41yonjuichi/status/2118617362169741549",
      "https://x.com/41yonjuichi"
     ]
    }
@@ -13563,7 +13724,7 @@
   {
    "id": "circle-shugabito",
    "kind": "circle",
-   "name": "sugarBt",
+   "name": "熟成角砂糖",
    "nameAlt": null,
    "author": "sugarBt",
    "day": 3,
@@ -13573,17 +13734,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「sugarBt◆3日目 東7 S-23b」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「sugarBt◆3日目 東7 S-23b」 Circle name from own X post: 「◎貴方のサークル「熟成角砂糖」は、木曜日 東地区 東７ホール Ｓ23b に配置されました。」",
    "links": [
-    "https://x.com/shugabito"
+    "https://x.com/shugabito",
+    "https://x.com/shugabito/status/2118615021857255818"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/shugabito/status/2118615021857255818",
      "https://x.com/shugabito"
     ]
    }
@@ -13591,7 +13754,7 @@
   {
    "id": "circle-wu-wu-l",
    "kind": "circle",
-   "name": "にいつき",
+   "name": "はなまる屋",
    "nameAlt": null,
    "author": "にいつき",
    "day": 3,
@@ -13603,17 +13766,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「にいつき🔞C109 3日目東2ト37b」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「にいつき🔞C109 3日目東2ト37b」 Circle name from own X post: 「あなたのサークル「はなまる屋」は、コミックマーケット109で「木曜日 東地区 “ト”ブロック－37b (東２ホール)」に配置されました！当選しました✨️完成まで頑張ります！」",
    "links": [
-    "https://x.com/wu_wu_l"
+    "https://x.com/wu_wu_l",
+    "https://x.com/wu_wu_l/status/2118652874251239859"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/wu_wu_l/status/2118652874251239859",
      "https://x.com/wu_wu_l"
     ]
    }
@@ -13621,7 +13786,7 @@
   {
    "id": "circle-flydish1154r994",
    "kind": "circle",
-   "name": "じゃっこ",
+   "name": "ふらいでぃっしゅ",
    "nameAlt": null,
    "author": "じゃっこ",
    "day": 3,
@@ -13631,17 +13796,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「じゃっこ /C109三日目ス10b」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「じゃっこ /C109三日目ス10b」 Circle name from own X post: 「貴方のサークル「ふらいでぃっしゅ」は、木曜日 東地区 東２ホール ス10b に配置されました。」",
    "links": [
-    "https://x.com/flydish1154r994"
+    "https://x.com/flydish1154r994",
+    "https://x.com/flydish1154r994/status/2118938897426366769"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/flydish1154r994/status/2118938897426366769",
      "https://x.com/flydish1154r994"
     ]
    }
@@ -13679,7 +13846,7 @@
   {
    "id": "circle-ririri-draw",
    "kind": "circle",
-   "name": "RiRiRi",
+   "name": "サークルRiRiRi",
    "nameAlt": null,
    "author": "RiRiRi",
    "day": 3,
@@ -13691,17 +13858,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「RiRiRi /C109▶︎3日目東7-B46a」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「RiRiRi /C109▶︎3日目東7-B46a」 Circle name from own X post: 「あなたのサークル「サークルRiRiRi」は、コミックマーケット109で「木曜日 東地区 “Ｂ”ブロック－46a (東７ホール)」に配置されました！コミケWebカタログにてサークル情報ページ公開中です！」",
    "links": [
-    "https://x.com/RiRiRi_draw"
+    "https://x.com/RiRiRi_draw",
+    "https://x.com/RiRiRi_draw/status/2118645797223051448"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/RiRiRi_draw/status/2118645797223051448",
      "https://x.com/RiRiRi_draw"
     ]
    }
@@ -13797,7 +13966,7 @@
   {
    "id": "circle-masochist-high",
    "kind": "circle",
-   "name": "円之怜",
+   "name": "マゾヒスト・ハイ",
    "nameAlt": null,
    "author": "円之怜",
    "day": 3,
@@ -13807,17 +13976,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「円之怜/Enno Rei |ω•,,)ﾉｼ C109 三日目 東2 テ41ab」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「円之怜/Enno Rei |ω•,,)ﾉｼ C109 三日目 東2 テ41ab」 Circle name from own X post: 「◎貴方のサークル「マゾヒスト・ハイ」は、木曜日 東地区 東２ホール テ41ab に配置されました。」",
    "links": [
-    "https://x.com/masochist_high"
+    "https://x.com/masochist_high",
+    "https://x.com/masochist_high/status/2118640350847967295"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/masochist_high/status/2118640350847967295",
      "https://x.com/masochist_high"
     ]
    }
@@ -13915,7 +14086,7 @@
   {
    "id": "circle-echigooriman",
    "kind": "circle",
-   "name": "えちごおりまん",
+   "name": "おにぎりとおかず",
    "nameAlt": null,
    "author": "えちごおりまん",
    "day": 3,
@@ -13927,17 +14098,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「えちごおりまん🔞3日目オ28b」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「えちごおりまん🔞3日目オ28b」 Circle name from own X post: 「◎貴方のサークル「おにぎりとおかず」は、木曜日 東地区 東１ホール オ28b に配置されました。」",
    "links": [
-    "https://x.com/echigooriman"
+    "https://x.com/echigooriman",
+    "https://x.com/echigooriman/status/2118616293029109884"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/echigooriman/status/2118616293029109884",
      "https://x.com/echigooriman"
     ]
    }
@@ -13975,7 +14148,7 @@
   {
    "id": "circle-tsukunendo",
    "kind": "circle",
-   "name": "つくねんど",
+   "name": "ウソノキ",
    "nameAlt": null,
    "author": "つくねんど",
    "day": 3,
@@ -13985,17 +14158,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「つくねんど@三日目 東ナ10a」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「つくねんど@三日目 東ナ10a」 Circle name from own X post: 「◎貴方のサークル「ウソノキ」は、木曜日 東地区 東２ホール ナ10a に配置されました。」",
    "links": [
-    "https://x.com/tsukunendo"
+    "https://x.com/tsukunendo",
+    "https://x.com/tsukunendo/status/2118621876503351593"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/tsukunendo/status/2118621876503351593",
      "https://x.com/tsukunendo"
     ]
    }
@@ -14091,7 +14266,7 @@
   {
    "id": "circle-araidokagiri",
    "kind": "circle",
-   "name": "あらいどかぎり",
+   "name": "BAKAYARO",
    "nameAlt": null,
    "author": "あらいどかぎり",
    "day": 3,
@@ -14101,17 +14276,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「あらいどかぎり3日目（木）西1め66ab」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「あらいどかぎり3日目（木）西1め66ab」 Circle name from own X post: 「◎貴方のサークル「BAKAYARO」は、木曜日 西地区 西１ホール め66ab に配置されました。」",
    "links": [
-    "https://x.com/araidokagiri"
+    "https://x.com/araidokagiri",
+    "https://x.com/araidokagiri/status/2118853114568884433"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/araidokagiri/status/2118853114568884433",
      "https://x.com/araidokagiri"
     ]
    }
@@ -14119,7 +14296,7 @@
   {
    "id": "circle-motochan01",
    "kind": "circle",
-   "name": "にゅん太郎",
+   "name": "にゅんたろ商店",
    "nameAlt": null,
    "author": "にゅん太郎",
    "day": 3,
@@ -14131,17 +14308,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Bio: 「毎週えち漫画をアップしています🔞 2025/9～活動開始 【FANZA新作】https://x.gd/wG4OS 【FANBOX】 https://x.gd/lVSLZ 進捗など→@nyuntaro1」. Own X: 「にゅん太郎🔞C109 3日目(木)東2ト-15a」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Bio: 「毎週えち漫画をアップしています🔞 2025/9～活動開始 【FANZA新作】https://x.gd/wG4OS 【FANBOX】 https://x.gd/lVSLZ 進捗など→@nyuntaro1」. Own X: 「にゅん太郎🔞C109 3日目(木)東2ト-15a」 Circle name from own X post: 「あなたのサークル「にゅんたろ商店」は、「木曜日 東地区 “ト”ブロック－15a (東２ホール)」に配置されました！」",
    "links": [
-    "https://x.com/motochan01"
+    "https://x.com/motochan01",
+    "https://x.com/motochan01/status/2118652880748229044"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/motochan01/status/2118652880748229044",
      "https://x.com/motochan01"
     ]
    }
@@ -14209,7 +14388,7 @@
   {
    "id": "circle-nekojima4040",
    "kind": "circle",
-   "name": "ねこじまさき",
+   "name": "ねこらぶらん堂",
    "nameAlt": null,
    "author": "ねこじまさき",
    "day": 3,
@@ -14221,17 +14400,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「ねこじまさき@C109三日目_チ-08a」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「ねこじまさき@C109三日目_チ-08a」 Circle name from own X post: 「あなたのサークル「ねこらぶらん堂」は、コミックマーケット109で「木曜日 東地区 “チ”ブロック－08a (東２ホール)」に配置されました！」",
    "links": [
-    "https://x.com/nekojima4040"
+    "https://x.com/nekojima4040",
+    "https://x.com/nekojima4040/status/2118654711712850188"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/nekojima4040/status/2118654711712850188",
      "https://x.com/nekojima4040"
     ]
    }
@@ -14297,7 +14478,7 @@
   {
    "id": "circle-earosoligt",
    "kind": "circle",
-   "name": "ぞるそる",
+   "name": "ぞるそるサポート",
    "nameAlt": null,
    "author": "ぞるそる",
    "day": 3,
@@ -14309,17 +14490,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Bio: 「FANBOX🔞https://earosoligt.fanbox.cc/  自我・ご飯・配信→＠subsolchan 電子・委託販売他各種支援サイトのリンクはこちら↓！ コミケWebカタログもこちらに↓↓↓」. Own X: 「ぞるそる🔞コミケ12月31日_東1_キ41b」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Bio: 「FANBOX🔞https://earosoligt.fanbox.cc/  自我・ご飯・配信→＠subsolchan 電子・委託販売他各種支援サイトのリンクはこちら↓！ コミケWebカタログもこちらに↓↓↓」. Own X: 「ぞるそる🔞コミケ12月31日_東1_キ41b」 Circle name from own X post: 「あなたのサークル「ぞるそるサポート」は、コミックマーケット109で「木曜日 東地区 “キ”ブロック－41b (東１ホール)」に配置されました！」",
    "links": [
-    "https://x.com/earosoligt"
+    "https://x.com/earosoligt",
+    "https://x.com/earosoligt/status/2119019951889813922"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/earosoligt/status/2119019951889813922",
      "https://x.com/earosoligt"
     ]
    }
@@ -14365,7 +14548,7 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. HALL CONFLICT: the circle writes 東2 for ス, while our blockIndex puts ス in E1. Own X: 「エレクトさわる@木曜日 東2 ス-16a」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「エレクトさわる@木曜日 東2 ス-16a」",
    "links": [
     "https://x.com/erectman"
    ],
@@ -14383,7 +14566,7 @@
   {
    "id": "circle-wakura081",
    "kind": "circle",
-   "name": "わくら",
+   "name": "GC団",
    "nameAlt": null,
    "author": "わくら",
    "day": 3,
@@ -14395,9 +14578,10 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Wall (A block). Circle name unknown; pen name used. Own X: 「わくら@三日目 東7 A-32a」 Same circle as the X account wakuradosukebe (also 「わくらスケベ絵」 at 東A32a), merged.",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Wall (A block). Own X: 「わくら@三日目 東7 A-32a」 Circle name from own X post: 「◎貴方のサークル「GC団」は、木曜日 東地区 東７ホール Ａ32a に配置されました。」 Same circle as the X account wakuradosukebe (also 「わくらスケベ絵」 at 東A32a), merged.",
    "links": [
     "https://x.com/wakura081",
+    "https://x.com/wakura081/status/2118626052939628612",
     "https://x.com/wakuradosukebe"
    ],
    "budgetYen": null,
@@ -14405,8 +14589,9 @@
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/wakura081/status/2118626052939628612",
      "https://x.com/wakura081"
     ]
    }
@@ -14642,7 +14827,7 @@
   {
    "id": "circle-amagi-shino",
    "kind": "circle",
-   "name": "天城しの",
+   "name": "Beeぷらねっと",
    "nameAlt": null,
    "author": "天城しの",
    "day": 3,
@@ -14652,17 +14837,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「天城しの🍯31日西2そ28ab」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「天城しの🍯31日西2そ28ab」 Circle name from own X post: 「あなたのサークル「Beeぷらねっと」は、コミックマーケット109で「木曜日 西地区 “そ”ブロック－28ab (西２ホール)」に配置されました！」",
    "links": [
-    "https://x.com/amagi_shino"
+    "https://x.com/amagi_shino",
+    "https://x.com/amagi_shino/status/2118647351204282814"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/amagi_shino/status/2118647351204282814",
      "https://x.com/amagi_shino"
     ]
    }
@@ -14758,7 +14945,7 @@
   {
    "id": "circle-tgnanao",
    "kind": "circle",
-   "name": "ななお",
+   "name": "七尾重工2",
    "nameAlt": null,
    "author": "ななお",
    "day": 3,
@@ -14770,17 +14957,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Also on Day 1: 東ス04a. Own X: 「ななお@C109_1日目ス04a _3日目H14b」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Also on Day 1: 東ス04a. Own X: 「ななお@C109_1日目ス04a _3日目H14b」 Circle name from own X post: 「◎あなたのサークル「七尾重工」は、コミックマーケット109で「火曜日 東地区 “ス”ブロック－04a (東２ホール)」に配置されました！ ◎あなたのサークル「七尾重工2」は、コミックマーケット109で「木曜日 東地区 “Ｈ”ブロック－14b」",
    "links": [
-    "https://x.com/TGnanao"
+    "https://x.com/TGnanao",
+    "https://x.com/TGnanao/status/2118640003958128855"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/TGnanao/status/2118640003958128855",
      "https://x.com/TGnanao"
     ]
    }
@@ -14844,7 +15033,7 @@
   {
    "id": "circle-carpsukidayo",
    "kind": "circle",
-   "name": "吉本",
+   "name": "吉本arena",
    "nameAlt": null,
    "author": "吉本",
    "day": 3,
@@ -14856,17 +15045,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「吉本@木曜 東1 ク24ab」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「吉本@木曜 東1 ク24ab」 Circle name from own X post: 「◎貴方のサークル「吉本arena」は、木曜日 東地区 東１ホール ク24ab に配置されました。」",
    "links": [
-    "https://x.com/carpsukidayo"
+    "https://x.com/carpsukidayo",
+    "https://x.com/carpsukidayo/status/2118628454304555204"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/carpsukidayo/status/2118628454304555204",
      "https://x.com/carpsukidayo"
     ]
    }
@@ -14874,7 +15065,7 @@
   {
    "id": "circle-virustink",
    "kind": "circle",
-   "name": "なんだそのパンツは...",
+   "name": "なんだそのパンツは…",
    "nameAlt": null,
    "author": "なんだそのパンツは...",
    "day": 3,
@@ -14886,17 +15077,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「なんだそのパンツは…🔞C109木曜【東1カ44a】」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「なんだそのパンツは…🔞C109木曜【東1カ44a】」 Circle name from own X post: 「あなたのサークル「なんだそのパンツは…」は、コミックマーケット109で「木曜日 東地区 “カ”ブロック－44a (東１ホール)」に配置されました！」",
    "links": [
-    "https://x.com/virustink"
+    "https://x.com/virustink",
+    "https://x.com/virustink/status/2118859329587872014"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/virustink/status/2118859329587872014",
      "https://x.com/virustink"
     ]
    }
@@ -14932,7 +15125,7 @@
   {
    "id": "circle-kanbaratouyo",
    "kind": "circle",
-   "name": "enari",
+   "name": "ワイドな飲み口",
    "nameAlt": null,
    "author": "enari",
    "day": 3,
@@ -14942,17 +15135,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「enari🐾C109木曜東1 オ35b」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「enari🐾C109木曜東1 オ35b」 Circle name from own X post: 「◎貴方のサークル「ワイドな飲み口」は、木曜日 東地区 東１ホール オ35b に配置されました。」",
    "links": [
-    "https://x.com/kanbaratouyo"
+    "https://x.com/kanbaratouyo",
+    "https://x.com/kanbaratouyo/status/2118623074170118236"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/kanbaratouyo/status/2118623074170118236",
      "https://x.com/kanbaratouyo"
     ]
    }
@@ -14960,7 +15155,7 @@
   {
    "id": "circle-eight-tohyama",
    "kind": "circle",
-   "name": "東山エイト",
+   "name": "08BASE",
    "nameAlt": null,
    "author": "東山エイト",
    "day": 3,
@@ -14972,17 +15167,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「東山エイト 3日目 東1 ウ-44ab」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「東山エイト 3日目 東1 ウ-44ab」 Circle name from own X post: 「◎貴方のサークル「08BASE」は、木曜日 東地区 東１ホール ウ44ab に配置されました。」",
    "links": [
-    "https://x.com/eight_tohyama"
+    "https://x.com/eight_tohyama",
+    "https://x.com/eight_tohyama/status/2118659367050653981"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/eight_tohyama/status/2118659367050653981",
      "https://x.com/eight_tohyama"
     ]
    }
@@ -15048,7 +15245,7 @@
   {
    "id": "circle-yohsyu",
    "kind": "circle",
-   "name": "陽州",
+   "name": "陽州庵",
    "nameAlt": null,
    "author": "陽州",
    "day": 3,
@@ -15058,17 +15255,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「陽州C109木曜エ11b」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「陽州C109木曜エ11b」 Circle name from own X post: 「◎貴方のサークル「陽州庵」は、木曜日 東地区 東１ホール エ11b に配置されました。」",
    "links": [
-    "https://x.com/yohsyu"
+    "https://x.com/yohsyu",
+    "https://x.com/yohsyu/status/2118645603404304520"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/yohsyu/status/2118645603404304520",
      "https://x.com/yohsyu"
     ]
    }
@@ -15076,7 +15275,7 @@
   {
    "id": "circle-ikaikamushi",
    "kind": "circle",
-   "name": "イカ虫",
+   "name": "ゲソワーム",
    "nameAlt": null,
    "author": "イカ虫",
    "day": 3,
@@ -15088,17 +15287,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「イカ虫🔞 3日目 東１ホール サ05a」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「イカ虫🔞 3日目 東１ホール サ05a」 Circle name from own X post: 「◎貴方のサークル「ゲソワーム」は、木曜日 東地区 東１ホール サ05a に配置されました。よろ。」",
    "links": [
-    "https://x.com/ikaikamushi"
+    "https://x.com/ikaikamushi",
+    "https://x.com/ikaikamushi/status/2119492586100727819"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/ikaikamushi/status/2119492586100727819",
      "https://x.com/ikaikamushi"
     ]
    }
@@ -15136,7 +15337,7 @@
   {
    "id": "circle-rerotas4545",
    "kind": "circle",
-   "name": "星乃ろーたす",
+   "name": "Lotus Premium",
    "nameAlt": null,
    "author": "星乃ろーたす",
    "day": 3,
@@ -15146,17 +15347,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「星乃ろーたす@3日目東1シ44a【冬コミ】」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「星乃ろーたす@3日目東1シ44a【冬コミ】」 Circle name from own X post: 「◎貴方のサークル「Lotus Premium」は、木曜日 東地区 東１ホール シ44a に配置されました。」",
    "links": [
-    "https://x.com/rerotas4545"
+    "https://x.com/rerotas4545",
+    "https://x.com/rerotas4545/status/2118615730367443142"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/rerotas4545/status/2118615730367443142",
      "https://x.com/rerotas4545"
     ]
    }
@@ -15248,7 +15451,7 @@
   {
    "id": "circle-uba-left",
    "kind": "circle",
-   "name": "宇場義行",
+   "name": "音速うばぐるま",
    "nameAlt": null,
    "author": "宇場義行",
    "day": 3,
@@ -15258,17 +15461,19 @@
    "picked": false,
    "tags": [],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「宇場義行＠3日目東キ30a」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「宇場義行＠3日目東キ30a」 Circle name from own X post: 「◎貴方のサークル「音速うばぐるま」は、木曜日 東地区 東１ホール キ30a に配置されました。」",
    "links": [
-    "https://x.com/uba_left"
+    "https://x.com/uba_left",
+    "https://x.com/uba_left/status/2118626117653307598"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/uba_left/status/2118626117653307598",
      "https://x.com/uba_left"
     ]
    }
@@ -15276,7 +15481,7 @@
   {
    "id": "circle-onikenteitoku",
    "kind": "circle",
-   "name": "おにけん",
+   "name": "ルーボスイラ",
    "nameAlt": null,
    "author": "おにけん",
    "day": 3,
@@ -15288,17 +15493,19 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「おにけん🔞C109三日目東２トー07b」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「おにけん🔞C109三日目東２トー07b」 Circle name from own X post: 「◎貴方のサークル「ルーボスイラ」は、木曜日 東地区 東２ホール ト07b に配置されました。」",
    "links": [
-    "https://x.com/onikenteitoku"
+    "https://x.com/onikenteitoku",
+    "https://x.com/onikenteitoku/status/2118617005997838746"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
     "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
+    "checkedOn": "2026-12-23",
     "urls": [
+     "https://x.com/onikenteitoku/status/2118617005997838746",
      "https://x.com/onikenteitoku"
     ]
    }
@@ -15388,6 +15595,980 @@
     "checkedOn": "2026-12-22",
     "urls": [
      "https://x.com/UnmsPg"
+    ]
+   }
+  },
+  {
+   "id": "circle-322yui3",
+   "kind": "circle",
+   "name": "紳士の教養",
+   "nameAlt": null,
+   "author": "乙倉ゆい",
+   "day": 3,
+   "where": "東V34a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Voice actress 乙倉ゆい appears in this circle's works and points fans to its space; the circle is 紳士の教養 (her post 2132032242361004141: 「今回も紳士の教養様の作品に出演」). Own X post: 「仲良くしてくれてありがとうございます🙌✨冬コミは是非【木曜日 東地区 東７ホール Ｖ34a 】へ〜！」",
+   "links": [
+    "https://x.com/322yui3",
+    "https://x.com/322yui3/status/2132032242361004141",
+    "https://x.com/322yui3/status/2126694956664545680"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://x.com/322yui3/status/2126694956664545680"
+    ]
+   }
+  },
+  {
+   "id": "circle-puyocha",
+   "kind": "circle",
+   "name": "Brio",
+   "nameAlt": null,
+   "author": "ぷよちゃ",
+   "day": 3,
+   "where": "東F09b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Own X post: 「3日目(木)東7Ｆ09b「Brio」」",
+   "links": [
+    "https://x.com/_puyocha_",
+    "https://x.com/_puyocha_/status/2118676645334921718"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://x.com/_puyocha_/status/2118676645334921718"
+    ]
+   }
+  },
+  {
+   "id": "circle-dekadekapokochi",
+   "kind": "circle",
+   "name": "坂井",
+   "nameAlt": null,
+   "author": "坂井",
+   "day": 3,
+   "where": "東ア45b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "adult"
+   ],
+   "times": [],
+   "notes": "Circle name unknown; pen name used. Neighbour of 榎屋 (ア45a). Own X post: 「3日目(木)東2ア45b東2ホール」",
+   "links": [
+    "https://x.com/dekadekapokochi",
+    "https://x.com/dekadekapokochi/status/2119696913020907946"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://x.com/dekadekapokochi/status/2119696913020907946"
+    ]
+   }
+  },
+  {
+   "id": "circle-ffkkdddd",
+   "kind": "circle",
+   "name": "ケンソウオガワ",
+   "nameAlt": null,
+   "author": "フクダーダ",
+   "day": 3,
+   "where": "東ス42a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Space and circle name appear only in the FANBOX link card of the post, not in the post text; ケンソウオガワ may be the host circle. The card says 東2ホール. Own X post: 「C109メンバー限定ミニ色紙頒布企画｜フクダーダ｜pixivFANBOX  https://t.co/XpCv4UKokC  FANBOXダーダファンクラブの皆様へ日頃の感謝還元として  会場：Comic Market 109　12/31(木)　東京ビッグサイト サークルスペース：東2ホール ス-42a 　ケンソウオガワ https://t.co/55QGB9CzrL」",
+   "links": [
+    "https://x.com/ffkkdddd",
+    "https://x.com/ffkkdddd/status/2122536588089671726"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "likely",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://x.com/ffkkdddd/status/2122536588089671726"
+    ]
+   }
+  },
+  {
+   "id": "circle-freelovetown01",
+   "kind": "circle",
+   "name": "ジャイロウ屋",
+   "nameAlt": null,
+   "author": "ジャイロウ",
+   "day": 3,
+   "where": "東ナ29a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Also on Day 2 as 淫乱少年 (東ハ24ab). Own X post: 「3日目　ジャイロウ屋　東２ホール ナ29a」",
+   "links": [
+    "https://x.com/Freelovetown01",
+    "https://x.com/Freelovetown01/status/2118661809939087856"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://x.com/Freelovetown01/status/2118661809939087856"
+    ]
+   }
+  },
+  {
+   "id": "circle-gothicrifuru",
+   "kind": "circle",
+   "name": "Rifuroom",
+   "nameAlt": null,
+   "author": "りふる",
+   "day": 3,
+   "where": "東ト01b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Own X post: 「『Rifuroom』 【🩶COMICMARKET109/3日目㈭🩶】 東2：ト01b」",
+   "links": [
+    "https://x.com/gothicrifuru",
+    "https://x.com/gothicrifuru/status/2119382065640812734"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://x.com/gothicrifuru/status/2119382065640812734"
+    ]
+   }
+  },
+  {
+   "id": "circle-knknjktn",
+   "kind": "circle",
+   "name": "全角14字",
+   "nameAlt": null,
+   "author": "此方, きただりょうま",
+   "day": 3,
+   "where": "東ス20ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Two members post the same notice: 此方 (@knknjktn) and きただりょうま (@R_Kitada). Own X post: 「あなたのサークル「全角14字」は、コミックマーケット109で「木曜日 東地区 “ス”ブロック－20ab (東２ホール)」に配置されました！」",
+   "links": [
+    "https://x.com/knknjktn",
+    "https://x.com/knknjktn/status/2118991866095902806",
+    "https://x.com/R_Kitada",
+    "https://x.com/R_Kitada/status/2118995371288342609"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://x.com/knknjktn/status/2118991866095902806"
+    ]
+   }
+  },
+  {
+   "id": "circle-megumi-yakiniku",
+   "kind": "circle",
+   "name": "焼肉帝国",
+   "nameAlt": null,
+   "author": "MGMEE",
+   "day": 3,
+   "where": "東オ05b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Own X post: 「◎貴方のサークル「焼肉帝国」は、木曜日 東地区 東１ホール オ05b に配置されました。」",
+   "links": [
+    "https://x.com/megumi_yakiniku",
+    "https://x.com/megumi_yakiniku/status/2118636108825440454"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://x.com/megumi_yakiniku/status/2118636108825440454"
+    ]
+   }
+  },
+  {
+   "id": "circle-minori-chigusa",
+   "kind": "circle",
+   "name": "ちぐさ園",
+   "nameAlt": null,
+   "author": "千種みのり",
+   "day": 3,
+   "where": "西め28b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Own X post: 「3日目  2026.12.31(木) ちぐさ園  西1ホール  め-28b」",
+   "links": [
+    "https://x.com/minori_chigusa",
+    "https://x.com/minori_chigusa/status/2134199797993369702"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://x.com/minori_chigusa/status/2134199797993369702"
+    ]
+   }
+  },
+  {
+   "id": "circle-ningengokko24",
+   "kind": "circle",
+   "name": "人間ごっこ",
+   "nameAlt": null,
+   "author": "人間ごっこ",
+   "day": 3,
+   "where": "東H12ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Not her own circle: she contributes to the anthology 『Girls Archive Vol.5』, sold at this space. Her own circle is on Day 1 (東ア03ab). Own X post: 「【C109@1日目 東1ア03ab／3日目 東7H12ab】 『Girls Archive Vol.5』にてアビドスを描かせていただきました！」",
+   "links": [
+    "https://x.com/NingenGokko24",
+    "https://x.com/NingenGokko24/status/2129908839617360115"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://x.com/NingenGokko24/status/2129908839617360115"
+    ]
+   }
+  },
+  {
+   "id": "circle-sa-ra-na-mi",
+   "kind": "circle",
+   "name": "今さらですが、幼なじみを好きになってしまいました",
+   "nameAlt": null,
+   "author": "丸戸史明 (story), よむ (manga)",
+   "day": 3,
+   "where": "東ア23ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "The manga's own X account; the notice gives no circle name. Own X post: 「あなたのサークルは 木曜日 東地区 “ア”ブロック－23ab (東１ホール) に配置されています。」",
+   "links": [
+    "https://x.com/sa_ra_na_mi",
+    "https://x.com/sa_ra_na_mi/status/2118864264714952758"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://x.com/sa_ra_na_mi/status/2118864264714952758"
+    ]
+   }
+  },
+  {
+   "id": "circle-saiaku-devil",
+   "kind": "circle",
+   "name": "saiaku_devil",
+   "nameAlt": null,
+   "author": null,
+   "day": 3,
+   "where": "東カ49a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Circle name and pen name unknown (the X display name is a quote from the constitution); the X handle is used. Own X post: 「🗓 12/31　コミケ3日目(木) 📍東地区 東１ホール カ49a」",
+   "links": [
+    "https://x.com/saiaku_devil",
+    "https://x.com/saiaku_devil/status/2125603489812455929"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://x.com/saiaku_devil/status/2125603489812455929"
+    ]
+   }
+  },
+  {
+   "id": "circle-yamamoto-zen2",
+   "kind": "circle",
+   "name": "山本善々",
+   "nameAlt": null,
+   "author": "山本善々",
+   "day": 3,
+   "where": "東シ07a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "adult"
+   ],
+   "times": [],
+   "notes": "Circle name unknown; pen name used. The post gives ”シ”-07a without the area; シ is only in the East halls. Own X post: 「12月31日(3日目)”シ”-07aです！500円で頒布します！」",
+   "links": [
+    "https://x.com/yamamoto_zen2",
+    "https://x.com/yamamoto_zen2/status/2134257832895864863"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://x.com/yamamoto_zen2/status/2134257832895864863"
+    ]
+   }
+  },
+  {
+   "id": "circle-zyugoya",
+   "kind": "circle",
+   "name": "cLover",
+   "nameAlt": null,
+   "author": "十五夜",
+   "day": 3,
+   "where": "西た04b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Own X post: 「【3日目 西２ホール た04ｂ（サークル：cLover）】」",
+   "links": [
+    "https://x.com/zyugoya",
+    "https://x.com/zyugoya/status/2134174341516722342"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://x.com/zyugoya/status/2134174341516722342"
+    ]
+   }
+  },
+  {
+   "id": "circle-akaakaasahito",
+   "kind": "circle",
+   "name": "140km/h",
+   "nameAlt": null,
+   "author": "赤城あさひと",
+   "day": 3,
+   "where": "東エ38b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Own X post: 「あなたのサークル「140km/h」は、コミックマーケット109で「木曜日 東地区 “エ”ブロック－38b (東１ホール)」に配置されました！コミケWebカタログにてサークル情報ページ公開中です！ https://webcatalog.circle.ms/Circle/Map/24016227/1 #C109WebCatalog」",
+   "links": [
+    "https://x.com/akaakaasahito",
+    "https://x.com/akaakaasahito/status/2118650208473215248"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://x.com/akaakaasahito/status/2118650208473215248"
+    ]
+   }
+  },
+  {
+   "id": "circle-babylonmen",
+   "kind": "circle",
+   "name": "OHKAMI",
+   "nameAlt": null,
+   "author": "狼亮輔",
+   "day": 3,
+   "where": "東D04b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Own X post: 「12/31木曜日 東地区 “D”ブロック-04b (東7ホール)OHKAMI」",
+   "links": [
+    "https://x.com/babylonmen",
+    "https://x.com/babylonmen/status/2133187198149403042"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://x.com/babylonmen/status/2133187198149403042"
+    ]
+   }
+  },
+  {
+   "id": "circle-biya1024",
+   "kind": "circle",
+   "name": "biyagura",
+   "nameAlt": null,
+   "author": "Biya",
+   "day": 3,
+   "where": "東P04ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Own X post: 「◎貴方のサークル「biyagura」は、木曜日 東地区 東７ホール Ｐ04ab に配置されました。」",
+   "links": [
+    "https://x.com/biya1024",
+    "https://x.com/biya1024/status/2133057836598927728"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://x.com/biya1024/status/2133057836598927728"
+    ]
+   }
+  },
+  {
+   "id": "circle-docyacico",
+   "kind": "circle",
+   "name": "どちゃしこ",
+   "nameAlt": null,
+   "author": "どちゃしこ",
+   "day": 3,
+   "where": "東サ30ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "adult"
+   ],
+   "times": [],
+   "notes": "Circle name unknown; pen name used. The post writes サー30ab. Own X post: 「3日目　サー30ab です！」",
+   "links": [
+    "https://x.com/docyacico",
+    "https://x.com/docyacico/status/2132108089436541122"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://x.com/docyacico/status/2132108089436541122"
+    ]
+   }
+  },
+  {
+   "id": "circle-enokiyasan-q",
+   "kind": "circle",
+   "name": "榎屋",
+   "nameAlt": null,
+   "author": "eno",
+   "day": 3,
+   "where": "東ア45a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "adult"
+   ],
+   "times": [],
+   "notes": "Own X post: 「◎貴方のサークル「榎屋」は、木曜日 東地区 東２ホール ア45a に配置されました。」",
+   "links": [
+    "https://x.com/enokiyasan_Q",
+    "https://x.com/enokiyasan_Q/status/2118674136457494947"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://x.com/enokiyasan_Q/status/2118674136457494947"
+    ]
+   }
+  },
+  {
+   "id": "circle-himukai-k",
+   "kind": "circle",
+   "name": "スタジオ☆ひまわり",
+   "nameAlt": null,
+   "author": "日向恭介",
+   "day": 3,
+   "where": "東ス37ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Own X post: 「あなたのサークル「スタジオ☆ひまわり」は、コミックマーケット109で「木曜日 東地区 “ス”ブロック－37ab (東２ホール)」に配置されました！コミケWebカタログにてサークル情報ページ公開中です！ https://webcatalog-auth.circle.ms/Perma/Circle/10128000/ #C109WebCatalog」",
+   "links": [
+    "https://x.com/himukai_k",
+    "https://x.com/himukai_k/status/2118643397137424666"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://x.com/himukai_k/status/2118643397137424666"
+    ]
+   }
+  },
+  {
+   "id": "circle-kanikoro8",
+   "kind": "circle",
+   "name": "KANIKORO",
+   "nameAlt": null,
+   "author": "KANIKORO",
+   "day": 3,
+   "where": "東ト59a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Own X post: 「◎貴方のサークル「KANIKORO」は、木曜日 東地区 東２ホール ト59aに配置されました。」",
+   "links": [
+    "https://x.com/KANIKORO8",
+    "https://x.com/KANIKORO8/status/2118631396998852902"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://x.com/KANIKORO8/status/2118631396998852902"
+    ]
+   }
+  },
+  {
+   "id": "circle-karkun369",
+   "kind": "circle",
+   "name": "カークン＠ヒマンボーイ",
+   "nameAlt": null,
+   "author": "カークン",
+   "day": 3,
+   "where": "東エ24a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "adult"
+   ],
+   "times": [],
+   "notes": "Own X post: 「あなたのサークル「カークン＠ヒマンボーイ」は、コミックマーケット109で「木曜日 東地区 “エ”ブロック－24a (東１ホール)」に配置されました！#C109WebCatalog #C109」",
+   "links": [
+    "https://x.com/karkun369",
+    "https://x.com/karkun369/status/2129082829183361028"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://x.com/karkun369/status/2129082829183361028"
+    ]
+   }
+  },
+  {
+   "id": "circle-kuse0201",
+   "kind": "circle",
+   "name": "くせらぶ",
+   "nameAlt": null,
+   "author": "くせ",
+   "day": 3,
+   "where": "東P06ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Own X post: 「◎貴方のサークル「くせらぶ」は、木曜日 東地区 東７ホール Ｐ06ab に配置されました。」",
+   "links": [
+    "https://x.com/Kuse0201",
+    "https://x.com/Kuse0201/status/2118651347914686683"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://x.com/Kuse0201/status/2118651347914686683"
+    ]
+   }
+  },
+  {
+   "id": "circle-manymanyrain",
+   "kind": "circle",
+   "name": "manymanyrain",
+   "nameAlt": null,
+   "author": "雨暈郁太",
+   "day": 3,
+   "where": "東ス11a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Also on Day 1 (東ソ54ab); a 12/17 post says both days have only 折本. Own X post: 「◎貴方のサークル「manymanyrain」は、木曜日 東地区 東２ホール ス11a に配置されました。」",
+   "links": [
+    "https://x.com/manymanyrain",
+    "https://x.com/manymanyrain/status/2118623077143863749"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://x.com/manymanyrain/status/2118623077143863749"
+    ]
+   }
+  },
+  {
+   "id": "circle-mappaninatta",
+   "kind": "circle",
+   "name": "トランポリンプリン",
+   "nameAlt": null,
+   "author": "マッパニナッタ",
+   "day": 3,
+   "where": "東ス33b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Own X post: 「◎貴方のサークル「トランポリンプリン」は、木曜日 東地区 東２ホール ス33b に配置されました。」",
+   "links": [
+    "https://x.com/mappaninatta",
+    "https://x.com/mappaninatta/status/2118643015787089939"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://x.com/mappaninatta/status/2118643015787089939"
+    ]
+   }
+  },
+  {
+   "id": "circle-mmarimo-v",
+   "kind": "circle",
+   "name": "まりも屋",
+   "nameAlt": null,
+   "author": "もりまりも",
+   "day": 3,
+   "where": "東オ46a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Own X post: 「あなたのサークル「まりも屋」は、コミックマーケット109で「木曜日 東地区 “オ”ブロック－46a (東１ホール)」に配置されました！コミケWebカタログにてサークル情報ページ公開中です！」",
+   "links": [
+    "https://x.com/mmarimo_v",
+    "https://x.com/mmarimo_v/status/2118638047109795959"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://x.com/mmarimo_v/status/2118638047109795959"
+    ]
+   }
+  },
+  {
+   "id": "circle-pocky-factory",
+   "kind": "circle",
+   "name": "PockyFactory",
+   "nameAlt": null,
+   "author": "小林ちさと",
+   "day": 3,
+   "where": "東ア55a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Own X post: 「◎貴方のサークル「PockyFactory」は、木曜日 東地区 東２ホール ア55a に配置されました。」",
+   "links": [
+    "https://x.com/pocky_factory",
+    "https://x.com/pocky_factory/status/2118666186821173682"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://x.com/pocky_factory/status/2118666186821173682"
+    ]
+   }
+  },
+  {
+   "id": "circle-poriuretan-dayo",
+   "kind": "circle",
+   "name": "ぽりうれたん",
+   "nameAlt": null,
+   "author": "ぽりうれたん",
+   "day": 3,
+   "where": "東ス25ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Own X post: 「あなたのサークル「ぽりうれたん」は、コミックマーケット109で「木曜日 東地区 “ス”ブロック－25ab (東２ホール)」に配置されました！」",
+   "links": [
+    "https://x.com/poriuretan_dayo",
+    "https://x.com/poriuretan_dayo/status/2119312879128281225"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://x.com/poriuretan_dayo/status/2119312879128281225"
+    ]
+   }
+  },
+  {
+   "id": "circle-ribyuhki-nsfw",
+   "kind": "circle",
+   "name": "L.G.C.",
+   "nameAlt": null,
+   "author": "リブユウキ",
+   "day": 3,
+   "where": "東ス12ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "adult"
+   ],
+   "times": [],
+   "notes": "Own X post: 「あなたのサークル「L.G.C.」は、コミックマーケット109で「木曜日 東地区 “ス”ブロック－12ab (東２ホール)」に配置されました！コミケWebカタログにてサークル情報ページ公開中です！ https://webcatalog-auth.circle.ms/Perma/Circle/10019383/ #C109WebCatalog」",
+   "links": [
+    "https://x.com/ribyuhki_NSFW",
+    "https://x.com/ribyuhki_NSFW/status/2118729154363556290"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://x.com/ribyuhki_NSFW/status/2118729154363556290"
+    ]
+   }
+  },
+  {
+   "id": "circle-unkoteru",
+   "kind": "circle",
+   "name": "DKsha",
+   "nameAlt": null,
+   "author": "加瀬大輝",
+   "day": 3,
+   "where": "東ケ24ab",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Own X post: 「◎貴方のサークル「DKsha」は、木曜日 東地区 東１ホール ケ24ab に配置されました。」",
+   "links": [
+    "https://x.com/unkoteru",
+    "https://x.com/unkoteru/status/2118684581960577260"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://x.com/unkoteru/status/2118684581960577260"
+    ]
+   }
+  },
+  {
+   "id": "circle-xiao-woo",
+   "kind": "circle",
+   "name": "小武総本家",
+   "nameAlt": null,
+   "author": "小武",
+   "day": 3,
+   "where": "東ケ25a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Own X post: 「◎貴方のサークル「小武総本家」は、木曜日 東地区 東１ホール ケ25a に配置されました。」",
+   "links": [
+    "https://x.com/xiao_woo",
+    "https://x.com/xiao_woo/status/2118622897623486719"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://x.com/xiao_woo/status/2118622897623486719"
+    ]
+   }
+  },
+  {
+   "id": "circle-yapon0",
+   "kind": "circle",
+   "name": "マンガスーパー",
+   "nameAlt": null,
+   "author": "ねこいみぃ",
+   "day": 3,
+   "where": "東オ07a",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [],
+   "times": [],
+   "notes": "Own X post: 「◎貴方のサークル「マンガスーパー」は、木曜日 東地区 東１ホール オ07a に配置されました。」",
+   "links": [
+    "https://x.com/yapon0",
+    "https://x.com/yapon0/status/2118650715149402215"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://x.com/yapon0/status/2118650715149402215"
+    ]
+   }
+  },
+  {
+   "id": "circle-yugudora460",
+   "kind": "circle",
+   "name": "しるお組",
+   "nameAlt": null,
+   "author": "ユグドラしるお",
+   "day": 3,
+   "where": "東カ15b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "adult"
+   ],
+   "times": [],
+   "notes": "Own X post: 「◎貴方のサークル「しるお組」は、木曜日 東地区 東１ホール カ15b に配置されました。」",
+   "links": [
+    "https://x.com/yugudora460",
+    "https://x.com/yugudora460/status/2118615577245983139"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://x.com/yugudora460/status/2118615577245983139"
     ]
    }
   }

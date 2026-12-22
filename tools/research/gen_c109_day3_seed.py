@@ -340,7 +340,7 @@ add('circle-gonstool', 'circle', 'セレンゲティ', '東G02a', nameAlt=None, 
     notes='Series: 勝利の女神：NIKKE. エレグ CG集 Own X: 「3日目（木曜日）：NIKKE 東7ホール “Ｇ”02a」',
     links=['https://x.com/gonstool', 'https://x.com/gonstool/status/2118640425133383750'], conf='confirmed', src=['https://x.com/gonstool/status/2118640425133383750'])
 add('circle-shiguneko', 'circle', 'しぐにゃん', '東ス48ab', nameAlt=None, author='しぐにゃん', tags=['game'],
-    notes='Series: ブルーアーカイブ, 艦これ. Post says 東2ホール, but block ス is in E1 per event.json; hall set to E1, check Own X: 「「しぐにゃん」は \U0001fa75木曜日 東地区 東2ホール  ス48ab\U0001fa75 に配置されました。」',
+    notes='Series: ブルーアーカイブ, 艦これ. Own X: 「「しぐにゃん」は \U0001fa75木曜日 東地区 東2ホール  ス48ab\U0001fa75 に配置されました。」',
     links=['https://x.com/shiguneko', 'https://x.com/shiguneko/status/2118619164642586739'], conf='confirmed', src=['https://x.com/shiguneko/status/2118619164642586739'])
 add('circle-katubusikisimen', 'circle', 'あげたま神社', '東H41a', nameAlt=None, author='きしめん', tags=['game'],
     notes='Series: ブルーアーカイブ, アズールレーン. Own X: 「「あげたま神社」は、 \u3000木曜日 東地区 東７ホール Ｈ41a に配置されました。」',
@@ -406,7 +406,7 @@ add('circle-crocus-jin', 'circle', 'じん', '東カ20b', nameAlt=None, author=N
     notes='X display name (own profile), as indexed by web search on 2026-12-20. Circle name unknown Own X: 「じん◆C109 3日目 東1 カ-20b」',
     links=['https://x.com/crocus_jin', 'https://x.com/crocus_jin/status/2121821926033342655'], conf='confirmed', src=['https://x.com/crocus_jin/status/2121821926033342655'])
 add('circle-huhuhu13422', 'circle', 'みじ屋', '東ス14b', nameAlt=None, author='ミコジン', tags=[],
-    notes='X display name (own profile), as indexed by web search on 2026-12-20. Seen via sotwe.com mirror; a search summary says its notice reads Thursday East ス-14b (East Hall 2). The circle writes 東2, but ス is an East 1 block in our block index (イ〜ス = E1) and in third-party guides; hall set as the circle states (E2). メメ屋 (@meme50) also writes 東ス17ab (東２). Two circles agree that ス is in 東2, so our blockIndex (ス = E1) may be wrong; check against the map PDF Own X: 「ミコジン@C109(木)東2-ス14b」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)',
+    notes='X display name (own profile), as indexed by web search on 2026-12-20. Seen via sotwe.com mirror; a search summary says its notice reads Thursday East ス-14b (East Hall 2). Own X: 「ミコジン@C109(木)東2-ス14b」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)',
     links=['https://x.com/huhuhu13422', 'https://x.com/huhuhu13422'], conf='likely', src=['https://x.com/huhuhu13422'])
 add('circle-kesokeso-keso', 'circle', 'けそシロウ', '東ウ13a', nameAlt=None, author=None, tags=[],
     notes='X display name (own profile), as indexed by web search on 2026-12-20. Seen via sotwe.com mirror Own X: 「けそシロウ@C109木曜日東ウ13a」 (Own X text as seen in a search index on 2026-12-20, not re-read live.)',
@@ -613,7 +613,7 @@ add('circle-matatabi0291010', 'circle', 'CHARAN PORAN', '東L24a', nameAlt=None,
     notes='X display name/bio via api.fxtwitter.com on 2026-12-20. Own X: 「🧊猫乃またたび🧊3日目 東７ホール Ｌ24a」',
     links=['https://x.com/matatabi0291010', 'https://x.com/matatabi0291010'], conf='confirmed', src=['https://x.com/matatabi0291010'])
 add('circle-meme50', 'circle', 'メメ屋', '東ス17ab', nameAlt=None, author='メメ50', tags=['adult'],
-    notes='X display name/bio via api.fxtwitter.com on 2026-12-20. Bio: 「未成年はフォローしないでね🔞」. HALL CONFLICT: the circle writes (東２) for ス, while our blockIndex puts ス in E1. Hall set as the circle states; see the ミコジン/みじ屋 entry, which also says ス = 東2 Own X: 「メメ50●C109木曜東ス－17ab (東２)」',
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-20. Bio: 「未成年はフォローしないでね🔞」. Own X: 「メメ50●C109木曜東ス－17ab (東２)」',
     links=['https://x.com/meme50', 'https://x.com/meme50'], conf='confirmed', src=['https://x.com/meme50'])
 add('circle-benzou-r18', 'circle', 'クラムボン', '東I39b', nameAlt=None, author='べんぞう', tags=[],
     notes='X display name/bio via api.fxtwitter.com on 2026-12-20. Handle ends in _R18 but the profile text does not label the book Own X: 「クラムボン\u3000三日目\u3000東7 Ｉ39b」',
@@ -871,7 +871,7 @@ add('circle-suzu-kiri-n', 'circle', '鈴木倫', '東ト38a', nameAlt=None, auth
     notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「鈴木倫C109委託三日目東2ト38a」',
     links=['https://x.com/suzu_kiri_n'], conf='confirmed', src=['https://x.com/suzu_kiri_n'])
 add('circle-tmzr-ovo', 'circle', 'トモゼロ', '東ス19ab', nameAlt=None, author='トモゼロ', tags=[],
-    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. HALL CONFLICT: the circle writes 東2 for ス, while our blockIndex puts ス in E1. Own X: 「トモゼロ🌱C109木3日東2ス19ab」',
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「トモゼロ🌱C109木3日東2ス19ab」',
     links=['https://x.com/tmzr_ovo_'], conf='confirmed', src=['https://x.com/tmzr_ovo_'])
 add('circle-enjigen', 'circle', '源', '東サ25ab', nameAlt=None, author='源', tags=['adult'],
     notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Bio: 「ゲーム＆プロ野球＆アイドルが好き💪🔞漫画描いてます✨g.kyao.wan3369@gmail.com AI学習、無断転載厳禁 ※個人様からの✉️は返信を控えています」. Own X: 「源🦎3日目東1【サ25ab 】」',
@@ -889,7 +889,7 @@ add('circle-kuutamo19', 'circle', 'クウタモ', '東シ59b', nameAlt=None, aut
     notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「クウタモ/KUUTAMO🌙🔞@C109(木)東シ－59b」',
     links=['https://x.com/KUUTAMO19'], conf='confirmed', src=['https://x.com/KUUTAMO19'])
 add('circle-studiokwsk', 'circle', 'Kawasaki', '東ス26ab', nameAlt=None, author='Kawasaki', tags=['adult'],
-    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. HALL CONFLICT: the circle writes 東2 for ス, while our blockIndex puts ス in E1. Own X: 「Kawasaki🔞3日目東2ス26ab」',
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「Kawasaki🔞3日目東2ス26ab」',
     links=['https://x.com/Studiokwsk'], conf='confirmed', src=['https://x.com/Studiokwsk'])
 add('circle-salt-coffee-art', 'circle', 'しおカフェ', '東ナ16ab', nameAlt=None, author='しおこひー', tags=['adult'],
     notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「🔞しおこひー【コミケ109 3日目東2ナ－16ab 】」',
@@ -916,7 +916,7 @@ add('circle-hagi-waka', 'circle', 'やはりバカ彦', '東I42a', nameAlt=None,
     notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Also on Day 1: 東ソ37a. Own X: 「やはりバカ彦🔞C109 (火) 東ソ-37a / (木) 東I-42a」',
     links=['https://x.com/hagi_waka'], conf='confirmed', src=['https://x.com/hagi_waka'])
 add('circle-wantan-meo', 'circle', '雲呑めお', '東ス30ab', nameAlt=None, author='雲呑めお', tags=[],
-    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. HALL CONFLICT: the circle writes 東2 for ス, while our blockIndex puts ス in E1. Own X: 「雲呑めお🍥3日目東2【ス30ab】」',
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「雲呑めお🍥3日目東2【ス30ab】」',
     links=['https://x.com/wantan_meo'], conf='confirmed', src=['https://x.com/wantan_meo'])
 add('circle-ruzi0005', 'circle', 'あ~る氏', '東サ27a', nameAlt=None, author='あ~る氏', tags=['adult'],
     notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「あ～る氏 @C109 3日目(木)東1 サ27a」',
@@ -931,7 +931,7 @@ add('circle-takashima-0721', 'circle', '田貸魔', '東ト56a', nameAlt=None, a
     notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「田貸魔@新作発売＆予告中\u3000冬コミ3日目東2ト56a」',
     links=['https://x.com/takashima_0721'], conf='confirmed', src=['https://x.com/takashima_0721'])
 add('circle-onedoo', 'circle', 'Onedoo', '東ス45b', nameAlt=None, author='Onedoo', tags=['adult'],
-    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. HALL CONFLICT: the circle writes 東2 for ス, while our blockIndex puts ス in E1. Own X: 「Onedoo🔞C109 (3日目(木))東2ス45b」',
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「Onedoo🔞C109 (3日目(木))東2ス45b」',
     links=['https://x.com/_ONEDOO'], conf='confirmed', src=['https://x.com/_ONEDOO'])
 add('circle-namakura-noelle', 'circle', '生倉のゑる', '西の39b', nameAlt=None, author='生倉のゑる', tags=[],
     notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「生倉のゑる💧C109 3日目 西1"の39b"」',
@@ -1003,7 +1003,7 @@ add('circle-kappa-kptr', 'circle', 'かぱたろー', '西ふ31b', nameAlt=None,
     notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「かぱたろー＠c109 木曜日西１ホール ふ31b」',
     links=['https://x.com/kappa_kptr'], conf='confirmed', src=['https://x.com/kappa_kptr'])
 add('circle-ikuchan-kaoru', 'circle', '郁', '東ス03ab', nameAlt=None, author='郁', tags=[],
-    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. HALL CONFLICT: the circle writes 東2 for ス, while our blockIndex puts ス in E1. Own X: 「郁(IKU)◯3日目東2ス03ab」',
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「郁(IKU)◯3日目東2ス03ab」',
     links=['https://x.com/ikuchan_kaoru'], conf='confirmed', src=['https://x.com/ikuchan_kaoru'])
 add('circle-aramachin', 'circle', 'あられ色', '西さ21a', nameAlt=None, author='あらまち', tags=[],
     notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Bio: 「同人サークル「あられ色」の人。オリジナルやデレマス絵メインの八神マキノ・一ノ瀬志希P。デニムが好き。」. Own X: 「あらまち@3日目(木)西2-さ21a」',
@@ -1114,7 +1114,7 @@ add('circle-dokuro-san', 'circle', '闇に蠢く', '東A32b', nameAlt=None, auth
     notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Wall (A block). Own X: 「どくろさん｜東7_A32b【3日目C109】」',
     links=['https://x.com/dokuro_san'], conf='confirmed', src=['https://x.com/dokuro_san'])
 add('circle-a-mezashi', 'circle', '糖質過多ぱると', '東ス15ab', nameAlt=None, author='只野めざし', tags=['adult'],
-    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. HALL CONFLICT: the circle writes 東2 for ス, while our blockIndex puts ス in E1. Own X: 「只野めざし🔞木曜東２ス15ab」',
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「只野めざし🔞木曜東２ス15ab」',
     links=['https://x.com/a_mezashi'], conf='confirmed', src=['https://x.com/a_mezashi'])
 add('circle-thank-you-pain', 'circle', '京のごはん', '東サ46a', nameAlt=None, author='京のごはん', tags=['adult'],
     notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「京のごはん🔞3日目サ46a」',
@@ -1147,7 +1147,7 @@ add('circle-onmo37', 'circle', 'しの', '東ク51ab', nameAlt=None, author='し
     notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「しの♡C109♡3日目東1ク51ab」',
     links=['https://x.com/ONMO37'], conf='confirmed', src=['https://x.com/ONMO37'])
 add('circle-momokumo', 'circle', '桃雲', '東ス14a', nameAlt=None, author='桃雲', tags=['adult'],
-    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. HALL CONFLICT: the circle writes 東2 for ス, while our blockIndex puts ス in E1. Own X: 「桃雲🔞3日目東2【ス14a】」',
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「桃雲🔞3日目東2【ス14a】」',
     links=['https://x.com/momokumo_'], conf='confirmed', src=['https://x.com/momokumo_'])
 add('circle-rikosyegosub', 'circle', 'リコシェット', '東ウ32a', nameAlt=None, author='リコシェット', tags=[],
     notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「リコシェット３日目「東ウ32a」」',
@@ -1168,7 +1168,7 @@ add('circle-sola-syu', 'circle', 'sola', '西め03ab', nameAlt=None, author='sol
     notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「sola 3日目 西め-03ab」',
     links=['https://x.com/sola_syu'], conf='confirmed', src=['https://x.com/sola_syu'])
 add('circle-tukinowagamo', 'circle', '月ノ輪ガモ', '東ス31b', nameAlt=None, author='月ノ輪ガモ', tags=[],
-    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. HALL CONFLICT: the circle writes 東2 for ス, while our blockIndex puts ス in E1. Own X: 「月ノ輪ガモ3日目(木)東2ス31b 東2ホール」',
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「月ノ輪ガモ3日目(木)東2ス31b 東2ホール」',
     links=['https://x.com/tukinowagamo'], conf='confirmed', src=['https://x.com/tukinowagamo'])
 add('circle-hakudak', 'circle', 'しろみね', '東エ31a', nameAlt=None, author='しろみね', tags=['adult'],
     notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「しろみね@3日目東1エ31a」',
@@ -1396,7 +1396,7 @@ add('circle-akiha55555', 'circle', 'あきは帝国', '東エ20a', nameAlt=None,
     notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「あきは帝国＠冬コミ3日目(木)東1エ20a」',
     links=['https://x.com/akiha55555'], conf='confirmed', src=['https://x.com/akiha55555'])
 add('circle-erectman', 'circle', 'エレクトさわる', '東ス16a', nameAlt=None, author='エレクトさわる', tags=[],
-    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. HALL CONFLICT: the circle writes 東2 for ス, while our blockIndex puts ス in E1. Own X: 「エレクトさわる@木曜日 東2 ス-16a」',
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「エレクトさわる@木曜日 東2 ス-16a」',
     links=['https://x.com/erectman'], conf='confirmed', src=['https://x.com/erectman'])
 add('circle-wakura081', 'circle', 'わくら', '東A32a', nameAlt=None, author='わくら', tags=['adult'],
     notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Wall (A block). Circle name unknown; pen name used. Own X: 「わくら@三日目 東7 A-32a」',
@@ -1505,6 +1505,110 @@ add('circle-unmspg', 'circle', 'せの', '東ウ33b', nameAlt=None, author='せ�
     notes='Locked X account; its display name and bio are public. X display name/bio via api.fxtwitter.com on 2026-12-22. ~174k followers. Circle name unknown; pen name used. Bio: 「えっちなことが好きな人妻」 Own X: 「せの🐈3日目東1ウ33b」',
     links=['https://x.com/UnmsPg'], conf='confirmed', src=['https://x.com/UnmsPg'])
 
+# ---- Circles that give their Day 3 space only in an X post, 2026-12-23 ----
+# Found with Yahoo!リアルタイム検索 (batched ID: queries over about 2,500 artist accounts);
+# each post read in full via api.fxtwitter.com / api.vxtwitter.com.
+CHK = "2026-12-23"
+add('circle-322yui3', 'circle', '紳士の教養', '東V34a', nameAlt=None, author='乙倉ゆい', tags=[],
+    notes="Voice actress 乙倉ゆい appears in this circle's works and points fans to its space; the circle is 紳士の教養 (her post 2132032242361004141: 「今回も紳士の教養様の作品に出演」). Own X post: 「仲良くしてくれてありがとうございます🙌✨冬コミは是非【木曜日 東地区 東７ホール Ｖ34a 】へ〜！」",
+    links=['https://x.com/322yui3', 'https://x.com/322yui3/status/2132032242361004141', 'https://x.com/322yui3/status/2126694956664545680'], conf='confirmed', src=['https://x.com/322yui3/status/2126694956664545680'])
+add('circle-puyocha', 'circle', 'Brio', '東F09b', nameAlt=None, author='ぷよちゃ', tags=[],
+    notes='Own X post: 「3日目(木)東7Ｆ09b「Brio」」',
+    links=['https://x.com/_puyocha_', 'https://x.com/_puyocha_/status/2118676645334921718'], conf='confirmed', src=['https://x.com/_puyocha_/status/2118676645334921718'])
+add('circle-dekadekapokochi', 'circle', '坂井', '東ア45b', nameAlt=None, author='坂井', tags=['adult'],
+    notes='Circle name unknown; pen name used. Neighbour of 榎屋 (ア45a). Own X post: 「3日目(木)東2ア45b東2ホール」',
+    links=['https://x.com/dekadekapokochi', 'https://x.com/dekadekapokochi/status/2119696913020907946'], conf='confirmed', src=['https://x.com/dekadekapokochi/status/2119696913020907946'])
+add('circle-ffkkdddd', 'circle', 'ケンソウオガワ', '東ス42a', nameAlt=None, author='フクダーダ', tags=[],
+    notes='Space and circle name appear only in the FANBOX link card of the post, not in the post text; ケンソウオガワ may be the host circle. The card says 東2ホール. Own X post: 「C109メンバー限定ミニ色紙頒布企画｜フクダーダ｜pixivFANBOX  https://t.co/XpCv4UKokC  FANBOXダーダファンクラブの皆様へ日頃の感謝還元として  会場：Comic Market 109\u300012/31(木)\u3000東京ビッグサイト サークルスペース：東2ホール ス-42a \u3000ケンソウオガワ https://t.co/55QGB9CzrL」',
+    links=['https://x.com/ffkkdddd', 'https://x.com/ffkkdddd/status/2122536588089671726'], conf='likely', src=['https://x.com/ffkkdddd/status/2122536588089671726'])
+add('circle-freelovetown01', 'circle', 'ジャイロウ屋', '東ナ29a', nameAlt=None, author='ジャイロウ', tags=[],
+    notes='Also on Day 2 as 淫乱少年 (東ハ24ab). Own X post: 「3日目\u3000ジャイロウ屋\u3000東２ホール ナ29a」',
+    links=['https://x.com/Freelovetown01', 'https://x.com/Freelovetown01/status/2118661809939087856'], conf='confirmed', src=['https://x.com/Freelovetown01/status/2118661809939087856'])
+add('circle-gothicrifuru', 'circle', 'Rifuroom', '東ト01b', nameAlt=None, author='りふる', tags=[],
+    notes='Own X post: 「『Rifuroom』 【\U0001fa76COMICMARKET109/3日目㈭\U0001fa76】 東2：ト01b」',
+    links=['https://x.com/gothicrifuru', 'https://x.com/gothicrifuru/status/2119382065640812734'], conf='confirmed', src=['https://x.com/gothicrifuru/status/2119382065640812734'])
+add('circle-knknjktn', 'circle', '全角14字', '東ス20ab', nameAlt=None, author='此方, きただりょうま', tags=[],
+    notes='Two members post the same notice: 此方 (@knknjktn) and きただりょうま (@R_Kitada). Own X post: 「あなたのサークル「全角14字」は、コミックマーケット109で「木曜日 東地区 “ス”ブロック－20ab (東２ホール)」に配置されました！」',
+    links=['https://x.com/knknjktn', 'https://x.com/knknjktn/status/2118991866095902806', 'https://x.com/R_Kitada', 'https://x.com/R_Kitada/status/2118995371288342609'], conf='confirmed', src=['https://x.com/knknjktn/status/2118991866095902806'])
+add('circle-megumi-yakiniku', 'circle', '焼肉帝国', '東オ05b', nameAlt=None, author='MGMEE', tags=[],
+    notes='Own X post: 「◎貴方のサークル「焼肉帝国」は、木曜日 東地区 東１ホール オ05b に配置されました。」',
+    links=['https://x.com/megumi_yakiniku', 'https://x.com/megumi_yakiniku/status/2118636108825440454'], conf='confirmed', src=['https://x.com/megumi_yakiniku/status/2118636108825440454'])
+add('circle-minori-chigusa', 'circle', 'ちぐさ園', '西め28b', nameAlt=None, author='千種みのり', tags=[],
+    notes='Own X post: 「3日目  2026.12.31(木) ちぐさ園  西1ホール  め-28b」',
+    links=['https://x.com/minori_chigusa', 'https://x.com/minori_chigusa/status/2134199797993369702'], conf='confirmed', src=['https://x.com/minori_chigusa/status/2134199797993369702'])
+add('circle-ningengokko24', 'circle', '人間ごっこ', '東H12ab', nameAlt=None, author='人間ごっこ', tags=[],
+    notes='Not her own circle: she contributes to the anthology 『Girls Archive Vol.5』, sold at this space. Her own circle is on Day 1 (東ア03ab). Own X post: 「【C109@1日目 東1ア03ab／3日目 東7H12ab】 『Girls Archive Vol.5』にてアビドスを描かせていただきました！」',
+    links=['https://x.com/NingenGokko24', 'https://x.com/NingenGokko24/status/2129908839617360115'], conf='confirmed', src=['https://x.com/NingenGokko24/status/2129908839617360115'])
+add('circle-sa-ra-na-mi', 'circle', '今さらですが、幼なじみを好きになってしまいました', '東ア23ab', nameAlt=None, author='丸戸史明 (story), よむ (manga)', tags=[],
+    notes="The manga's own X account; the notice gives no circle name. Own X post: 「あなたのサークルは 木曜日 東地区 “ア”ブロック－23ab (東１ホール) に配置されています。」",
+    links=['https://x.com/sa_ra_na_mi', 'https://x.com/sa_ra_na_mi/status/2118864264714952758'], conf='confirmed', src=['https://x.com/sa_ra_na_mi/status/2118864264714952758'])
+add('circle-saiaku-devil', 'circle', 'saiaku_devil', '東カ49a', nameAlt=None, author=None, tags=[],
+    notes='Circle name and pen name unknown (the X display name is a quote from the constitution); the X handle is used. Own X post: 「🗓 12/31\u3000コミケ3日目(木) 📍東地区 東１ホール カ49a」',
+    links=['https://x.com/saiaku_devil', 'https://x.com/saiaku_devil/status/2125603489812455929'], conf='confirmed', src=['https://x.com/saiaku_devil/status/2125603489812455929'])
+add('circle-yamamoto-zen2', 'circle', '山本善々', '東シ07a', nameAlt=None, author='山本善々', tags=['adult'],
+    notes='Circle name unknown; pen name used. The post gives ”シ”-07a without the area; シ is only in the East halls. Own X post: 「12月31日(3日目)”シ”-07aです！500円で頒布します！」',
+    links=['https://x.com/yamamoto_zen2', 'https://x.com/yamamoto_zen2/status/2134257832895864863'], conf='confirmed', src=['https://x.com/yamamoto_zen2/status/2134257832895864863'])
+add('circle-zyugoya', 'circle', 'cLover', '西た04b', nameAlt=None, author='十五夜', tags=[],
+    notes='Own X post: 「【3日目 西２ホール た04ｂ（サークル：cLover）】」',
+    links=['https://x.com/zyugoya', 'https://x.com/zyugoya/status/2134174341516722342'], conf='confirmed', src=['https://x.com/zyugoya/status/2134174341516722342'])
+add('circle-akaakaasahito', 'circle', '140km/h', '東エ38b', nameAlt=None, author='赤城あさひと', tags=[],
+    notes='Own X post: 「あなたのサークル「140km/h」は、コミックマーケット109で「木曜日 東地区 “エ”ブロック－38b (東１ホール)」に配置されました！コミケWebカタログにてサークル情報ページ公開中です！ https://webcatalog.circle.ms/Circle/Map/24016227/1 #C109WebCatalog」',
+    links=['https://x.com/akaakaasahito', 'https://x.com/akaakaasahito/status/2118650208473215248'], conf='confirmed', src=['https://x.com/akaakaasahito/status/2118650208473215248'])
+add('circle-babylonmen', 'circle', 'OHKAMI', '東D04b', nameAlt=None, author='狼亮輔', tags=[],
+    notes='Own X post: 「12/31木曜日 東地区 “D”ブロック-04b (東7ホール)OHKAMI」',
+    links=['https://x.com/babylonmen', 'https://x.com/babylonmen/status/2133187198149403042'], conf='confirmed', src=['https://x.com/babylonmen/status/2133187198149403042'])
+add('circle-biya1024', 'circle', 'biyagura', '東P04ab', nameAlt=None, author='Biya', tags=[],
+    notes='Own X post: 「◎貴方のサークル「biyagura」は、木曜日 東地区 東７ホール Ｐ04ab に配置されました。」',
+    links=['https://x.com/biya1024', 'https://x.com/biya1024/status/2133057836598927728'], conf='confirmed', src=['https://x.com/biya1024/status/2133057836598927728'])
+add('circle-docyacico', 'circle', 'どちゃしこ', '東サ30ab', nameAlt=None, author='どちゃしこ', tags=['adult'],
+    notes='Circle name unknown; pen name used. The post writes サー30ab. Own X post: 「3日目\u3000サー30ab です！」',
+    links=['https://x.com/docyacico', 'https://x.com/docyacico/status/2132108089436541122'], conf='confirmed', src=['https://x.com/docyacico/status/2132108089436541122'])
+add('circle-enokiyasan-q', 'circle', '榎屋', '東ア45a', nameAlt=None, author='eno', tags=['adult'],
+    notes='Own X post: 「◎貴方のサークル「榎屋」は、木曜日 東地区 東２ホール ア45a に配置されました。」',
+    links=['https://x.com/enokiyasan_Q', 'https://x.com/enokiyasan_Q/status/2118674136457494947'], conf='confirmed', src=['https://x.com/enokiyasan_Q/status/2118674136457494947'])
+add('circle-himukai-k', 'circle', 'スタジオ☆ひまわり', '東ス37ab', nameAlt=None, author='日向恭介', tags=[],
+    notes='Own X post: 「あなたのサークル「スタジオ☆ひまわり」は、コミックマーケット109で「木曜日 東地区 “ス”ブロック－37ab (東２ホール)」に配置されました！コミケWebカタログにてサークル情報ページ公開中です！ https://webcatalog-auth.circle.ms/Perma/Circle/10128000/ #C109WebCatalog」',
+    links=['https://x.com/himukai_k', 'https://x.com/himukai_k/status/2118643397137424666'], conf='confirmed', src=['https://x.com/himukai_k/status/2118643397137424666'])
+add('circle-kanikoro8', 'circle', 'KANIKORO', '東ト59a', nameAlt=None, author='KANIKORO', tags=[],
+    notes='Own X post: 「◎貴方のサークル「KANIKORO」は、木曜日 東地区 東２ホール ト59aに配置されました。」',
+    links=['https://x.com/KANIKORO8', 'https://x.com/KANIKORO8/status/2118631396998852902'], conf='confirmed', src=['https://x.com/KANIKORO8/status/2118631396998852902'])
+add('circle-karkun369', 'circle', 'カークン＠ヒマンボーイ', '東エ24a', nameAlt=None, author='カークン', tags=['adult'],
+    notes='Own X post: 「あなたのサークル「カークン＠ヒマンボーイ」は、コミックマーケット109で「木曜日 東地区 “エ”ブロック－24a (東１ホール)」に配置されました！#C109WebCatalog #C109」',
+    links=['https://x.com/karkun369', 'https://x.com/karkun369/status/2129082829183361028'], conf='confirmed', src=['https://x.com/karkun369/status/2129082829183361028'])
+add('circle-kuse0201', 'circle', 'くせらぶ', '東P06ab', nameAlt=None, author='くせ', tags=[],
+    notes='Own X post: 「◎貴方のサークル「くせらぶ」は、木曜日 東地区 東７ホール Ｐ06ab に配置されました。」',
+    links=['https://x.com/Kuse0201', 'https://x.com/Kuse0201/status/2118651347914686683'], conf='confirmed', src=['https://x.com/Kuse0201/status/2118651347914686683'])
+add('circle-manymanyrain', 'circle', 'manymanyrain', '東ス11a', nameAlt=None, author='雨暈郁太', tags=[],
+    notes='Also on Day 1 (東ソ54ab); a 12/17 post says both days have only 折本. Own X post: 「◎貴方のサークル「manymanyrain」は、木曜日 東地区 東２ホール ス11a に配置されました。」',
+    links=['https://x.com/manymanyrain', 'https://x.com/manymanyrain/status/2118623077143863749'], conf='confirmed', src=['https://x.com/manymanyrain/status/2118623077143863749'])
+add('circle-mappaninatta', 'circle', 'トランポリンプリン', '東ス33b', nameAlt=None, author='マッパニナッタ', tags=[],
+    notes='Own X post: 「◎貴方のサークル「トランポリンプリン」は、木曜日 東地区 東２ホール ス33b に配置されました。」',
+    links=['https://x.com/mappaninatta', 'https://x.com/mappaninatta/status/2118643015787089939'], conf='confirmed', src=['https://x.com/mappaninatta/status/2118643015787089939'])
+add('circle-mmarimo-v', 'circle', 'まりも屋', '東オ46a', nameAlt=None, author='もりまりも', tags=[],
+    notes='Own X post: 「あなたのサークル「まりも屋」は、コミックマーケット109で「木曜日 東地区 “オ”ブロック－46a (東１ホール)」に配置されました！コミケWebカタログにてサークル情報ページ公開中です！」',
+    links=['https://x.com/mmarimo_v', 'https://x.com/mmarimo_v/status/2118638047109795959'], conf='confirmed', src=['https://x.com/mmarimo_v/status/2118638047109795959'])
+add('circle-pocky-factory', 'circle', 'PockyFactory', '東ア55a', nameAlt=None, author='小林ちさと', tags=[],
+    notes='Own X post: 「◎貴方のサークル「PockyFactory」は、木曜日 東地区 東２ホール ア55a に配置されました。」',
+    links=['https://x.com/pocky_factory', 'https://x.com/pocky_factory/status/2118666186821173682'], conf='confirmed', src=['https://x.com/pocky_factory/status/2118666186821173682'])
+add('circle-poriuretan-dayo', 'circle', 'ぽりうれたん', '東ス25ab', nameAlt=None, author='ぽりうれたん', tags=[],
+    notes='Own X post: 「あなたのサークル「ぽりうれたん」は、コミックマーケット109で「木曜日 東地区 “ス”ブロック－25ab (東２ホール)」に配置されました！」',
+    links=['https://x.com/poriuretan_dayo', 'https://x.com/poriuretan_dayo/status/2119312879128281225'], conf='confirmed', src=['https://x.com/poriuretan_dayo/status/2119312879128281225'])
+add('circle-ribyuhki-nsfw', 'circle', 'L.G.C.', '東ス12ab', nameAlt=None, author='リブユウキ', tags=['adult'],
+    notes='Own X post: 「あなたのサークル「L.G.C.」は、コミックマーケット109で「木曜日 東地区 “ス”ブロック－12ab (東２ホール)」に配置されました！コミケWebカタログにてサークル情報ページ公開中です！ https://webcatalog-auth.circle.ms/Perma/Circle/10019383/ #C109WebCatalog」',
+    links=['https://x.com/ribyuhki_NSFW', 'https://x.com/ribyuhki_NSFW/status/2118729154363556290'], conf='confirmed', src=['https://x.com/ribyuhki_NSFW/status/2118729154363556290'])
+add('circle-unkoteru', 'circle', 'DKsha', '東ケ24ab', nameAlt=None, author='加瀬大輝', tags=[],
+    notes='Own X post: 「◎貴方のサークル「DKsha」は、木曜日 東地区 東１ホール ケ24ab に配置されました。」',
+    links=['https://x.com/unkoteru', 'https://x.com/unkoteru/status/2118684581960577260'], conf='confirmed', src=['https://x.com/unkoteru/status/2118684581960577260'])
+add('circle-xiao-woo', 'circle', '小武総本家', '東ケ25a', nameAlt=None, author='小武', tags=[],
+    notes='Own X post: 「◎貴方のサークル「小武総本家」は、木曜日 東地区 東１ホール ケ25a に配置されました。」',
+    links=['https://x.com/xiao_woo', 'https://x.com/xiao_woo/status/2118622897623486719'], conf='confirmed', src=['https://x.com/xiao_woo/status/2118622897623486719'])
+add('circle-yapon0', 'circle', 'マンガスーパー', '東オ07a', nameAlt=None, author='ねこいみぃ', tags=[],
+    notes='Own X post: 「◎貴方のサークル「マンガスーパー」は、木曜日 東地区 東１ホール オ07a に配置されました。」',
+    links=['https://x.com/yapon0', 'https://x.com/yapon0/status/2118650715149402215'], conf='confirmed', src=['https://x.com/yapon0/status/2118650715149402215'])
+add('circle-yugudora460', 'circle', 'しるお組', '東カ15b', nameAlt=None, author='ユグドラしるお', tags=['adult'],
+    notes='Own X post: 「◎貴方のサークル「しるお組」は、木曜日 東地区 東１ホール カ15b に配置されました。」',
+    links=['https://x.com/yugudora460', 'https://x.com/yugudora460/status/2118615577245983139'], conf='confirmed', src=['https://x.com/yugudora460/status/2118615577245983139'])
+
 # ---- X check 2026-12-20: each circle's own X post or bio (display name) ----
 # id: (status, profile, post or None, quote, extra handles). confirmed -> conf "confirmed",
 # source = the post (or profile), quote kept in notes. not-found: new handles only.
@@ -1550,7 +1654,7 @@ X_CHECK = {
  'circle-cior': ('confirmed', 'https://x.com/Cior2014', 'https://x.com/Cior2014/status/2118618586239680933', '◎貴方のサークル「Cior」は 木曜日 東地区 東１ホール ウ46ab に配置されました。 スペース頂きました、ありがとうございます！', ['https://x.com/Cior2014']),
  'circle-shakestyle': ('confirmed', 'https://x.com/shake_st', None, 'ShAKe🐤C109 3日目 ヌ-02a', ['https://x.com/shake_st']),
  'circle-usotsukiya': ('confirmed', 'https://x.com/U_S_O', 'https://x.com/U_S_O/status/2118617359854535031', '◎貴方のサークル「嘘つき屋」は、木曜日 東地区 東１ホール ウ07ab に配置されました。 冬コミ受かりました～！✌️', ['https://x.com/U_S_O']),
- 'circle-j9-kagekidan': ('not-found', 'https://x.com/JAKE_jsck', None, '', ['https://x.com/JAKE_jsck']),
+ 'circle-j9-kagekidan': ('confirmed', 'https://x.com/JAKE_jsck', 'https://x.com/JAKE_jsck/status/2118664352354197925', 'J9歌劇団、冬コミ 3日目(木)東1ホール ウ49abです。', ['https://x.com/JAKE_jsck']),
  'circle-ssb': ('confirmed', 'https://x.com/maririso', None, 'まりりん🍆3日目(木)・東2・ス-32b', ['https://x.com/maririso']),
  'circle-nosebleed': ('not-found', 'https://x.com/Miyamoto_Issa', None, '', ['https://x.com/Miyamoto_Issa']),
  'circle-chocolate-ichiha-moka': ('confirmed', 'https://x.com/ichimoka', None, '一葉モカ🔞1日目ア16】3日目ス09】冬コミ', ['https://x.com/ichimoka']),
@@ -1570,6 +1674,132 @@ for it in items:
     own = f"Own X: 「{quote}」" if quote else "Own X confirms the space"
     it["notes"] = f"{it['notes']}. {own}" if it["notes"] else own
 
+# Circle names found in the circles' own X posts on 2026-12-23 for entries that only had a
+# pen name: id -> (circle name, post, quote). The pen name moves to author.
+CIRCLE_NAMES = {
+ 'circle-jovejun': ('じゃじゅじょ', 'https://x.com/JoveJun/status/2118615445599305922', '◎貴方のサークル「じゃじゅじょ」は、木曜日 東地区 東２ホール ス05ab に配置されました。'),
+ 'circle-toku-dosukebe': ('でんきねこ', 'https://x.com/toku_dosukebe/status/2118665225067208910', '◎貴方のサークル「でんきねこ」は、木曜日 東地区 東１ホール シ60a に配置されました。'),
+ 'circle-sq-kyomu': ('冷凍カフェテラス', 'https://x.com/sq_kyomu/status/2118675514290508070', '◎貴方のサークル「冷凍カフェテラス」は、火曜日 東地区 東２ホール タ45b に配置されました。 ◎貴方のサークル「冷凍カフェテラス」は、木曜日 東地区 東７ホール Ｈ01b に配置されました。'),
+ 'circle-mega-muska': ('metu', 'https://x.com/mega_muska/status/2119717637085429965', 'あなたのサークル「metu」は、コミックマーケット109で「木曜日 東地区 “サ”ブロック－37a (東１ホール)」に配置されました！コミケWebカタログにてサークル情報ページ公開中です！ https://webcatalog-auth.circle.ms/Perma/Circle/10506008/ #C109Web…'),
+ 'circle-osunudesu': ('おすぬ屋', 'https://x.com/Osunudesu/status/2118616470687305898', '◎貴方のサークル「おすぬ屋」は、木曜日 東地区 東２ホール ナ10b に配置されました。'),
+ 'circle-mitarashikousei': ('みたらし倶楽部', 'https://x.com/mitarashikousei/status/2118647196971405487', 'あなたのサークル「みたらし倶楽部」は、コミックマーケット109で「木曜日 西地区 “あ”ブロック－37ab (西２ホール)」に配置されました！'),
+ 'circle-creamiyabi-0303': ('砂肝ショートケーキ', 'https://x.com/creamiyabi_0303/status/2118645084149424416', 'あなたのサークル「砂肝ショートケーキ」は、コミックマーケット109で「木曜日 西地区 “て”ブロック－06ab (西１ホール)」に配置されました！コミケWebカタログにてサークル情報ページ公開中です！ https://webcatalog-auth.circle.ms/Perma/Circle/10479114/ #C…'),
+ 'circle-sirokuma-shake': ('北極大陸', 'https://x.com/sirokuma_shake/status/2118619169860317592', '◎貴方のサークル「北極大陸」は、木曜日 西地区 西１ホール め70ab に配置されました。'),
+ 'circle-ijnw': ('ももみゃー部', 'https://x.com/_ijnw/status/2118615848529351066', '◎貴方のサークル「ももみゃー部」は、木曜日 東地区 東１ホール サ12a に配置されました。'),
+ 'circle-tamagonoumami': ('煮卵御膳', 'https://x.com/tamagonoumami/status/2118622611693601238', '◎貴方のサークル「煮卵御膳」は、木曜日 東地区 東２ホール テ53a に配置されました。'),
+ 'circle-hokuwasu': ('ホクロを忘れるな.', 'https://x.com/hokuwasu/status/2118623670298169690', '◎貴方のサークル「ホクロを忘れるな.」は、木曜日 東地区 東１ホール カ55b に配置されました。'),
+ 'circle-kisa-kishowto': ('稀少灯', 'https://x.com/KIsa_kishowto/status/2118647932618711105', 'あなたのサークル「稀少灯」は、コミックマーケット109で「木曜日 東地区 “Ｕ”ブロック－17b (東７ホール)」に配置されました！'),
+ 'circle-7thslv': ('純銀星', 'https://x.com/7thslv/status/2118626036648915087', '◎貴方のサークル「純銀星」は、木曜日 東地区 東２ホール ヌ01b に配置されました。'),
+ 'circle-amidosansyoku': ('乙女気分', 'https://x.com/amidosansyoku/status/2118615520740270197', '◎貴方のサークル「乙女気分」は、木曜日 東地区 東１ホール ウ01ab に配置されました。'),
+ 'circle-gomieros': ('流刑地', 'https://x.com/gomieros/status/2118672847275192424', '◎貴方のサークル「流刑地」は、木曜日 東地区 東２ホール テ08b に配置されました。'),
+ 'circle-namakomoon': ('海のあとりえ', 'https://x.com/NamakoMoon/status/2118644585576780215', '◎貴方のサークル「海のあとりえ」は、木曜日 西地区 西１ホール な07ab に配置されました。'),
+ 'circle-sumiya103': ('furuike', 'https://x.com/sumiya103/status/2118618213454066033', '◎貴方のサークル「furuike」は、木曜日 東地区 東１ホール エ01b に配置されました。'),
+ 'circle-eight110': ('エイトビート', 'https://x.com/eight110/status/2118625305590137015', '貴方のサークル「エイトビート」は、木曜日 東地区 東１ホール カ30b に配置されました。'),
+ 'circle-taketatetakeya': ('竹立掛屋', 'https://x.com/taketatetakeya/status/2118624511952400769', '◎貴方のサークル「竹立掛屋」は、木曜日 西地区 西２ホール ち01a に配置されました。'),
+ 'circle-toin-oekaki': ('いーといん', 'https://x.com/toin_oekaki/status/2118651536398315686', '◎あなたのサークル「いーといん」は、コミックマーケット109で「木曜日 東地区 “キ” ブロック 52ab(東1ホール)」に配置されました！'),
+ 'circle-muronagachashu': ('ハイブリッド事務室', 'https://x.com/muronagachashu/status/2118684202216644840', '◎貴方のサークル「ハイブリッド事務室」は、木曜日 東地区 東１ホール キ13a に配置されました。'),
+ 'circle-oosawarasadao': ('んほぉおおおぉおおおおおおお', 'https://x.com/oosawarasadao/status/2118678343717707893', 'あなたのサークル「んほぉおおおぉおおおおおおお」は、コミックマーケット109で「木曜日 東地区 “ア”ブロック－56ab (東２ホール)」に配置されました！'),
+ 'circle-bouzu220': ('しっとりボウズ', 'https://x.com/bouzu220/status/2118626427914625370', '◎貴方のサークル「しっとりボウズ」は、木曜日 東地区 東２ホール テ22b に配置されました。'),
+ 'circle-antyobi0720': ('砂丘将軍', 'https://x.com/antyobi0720/status/2119812160503402627', '◎貴方のサークル「砂丘将軍」は、木曜日 東地区 東１ホール ク18b に配置されました。'),
+ 'circle-chinetsu15': ('全自動下ネタ製造マシーン', 'https://x.com/chinetsu15/status/2118678642201149756', '◎貴方のサークル「全自動下ネタ製造マシーン」は、木曜日 東地区１東１ホールカ38abに配置されました。'),
+ 'circle-huwahuwa-raidou': ('ふわふわらいどう', 'https://x.com/huwahuwa_raidou/status/2118619295253143946', 'あなたのサークル「ふわふわらいどう」は、コミックマーケット109で「木曜日 東地区 “Ｊ”ブロック－13a (東７ホール)」に配置されました！コミケWebカタログにてサークル情報ページ公開中です！ https://webcatalog-auth.circle.ms/Perma/Circle/10455746/ #C10…'),
+ 'circle-eruuman': ('えるうなぎ', 'https://x.com/eruuman/status/2118631321169985799', '◎貴方のサークル「えるうなぎ」は、木曜日 東地区 東１ホール オ06a に配置されました。'),
+ 'circle-enjigen': ('ENJI', 'https://x.com/enjiGEN/status/2118618567436574836', '◎貴方のサークル「ENJI」は、木曜日 東地区 東１ホール サ25ab に配置されました。'),
+ 'circle-chirong559': ('MCR', 'https://x.com/chirong559/status/2118666345877504204', 'あなたのサークル「MCR」は、コミックマーケット109で「木曜日 東地区 “テ”ブロック－14b (東２ホール)」に配置されました！'),
+ 'circle-noripachidead': ('ジャックとニコルソン', 'https://x.com/noripachidead/status/2118630190993777022', 'あなたのサークル「ジャックとニコルソン」は、コミックマーケット109で「木曜日 東地区 “ウ”ブロック－05b (東１ホール)」に配置されました！コミケWebカタログ： https://webcatalog-auth.circle.ms/Perma/Circle/10127408/ #C109WebCatalog'),
+ 'circle-kuutamo19': ('MOONPIE FACTORY', 'https://x.com/KUUTAMO19/status/2118640674396676519', '◎貴方のサークル「MOONPIE FACTORY」は、木曜日 東地区 東１ホール シ59b に配置されました。'),
+ 'circle-kon-morishima': ('紺色ドロップス', 'https://x.com/kon_morishima/status/2118683507228836133', '◎貴方のサークル「紺色ドロップス」は、木曜日 東地区 東２ホール ト31ab に配置されました。'),
+ 'circle-yumemi-teer2': ('ゆめのつづき', 'https://x.com/yumemi_teer2/status/2118616473925263609', '◎貴方のサークル「ゆめのつづき」は、木曜日 東地区 東２ホール ナ23a に配置されました。'),
+ 'circle-wantan-meo': ('雲呑めお', 'https://x.com/wantan_meo/status/2118635358267293822', '◎貴方のサークル「雲呑めお」は、木曜日 東地区 東２ホール ス30ab に配置されました。'),
+ 'circle-piratescat01': ('パイレーツキャット', 'https://x.com/piratescat01/status/2119026265235595290', '◎貴方のサークル「パイレーツキャット」は、コミックマーケット109で「木曜日 東地区 ス ブロック-28ab(東1ホール)」に配置されました！'),
+ 'circle-yzh-mogumogu': ('ゆずや', 'https://x.com/yzh_mogumogu/status/2118625705475047769', '◎貴方のサークル「ゆずや」は、木曜日 東地区 東２ホール ス08b に配置されました。'),
+ 'circle-circle-nananana': ('なななな', 'https://x.com/circle_nananana/status/2118825868667818303', 'あなたのサークル「なななな」は、コミックマーケット109で「木曜日 東地区 “キ”ブロック－12b (東１ホール)」に配置されました！コミケWebカタログにてサークル情報ページ公開中です！ https://webcatalog.circle.ms/Circle/Map/24015997/1 #C109WebCatalo…'),
+ 'circle-bonnie-3404': ('仔馬牧場', 'https://x.com/bonnie_3404/status/2118622029893239174', '◎貴方のサークル「仔馬牧場」は、木曜日 東地区 東１ホール ウ08ab に配置されました。'),
+ 'circle-themidnight': ('夜のバンド', 'https://x.com/TheMidnight/status/2125475899403587940', 'あなたのサークル「夜のバンド」は、コミックマーケット109で「木曜日 東地区 “ク”ブロック－15ab (東１ホール)」に配置されました！コミケWebカタログにてサークル情報ページ公開中です！ https://webcatalog-auth.circle.ms/Perma/Circle/10374295/ #C109W…'),
+ 'circle-satoumogumogu': ('Sugar Eats', 'https://x.com/satoumogumogu/status/2118639264527270283', '◎貴方のサークル「Sugar Eats」は、木曜日 東地区 東１ホール ク55ab に配置されました。'),
+ 'circle-ayameshoubu': ('シンセカイセット', 'https://x.com/ayameshoubu/status/2118709802306306190', 'あなたのサークル「シンセカイセット」は、コミックマーケット109で「木曜日 東地区 “エ”ブロック－54ab (東１ホール)」に配置されました！コミケWebカタログにてサークル情報ページ公開中です！'),
+ 'circle-purin-eromanga': ('バケツプリン', 'https://x.com/purin_eromanga/status/2118634926824452097', 'あなたのサークル「バケツプリン」は、コミックマーケット109で「木曜日 東地区 “カ”ブロック－54a (東１ホール)」に配置されました！コミケWebカタログにてサークル情報ページ公開中です！'),
+ 'circle-kappa-kptr': ('シーサイド協会', 'https://x.com/kappa_kptr/status/2118621522453762464', '◎貴方のサークル「シーサイド協会」は、木曜日 西地区 西１ホール ふ31b に配置されました。'),
+ 'circle-pkenshiq': ('はらけん誌', 'https://x.com/pkenshiq/status/2118624500162211934', '貴方のサークル「はらけん誌」は、木曜日 西地区 西２ホール そ23ab に配置されました。'),
+ 'circle-ku-re-ha': ('@ KU_RE_HA', 'https://x.com/KU_RE_HA/status/2118679286173557150', '◎貴方のサークル「@ KU_RE_HA」は、木曜日 西地区 西２ホール さ27a に配置されました。'),
+ 'circle-power-pengin': ('すけべ発電所', 'https://x.com/power_pengin/status/2118661176309735725', '◎貴方のサークル「すけべ発電所」は、木曜日 東地区 東２ホール ナ03b に配置されました。'),
+ 'circle-enji-works': ('タイムトリップ', 'https://x.com/enji_works/status/2118616073390153881', '◎貴方のサークル「タイムトリップ」は、木曜日 西地区 西２ホール し13ab に配置されました。'),
+ 'circle-railgunky': ('ぺったごった', 'https://x.com/RailgunKy/status/2118664856928944376', '◎貴方のサークル「ぺったごった」は、木曜日 西地区 西１ホール ふ10ab に配置されました。'),
+ 'circle-iamtaddd': ('頑張れ田手川君２号', 'https://x.com/iamtaddd/status/2123718212688966063', 'あなたのサークル「頑張れ田手川君２号」は、コミックマーケット109で「木曜日 東地区 “ナ”ブロック－44b (東２ホール)」に配置されました！コミケWebカタログにてサークル情報ページ公開中です！ https://webcatalog.circle.ms/Circle/Map/24001069/1 #C109WebC…'),
+ 'circle-udonalium': ('おうどん屋さん', 'https://x.com/udonalium/status/2118653104774406396', '◎貴方のサークル「おうどん屋さん」は、木曜日 西地区 西２ホール そ27b に配置されました。'),
+ 'circle-piyopoyo8': ('piyopoyo', 'https://x.com/piyopoyo8/status/2118641299419172896', 'あなたのサークル「piyopoyo」は、コミックマーケット109で「木曜日 東地区 “ウ”ブロック－27ab (東１ホール)」に配置されました！'),
+ 'circle-i-kitsugi': ('きつぎの星', 'https://x.com/i_kitsugi/status/2119355864209588573', '🙌あなたのサークル「きつぎの星」は、C109で「木曜日 東地区 “チ”ブロック－06a (東２ホール)」に配置されました！🙌'),
+ 'circle-gggrande': ('ぐらんでサイズ', 'https://x.com/gggrande/status/2118614638871072814', '◎貴方のサークル「ぐらんでサイズ」は、木曜日 東地区 東１ホール ケ25bに配置されました。'),
+ 'circle-eraraema': ('AMAM', 'https://x.com/eraraema/status/2118636626792595701', 'あなたのサークル「AMAM」は、コミックマーケット109で「木曜日 東地区 “カ”ブロック－60ab (東１ホール)」に配置されました！'),
+ 'circle-14kkk3': ('山紺屋', 'https://x.com/14kkk3/status/2118615075628212610', '◎貴方のサークル「山紺屋」は、木曜日 東地区 東１ホール コ45ab に配置されました。'),
+ 'circle-chewinggom': ('ごむはち', 'https://x.com/chewinggom/status/2118616561225453884', '◎貴方のサークル「ごむはち」は、木曜日 東地区 東１ホール キ42a に配置されました。'),
+ 'circle-tlandolt69': ('Tランドルト', 'https://x.com/Tlandolt69/status/2118616785901723876', '◎貴方のサークル「Tランドルト」は、木曜日 東地区 東１ホール シ30a に配置されました。'),
+ 'circle-bukky-kancolle': ('2D→ays', 'https://x.com/bukky_kancolle/status/2118618719299793232', '◎貴方のサークル「2D→ays」は、木曜日 西地区 西２ホール た14ab に配置されました。'),
+ 'circle-kaiman-800': ('カイマンSB', 'https://x.com/Kaiman_800/status/2118635109436006537', 'あなたのサークル「カイマンSB」は、コミックマーケット109で「木曜日 東地区 “エ”ブロック－06a (東１ホール)」に配置されました！コミケWebカタログにてサークル情報ページ公開中です！ https://webcatalog-auth.circle.ms/Perma/Circle/10457632/ #C109W…'),
+ 'circle-miku7zu7': ('薺屋本舗', 'https://x.com/miku7zu7/status/2118679046724997183', '◎貴方のサークル「薺屋本舗」は、木曜日 東地区 東２ホール ス01a に配置されました。https://webcatalog.circle.ms/Circle/Map/24003578/1 #C109WebCatalog'),
+ 'circle-sensiya-sensya': ('恋紙屋', 'https://x.com/sensiya_sensya/status/2118615913243271528', '◎貴方のサークル「恋紙屋」は、木曜日 西地区 西１ホール つ11ab に配置されました。'),
+ 'circle-dishwasher1910': ('DISHWASHER1910', 'https://x.com/Dishwasher1910/status/2118657063446511981', 'あなたのサークル「DISHWASHER1910」は、木曜日 東地区 東７ホール Ａ01ab に配置されました。'),
+ 'circle-rinaka-moruchi': ('モルんち', 'https://x.com/rinaka_moruchi/status/2118662792681320666', '◎貴方のサークル「モルんち」は、木曜日 東地区 東２ホール ス38a に配置されました🥳🥳'),
+ 'circle-onmo37': ('しのクマ商店街', 'https://x.com/ONMO37/status/2118620056271888431', '◎貴方のサークル「しのクマ商店街」は、木曜日 東地区 東１ホール ク51ab に配置されました。'),
+ 'circle-yue-niconico': ('タナバタミルキーウェイ', 'https://x.com/yue_niconico/status/2118633792915255544', '◎貴方のサークル「タナバタミルキーウェイ」は、木曜日 東地区 東１ホール キ08a に配置されました。'),
+ 'circle-knhouuuuu': ("Kanon'sNovember", 'https://x.com/KNHouuuuu/status/2118618184328847806', "あなたのサークル「Kanon'sNovember」は、コミックマーケット109で「木曜日 東地区 “Ｅ”ブロック－09b (東７ホール)」に配置されました！"),
+ 'circle-nk-s-m383838': ('えっぐぷらんと', 'https://x.com/nk_s_m383838/status/2118618462562271329', '◎貴方のサークル「えっぐぷらんと」は、木曜日 東地区 東１ホール キ51a に配置されました。'),
+ 'circle-butachang-zatu': ('キレイナブタ', 'https://x.com/butachang_zatu/status/2118678698794901954', '◎貴方のサークル「キレイナブタ」は、木曜日 東地区 東２ホール チ07b に配置されました。'),
+ 'circle-poron53': ('こねこ組', 'https://x.com/poron53/status/2118631096267255928', 'あなたのサークル「こねこ組」は、コミックマーケット109で「木曜日 東地区 “ニ”ブロック－37a (東2ホール)」に配置されました！'),
+ 'circle-gyozababy-0214': ('餃子部支店', 'https://x.com/GyozaBaby_0214/status/2118636110624784538', 'あなたのサークル「餃子部支店」は、コミックマーケット109で「木曜日 東地区 “Ｐ”ブロック－02b (東７ホール)」に配置されました！'),
+ 'circle-haishima-lov': ('零式ハンマー', 'https://x.com/haishima_LoV/status/2119370848104837355', 'あなたのサークル「零式ハンマー」は、コミックマーケット109で「木曜日 東地区 “ニ”ブロック－58a (東２ホール)」に配置されました！'),
+ 'circle-kitiroku': ('第６基地', 'https://x.com/kitiroku/status/2135291831244165526', 'あなたのサークル「第６基地」は、コミックマーケット109で「木曜日 東地区 “ウ”ブロック－38b (東１ホール)」に配置されました！コミケWebカタログにてサークル情報ページ公開中です！ https://webcatalog-auth.circle.ms/Perma/Circle/10128934/ #C109Web…'),
+ 'circle-zekkyon': ('TKSpower', 'https://x.com/zekkyon/status/2118617244192415812', '◎貴方のサークル「TKSpower」は、木曜日 東地区 東３ホール ア58b に配置されました。'),
+ 'circle-lealorg': ('アイソカーブ', 'https://x.com/lealorg/status/2118660641842245801', '◎貴方のサークル「アイソカーブ」は、木曜日 東地区 東１ホール カ31a に配置されました。'),
+ 'circle-noize-ip': ('禍葬現実', 'https://x.com/noize_ip/status/2118669870493782147', '◎貴方のサークル「禍葬現実」は 木曜日 東地区 東７ホール Ｉ22b に 配置されました。'),
+ 'circle-yumobi18': ('ゆもび', 'https://x.com/yumobi18/status/2118650639865790867', 'あなたのサークル「ゆもび」は、コミックマーケット109で「木曜日 東地区 “サ”ブロック－24b (東１ホール)」に配置されました！'),
+ 'circle-rei-9146': ('Second Bloom', 'https://x.com/Rei_9146/status/2118632602647306437', '◎貴方のサークル「Second Bloom」は、木曜日 西地区 西２ホール“し”ブロック－06b に配置されました！'),
+ 'circle-aisumo-chi': ('あいすもちもち', 'https://x.com/aisumo_chi/status/2118661811633631423', '◎貴方のサークル「あいすもちもち」は、「木曜日 東地区 “カ”ブロック－34a (東１ホール)」に配置されました。'),
+ 'circle-41yonjuichi': ('Lv.41', 'https://x.com/41yonjuichi/status/2118617362169741549', '◎貴方のサークル「Lv.41」は、木曜日 東地区 東１ホール ク08b に配置されました。'),
+ 'circle-shugabito': ('熟成角砂糖', 'https://x.com/shugabito/status/2118615021857255818', '◎貴方のサークル「熟成角砂糖」は、木曜日 東地区 東７ホール Ｓ23b に配置されました。'),
+ 'circle-wu-wu-l': ('はなまる屋', 'https://x.com/wu_wu_l/status/2118652874251239859', 'あなたのサークル「はなまる屋」は、コミックマーケット109で「木曜日 東地区 “ト”ブロック－37b (東２ホール)」に配置されました！当選しました✨️完成まで頑張ります！'),
+ 'circle-flydish1154r994': ('ふらいでぃっしゅ', 'https://x.com/flydish1154r994/status/2118938897426366769', '貴方のサークル「ふらいでぃっしゅ」は、木曜日 東地区 東２ホール ス10b に配置されました。'),
+ 'circle-ririri-draw': ('サークルRiRiRi', 'https://x.com/RiRiRi_draw/status/2118645797223051448', 'あなたのサークル「サークルRiRiRi」は、コミックマーケット109で「木曜日 東地区 “Ｂ”ブロック－46a (東７ホール)」に配置されました！コミケWebカタログにてサークル情報ページ公開中です！'),
+ 'circle-masochist-high': ('マゾヒスト・ハイ', 'https://x.com/masochist_high/status/2118640350847967295', '◎貴方のサークル「マゾヒスト・ハイ」は、木曜日 東地区 東２ホール テ41ab に配置されました。'),
+ 'circle-echigooriman': ('おにぎりとおかず', 'https://x.com/echigooriman/status/2118616293029109884', '◎貴方のサークル「おにぎりとおかず」は、木曜日 東地区 東１ホール オ28b に配置されました。'),
+ 'circle-tsukunendo': ('ウソノキ', 'https://x.com/tsukunendo/status/2118621876503351593', '◎貴方のサークル「ウソノキ」は、木曜日 東地区 東２ホール ナ10a に配置されました。'),
+ 'circle-araidokagiri': ('BAKAYARO', 'https://x.com/araidokagiri/status/2118853114568884433', '◎貴方のサークル「BAKAYARO」は、木曜日 西地区 西１ホール め66ab に配置されました。'),
+ 'circle-motochan01': ('にゅんたろ商店', 'https://x.com/motochan01/status/2118652880748229044', 'あなたのサークル「にゅんたろ商店」は、「木曜日 東地区 “ト”ブロック－15a (東２ホール)」に配置されました！'),
+ 'circle-nekojima4040': ('ねこらぶらん堂', 'https://x.com/nekojima4040/status/2118654711712850188', 'あなたのサークル「ねこらぶらん堂」は、コミックマーケット109で「木曜日 東地区 “チ”ブロック－08a (東２ホール)」に配置されました！'),
+ 'circle-earosoligt': ('ぞるそるサポート', 'https://x.com/earosoligt/status/2119019951889813922', 'あなたのサークル「ぞるそるサポート」は、コミックマーケット109で「木曜日 東地区 “キ”ブロック－41b (東１ホール)」に配置されました！'),
+ 'circle-wakura081': ('GC団', 'https://x.com/wakura081/status/2118626052939628612', '◎貴方のサークル「GC団」は、木曜日 東地区 東７ホール Ａ32a に配置されました。'),
+ 'circle-amagi-shino': ('Beeぷらねっと', 'https://x.com/amagi_shino/status/2118647351204282814', 'あなたのサークル「Beeぷらねっと」は、コミックマーケット109で「木曜日 西地区 “そ”ブロック－28ab (西２ホール)」に配置されました！'),
+ 'circle-tgnanao': ('七尾重工2', 'https://x.com/TGnanao/status/2118640003958128855', '◎あなたのサークル「七尾重工」は、コミックマーケット109で「火曜日 東地区 “ス”ブロック－04a (東２ホール)」に配置されました！ ◎あなたのサークル「七尾重工2」は、コミックマーケット109で「木曜日 東地区 “Ｈ”ブロック－14b'),
+ 'circle-carpsukidayo': ('吉本arena', 'https://x.com/carpsukidayo/status/2118628454304555204', '◎貴方のサークル「吉本arena」は、木曜日 東地区 東１ホール ク24ab に配置されました。'),
+ 'circle-virustink': ('なんだそのパンツは…', 'https://x.com/virustink/status/2118859329587872014', 'あなたのサークル「なんだそのパンツは…」は、コミックマーケット109で「木曜日 東地区 “カ”ブロック－44a (東１ホール)」に配置されました！'),
+ 'circle-kanbaratouyo': ('ワイドな飲み口', 'https://x.com/kanbaratouyo/status/2118623074170118236', '◎貴方のサークル「ワイドな飲み口」は、木曜日 東地区 東１ホール オ35b に配置されました。'),
+ 'circle-eight-tohyama': ('08BASE', 'https://x.com/eight_tohyama/status/2118659367050653981', '◎貴方のサークル「08BASE」は、木曜日 東地区 東１ホール ウ44ab に配置されました。'),
+ 'circle-yohsyu': ('陽州庵', 'https://x.com/yohsyu/status/2118645603404304520', '◎貴方のサークル「陽州庵」は、木曜日 東地区 東１ホール エ11b に配置されました。'),
+ 'circle-ikaikamushi': ('ゲソワーム', 'https://x.com/ikaikamushi/status/2119492586100727819', '◎貴方のサークル「ゲソワーム」は、木曜日 東地区 東１ホール サ05a に配置されました。よろ。'),
+ 'circle-rerotas4545': ('Lotus Premium', 'https://x.com/rerotas4545/status/2118615730367443142', '◎貴方のサークル「Lotus Premium」は、木曜日 東地区 東１ホール シ44a に配置されました。'),
+ 'circle-uba-left': ('音速うばぐるま', 'https://x.com/uba_left/status/2118626117653307598', '◎貴方のサークル「音速うばぐるま」は、木曜日 東地区 東１ホール キ30a に配置されました。'),
+ 'circle-onikenteitoku': ('ルーボスイラ', 'https://x.com/onikenteitoku/status/2118617005997838746', '◎貴方のサークル「ルーボスイラ」は、木曜日 東地区 東２ホール ト07b に配置されました。'),
+}
+
+for it in items:
+    if it["id"] not in CIRCLE_NAMES:
+        continue
+    circle, post, quote = CIRCLE_NAMES[it["id"]]
+    it["author"] = it["author"] or it["name"]
+    it["name"] = circle
+    it["notes"] = it["notes"].replace(" Circle name unknown; pen name used.", "").replace("Circle name unknown; pen name used. ", "")
+    it["notes"] += f" Circle name from own X post: 「{quote}」"
+    prof = post.split("/status/")[0]
+    it["links"] += [u for u in (prof, post) if u not in it["links"]]
+    it["source"] = {"confidence": "confirmed", "checkedOn": "2026-12-23",
+                    "urls": [post] + [u for u in it["source"]["urls"] if u != post]}
+
+# A second X account posting the same space (no circle name in the post we could read).
+for it in items:
+    if it["id"] == "circle-uniunipiano":
+        it["links"] += ["https://x.com/ohokoreyabe1919", "https://x.com/ohokoreyabe1919/status/2118862499395338390"]
+        it["notes"] += " A second account, ウニピアノ君 (@ohokoreyabe1919), posts: 「木曜日 東地区 東7ホール M02b に配置」"
+
 # Two X accounts of one circle at one space (e.g. a main and an R18 account): keep one
 # entry, carry the other account's links over, and drop the duplicate.
 SAME_CIRCLE = {"circle-nrnoir0419-18": "circle-nr-doujin", "circle-wakuradosukebe": "circle-wakura081"}
@@ -1583,7 +1813,7 @@ for drop, keep in SAME_CIRCLE.items():
 items[:] = [it for it in items if it["id"] not in SAME_CIRCLE]
 
 # Items re-checked after their section was written (date of the newest source read).
-CHECKED = {"cos-enako": "2026-12-22"}
+CHECKED = {"cos-enako": "2026-12-22", "circle-j9-kagekidan": "2026-12-23", "circle-uniunipiano": "2026-12-23"}
 for it in items:
     if it["id"] in CHECKED:
         it["source"]["checkedOn"] = CHECKED[it["id"]]
@@ -1591,7 +1821,7 @@ for it in items:
 ids = [i["id"] for i in items]
 assert len(ids) == len(set(ids)), "duplicate ids"
 out = {"schema": "targets/1", "event": "c109", "exportedAt": None,
-       "note": "SEED from research on 2026-12-19, extended from circles' own X posts on 2026-12-20 and their X display names on 2026-12-22. Public candidates, bundled behind Load candidates (D4). Check 'likely'/'unverified' entries against the Webカタログ before the event.",
+       "note": "SEED from research on 2026-12-19, extended from circles' own X posts (2026-12-20, 2026-12-23) and their X display names (2026-12-22). Public candidates, bundled behind Load candidates (D4). Check 'likely'/'unverified' entries against the Webカタログ before the event.",
        "items": items}
 with open(sys.argv[1], "w", encoding="utf-8", newline="\n") as fh:
     json.dump(out, fh, ensure_ascii=False, indent=1)

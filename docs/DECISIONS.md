@@ -306,3 +306,9 @@ Format: context → decision → consequences. Newest at the bottom. Status is
   - No proxy is needed on the phone for seed circles, so the offline download is bounded by image downloads (seconds), and it works while fxtwitter is down.
   - A circle that changes its picture after the bake shows the monogram until the next bake (the old URL stops working). Accepted: one-time use.
   - Public profile-picture URLs of public accounts are committed (fine under D4). Re-run the bake whenever the seed gains handles.
+
+## D26: Block ス is East 2, placed under the partition (accepted, 2026-12-23)
+- **Context:** the official genre page writes the East 1 range as イ〜ス, and the C109 map draws ス under the E1/E2 partition housing, on its E1 side. But every C109 placement notice we found prints ス as East 2: 「木曜日 東地区 “ス”ブロック－NN (東２ホール)」 for ス01–ス42 (about a dozen circles, among them KAMINENDO.CORP, ぽりうれたん and スタジオ☆ひまわり), and 15+ circles write 東2 for ス in their display names. Circles and helpers follow the notice, and so will hall signs.
+- **Decision:** `event.json` lists ス in E2 (E1 = イ〜シ, E2 = ス〜ハ). In the layout, ス keeps its drawn shape but is shifted whole along the hall's short axis by about 4 m, so that every space is inside the E2 polygon. The East extractor does the same for any block drawn just outside its hall's frame (ハ under the E2/E3 partition, ス under E1/E2): it shifts the block whole instead of clamping each cell to the edge, so the block's two columns stay apart.
+- **Consequences:** the List and directions say East 2 for ス, matching the circles' own words. Pins for ス sit about 4 m west of where the map draws them, on the E2 side of the partition, which is open on the day. ハ is still clamped in the bundled layout until the extractor is next run with the PDFs (its two columns share one line, as before).
+
