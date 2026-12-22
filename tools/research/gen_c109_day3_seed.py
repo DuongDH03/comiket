@@ -1501,6 +1501,10 @@ add('circle-irutamikazako22', 'circle', 'ワカメさん', '東ナ27a', nameAlt=
     notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「ワカメさん@冬コミ３日目東２「ナ27a」」',
     links=['https://x.com/irutamikazako22'], conf='confirmed', src=['https://x.com/irutamikazako22'])
 
+add('circle-unmspg', 'circle', 'せの', '東ウ33b', nameAlt=None, author='せの', tags=['adult'],
+    notes='Locked X account; its display name and bio are public. X display name/bio via api.fxtwitter.com on 2026-12-22. ~174k followers. Circle name unknown; pen name used. Bio: 「えっちなことが好きな人妻」 Own X: 「せの🐈3日目東1ウ33b」',
+    links=['https://x.com/UnmsPg'], conf='confirmed', src=['https://x.com/UnmsPg'])
+
 # ---- X check 2026-12-20: each circle's own X post or bio (display name) ----
 # id: (status, profile, post or None, quote, extra handles). confirmed -> conf "confirmed",
 # source = the post (or profile), quote kept in notes. not-found: new handles only.

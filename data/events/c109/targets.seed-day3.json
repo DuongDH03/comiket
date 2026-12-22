@@ -15360,6 +15360,36 @@
      "https://x.com/irutamikazako22"
     ]
    }
+  },
+  {
+   "id": "circle-unmspg",
+   "kind": "circle",
+   "name": "せの",
+   "nameAlt": null,
+   "author": "せの",
+   "day": 3,
+   "where": "東ウ33b",
+   "hall": null,
+   "priority": 2,
+   "picked": false,
+   "tags": [
+    "adult"
+   ],
+   "times": [],
+   "notes": "Locked X account; its display name and bio are public. X display name/bio via api.fxtwitter.com on 2026-12-22. ~174k followers. Circle name unknown; pen name used. Bio: 「えっちなことが好きな人妻」 Own X: 「せの🐈3日目東1ウ33b」",
+   "links": [
+    "https://x.com/UnmsPg"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-22",
+    "urls": [
+     "https://x.com/UnmsPg"
+    ]
+   }
   }
  ]
 }
