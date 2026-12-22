@@ -1566,6 +1566,18 @@ for it in items:
     own = f"Own X: 「{quote}」" if quote else "Own X confirms the space"
     it["notes"] = f"{it['notes']}. {own}" if it["notes"] else own
 
+# Two X accounts of one circle at one space (e.g. a main and an R18 account): keep one
+# entry, carry the other account's links over, and drop the duplicate.
+SAME_CIRCLE = {"circle-nrnoir0419-18": "circle-nr-doujin", "circle-wakuradosukebe": "circle-wakura081"}
+by_id = {it["id"]: it for it in items}
+for drop, keep in SAME_CIRCLE.items():
+    d, k = by_id[drop], by_id[keep]
+    assert d["where"] == k["where"], (drop, keep)
+    k["links"] += [u for u in d["links"] if u not in k["links"]]
+    k["tags"] += [t for t in d["tags"] if t not in k["tags"]]
+    k["notes"] += f" Same circle as the X account {d['links'][0].rsplit('/', 1)[-1]} (also 「{d['name']}」 at {d['where']}), merged."
+items[:] = [it for it in items if it["id"] not in SAME_CIRCLE]
+
 # Items re-checked after their section was written (date of the newest source read).
 CHECKED = {"cos-enako": "2026-12-22"}
 for it in items:

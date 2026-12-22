@@ -7280,11 +7280,14 @@
    "hall": null,
    "priority": 2,
    "picked": false,
-   "tags": [],
+   "tags": [
+    "adult"
+   ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「𝗡𝗥ノワール C109木曜日 東Ｇ07a」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「𝗡𝗥ノワール C109木曜日 東Ｇ07a」 Same circle as the X account nrnoir0419_18 (also 「NRNOIR」 at 東G07a), merged.",
    "links": [
-    "https://x.com/NR_doujin"
+    "https://x.com/NR_doujin",
+    "https://x.com/nrnoir0419_18"
    ],
    "budgetYen": null,
    "status": "todo",
@@ -10908,34 +10911,6 @@
    }
   },
   {
-   "id": "circle-wakuradosukebe",
-   "kind": "circle",
-   "name": "わくらスケベ絵",
-   "nameAlt": null,
-   "author": "わくらスケベ絵",
-   "day": 3,
-   "where": "東A32a",
-   "hall": null,
-   "priority": 2,
-   "picked": false,
-   "tags": [],
-   "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Wall (A block). Circle name unknown; pen name used. Own X: 「わくらスケベ絵@三日目 東7 A-32a」",
-   "links": [
-    "https://x.com/wakuradosukebe"
-   ],
-   "budgetYen": null,
-   "status": "todo",
-   "assignee": null,
-   "source": {
-    "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
-    "urls": [
-     "https://x.com/wakuradosukebe"
-    ]
-   }
-  },
-  {
    "id": "circle-kai-tomohiro",
    "kind": "circle",
    "name": "智弘カイ",
@@ -11912,36 +11887,6 @@
     "checkedOn": "2026-12-22",
     "urls": [
      "https://x.com/kuro293939"
-    ]
-   }
-  },
-  {
-   "id": "circle-nrnoir0419-18",
-   "kind": "circle",
-   "name": "NRNOIR",
-   "nameAlt": null,
-   "author": "NRNOIR",
-   "day": 3,
-   "where": "東G07a",
-   "hall": null,
-   "priority": 2,
-   "picked": false,
-   "tags": [
-    "adult"
-   ],
-   "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「𝗡𝗥NOIR🔞C109木曜日 東Ｇ07a」",
-   "links": [
-    "https://x.com/nrnoir0419_18"
-   ],
-   "budgetYen": null,
-   "status": "todo",
-   "assignee": null,
-   "source": {
-    "confidence": "confirmed",
-    "checkedOn": "2026-12-22",
-    "urls": [
-     "https://x.com/nrnoir0419_18"
     ]
    }
   },
@@ -14450,9 +14395,10 @@
     "adult"
    ],
    "times": [],
-   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Wall (A block). Circle name unknown; pen name used. Own X: 「わくら@三日目 東7 A-32a」",
+   "notes": "X display name/bio via api.fxtwitter.com on 2026-12-22. Wall (A block). Circle name unknown; pen name used. Own X: 「わくら@三日目 東7 A-32a」 Same circle as the X account wakuradosukebe (also 「わくらスケベ絵」 at 東A32a), merged.",
    "links": [
-    "https://x.com/wakura081"
+    "https://x.com/wakura081",
+    "https://x.com/wakuradosukebe"
    ],
    "budgetYen": null,
    "status": "todo",
