@@ -13,7 +13,7 @@ import type { Floor, HallInfo } from '../data/venueModel'
 import { useGeolocation } from '../hooks/useGeolocation'
 import { screenToWorld, tiltCos, usePanZoom, viewBoxOf, worldToScreen, type PointInfo } from '../hooks/usePanZoom'
 import { useApp, type Focus } from '../store/store'
-import { hallName, isDone, nextSlot, nowInTokyo, PRIORITY_LABEL, STATUS_LABEL } from '../ui/format'
+import { clockForDay, hallName, isDone, nextSlot, PRIORITY_LABEL, STATUS_LABEL } from '../ui/format'
 import { IconShare, Sheet } from '../ui/Sheet'
 import { buildGeometry, buildIslands, nearestSpace, r1 } from './map/geometry'
 import { HelpButton } from '../ui/HelpButton'
@@ -116,7 +116,7 @@ type HallItem = { t: TargetItem; r: Resolved }
 type Toast = { id: number; text: string; action?: { label: string; run: () => void } }
 
 export function MapView({ active }: { active: boolean }) {
-  const { state, model, dayTargets, resolved, setSettings, navigate, openTarget, setManualPos, patchTarget, route, arriveAt, removeFriendSpot } = useApp()
+  const { state, model, event, dayTargets, resolved, setSettings, navigate, openTarget, setManualPos, patchTarget, route, arriveAt, removeFriendSpot } = useApp()
   const { floor, listView } = state.settings
   const manual = state.manualPos
   const geo = useGeolocation(active)
@@ -915,7 +915,7 @@ export function MapView({ active }: { active: boolean }) {
     [tilted, geoDraw, floor, s, pilled, pillBoxes],
   )
 
-  const slot = selTarget ? nextSlot(selTarget, nowInTokyo(new Date(now))) : null
+  const slot = selTarget ? nextSlot(selTarget, clockForDay(event.days.find((d) => d.day === selTarget.day)?.date, new Date(now))) : null
   const selResolved = selTarget ? resolved.get(selTarget.id) : undefined
 
   return (

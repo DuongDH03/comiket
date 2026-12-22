@@ -8,7 +8,7 @@ import { TargetItem, formatIssues, type Priority, type TargetStatus } from '../d
 import { parseWhere } from '../data/spaceCode'
 import { useApp } from '../store/store'
 import { Avatar, useProfile } from '../ui/Avatar'
-import { CONFIDENCE_LABEL, KIND_LABEL, PRIORITY_LABEL, STATUS_LABEL, hallEnglish, nowInTokyo } from '../ui/format'
+import { CONFIDENCE_LABEL, KIND_LABEL, PRIORITY_LABEL, STATUS_LABEL, hallEnglish, clockForDay, todayInTokyo } from '../ui/format'
 import { HallStamp } from '../ui/HallStamp'
 import { IconExternal, IconLocate, IconPin, IconStar } from '../ui/icons'
 import { ActionSheet, IconCheck, IconChevronRight, IconClose, IconEllipsis, IconPencil, IconTrash, IconUndo, Sheet } from '../ui/Sheet'
@@ -43,7 +43,9 @@ function TargetSheetBody({ t, r, onClose }: { t: TargetItem; r: Resolved | undef
   const [hereSet, setHereSet] = useState(false)
   const [form, setForm] = useState<FormValues | null>(null)
   const [formError, setFormError] = useState<string | null>(null)
-  const now = nowInTokyo()
+  const dayDate = event.days.find((d) => d.day === t.day)?.date
+  const now = clockForDay(dayDate)
+  const onTheDay = dayDate === todayInTokyo()
   const profile = useProfile(t)
   // Circles often put their space in their X display name; show it unless it's just the name.
   const xName = profile?.xName && profile.xName.trim() !== t.name.trim() ? profile.xName.trim() : null
@@ -259,7 +261,7 @@ function TargetSheetBody({ t, r, onClose }: { t: TargetItem; r: Resolved | undef
                     {x.end ? `–${x.end}` : ''}
                   </span>
                   <span className="ts-tlabel">{x.label}</span>
-                  {i === nextIdx && <span className="pill ts-next">Next</span>}
+                  {onTheDay && i === nextIdx && <span className="pill ts-next">Next</span>}
                 </li>
               ))}
             </ul>

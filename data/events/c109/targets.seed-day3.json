@@ -2118,30 +2118,53 @@
    "nameAlt": "Enako",
    "author": null,
    "day": 3,
-   "where": "企業1461",
+   "where": "企業1361",
    "hall": "W4",
    "priority": 2,
    "picked": false,
    "tags": [
     "cosplay",
-    "corporate"
+    "corporate",
+    "timed"
    ],
-   "times": [],
-   "notes": "Special guest at the MIRESI (Smilegate) booth No.1461. Appearance days and times not announced yet (as of 12/19). No C109 circle space found",
+   "times": [
+    {
+     "start": "10:30",
+     "end": null,
+     "label": "整理券 handed out at the stage area, until gone"
+    },
+    {
+     "start": "13:00",
+     "end": "13:15",
+     "label": "stage"
+    },
+    {
+     "start": "13:15",
+     "end": "13:20",
+     "label": "photo session"
+    },
+    {
+     "start": "13:20",
+     "end": "13:35",
+     "label": "hand-out (needs 整理券)"
+    }
+   ],
+   "notes": "12/31 at the 白銀の城 (Silver Palace) booth, No.1361, West 4. Cosplay: フェイス.\nTickets (整理券): needed for the priority viewing area and the hand-out. Handed out from 10:30 in front of the stage area, until gone.\nHand-out: random limited signed coasters.\nThe booth says times may change.\nAlso a guest at the MIRESI booth (No.1461, next door). That day and time are not announced yet (as of 12/22).\nHer circle えなこみゅ is on Day 2 (12/30, 西1 め21ab), not our day.",
    "links": [
-    "https://prtimes.com/main/html/rd/p/000000248.000137745.html",
-    "https://www.chunichi.co.jp/article/1351553",
-    "https://miresi.onstove.com/ja/comiket109",
-    "https://x.com/enako_cos/status/2130577732543389941"
+    "https://x.com/enako_cos/status/2135221546356711751",
+    "https://x.com/SilverPalace_JA/status/2135193606852165681",
+    "https://x.com/enako_cos/status/2133935249776333283",
+    "https://x.com/enako_cos/status/2129178433381077410"
    ],
    "budgetYen": null,
    "status": "todo",
    "assignee": null,
    "source": {
-    "confidence": "unverified",
-    "checkedOn": "2026-12-19",
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-22",
     "urls": [
-     "https://prtimes.com/main/html/rd/p/000000248.000137745.html"
+     "https://x.com/enako_cos/status/2135221546356711751",
+     "https://x.com/SilverPalace_JA/status/2135193606852165681"
     ]
    }
   },

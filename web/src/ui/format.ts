@@ -70,3 +70,21 @@ export function nextSlot(t: TargetItem, nowHHMM: string): string | null {
 export function nowInTokyo(d = new Date()): string {
   return d.toLocaleTimeString('en-GB', { timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit', hour12: false })
 }
+
+/** Today's date in Japan as YYYY-MM-DD (Japan has no daylight saving). */
+export function todayInTokyo(d = new Date()): string {
+  return new Date(d.getTime() + 9 * 3600_000).toISOString().slice(0, 10)
+}
+
+/**
+ * The HH:MM to compare an event day's time slots against. Before that day
+ * nothing has passed yet ('00:00'); after it, everything has ('24:00'); on the
+ * day it is the clock in Japan. Without a date it falls back to the clock.
+ */
+export function clockForDay(date: string | undefined, d = new Date()): string {
+  if (!date) return nowInTokyo(d)
+  const today = todayInTokyo(d)
+  if (today < date) return '00:00'
+  if (today > date) return '24:00'
+  return nowInTokyo(d)
+}

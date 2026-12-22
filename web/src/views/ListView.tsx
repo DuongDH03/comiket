@@ -20,7 +20,7 @@ import type { TargetItem, TargetKind, TargetStatus } from '../data/schemas'
 import { useApp } from '../store/store'
 import { Avatar } from '../ui/Avatar'
 import { EmptyArt, type ArtName } from '../ui/Brand'
-import { FILTER_TAGS, KIND_LABEL, PRIORITY_LABEL, STATUS_LABEL, hallEnglish, hallName, nextSlot, nowInTokyo } from '../ui/format'
+import { FILTER_TAGS, KIND_LABEL, PRIORITY_LABEL, STATUS_LABEL, hallEnglish, hallName, nextSlot, clockForDay } from '../ui/format'
 import { HallStamp } from '../ui/HallStamp'
 import { HelpButton } from '../ui/HelpButton'
 import { IconPlus, IconSearch, IconStar } from '../ui/icons'
@@ -125,13 +125,14 @@ function compareRows(a: Row, b: Row): number {
   return a.t.name.localeCompare(b.t.name, 'ja')
 }
 
-function useNowHHMM(enabled: boolean): string {
-  const [now, setNow] = useState(() => nowInTokyo())
+function useNowHHMM(enabled: boolean, date: string | undefined): string {
+  const [now, setNow] = useState(() => clockForDay(date))
   useEffect(() => {
+    setNow(clockForDay(date))
     if (!enabled) return
-    const id = setInterval(() => setNow(nowInTokyo()), 30_000)
+    const id = setInterval(() => setNow(clockForDay(date)), 30_000)
     return () => clearInterval(id)
-  }, [enabled])
+  }, [enabled, date])
   return now
 }
 
@@ -176,7 +177,7 @@ export function ListView() {
   const scrolledRecently = useCallback(() => performance.now() - lastScroll.current < SCROLL_GUARD_MS, [])
 
   const hasTimes = useMemo(() => dayTargets.some((t) => t.times.length > 0), [dayTargets])
-  const now = useNowHHMM(hasTimes)
+  const now = useNowHHMM(hasTimes, event.days.find((d) => d.day === day)?.date)
 
   const focusHalls = useMemo(() => {
     const f = state.focus

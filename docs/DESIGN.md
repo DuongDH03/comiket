@@ -238,6 +238,7 @@ the avatar stays the loudest colour in a row.
     - avatar markers (X photo inside the priority ring) when zoomed far in;
     - block letters, with one wall letter per side.
 - **Peek card.** A tap selects the closest marker. The card shows the avatar, name, code (display font, `--accent-2`) · hall · priority, and the next time slot, with **✓ Got it** (accent, printed edge; white on `--done` fails AA) and **Details**. The map pans so the selected marker stays visible.
+- **Time slots** (list row, peek card, detail sheet) are judged against the item's event day: before that day nothing is past, the first slot shows, and there is no "Next" badge; on the day the clock in Japan decides; after it, all are past (`clockForDay` in `ui/format.ts`).
 - **Markers.**
   - **Your position:** a pink teardrop (`--me`), never round, so it can't be confused with a selected marker. GPS is blue. The "You:" pill has no inline ✕: clear it from the long-press sheet; it expires after 10 minutes.
 - **Controls.**

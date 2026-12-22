@@ -92,6 +92,7 @@
   { "no": "1242", "name": "ガールズフロントライン:ブルーコブナント", "hall": null, "hallHint": "West (W3/W4)", "days": [1, 2, 3], "confidence": "confirmed", "source": "https://koubo.jp/press-release/prtimes/c50327_r334" },
   { "no": "1322", "name": "アクアプラス", "hall": "W4", "days": [1, 2, 3], "confidence": "confirmed", "source": "https://www.famitsu.com/article/202612/96268" },
   { "no": "1333", "name": "ki-labs LOCOL", "hall": "W4", "days": null, "confidence": "reported", "source": "https://akihabara-bc.jp/comiket-stage-guide/" },
+  { "no": "1361", "name": "白銀の城 (Silver Palace)", "hall": "W4", "days": [1, 2, 3], "confidence": "confirmed", "source": "https://x.com/SilverPalace_JA/status/2135193606852165681" },
   { "no": "1422", "name": "アイマリンプロジェクト++ (三洋)", "hall": "W4", "days": null, "confidence": "reported", "source": "https://akihabara-bc.jp/comiket-stage-guide/" },
   { "no": "1431", "name": "マブラヴシリーズ", "hall": "W4", "days": null, "confidence": "reported", "source": "https://muvluv.com/c109/" },
   { "no": "1461", "name": "MIRESI：視えない未来 (Smilegate)", "hall": "W4", "days": null, "confidence": "confirmed", "source": "https://prtimes.com/main/html/rd/p/000000248.000137745.html" },

@@ -128,10 +128,11 @@ add("corp-miresi", "corporate", "MIRESI：視えない未来 (Smilegate)", "企�
     links=["https://prtimes.com/main/html/rd/p/000000248.000137745.html", "https://miresi.onstove.com/ja/comiket109"], conf="confirmed")
 
 # ---- cosplayers ----
-add("cos-enako", "cosplayer", "えなこ", "企業1461", nameAlt="Enako", hall="W4", tags=["cosplay", "corporate"],
-    notes="Special guest at the MIRESI (Smilegate) booth No.1461. Appearance days and times not announced yet (as of 12/19). No C109 circle space found",
-    links=["https://prtimes.com/main/html/rd/p/000000248.000137745.html", "https://www.chunichi.co.jp/article/1351553", "https://miresi.onstove.com/ja/comiket109", "https://x.com/enako_cos/status/2130577732543389941"],
-    conf="unverified")
+add("cos-enako", "cosplayer", "えなこ", "企業1361", nameAlt="Enako", hall="W4", tags=["cosplay", "corporate", "timed"],
+    notes="12/31 at the 白銀の城 (Silver Palace) booth, No.1361, West 4. Cosplay: フェイス.\nTickets (整理券): needed for the priority viewing area and the hand-out. Handed out from 10:30 in front of the stage area, until gone.\nHand-out: random limited signed coasters.\nThe booth says times may change.\nAlso a guest at the MIRESI booth (No.1461, next door). That day and time are not announced yet (as of 12/22).\nHer circle えなこみゅ is on Day 2 (12/30, 西1 め21ab), not our day.",
+    times=[{"start": "10:30", "end": None, "label": "整理券 handed out at the stage area, until gone"}, {"start": "13:00", "end": "13:15", "label": "stage"}, {"start": "13:15", "end": "13:20", "label": "photo session"}, {"start": "13:20", "end": "13:35", "label": "hand-out (needs 整理券)"}],
+    links=["https://x.com/enako_cos/status/2135221546356711751", "https://x.com/SilverPalace_JA/status/2135193606852165681", "https://x.com/enako_cos/status/2133935249776333283", "https://x.com/enako_cos/status/2129178433381077410"],
+    conf="confirmed", src=["https://x.com/enako_cos/status/2135221546356711751", "https://x.com/SilverPalace_JA/status/2135193606852165681"])
 add("cos-iori-moe", "cosplayer", "伊織もえ", "企業1111", nameAlt="Iori Moe", hall="W3", tags=["cosplay", "corporate", "timed"],
     notes="Official: special guest at Yostar on 12/31 for part of the day. Time not announced",
     links=["https://plus.yostar.co.jp/goods_c109/", "https://x.com/iorimoe_five/status/2130975243179274315"], conf="confirmed")
@@ -694,6 +695,12 @@ for it in items:
                     "urls": [post or prof] + [u for u in it["source"]["urls"] if u != (post or prof)]}
     own = f"Own X: 「{quote}」" if quote else "Own X confirms the space"
     it["notes"] = f"{it['notes']}. {own}" if it["notes"] else own
+
+# Items re-checked after their section was written (date of the newest source read).
+CHECKED = {"cos-enako": "2026-12-22"}
+for it in items:
+    if it["id"] in CHECKED:
+        it["source"]["checkedOn"] = CHECKED[it["id"]]
 
 ids = [i["id"] for i in items]
 assert len(ids) == len(set(ids)), "duplicate ids"
