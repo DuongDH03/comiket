@@ -90,9 +90,9 @@ describe('resolveTarget: hall via the official C109 block index', () => {
 
 describe('the C109 Day 3 seed', () => {
   const seed = TargetsFile.parse(seedJson)
-  it('has 229 items with unique ids', () => {
-    expect(seed.items).toHaveLength(229)
-    expect(new Set(seed.items.map((i) => i.id)).size).toBe(229)
+  it('has 517 items with unique ids', () => {
+    expect(seed.items).toHaveLength(517)
+    expect(new Set(seed.items.map((i) => i.id)).size).toBe(517)
   })
   it.each(seed.items.map((i) => [i.id, i] as const))('%s resolves to a hall without warnings', (_id, it_) => {
     const res = resolveTarget(it_, model)

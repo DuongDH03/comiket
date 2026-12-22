@@ -631,6 +631,876 @@ add('circle-simaji02', 'circle', 'しまじや', '東セ25a', nameAlt=None, auth
     notes='X display name/bio via api.fxtwitter.com on 2026-12-20. Bio: 「🔞サークルしまじや」. Own X: 「しまじ🐰C109 3日目セ25a「しまじや」」',
     links=['https://x.com/simaji02', 'https://x.com/simaji02'], conf='confirmed', src=['https://x.com/simaji02'])
 
+# ---- More circles from their own X display names, 2026-12-22 ----
+# Each circle puts its Day 3 space in its own X display name (read on 2026-12-22);
+# bios via api.fxtwitter.com (v2) or api.vxtwitter.com. Circle names only where the
+# bio states one; otherwise the pen name is used and the notes say so.
+CHK = "2026-12-22"
+add('circle-sakida', 'circle', '咲田書店', '東ウ39a', nameAlt=None, author='さきだ咲紀', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Bio: 「Sakida Saki\u3000同人サークル「咲田書店」  FANBOX http://sakida.fanbox.cc」. Own X: 「さきだ咲紀🦩3日目東ウ39a」',
+    links=['https://x.com/_sakida_'], conf='confirmed', src=['https://x.com/_sakida_'])
+add('circle-404-miyu', 'circle', 'みゆみゆ。', '東オ33b', nameAlt=None, author='みゆみゆ。', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「みゆみゆ。🔞 木曜日 東１地区 “オ”ブロック－33b」',
+    links=['https://x.com/404_miyu'], conf='confirmed', src=['https://x.com/404_miyu'])
+add('circle-jovejun', 'circle', 'じょぶじゅん。JoveJun', '東ス05ab', nameAlt=None, author='じょぶじゅん。JoveJun', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「じょぶじゅん。𝕁𝕠𝕧𝕖𝕁𝕦𝕟＠コミケ3日目”東ス05ab”」',
+    links=['https://x.com/JoveJun'], conf='confirmed', src=['https://x.com/JoveJun'])
+add('circle-nicoby0609', 'circle', 'にこびぃ', '東D37a', nameAlt=None, author='にこびぃ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Also on Day 1: 南a41ab. Own X: 「にこびぃ＿火曜_南1ホールａ-41ab ＆ 木曜_東7ホール Ｄ-37a&単行本4th」',
+    links=['https://x.com/nicoby0609'], conf='confirmed', src=['https://x.com/nicoby0609'])
+add('circle-katzeonl', 'circle', 'かっつぇ', '東ナ19a', nameAlt=None, author='かっつぇ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「かっつぇ👹C109⋮31日東2⋮ナ19a」',
+    links=['https://x.com/_katzeONl'], conf='confirmed', src=['https://x.com/_katzeONl'])
+add('circle-sukebe-aosuke', 'circle', '日向あお助', '東キ21a', nameAlt=None, author='日向あお助', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「日向あお助🔞3日目東1 キ21a」',
+    links=['https://x.com/sukebe_aosuke'], conf='confirmed', src=['https://x.com/sukebe_aosuke'])
+add('circle-nr-doujin', 'circle', 'NRノワール', '東G07a', nameAlt=None, author='NRノワール', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「𝗡𝗥ノワール C109木曜日 東Ｇ07a」',
+    links=['https://x.com/NR_doujin'], conf='confirmed', src=['https://x.com/NR_doujin'])
+add('circle-flieger39207963', 'circle', 'ぬすぼいげる', '東カ32', nameAlt=None, author='ぬすぼいげる', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Space letter (a/b) not given. Own X: 「🐶ぬすぼいげる(C109/3日目/カ32(東1)」',
+    links=['https://x.com/Flieger39207963'], conf='confirmed', src=['https://x.com/Flieger39207963'])
+add('circle-koza900', 'circle', 'コザ', '東ウ34a', nameAlt=None, author='コザ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Also on Day 1: 東タ16a. Own X: 「コザ@１日目東タ16a＋3日目東ウ34a」',
+    links=['https://x.com/koza900'], conf='confirmed', src=['https://x.com/koza900'])
+add('circle-yojiroujp', 'circle', 'おぽこむ', '東ナ27b', nameAlt=None, author='おぽこむ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「おぽこむ🐯Ｃ109(木)東2“ナ”27b」',
+    links=['https://x.com/yojiroujp'], conf='confirmed', src=['https://x.com/yojiroujp'])
+add('circle-toku-dosukebe', 'circle', 'とく', '東シ60a', nameAlt=None, author='とく', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「とく@３日目-東1シ60a」',
+    links=['https://x.com/toku_dosukebe'], conf='confirmed', src=['https://x.com/toku_dosukebe'])
+add('circle-sq-kyomu', 'circle', 'しるばれ', '東H01b', nameAlt=None, author='しるばれ', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Also on Day 1: 東タ45b. Own X: 「しるばれ🎨🔞C109東2タ45b(火)/東7H01b(木)」',
+    links=['https://x.com/sq_kyomu'], conf='confirmed', src=['https://x.com/sq_kyomu'])
+add('circle-dangan8083', 'circle', 'バレット', '東G26b', nameAlt=None, author='バレット', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「バレット@3日目東 G-26b」',
+    links=['https://x.com/dangan8083'], conf='confirmed', src=['https://x.com/dangan8083'])
+add('circle-wakutachisaki', 'circle', '枠田ちさき', '東エ60a', nameAlt=None, author='枠田ちさき', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「枠田ちさき🔞12/25初単行本出ます！【3日目東1エ-60a】」',
+    links=['https://x.com/WakutaChisaki'], conf='confirmed', src=['https://x.com/WakutaChisaki'])
+add('circle-218kalavinka', 'circle', 'にーや', '東E48ab', nameAlt=None, author='にーや', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「にーや（218）｜31日東7E-48ab」',
+    links=['https://x.com/218kalavinka'], conf='confirmed', src=['https://x.com/218kalavinka'])
+add('circle-ichinoseland2', 'circle', '一ノ瀬ランド', '東ス46ab', nameAlt=None, author='一ノ瀬ランド', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「一ノ瀬ランド🔞3日目 東ス46ab」',
+    links=['https://x.com/ichinoseland2'], conf='confirmed', src=['https://x.com/ichinoseland2'])
+add('circle-mine-gessyu', 'circle', 'mine', '東H48a', nameAlt=None, author='mine', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「mine@3日目H48a」',
+    links=['https://x.com/mine_gessyu'], conf='confirmed', src=['https://x.com/mine_gessyu'])
+add('circle-mega-muska', 'circle', 'メツブシ', '東サ37a', nameAlt=None, author='メツブシ', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「メツブシ🐏3日目東1サ37a」',
+    links=['https://x.com/mega_muska'], conf='confirmed', src=['https://x.com/mega_muska'])
+add('circle-hirariconb', 'circle', 'ひらひら', '東ウ36b', nameAlt=None, author='ひらり', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「ひらり@C109三日目東ウ36b」',
+    links=['https://x.com/hirariconb'], conf='confirmed', src=['https://x.com/hirariconb'])
+add('circle-osunudesu', 'circle', 'おすぬ', '東ナ10b', nameAlt=None, author='おすぬ', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「おすぬ🔞C109_３日目東２_ナ10b」',
+    links=['https://x.com/Osunudesu'], conf='confirmed', src=['https://x.com/Osunudesu'])
+add('circle-hgchagawa', 'circle', 'HG茶川', '東カ53a', nameAlt=None, author='HG茶川', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「HG茶川：3日目 東1 カ-53a HGH」',
+    links=['https://x.com/hgchagawa'], conf='confirmed', src=['https://x.com/hgchagawa'])
+add('circle-patrietta', 'circle', '左藤空気', '東ア50ab', nameAlt=None, author='左藤空気', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Wall (ア block). Circle name unknown; pen name used. Own X: 「左藤空気＠三日目東ア50ab」',
+    links=['https://x.com/patrietta'], conf='confirmed', src=['https://x.com/patrietta'])
+add('circle-mitarashikousei', 'circle', 'みたらし侯成', '西あ37ab', nameAlt=None, author='みたらし侯成', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「みたらし侯成＠3日目(木)西あ-37ab」',
+    links=['https://x.com/mitarashikousei'], conf='confirmed', src=['https://x.com/mitarashikousei'])
+add('circle-creamiyabi-0303', 'circle', '成瀬みやび', '西て06ab', nameAlt=None, author='成瀬みやび', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「成瀬みやび💜 C109 12/31 西1【て06ab】」',
+    links=['https://x.com/creamiyabi_0303'], conf='confirmed', src=['https://x.com/creamiyabi_0303'])
+add('circle-sirokuma-shake', 'circle', '白クマシェイク', '西め70ab', nameAlt=None, author='白クマシェイク', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Also on Day 1: 西の27ab. Own X: 「白クマシェイク🐻\u200d❄️C109 1日目西1の27ab / 3日目西1め70ab」',
+    links=['https://x.com/sirokuma_shake'], conf='confirmed', src=['https://x.com/sirokuma_shake'])
+add('circle-ijnw', 'circle', 'ももみゃ', '東サ12a', nameAlt=None, author='ももみゃ', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「ももみゃ🍑🔞@木曜日東1サ12a」',
+    links=['https://x.com/_ijnw'], conf='confirmed', src=['https://x.com/_ijnw'])
+add('circle-tamagonoumami', 'circle', 'にえたまご', '東テ53a', nameAlt=None, author='にえたまご', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Bio: 「🔞主に長身女性優位漫画を描いています。18以下フォロー❌️ 【連絡✉️・実績・電子書籍リンク】https://lit.link/nietamago  【FANBOX】https://nietamago.fanbox.cc/」. Own X: 「にえたまご🥚3日目 東2 テ-53a」',
+    links=['https://x.com/tamagonoumami'], conf='confirmed', src=['https://x.com/tamagonoumami'])
+add('circle-norino-512', 'circle', '&norino', '東サ26ab', nameAlt=None, author='norino', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「norino@㊗️C109 3日目 東1“サ”26ab」',
+    links=['https://x.com/norino_512'], conf='confirmed', src=['https://x.com/norino_512'])
+add('circle-hokuwasu', 'circle', 'siu', '東カ55b', nameAlt=None, author='siu', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「siu@冬コミ3日目 東1カ55b」',
+    links=['https://x.com/hokuwasu'], conf='confirmed', src=['https://x.com/hokuwasu'])
+add('circle-sakemilin', 'circle', 'さかいワカ', '東カ20a', nameAlt=None, author='さかいワカ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「さかいワカ＠C109木曜東カ20a」',
+    links=['https://x.com/sakemilin'], conf='confirmed', src=['https://x.com/sakemilin'])
+add('circle-kisa-kishowto', 'circle', 'KI紗', '東U17b', nameAlt=None, author='KI紗', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「KI紗🕊️C109三日目東7U-17b」',
+    links=['https://x.com/KIsa_kishowto'], conf='confirmed', src=['https://x.com/KIsa_kishowto'])
+add('circle-jahmakoto', 'circle', 'Jekyll', '東ト33b', nameAlt=None, author='MAKOTO', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「MAKOTO／C109 3日目東ト33b」',
+    links=['https://x.com/JahMakoto'], conf='confirmed', src=['https://x.com/JahMakoto'])
+add('circle-pasdar-mt02', 'circle', 'pasdar', '東ア13b', nameAlt=None, author='pasdar', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Wall (ア block). Circle name unknown; pen name used. Own X: 「pasdar【ぱすだー】C109_3日目_東ア13b」',
+    links=['https://x.com/pasdar_mt02'], conf='confirmed', src=['https://x.com/pasdar_mt02'])
+add('circle-chochomi00', 'circle', 'クラゲナムル', '東エ06b', nameAlt=None, author='チョチョミ', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Bio: 「💌 ballpa.cohi@gmail.com サークル「クラゲナムル」 ◆FANZA:https://x.gd/Im9Pe ◆MELON:https://x.gd/fxqs4」. Own X: 「ﾁｮﾁｮﾐ🔞C1093日目東１エ06b」',
+    links=['https://x.com/chochomi00'], conf='confirmed', src=['https://x.com/chochomi00'])
+add('circle-tamadaheijun', 'circle', 'HEIJUN', '東エ44b', nameAlt=None, author='HEIJUN', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「HEIJUN@C109木曜日 東１-エ44b」',
+    links=['https://x.com/tamadaheijun'], conf='confirmed', src=['https://x.com/tamadaheijun'])
+add('circle-7thslv', 'circle', '浅妃', '東ヌ01b', nameAlt=None, author='浅妃', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「浅妃🌸冬ｺﾐ3日目【ヌ01b】」',
+    links=['https://x.com/7thslv'], conf='confirmed', src=['https://x.com/7thslv'])
+add('circle-coupe50ch', 'circle', '割れ目', '東C47a', nameAlt=None, author='こっぺ', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Bio: 「🔞漫画家  サークル割れ目  5th単行本 「交錯症候群」  komiflo（https://x.gd/AjTev）  マシュマロ（https://x.gd/ha3xi）  V7stone 7144 こっぺは帰ってくる」. Own X: 「こっぺ🦆3日目東7Ｃ47a」',
+    links=['https://x.com/coupe50ch'], conf='confirmed', src=['https://x.com/coupe50ch'])
+add('circle-yusaberry', 'circle', 'abgrund', '東ス07b', nameAlt=None, author='さいかわゆさ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「さいかわゆさ3日目ス07b」',
+    links=['https://x.com/yusaberry'], conf='confirmed', src=['https://x.com/yusaberry'])
+add('circle-amidosansyoku', 'circle', '三色網戸。', '東ウ01ab', nameAlt=None, author='三色網戸。', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「三色網戸。3日目東ウ01ab」',
+    links=['https://x.com/amidosansyoku'], conf='confirmed', src=['https://x.com/amidosansyoku'])
+add('circle-gomieros', 'circle', 'えっちな肉棒大回転祭', '東テ08b', nameAlt=None, author='えっちな肉棒大回転祭', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「えっちな肉棒大回転祭＠3日目東２ テ08b」',
+    links=['https://x.com/gomieros'], conf='confirmed', src=['https://x.com/gomieros'])
+add('circle-ep-yoshiki', 'circle', '拡張パーツ', '東シ32a', nameAlt=None, author='遠藤良危', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「遠藤良危@3日目\u3000東1シ32a」',
+    links=['https://x.com/EP_YOSHIKI'], conf='confirmed', src=['https://x.com/EP_YOSHIKI'])
+add('circle-huzeu1', 'circle', '不嬢女子', '東E36b', nameAlt=None, author='不嬢女子', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「不嬢女子🔞3日目(木)東E36b」',
+    links=['https://x.com/huzeu1'], conf='confirmed', src=['https://x.com/huzeu1'])
+add('circle-ks-ks-k', 'circle', '汁まみれ定食', '東ツ40b', nameAlt=None, author='汁助', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Bio: 「成人向け注意⚠ オリジナル漫画2作目販売中 (各種告知ポストはハイライトからご確認ください) サークル：汁まみれ定食 各種リンク先： https://lit.link/ks_ks_ 避難 兼 趣味垢→@kkss_ksks」. Own X: 「汁助@C109 3日目 東2ツ40b」',
+    links=['https://x.com/ks_ks_k_'], conf='confirmed', src=['https://x.com/ks_ks_k_'])
+add('circle-namakomoon', 'circle', '黒なまこ', '西な07ab', nameAlt=None, author='黒なまこ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「黒なまこ🔸C109(木)西1な07ab」',
+    links=['https://x.com/NamakoMoon'], conf='confirmed', src=['https://x.com/NamakoMoon'])
+add('circle-hamachi-sakai', 'circle', '堺はまち', '東シ37b', nameAlt=None, author='堺はまち', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「🍣堺はまち🍣31日・東ホール1・シ-3７b・琥珀亭」',
+    links=['https://x.com/hamachi_sakai'], conf='confirmed', src=['https://x.com/hamachi_sakai'])
+add('circle-akipeko', 'circle', 'あきぺこ', '西め68ab', nameAlt=None, author='あきぺこ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「あきぺこ🐢C109 3日目西1め68ab」',
+    links=['https://x.com/akipeko'], conf='confirmed', src=['https://x.com/akipeko'])
+add('circle-sumiya103', 'circle', 'スミヤ', '東エ01b', nameAlt=None, author='スミヤ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「スミヤ✒︎3日目東1【エ01b】」',
+    links=['https://x.com/sumiya103'], conf='confirmed', src=['https://x.com/sumiya103'])
+add('circle-yahiropoti', 'circle', 'ぽぽちち', '東V01ab', nameAlt=None, author='八尋ぽち', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Bio: 「🔞 快楽天などで漫画描いてます サークル【ぽぽちち】で同人活動中 ベスト版『まん♡ぱい〜特濃スケベスト〜』発売中 最新刊『すすすすんどめ』発売中」. Own X: 「八尋ぽち★3日目東7 V01ab」',
+    links=['https://x.com/yahiropoti'], conf='confirmed', src=['https://x.com/yahiropoti'])
+add('circle-eight110', 'circle', '伊藤エイト', '東カ30b', nameAlt=None, author='伊藤エイト', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「伊藤エイト@C109 3日目(木)東カ-30b」',
+    links=['https://x.com/eight110'], conf='confirmed', src=['https://x.com/eight110'])
+add('circle-taketatetakeya', 'circle', '竹掛竹や', '西ち01a', nameAlt=None, author='竹掛竹や', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「竹掛竹や＠3日目(木) 西２ち01a」',
+    links=['https://x.com/taketatetakeya'], conf='confirmed', src=['https://x.com/taketatetakeya'])
+add('circle-nectar-2', 'circle', 'ふじ家', '東ト07a', nameAlt=None, author='ねくたー', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「ねくたー@C109 3日目 東2 ト-07a」',
+    links=['https://x.com/nectar_2'], conf='confirmed', src=['https://x.com/nectar_2'])
+add('circle-sasizume-s', 'circle', '差詰そうたろう', '東ツ07a', nameAlt=None, author='差詰そうたろう', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「差詰そうたろうR-18_3日目(木)東2ツ07a」',
+    links=['https://x.com/sasizume_S'], conf='confirmed', src=['https://x.com/sasizume_S'])
+add('circle-nyankokaitou', 'circle', '解凍にゃんこ', '東ナ22b', nameAlt=None, author='解凍にゃんこ', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「解凍にゃんこ🔞c109 3日目 東2「ナ22b」」',
+    links=['https://x.com/nyankokaitou'], conf='confirmed', src=['https://x.com/nyankokaitou'])
+add('circle-neonurara', 'circle', '星憑ネオン。', '東S38b', nameAlt=None, author='星憑ネオン。', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「星憑ネオン。31日(木)東7S38b」',
+    links=['https://x.com/neonurara'], conf='confirmed', src=['https://x.com/neonurara'])
+add('circle-toin-oekaki', 'circle', 'といん', '東キ52ab', nameAlt=None, author='といん', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「といん🔞c109三日目東キ52ab」',
+    links=['https://x.com/toin_oekaki'], conf='confirmed', src=['https://x.com/toin_oekaki'])
+add('circle-muronagachashu', 'circle', '室永叉焼', '東キ13a', nameAlt=None, author='室永叉焼', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「室永叉焼＠冬コミ 3日目 東１ キ13a」',
+    links=['https://x.com/muronagachashu'], conf='confirmed', src=['https://x.com/muronagachashu'])
+add('circle-akitahika44', 'circle', '晃田ヒカ', '東A20ab', nameAlt=None, author='晃田ヒカ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Wall (A block). Circle name unknown; pen name used. Own X: 「晃田ヒカ@3日目 東A-20ab」',
+    links=['https://x.com/akitahika44'], conf='confirmed', src=['https://x.com/akitahika44'])
+add('circle-nn7amu', 'circle', '七瀬あむ', '西む04b', nameAlt=None, author='七瀬あむ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「七瀬あむ🍤おしつく連載中💙C109 12/31 【西1む-04b】」',
+    links=['https://x.com/nn7amu'], conf='confirmed', src=['https://x.com/nn7amu'])
+add('circle-mro-ol', 'circle', 'MURO', '東エ37b', nameAlt=None, author='MURO', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「MURO🤍12/31 東エ37b」',
+    links=['https://x.com/mro_ol'], conf='confirmed', src=['https://x.com/mro_ol'])
+add('circle-nanokah2', 'circle', 'なのかH', '東エ46b', nameAlt=None, author='なのかH', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「なのかH@3日目(木)東1エ46b\u3000のんでりなのか君」',
+    links=['https://x.com/nanokah2'], conf='confirmed', src=['https://x.com/nanokah2'])
+add('circle-oosawarasadao', 'circle', 'さだお', '東ア56ab', nameAlt=None, author='さだお', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Wall (ア block). Circle name unknown; pen name used. Own X: 「さだお\u3000三日目 東地区 “ア”56ab (東２ホール)」',
+    links=['https://x.com/oosawarasadao'], conf='confirmed', src=['https://x.com/oosawarasadao'])
+add('circle-miyamotomuga', 'circle', '宮本ムガ', '東シ55a', nameAlt=None, author='宮本ムガ', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「宮本ムガ🔞 @C109 3日目東1シ55a」',
+    links=['https://x.com/MiyamotoMuga'], conf='confirmed', src=['https://x.com/MiyamotoMuga'])
+add('circle-bouzu220', 'circle', 'しっとりボウズ', '東テ22b', nameAlt=None, author='しっとりボウズ', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「しっとりボウズ🔞C109 3日目東テ22b」',
+    links=['https://x.com/bouzu220'], conf='confirmed', src=['https://x.com/bouzu220'])
+add('circle-typentypen', 'circle', '天音るり', '東ウ55b', nameAlt=None, author='天音るり', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「天音るり✦C109木曜【東ウ55b】」',
+    links=['https://x.com/typentypen'], conf='confirmed', src=['https://x.com/typentypen'])
+add('circle-antyobi0720', 'circle', 'けーしむ', '東ク18b', nameAlt=None, author='けーしむ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「けーしむ /C109 3日目 東1 “ク” -18b / FANZA新作配信中」',
+    links=['https://x.com/antyobi0720'], conf='confirmed', src=['https://x.com/antyobi0720'])
+add('circle-agachixxxxx', 'circle', '無限からあげ', '東チ16a', nameAlt=None, author='あがち', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Also on Day 1: 東ク50b. Own X: 「あがち C109(火) 東-ク50b\u3000（木）東2チ-16a」',
+    links=['https://x.com/agachixxxxx'], conf='confirmed', src=['https://x.com/agachixxxxx'])
+add('circle-himuron', 'circle', '氷室しゅんすけ', '東ウ39b', nameAlt=None, author='氷室しゅんすけ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「氷室しゅんすけ❄️3日目東ウ-39b」',
+    links=['https://x.com/himuron'], conf='confirmed', src=['https://x.com/himuron'])
+add('circle-flanvia', 'circle', 'flanvia', '東ア42b', nameAlt=None, author='flanvia', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Wall (ア block). Circle name unknown; pen name used. Own X: 「flanviaC109木曜東ア42b」',
+    links=['https://x.com/flanvia'], conf='confirmed', src=['https://x.com/flanvia'])
+add('circle-inushins', 'circle', '犬江しんすけ', '東ス18a', nameAlt=None, author='犬江しんすけ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「犬江しんすけ＠三日目\u3000東“ス”18a」',
+    links=['https://x.com/inushins'], conf='confirmed', src=['https://x.com/inushins'])
+add('circle-chinetsu15', 'circle', 'ちねつ', '東カ38ab', nameAlt=None, author='ちねつ', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「ちねつ🔞C109-3日目(木) 東カ38ab」',
+    links=['https://x.com/chinetsu15'], conf='confirmed', src=['https://x.com/chinetsu15'])
+add('circle-norinko', 'circle', 'のりんこ', '東テ30ab', nameAlt=None, author='のりんこ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「のりんこ🍑C109 ３日目東２テ30ab」',
+    links=['https://x.com/_norinko'], conf='confirmed', src=['https://x.com/_norinko'])
+add('circle-huwahuwa-raidou', 'circle', 'ふわふわらいどう', '東J13a', nameAlt=None, author='ふわふわらいどう', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Bio: 「漫画、音声作品などを作っています。🔞です pixiv\u3000http://pixiv.net/users/44701148 ご依頼などは下記かDMでお願いします e-mail:grandkick0050☆http://gmail.com」. Own X: 「ふわふわらいどう＠C109三日目東７"J"13a」',
+    links=['https://x.com/huwahuwa_raidou'], conf='confirmed', src=['https://x.com/huwahuwa_raidou'])
+add('circle-natuiori', 'circle', '夏庵', '東カ52a', nameAlt=None, author='夏庵', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「夏庵＠C109木曜日東１『カ』ー52ａ」',
+    links=['https://x.com/natuiori'], conf='confirmed', src=['https://x.com/natuiori'])
+add('circle-susu-nagi', 'circle', '煤雲なぎ', '東ク13b', nameAlt=None, author='煤雲なぎ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「煤雲なぎ＠C109木曜東1ク13b」',
+    links=['https://x.com/susu_nagi'], conf='confirmed', src=['https://x.com/susu_nagi'])
+add('circle-kurogane9689', 'circle', '黒金さつき', '東シ48a', nameAlt=None, author='黒金さつき', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「黒金さつきC109三日目 東１ シ48a」',
+    links=['https://x.com/kurogane9689'], conf='confirmed', src=['https://x.com/kurogane9689'])
+add('circle-neko1234567', 'circle', '黒白音子', '東D07b', nameAlt=None, author='黒白音子', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「黒白音子🐈️冬コミ三日目東7D07b」',
+    links=['https://x.com/neko1234567'], conf='confirmed', src=['https://x.com/neko1234567'])
+add('circle-eruuman', 'circle', 'えるう', '東オ06a', nameAlt=None, author='えるう', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「えるう🔞3日目 東オ-06a」',
+    links=['https://x.com/eruuman'], conf='confirmed', src=['https://x.com/eruuman'])
+add('circle-suzu-kiri-n', 'circle', '鈴木倫', '東ト38a', nameAlt=None, author='鈴木倫', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「鈴木倫C109委託三日目東2ト38a」',
+    links=['https://x.com/suzu_kiri_n'], conf='confirmed', src=['https://x.com/suzu_kiri_n'])
+add('circle-tmzr-ovo', 'circle', 'トモゼロ', '東ス19ab', nameAlt=None, author='トモゼロ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. HALL CONFLICT: the circle writes 東2 for ス, while our blockIndex puts ス in E1. Own X: 「トモゼロ🌱C109木3日東2ス19ab」',
+    links=['https://x.com/tmzr_ovo_'], conf='confirmed', src=['https://x.com/tmzr_ovo_'])
+add('circle-enjigen', 'circle', '源', '東サ25ab', nameAlt=None, author='源', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Bio: 「ゲーム＆プロ野球＆アイドルが好き💪🔞漫画描いてます✨g.kyao.wan3369@gmail.com AI学習、無断転載厳禁 ※個人様からの✉️は返信を控えています」. Own X: 「源🦎3日目東1【サ25ab 】」',
+    links=['https://x.com/enjiGEN'], conf='confirmed', src=['https://x.com/enjiGEN'])
+add('circle-chirong559', 'circle', 'MCR', '東テ14b', nameAlt=None, author='MCR', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「MCR💗3日目東2テ14b」',
+    links=['https://x.com/chirong559'], conf='confirmed', src=['https://x.com/chirong559'])
+add('circle-noripachidead', 'circle', 'のりパチ', '東ウ05b', nameAlt=None, author='のりパチ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「のりパチ＠コミケ３１日東１ ウ05b」',
+    links=['https://x.com/noripachidead'], conf='confirmed', src=['https://x.com/noripachidead'])
+add('circle-eightman', 'circle', 'ハチミン', '東ア43a', nameAlt=None, author='えいとまん', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Wall (ア block). Bio: 「成人向け漫画家 同人サークルハチミン\u3000AI学習禁止\u3000現在イラストのお仕事のみお受けできます ■FANTIA→https://fantia.jp/fanclubs/7042 ■BOOTH→https://eightman.booth.pm/」. Own X: 「えいとまん@3日目東 ア－43a」',
+    links=['https://x.com/eightman_'], conf='confirmed', src=['https://x.com/eightman_'])
+add('circle-kuutamo19', 'circle', 'クウタモ', '東シ59b', nameAlt=None, author='クウタモ', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「クウタモ/KUUTAMO🌙🔞@C109(木)東シ－59b」',
+    links=['https://x.com/KUUTAMO19'], conf='confirmed', src=['https://x.com/KUUTAMO19'])
+add('circle-studiokwsk', 'circle', 'Kawasaki', '東ス26ab', nameAlt=None, author='Kawasaki', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. HALL CONFLICT: the circle writes 東2 for ス, while our blockIndex puts ス in E1. Own X: 「Kawasaki🔞3日目東2ス26ab」',
+    links=['https://x.com/Studiokwsk'], conf='confirmed', src=['https://x.com/Studiokwsk'])
+add('circle-salt-coffee-art', 'circle', 'しおカフェ', '東ナ16ab', nameAlt=None, author='しおこひー', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「🔞しおこひー【コミケ109 3日目東2ナ－16ab 】」',
+    links=['https://x.com/salt_coffee_art'], conf='confirmed', src=['https://x.com/salt_coffee_art'])
+add('circle-kei8987', 'circle', '黒羽けい', '東オ37a', nameAlt=None, author='黒羽けい', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「黒羽けい@C109 3日目 東1 オ－37a」',
+    links=['https://x.com/kei8987'], conf='confirmed', src=['https://x.com/kei8987'])
+add('circle-kon-morishima', 'circle', '森島コン', '東ト31ab', nameAlt=None, author='森島コン', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「森島コン@3日目東ト-31ab」',
+    links=['https://x.com/kon_morishima'], conf='confirmed', src=['https://x.com/kon_morishima'])
+add('circle-yumemi-teer2', 'circle', '夢見てぇる', '東ナ23a', nameAlt=None, author='夢見てぇる', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「🔞夢見てぇる/c109木曜東2-ナ23a」',
+    links=['https://x.com/yumemi_teer2'], conf='confirmed', src=['https://x.com/yumemi_teer2'])
+add('circle-kuroabam', 'circle', '黒葉だむ', '西ち02a', nameAlt=None, author='黒葉だむ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「黒葉だむ12/31（木）コミケC109西ちー02a」',
+    links=['https://x.com/kuroabam'], conf='confirmed', src=['https://x.com/kuroabam'])
+add('circle-kosuke-haruhito', 'circle', '虎助遥人', '東ウ03ab', nameAlt=None, author='虎助遥人', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「虎助遥人@３日目東1ウ03ab」',
+    links=['https://x.com/kosuke_haruhito'], conf='confirmed', src=['https://x.com/kosuke_haruhito'])
+add('circle-napo-dojin-9233', 'circle', '激辛ナポリタン党', '東シ32b', nameAlt=None, author='ナポリタン', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「ナポリタン🔞C109 3日目\u3000東1シ32b」',
+    links=['https://x.com/napo_dojin_9233'], conf='confirmed', src=['https://x.com/napo_dojin_9233'])
+add('circle-hagi-waka', 'circle', 'やはりバカ彦', '東I42a', nameAlt=None, author='やはりバカ彦', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Also on Day 1: 東ソ37a. Own X: 「やはりバカ彦🔞C109 (火) 東ソ-37a / (木) 東I-42a」',
+    links=['https://x.com/hagi_waka'], conf='confirmed', src=['https://x.com/hagi_waka'])
+add('circle-wantan-meo', 'circle', '雲呑めお', '東ス30ab', nameAlt=None, author='雲呑めお', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. HALL CONFLICT: the circle writes 東2 for ス, while our blockIndex puts ス in E1. Own X: 「雲呑めお🍥3日目東2【ス30ab】」',
+    links=['https://x.com/wantan_meo'], conf='confirmed', src=['https://x.com/wantan_meo'])
+add('circle-ruzi0005', 'circle', 'あ~る氏', '東サ27a', nameAlt=None, author='あ~る氏', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「あ～る氏 @C109 3日目(木)東1 サ27a」',
+    links=['https://x.com/Ruzi0005'], conf='confirmed', src=['https://x.com/Ruzi0005'])
+add('circle-piratescat01', 'circle', 'パイレーツキャット', '東ス28ab', nameAlt=None, author='パイレーツキャット', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「パイレーツキャット●C109木曜-東ス28ab(東2)」',
+    links=['https://x.com/piratescat01'], conf='confirmed', src=['https://x.com/piratescat01'])
+add('circle-otaso', 'circle', 'おさとう', '東ニ28a', nameAlt=None, author='おさとう', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「おさとう👩\u200d❤️\u200d💋\u200d👨C109三日目東2ニ28a」',
+    links=['https://x.com/otaso_'], conf='confirmed', src=['https://x.com/otaso_'])
+add('circle-takashima-0721', 'circle', '田貸魔', '東ト56a', nameAlt=None, author='田貸魔', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「田貸魔@新作発売＆予告中\u3000冬コミ3日目東2ト56a」',
+    links=['https://x.com/takashima_0721'], conf='confirmed', src=['https://x.com/takashima_0721'])
+add('circle-onedoo', 'circle', 'Onedoo', '東ス45b', nameAlt=None, author='Onedoo', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. HALL CONFLICT: the circle writes 東2 for ス, while our blockIndex puts ス in E1. Own X: 「Onedoo🔞C109 (3日目(木))東2ス45b」',
+    links=['https://x.com/_ONEDOO'], conf='confirmed', src=['https://x.com/_ONEDOO'])
+add('circle-namakura-noelle', 'circle', '生倉のゑる', '西の39b', nameAlt=None, author='生倉のゑる', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「生倉のゑる💧C109 3日目 西1"の39b"」',
+    links=['https://x.com/Namakura_noelle'], conf='confirmed', src=['https://x.com/Namakura_noelle'])
+add('circle-migi-haji', 'circle', '右端', '東ウ51ab', nameAlt=None, author='右端', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「右端🔞3日目東ウ51ab」',
+    links=['https://x.com/migi_haji'], conf='confirmed', src=['https://x.com/migi_haji'])
+add('circle-jonsunk', 'circle', 'jonsun', '西め73b', nameAlt=None, author='jonsun', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「jonsun@三日目西め73b」',
+    links=['https://x.com/jonsunk'], conf='confirmed', src=['https://x.com/jonsunk'])
+add('circle-memememenome', 'circle', 'ガー', '東キ49a', nameAlt=None, author='ガー', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「ガー_冬コミ3日目キ49a」',
+    links=['https://x.com/memememenome'], conf='confirmed', src=['https://x.com/memememenome'])
+add('circle-yzh-mogumogu', 'circle', 'ユズハ', '東ス08b', nameAlt=None, author='ユズハ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「ユズハ@3日目東ス08b」',
+    links=['https://x.com/yzh_mogumogu'], conf='confirmed', src=['https://x.com/yzh_mogumogu'])
+add('circle-gagarinblue', 'circle', 'ガガーリン吉', '東シ45ab', nameAlt=None, author='ガガーリン吉', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「ガガーリン吉＠C109 3日目東シ45ab」',
+    links=['https://x.com/gagarinblue'], conf='confirmed', src=['https://x.com/gagarinblue'])
+add('circle-haruhisky1', 'circle', 'はるきち haruhisky', '東B24ab', nameAlt=None, author='はるきち haruhisky', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「はるきち haruhisky 三日目東7Ｂ24ab」',
+    links=['https://x.com/haruhisky1'], conf='confirmed', src=['https://x.com/haruhisky1'])
+add('circle-magchomp8', 'circle', 'magako', '西あ50ab', nameAlt=None, author='magako', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「magako✴︎ 3日目西2あ50ab」',
+    links=['https://x.com/magchomp8'], conf='confirmed', src=['https://x.com/magchomp8'])
+add('circle-akisuke06080608', 'circle', 'あきすこ', '東キ60a', nameAlt=None, author='あきすこ', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「あきすこ🔞３日目東1キ60a」',
+    links=['https://x.com/akisuke06080608'], conf='confirmed', src=['https://x.com/akisuke06080608'])
+add('circle-circle-nananana', 'circle', 'なんなる', '東キ12b', nameAlt=None, author='なんなる', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「なんなる@3日目東キ-12b」',
+    links=['https://x.com/circle_nananana'], conf='confirmed', src=['https://x.com/circle_nananana'])
+add('circle-yukikagerou', 'circle', '雪陽炎', '東ニ60b', nameAlt=None, author='KANZUME', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「KANZUME＠冬コミ木曜 東ニ-60b」',
+    links=['https://x.com/yukikagerou'], conf='confirmed', src=['https://x.com/yukikagerou'])
+add('circle-bonnie-3404', 'circle', 'ぼに', '東ウ08ab', nameAlt=None, author='ぼに', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「ぼに～@3日目(木)東 ウ-08ab」',
+    links=['https://x.com/bonnie_3404'], conf='confirmed', src=['https://x.com/bonnie_3404'])
+add('circle-themidnight', 'circle', '真夜中 足穂', '東ク15ab', nameAlt=None, author='真夜中 足穂', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「真夜中 足穂＠C109木曜東1ク15ab」',
+    links=['https://x.com/TheMidnight'], conf='confirmed', src=['https://x.com/TheMidnight'])
+add('circle-uniunipiano', 'circle', '雲丹ピアノ', '東M02b', nameAlt=None, author='雲丹ピアノ', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「雲丹ピアノ🔞3日目 東7M02b」',
+    links=['https://x.com/uniunipiano'], conf='confirmed', src=['https://x.com/uniunipiano'])
+add('circle-satoumogumogu', 'circle', 'SG', '東ク55ab', nameAlt=None, author='SG', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「SG@3日目 東1ク-55ab」',
+    links=['https://x.com/satoumogumogu'], conf='confirmed', src=['https://x.com/satoumogumogu'])
+add('circle-fdghubuotsu', 'circle', 'うぶお', '東カ28b', nameAlt=None, author='うぶお', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Bio: 「🔞絵描き 生まれたてほやほやのうぶおです👶  作品はこちら➡️https://lit.link/ubuo お仕事のご連絡は以下のメールかDMにお願いします。ubuotsu@gmail.com」. Own X: 「うぶお🔞C109 三日目東カ28b」',
+    links=['https://x.com/FdghUbuotsu'], conf='confirmed', src=['https://x.com/FdghUbuotsu'])
+add('circle-ayameshoubu', 'circle', '菖蒲', '東エ54ab', nameAlt=None, author='菖蒲', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「菖蒲（しょうぶ）🔞3日目東エ-54ab」',
+    links=['https://x.com/ayameshoubu'], conf='confirmed', src=['https://x.com/ayameshoubu'])
+add('circle-daiji-1031', 'circle', '大慈', '東A35ab', nameAlt=None, author='大慈', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Wall (A block). Circle name unknown; pen name used. Own X: 「大慈\u30003日目 東Ａ35ab」',
+    links=['https://x.com/daiji_1031'], conf='confirmed', src=['https://x.com/daiji_1031'])
+add('circle-downfallwinter', 'circle', 'うぃんたぁ', '東ニ60a', nameAlt=None, author='うぃんたぁ', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「うぃんたぁ🔞c109三日目東2ニ60-a」',
+    links=['https://x.com/downfallwinter'], conf='confirmed', src=['https://x.com/downfallwinter'])
+add('circle-purin-eromanga', 'circle', 'バケツプリン', '東カ54a', nameAlt=None, author='バケツプリン', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「バケツプリン🔞@三日目東1カ-54a」',
+    links=['https://x.com/purin_eromanga'], conf='confirmed', src=['https://x.com/purin_eromanga'])
+add('circle-nante-cotta2', 'circle', 'ミツき', '東サ01a', nameAlt=None, author='ミツき', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「ミツき🔞3日目東サ01a」',
+    links=['https://x.com/nante_cotta2'], conf='confirmed', src=['https://x.com/nante_cotta2'])
+add('circle-anzu0130', 'circle', 'マルコ', '東ク36b', nameAlt=None, author='マルコ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Also on Day 1: 東A06ab. Own X: 「マルコ＠1日目【Ａ06ab】3日目【ク36b】」',
+    links=['https://x.com/anzu0130'], conf='confirmed', src=['https://x.com/anzu0130'])
+add('circle-kappa-kptr', 'circle', 'かぱたろー', '西ふ31b', nameAlt=None, author='かぱたろー', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「かぱたろー＠c109 木曜日西１ホール ふ31b」',
+    links=['https://x.com/kappa_kptr'], conf='confirmed', src=['https://x.com/kappa_kptr'])
+add('circle-ikuchan-kaoru', 'circle', '郁', '東ス03ab', nameAlt=None, author='郁', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. HALL CONFLICT: the circle writes 東2 for ス, while our blockIndex puts ス in E1. Own X: 「郁(IKU)◯3日目東2ス03ab」',
+    links=['https://x.com/ikuchan_kaoru'], conf='confirmed', src=['https://x.com/ikuchan_kaoru'])
+add('circle-aramachin', 'circle', 'あられ色', '西さ21a', nameAlt=None, author='あらまち', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Bio: 「同人サークル「あられ色」の人。オリジナルやデレマス絵メインの八神マキノ・一ノ瀬志希P。デニムが好き。」. Own X: 「あらまち@3日目(木)西2-さ21a」',
+    links=['https://x.com/Aramachin'], conf='confirmed', src=['https://x.com/Aramachin'])
+add('circle-pkenshiq', 'circle', 'はらけんし', '西そ23ab', nameAlt=None, author='はらけんし', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「はらけんし@C109三日目西そ23ab」',
+    links=['https://x.com/pkenshiq'], conf='confirmed', src=['https://x.com/pkenshiq'])
+add('circle-a-in-k', 'circle', '印カ', '東ウ05a', nameAlt=None, author='印カ', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「🍛印カ🔞木曜日東ウ05a」',
+    links=['https://x.com/a_in_k'], conf='confirmed', src=['https://x.com/a_in_k'])
+add('circle-ku-re-ha', 'circle', 'クレハ', '西さ27a', nameAlt=None, author='クレハ', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「クレハ_12/31西2さ27a」',
+    links=['https://x.com/KU_RE_HA'], conf='confirmed', src=['https://x.com/KU_RE_HA'])
+add('circle-daitensi-mikari', 'circle', 'ミカリン', '東カ43b', nameAlt=None, author='ミカリン', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「ミカリン＠3日目東カ43ｂ」',
+    links=['https://x.com/daitensi_mikari'], conf='confirmed', src=['https://x.com/daitensi_mikari'])
+add('circle-aranobu', 'circle', '武田あらのぶ', '東エ58ab', nameAlt=None, author='武田あらのぶ', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「武田あらのぶ🔞三日目 東地区 “エ”ブロック－58ab」',
+    links=['https://x.com/aranobu'], conf='confirmed', src=['https://x.com/aranobu'])
+add('circle-power-pengin', 'circle', '発電ペンギン', '東ナ03b', nameAlt=None, author='発電ペンギン', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「🔞発電ペンギン@C109 3日目東2ナ03b」',
+    links=['https://x.com/power_pengin'], conf='confirmed', src=['https://x.com/power_pengin'])
+add('circle-enji-works', 'circle', 'Enji', '西し13ab', nameAlt=None, author='Enji', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「Enji＠C109/3日目 西2し13ab」',
+    links=['https://x.com/enji_works'], conf='confirmed', src=['https://x.com/enji_works'])
+add('circle-kinata7', 'circle', 'えりあ7', '東ク20a', nameAlt=None, author='葵奈太', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Bio: 「-きなた-です   サークル【えりあ7】でR18な漫画描いてます！映画と料理が大好きです☆  配信作品や支援サイト、おすすめ作品ブログなどのまとめ⬇⬇ https://lit.link/kinata7」. Own X: 「葵奈太＠C109木曜日東ク-20a」',
+    links=['https://x.com/kinata7'], conf='confirmed', src=['https://x.com/kinata7'])
+add('circle-wakuradosukebe', 'circle', 'わくらスケベ絵', '東A32a', nameAlt=None, author='わくらスケベ絵', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Wall (A block). Circle name unknown; pen name used. Own X: 「わくらスケベ絵@三日目 東7 A-32a」',
+    links=['https://x.com/wakuradosukebe'], conf='confirmed', src=['https://x.com/wakuradosukebe'])
+add('circle-kai-tomohiro', 'circle', '智弘カイ', '東ス22ab', nameAlt=None, author='智弘カイ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「智弘カイ＠3日目東ス-22ab」',
+    links=['https://x.com/kai_tomohiro'], conf='confirmed', src=['https://x.com/kai_tomohiro'])
+add('circle-kvpia1bn5yxs3iw', 'circle', 'とっくうき1号', '東エ52b', nameAlt=None, author='とっくうき1号', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「とっくうき1号🔞 3日目東1 エ-52b」',
+    links=['https://x.com/kvpIa1BN5yxs3IW'], conf='confirmed', src=['https://x.com/kvpIa1BN5yxs3IW'])
+add('circle-mashumaro-00', 'circle', 'げしゅまろ', '東ウ35b', nameAlt=None, author='げしゅまろ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「げしゅまろ@3日目(木)東1ウ35b」',
+    links=['https://x.com/mashumaro_00'], conf='confirmed', src=['https://x.com/mashumaro_00'])
+add('circle-2jimusubi', 'circle', '大野かなえ', '東カ39a', nameAlt=None, author='大野かなえ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「大野かなえ◆C109三日目東1”カ”39-a」',
+    links=['https://x.com/2jimusubi'], conf='confirmed', src=['https://x.com/2jimusubi'])
+add('circle-yumanonnon', 'circle', '倉田むと', '東ソ60ab', nameAlt=None, author='倉田むと', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「倉田むと/武藤久良@木曜日 東2ホール0ソ60ab」',
+    links=['https://x.com/yumanonnon'], conf='confirmed', src=['https://x.com/yumanonnon'])
+add('circle-railgunky', 'circle', 'ぺんたごん', '西ふ10ab', nameAlt=None, author='ぺんたごん', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「ぺんたごん🍃🌸@C109 3日目ふ-10ab」',
+    links=['https://x.com/RailgunKy'], conf='confirmed', src=['https://x.com/RailgunKy'])
+add('circle-imomonono', 'circle', '昼寝', '東コ44b', nameAlt=None, author='昼寝', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「昼寝🔞3日目 東1 コ44b」',
+    links=['https://x.com/imomonono'], conf='confirmed', src=['https://x.com/imomonono'])
+add('circle-iamtaddd', 'circle', 'TADD', '東ナ44b', nameAlt=None, author='TADD', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「TADD@冬コミ3日目東2ナ-44b」',
+    links=['https://x.com/iamtaddd'], conf='confirmed', src=['https://x.com/iamtaddd'])
+add('circle-udonalium', 'circle', 'うどん。', '西そ27b', nameAlt=None, author='うどん。', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「うどん。🍑 3日目西２そ27b」',
+    links=['https://x.com/udonalium'], conf='confirmed', src=['https://x.com/udonalium'])
+add('circle-piyopoyo8', 'circle', 'piyopoyo', '東ウ27ab', nameAlt=None, author='piyopoyo', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「piyopoyo@3日目東ウ27ab 東1」',
+    links=['https://x.com/piyopoyo8'], conf='confirmed', src=['https://x.com/piyopoyo8'])
+add('circle-keisei-yuan', 'circle', '傾世遊庵', '東コ52b', nameAlt=None, author='傾世遊庵', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「傾世遊庵＠C109木曜東1ホール“コ” 52b」',
+    links=['https://x.com/keisei_yuan'], conf='confirmed', src=['https://x.com/keisei_yuan'])
+add('circle-mishiro-szk', 'circle', 'ミシロドロップス', '東コ58a', nameAlt=None, author='水白しずく', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「水白しずく🔞単行本\u3000木曜日東地区 東１ホール コ58a」',
+    links=['https://x.com/Mishiro_szk'], conf='confirmed', src=['https://x.com/Mishiro_szk'])
+add('circle-i-kitsugi', 'circle', 'きつぎ', '東チ06a', nameAlt=None, author='きつぎ', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「きつぎ🔞3日目-東チ06a」',
+    links=['https://x.com/i_kitsugi'], conf='confirmed', src=['https://x.com/i_kitsugi'])
+add('circle-gggrande', 'circle', 'ぐらんで', '東ケ25b', nameAlt=None, author='ぐらんで', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「ぐらんで🎨３日目(木)東ケ25b」',
+    links=['https://x.com/gggrande'], conf='confirmed', src=['https://x.com/gggrande'])
+add('circle-tarobaumu0413', 'circle', 'ラムネ屋', '東シ53b', nameAlt=None, author='たろバウム', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Bio: 「同人作家。音声サークル「ラムネ屋」代表。⇩FANZA http://is.gd/uVbCn9 ⇩DLsite http://is.gd/MMetYx ↓たろバウムYoutube」. Own X: 「たろバウム＠C109 3日目東地区 “シ”ブロック－53b」',
+    links=['https://x.com/tarobaumu0413'], conf='confirmed', src=['https://x.com/tarobaumu0413'])
+add('circle-2t-pixiv', 'circle', 'ヌルネバーランド', '東ウ36a', nameAlt=None, author='ナビエ遥か2T', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「ナビエ遥か2T💦C109 3日目東ウ36a」',
+    links=['https://x.com/2T_pixiv'], conf='confirmed', src=['https://x.com/2T_pixiv'])
+add('circle-eraraema', 'circle', '雨あられ', '東カ60ab', nameAlt=None, author='雨あられ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「雨あられ☔️C109３日目東カ60ab」',
+    links=['https://x.com/eraraema'], conf='confirmed', src=['https://x.com/eraraema'])
+add('circle-14kkk3', 'circle', 'やまこんぶ', '東コ45ab', nameAlt=None, author='やまこんぶ', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「やまこんぶ🔞３日目東1コ45ab」',
+    links=['https://x.com/14kkk3'], conf='confirmed', src=['https://x.com/14kkk3'])
+add('circle-chewinggom', 'circle', 'ゴム', '東キ42a', nameAlt=None, author='ゴム', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「ゴムc109三日目(木曜)東1キ-42a」',
+    links=['https://x.com/chewinggom'], conf='confirmed', src=['https://x.com/chewinggom'])
+add('circle-usaginagomu', 'circle', 'うさぎなごむ', '東コ48ab', nameAlt=None, author='うさぎなごむ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「うさぎなごむ@C109木曜 東1 コ48ab(三日目)」',
+    links=['https://x.com/usaginagomu'], conf='confirmed', src=['https://x.com/usaginagomu'])
+add('circle-tlandolt69', 'circle', 'Tランドルト', '東シ30a', nameAlt=None, author='Tランドルト', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「Tランドルト@新作12月22日🍑 東１- シ30a 3日目」',
+    links=['https://x.com/Tlandolt69'], conf='confirmed', src=['https://x.com/Tlandolt69'])
+add('circle-pochin-taro', 'circle', 'ぽちたろ', '東オ60b', nameAlt=None, author='ぽちたろ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「ぽちたろ/オ60b_12/31」',
+    links=['https://x.com/Pochin_taro'], conf='confirmed', src=['https://x.com/Pochin_taro'])
+add('circle-bukky-kancolle', 'circle', '季結ふゆき', '西た14ab', nameAlt=None, author='季結ふゆき', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「季結ふゆき☕️C109木曜西た-14ab」',
+    links=['https://x.com/bukky_kancolle'], conf='confirmed', src=['https://x.com/bukky_kancolle'])
+add('circle-beat-pop', 'circle', '尾崎未来', '東Q22ab', nameAlt=None, author='尾崎未来', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Also on Day 1: 西あ58ab. Own X: 「尾崎未来🔞C109/29日･西2あ-58ab/31日･東7Q-22ab」',
+    links=['https://x.com/beat_pop'], conf='confirmed', src=['https://x.com/beat_pop'])
+add('circle-kaiman-800', 'circle', '800', '東エ06a', nameAlt=None, author='800', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「🔞800🔞12/31東エ06a」',
+    links=['https://x.com/Kaiman_800'], conf='confirmed', src=['https://x.com/Kaiman_800'])
+add('circle-dokuro-san', 'circle', '闇に蠢く', '東A32b', nameAlt=None, author='どくろさん', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Wall (A block). Own X: 「どくろさん｜東7_A32b【3日目C109】」',
+    links=['https://x.com/dokuro_san'], conf='confirmed', src=['https://x.com/dokuro_san'])
+add('circle-a-mezashi', 'circle', '糖質過多ぱると', '東ス15ab', nameAlt=None, author='只野めざし', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. HALL CONFLICT: the circle writes 東2 for ス, while our blockIndex puts ス in E1. Own X: 「只野めざし🔞木曜東２ス15ab」',
+    links=['https://x.com/a_mezashi'], conf='confirmed', src=['https://x.com/a_mezashi'])
+add('circle-thank-you-pain', 'circle', '京のごはん', '東サ46a', nameAlt=None, author='京のごはん', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「京のごはん🔞3日目サ46a」',
+    links=['https://x.com/thank_you_pain_'], conf='confirmed', src=['https://x.com/thank_you_pain_'])
+add('circle-miku7zu7', 'circle', '7zu7', '東ス01a', nameAlt=None, author='7zu7', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「7zu7@C109木曜日💀東ス-01a」',
+    links=['https://x.com/miku7zu7'], conf='confirmed', src=['https://x.com/miku7zu7'])
+add('circle-sensiya-sensya', 'circle', '千氏夜', '西つ11ab', nameAlt=None, author='千氏夜', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「千氏夜☃C109木曜つ11ab」',
+    links=['https://x.com/sensiya_sensya'], conf='confirmed', src=['https://x.com/sensiya_sensya'])
+add('circle-dishwasher1910', 'circle', 'DISH', '東A01ab', nameAlt=None, author='DISH', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Wall (A block). Circle name unknown; pen name used. Own X: 「DISH🫧 C109 三日目(木)東7-A01ab」',
+    links=['https://x.com/Dishwasher1910'], conf='confirmed', src=['https://x.com/Dishwasher1910'])
+add('circle-rinaka-moruchi', 'circle', 'モルチ', '東ス38a', nameAlt=None, author='モルチ', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「モルチ🔞新作発売開始‼️3日目ス38a」',
+    links=['https://x.com/rinaka_moruchi'], conf='confirmed', src=['https://x.com/rinaka_moruchi'])
+add('circle-yuusakura4242', 'circle', '桜湯ハル', '東ス21ab', nameAlt=None, author='桜湯ハル', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「桜湯ハル◇C109木曜ス21ab」',
+    links=['https://x.com/yuusakura4242'], conf='confirmed', src=['https://x.com/yuusakura4242'])
+add('circle-kuro293939', 'circle', 'クロ', '西し05ab', nameAlt=None, author='クロ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「クロ@木曜日西2ホール し5ab」',
+    links=['https://x.com/kuro293939'], conf='confirmed', src=['https://x.com/kuro293939'])
+add('circle-nrnoir0419-18', 'circle', 'NRNOIR', '東G07a', nameAlt=None, author='NRNOIR', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「𝗡𝗥NOIR🔞C109木曜日 東Ｇ07a」',
+    links=['https://x.com/nrnoir0419_18'], conf='confirmed', src=['https://x.com/nrnoir0419_18'])
+add('circle-idure', 'circle', 'いづれ', '東ナ05ab', nameAlt=None, author='いづれ', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「いづれ🔞 【C１０９ 木曜日 東２ ナ-０５ab】」',
+    links=['https://x.com/idure_'], conf='confirmed', src=['https://x.com/idure_'])
+add('circle-onmo37', 'circle', 'しの', '東ク51ab', nameAlt=None, author='しの', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「しの♡C109♡3日目東1ク51ab」',
+    links=['https://x.com/ONMO37'], conf='confirmed', src=['https://x.com/ONMO37'])
+add('circle-momokumo', 'circle', '桃雲', '東ス14a', nameAlt=None, author='桃雲', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. HALL CONFLICT: the circle writes 東2 for ス, while our blockIndex puts ス in E1. Own X: 「桃雲🔞3日目東2【ス14a】」',
+    links=['https://x.com/momokumo_'], conf='confirmed', src=['https://x.com/momokumo_'])
+add('circle-rikosyegosub', 'circle', 'リコシェット', '東ウ32a', nameAlt=None, author='リコシェット', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「リコシェット３日目「東ウ32a」」',
+    links=['https://x.com/RIKOSYEGOSUB'], conf='confirmed', src=['https://x.com/RIKOSYEGOSUB'])
+add('circle-turi-sasu', 'circle', 'おでんオーガン', '東ナ28b', nameAlt=None, author='ツリサス', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Bio: 「サークル「おでんオーガン」 http://pixiv.me/turisasu」. Own X: 「ツリサス@三日目東ナ-28b」',
+    links=['https://x.com/Turi_sasu'], conf='confirmed', src=['https://x.com/Turi_sasu'])
+add('circle-curl-q', 'circle', '最中かーる', '東ウ16ab', nameAlt=None, author='最中かーる', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「最中かーる@3日目(木)東ウ16ab」',
+    links=['https://x.com/curl_Q_'], conf='confirmed', src=['https://x.com/curl_Q_'])
+add('circle-prsy3', 'circle', 'シニストラ', '東ク08a', nameAlt=None, author='えだ', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「えだ＠冬コミ3日目_東１ク08a」',
+    links=['https://x.com/prsy3'], conf='confirmed', src=['https://x.com/prsy3'])
+add('circle-yue-niconico', 'circle', 'ユエ', '東キ08a', nameAlt=None, author='ユエ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「ユエ🌙＠C109三日目【東1キ08a】」',
+    links=['https://x.com/yue_niconico'], conf='confirmed', src=['https://x.com/yue_niconico'])
+add('circle-sola-syu', 'circle', 'sola', '西め03ab', nameAlt=None, author='sola', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「sola 3日目 西め-03ab」',
+    links=['https://x.com/sola_syu'], conf='confirmed', src=['https://x.com/sola_syu'])
+add('circle-tukinowagamo', 'circle', '月ノ輪ガモ', '東ス31b', nameAlt=None, author='月ノ輪ガモ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. HALL CONFLICT: the circle writes 東2 for ス, while our blockIndex puts ス in E1. Own X: 「月ノ輪ガモ3日目(木)東2ス31b 東2ホール」',
+    links=['https://x.com/tukinowagamo'], conf='confirmed', src=['https://x.com/tukinowagamo'])
+add('circle-hakudak', 'circle', 'しろみね', '東エ31a', nameAlt=None, author='しろみね', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「しろみね@3日目東1エ31a」',
+    links=['https://x.com/HakudaK'], conf='confirmed', src=['https://x.com/HakudaK'])
+add('circle-po-ro-ro-ka18', 'circle', 'ポロリッカ', '東シ31a', nameAlt=None, author='ポロリッカ', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「ポロリッカ🔞@C109 3日目(木)東シ31a」',
+    links=['https://x.com/po_ro_ro_ka18'], conf='confirmed', src=['https://x.com/po_ro_ro_ka18'])
+add('circle-ekakibit', 'circle', 'フィオレ', '東B01ab', nameAlt=None, author='えかきびと', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「えかきびと@木曜東B01ab」',
+    links=['https://x.com/ekakibit'], conf='confirmed', src=['https://x.com/ekakibit'])
+add('circle-ekakiningen', 'circle', '後藤MASAKIの野望', '東コ52a', nameAlt=None, author='後藤MASAKIの野望', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「後藤MASAKIの野望@C109三日目コ52a」',
+    links=['https://x.com/ekakiningen'], conf='confirmed', src=['https://x.com/ekakiningen'])
+add('circle-pontazth3291', 'circle', '午後の恐竜', '西そ02b', nameAlt=None, author='ぽん汰', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「ぽん汰＠C109 12/31 西2そ02b」',
+    links=['https://x.com/pontazth3291'], conf='confirmed', src=['https://x.com/pontazth3291'])
+add('circle-knhouuuuu', 'circle', 'カノン砲', '東E09b', nameAlt=None, author='カノン砲', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「カノン砲@C109木曜東7 E09b」',
+    links=['https://x.com/KNHouuuuu'], conf='confirmed', src=['https://x.com/KNHouuuuu'])
+add('circle-nk-s-m383838', 'circle', '絞結ぽち', '東キ51a', nameAlt=None, author='絞結ぽち', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「絞結ぽち🔞 3日目東１キ51a」',
+    links=['https://x.com/nk_s_m383838'], conf='confirmed', src=['https://x.com/nk_s_m383838'])
+add('circle-tsumetoro', 'circle', 'つめとろ', '東テ23a', nameAlt=None, author='つめとろ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「つめとろ（コミケ三日目東2テ23a）」',
+    links=['https://x.com/tsumetoro'], conf='confirmed', src=['https://x.com/tsumetoro'])
+add('circle-butachang-zatu', 'circle', 'ぶたちゃんぐ', '東チ07b', nameAlt=None, author='ぶたちゃんぐ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「ぶたちゃんぐ@3日目東2-チ07b」',
+    links=['https://x.com/butachang_zatu'], conf='confirmed', src=['https://x.com/butachang_zatu'])
+add('circle-nikitan', 'circle', 'niki’scope', '東ウ31ab', nameAlt=None, author='Niki.', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Bio: 「漫画を描いたりしてます。 漫画を描く前は営業職を7年してました。 連載中：『絶対イかせる除霊屋さん』 サークル名 『niki’scope』 お仕事のご依頼はDMまたはmailにて nikitan.tenshi@gmail.com」. Own X: 「Niki．💉3日目(木)東1ウ31ab」',
+    links=['https://x.com/__Nikitan'], conf='confirmed', src=['https://x.com/__Nikitan'])
+add('circle-onoros-2', 'circle', 'そろのさん家', '東シ13a', nameAlt=None, author='sorono', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「sorono＠C109・3日目(木)東シ13a 初単行本発売中」',
+    links=['https://x.com/onoros_2'], conf='confirmed', src=['https://x.com/onoros_2'])
+add('circle-rage774', 'circle', 'らげ774', '東キ55a', nameAlt=None, author='らげ774', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「らげ774@3日目\u3000東キ55a」',
+    links=['https://x.com/rage774'], conf='confirmed', src=['https://x.com/rage774'])
+add('circle-kinntarou0917', 'circle', 'kinntarou', '東エ38a', nameAlt=None, author='kinntarou', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「kinntarou＠ｺﾐｹ木曜東1エ‐38a」',
+    links=['https://x.com/kinntarou0917'], conf='confirmed', src=['https://x.com/kinntarou0917'])
+add('circle-toilccc', 'circle', 'しお水', '東ト54b', nameAlt=None, author='しお水', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「しお水🔞C109_31日【東2_ト54b】」',
+    links=['https://x.com/Toilccc'], conf='confirmed', src=['https://x.com/Toilccc'])
+add('circle-poron53', 'circle', 'ぽろん', '東ニ37a', nameAlt=None, author='ぽろん', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「ぽろん@3日目東２二37a」',
+    links=['https://x.com/poron53'], conf='confirmed', src=['https://x.com/poron53'])
+add('circle-kikurage42mq', 'circle', 'でんきくらげ', '東カ51b', nameAlt=None, author='でんきくらげ', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Bio: 「雑多 絵描くよ!! 🔞 サブ:https://x.com/Axolotl_gaki 最近はZZZ多めかも ご連絡はx DMもしくはupa.gaki9@gmail.com宛にお願いします」. Own X: 「でんきくらげ🔞 C109 31日 カ－51b」',
+    links=['https://x.com/kikurage42mq'], conf='confirmed', src=['https://x.com/kikurage42mq'])
+add('circle-kuroo669', 'circle', '山下クロヲ', '東シ60b', nameAlt=None, author='山下クロヲ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「山下クロヲ:三日目COMIKETシ60b」',
+    links=['https://x.com/kuroo669'], conf='confirmed', src=['https://x.com/kuroo669'])
+add('circle-gyozababy-0214', 'circle', '笑笑餃子', '東P02b', nameAlt=None, author='笑笑餃子', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「🔞笑笑餃子🥟木曜東P02b」',
+    links=['https://x.com/GyozaBaby_0214'], conf='confirmed', src=['https://x.com/GyozaBaby_0214'])
+add('circle-katsuragi710ka', 'circle', 'なンとか', '東ト06b', nameAlt=None, author='なンとか', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Also on Day 1: 東O19b. Own X: 「なンとか@C109(火)東Ｏ19b/(木)東ト06b」',
+    links=['https://x.com/katsuragi710ka'], conf='confirmed', src=['https://x.com/katsuragi710ka'])
+add('circle-haishima-lov', 'circle', '灰島XV', '東ニ58a', nameAlt=None, author='灰島XV', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「灰島XV＠三日目東ニ-58a」',
+    links=['https://x.com/haishima_LoV'], conf='confirmed', src=['https://x.com/haishima_LoV'])
+add('circle-basyo0320', 'circle', 'ばしょたろう', '東サ01b', nameAlt=None, author='ばしょたろう', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「ばしょたろう@冬コミ木曜日東1ホールサ01b」',
+    links=['https://x.com/basyo0320'], conf='confirmed', src=['https://x.com/basyo0320'])
+add('circle-tokuda101', 'circle', '徳田しんのすけ', '東R27a', nameAlt=None, author='徳田しんのすけ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「徳田しんのすけ🍉冬コミ3日目東7Ｒ27a」',
+    links=['https://x.com/tokuda101'], conf='confirmed', src=['https://x.com/tokuda101'])
+add('circle-olive9248', 'circle', '六丁の目', '東ヌ04b', nameAlt=None, author='おりーぶ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「おりーぶ🍗c109三日目_東２ヌ04b」',
+    links=['https://x.com/Olive9248'], conf='confirmed', src=['https://x.com/Olive9248'])
+add('circle-purumetal', 'circle', 'ぷるめたる', '東エ07a', nameAlt=None, author='ぷるめたる', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「ぷるめたる@3日目東エ07a」',
+    links=['https://x.com/purumetal'], conf='confirmed', src=['https://x.com/purumetal'])
+add('circle-krohudeanna', 'circle', '黒筆ANnA', '東ケ37ab', nameAlt=None, author='黒筆ANnA', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「黒筆ANｎA\u3000＠C109\u3000木曜日 東1 ケ37ab」',
+    links=['https://x.com/KrohudeANnA'], conf='confirmed', src=['https://x.com/KrohudeANnA'])
+add('circle-lesser-82', 'circle', 'LESSER PANTS', '東オ22b', nameAlt=None, author='LESSER PANTS', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Bio: 「レッサーパンツ→🔞 @1RetsU8 \u3000絵と漫画↓リンクまとめ」. Own X: 「LESSER PANTS@C109/3日目【オ22b】」',
+    links=['https://x.com/Lesser_82'], conf='confirmed', src=['https://x.com/Lesser_82'])
+add('circle-marrontorisu', 'circle', 'とりにく', '東オ39a', nameAlt=None, author='とりにく', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「とりにく@3日目東1オ39a」',
+    links=['https://x.com/marrontorisu'], conf='confirmed', src=['https://x.com/marrontorisu'])
+add('circle-onomiren00', 'circle', '小野未練', '東ヌ02b', nameAlt=None, author='小野未練', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「小野未練🔞冬コミ3日目東2ヌ02b」',
+    links=['https://x.com/onomiren00'], conf='confirmed', src=['https://x.com/onomiren00'])
+add('circle-nehanyori', 'circle', 'こにむ', '東エ19a', nameAlt=None, author='こにむ', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Also on Day 2: 南r26a. Own X: 「こにむ🔞2日目南r26a￤3日目東エ19a」',
+    links=['https://x.com/nehanyori'], conf='confirmed', src=['https://x.com/nehanyori'])
+add('circle-kitiroku', 'circle', 'キチロク', '東ウ38b', nameAlt=None, author='キチロク', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「キチロク@C109 3日目 ウ-38b」',
+    links=['https://x.com/kitiroku'], conf='confirmed', src=['https://x.com/kitiroku'])
+add('circle-kaede-momiji-sj', 'circle', 'かえでもみじ', '東コ38b', nameAlt=None, author='しじょっこ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「しじょっこ@C109 3日目東1【コ38b】」',
+    links=['https://x.com/kaede_momiji_sj'], conf='confirmed', src=['https://x.com/kaede_momiji_sj'])
+add('circle-azegami392', 'circle', 'azegami', '東ヌ15a', nameAlt=None, author='azegami', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「azegami🔞C109木曜東2ヌ15a」',
+    links=['https://x.com/azegami392'], conf='confirmed', src=['https://x.com/azegami392'])
+add('circle-inchore', 'circle', '陰毛チョレギサラダ', '東ク16ab', nameAlt=None, author='陰毛チョレギサラダ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「陰毛チョレギサラダ🥗東1ク16ab(木)」',
+    links=['https://x.com/inchore__'], conf='confirmed', src=['https://x.com/inchore__'])
+add('circle-zekkyon', 'circle', 'ぜっきょ', '東ア58b', nameAlt=None, author='ぜっきょ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Wall (ア block). Circle name unknown; pen name used. Own X: 「ぜっきょ@C109 ３日目（木）東3ア-58b」',
+    links=['https://x.com/zekkyon'], conf='confirmed', src=['https://x.com/zekkyon'])
+add('circle-tsuyoi-ketsuana', 'circle', '千石ザビ', '東H40a', nameAlt=None, author='千石ザビ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Also on Day 1: 東チ36a. Own X: 「千石ザビ@C109 1日目東2チ36a 3日目東7H40a」',
+    links=['https://x.com/Tsuyoi_ketsuana'], conf='confirmed', src=['https://x.com/Tsuyoi_ketsuana'])
+add('circle-torifune24', 'circle', 'トリフネ', '東テ28b', nameAlt=None, author='トリフネ', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「トリフネ/Torifune🔞C109木曜-東テ28b」',
+    links=['https://x.com/torifune24'], conf='confirmed', src=['https://x.com/torifune24'])
+add('circle-haiba-818', 'circle', '灰葉', '東エ15ab', nameAlt=None, author='灰葉', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「灰葉 12/31 C109 東1エ15ab\u3000お品書きは本垢で！」',
+    links=['https://x.com/haiba_818'], conf='confirmed', src=['https://x.com/haiba_818'])
+add('circle-lealorg', 'circle', 'アレグロ', '東カ31a', nameAlt=None, author='アレグロ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「アレグロ【C109三日目_東1ﾎｰﾙカ31a】」',
+    links=['https://x.com/lealorg'], conf='confirmed', src=['https://x.com/lealorg'])
+add('circle-afong-cp', 'circle', 'COMEX', '東ウ58a', nameAlt=None, author='AFONG', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Bio: 「同人サークル「COMEX」代表。 メガネ娘好き台湾人、同人誌、ボドゲ、Vtuber、翻訳、イベント企画などの仕事をやっています。 🔞18歳未満の方がフォローを抑えてください。  通販、電子版：https://lit.link/comex」. Own X: 「AFONG C109木曜東ウ58a」',
+    links=['https://x.com/AFONG_CP'], conf='confirmed', src=['https://x.com/AFONG_CP'])
+add('circle-noize-ip', 'circle', '支倉ノイズ', '東I22b', nameAlt=None, author='支倉ノイズ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「支倉ノイズ@c109三日目_Ｉ22b」',
+    links=['https://x.com/noize_ip'], conf='confirmed', src=['https://x.com/noize_ip'])
+add('circle-shiroyukimajima', 'circle', 'エソラnote', '東ウ47a', nameAlt=None, author='間島白幸', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「間島白幸@3日目東ウ47a/既刊委託🍈fanza」',
+    links=['https://x.com/shiroyukimajima'], conf='confirmed', src=['https://x.com/shiroyukimajima'])
+add('circle-nanagouki07', 'circle', 'ベルゼまん', '東ス16b', nameAlt=None, author='ベルゼまん', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「ベルゼまん@3日目東ス16b」',
+    links=['https://x.com/nanagouki07'], conf='confirmed', src=['https://x.com/nanagouki07'])
+add('circle-yumobi18', 'circle', 'ゆもび', '東サ24b', nameAlt=None, author='ゆもび', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「ゆもび🔞@C109 3日目(木) 東1サ-24b」',
+    links=['https://x.com/yumobi18'], conf='confirmed', src=['https://x.com/yumobi18'])
+add('circle-rei-9146', 'circle', '水瀬レイ', '西し06b', nameAlt=None, author='水瀬レイ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「水瀬レイ｜3日目(木)西2し06b」',
+    links=['https://x.com/Rei_9146'], conf='confirmed', src=['https://x.com/Rei_9146'])
+add('circle-aisumo-chi', 'circle', 'あいすもち', '東カ34a', nameAlt=None, author='あいすもち', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「あいすもち🔞C109木曜東1カ34a」',
+    links=['https://x.com/aisumo_chi'], conf='confirmed', src=['https://x.com/aisumo_chi'])
+add('circle-gabugaburigabu', 'circle', 'GABUGABU', '東エ12a', nameAlt=None, author='ガブリ', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「ガブリ🔞三日目東１エ－12a」',
+    links=['https://x.com/gabugaburigabu'], conf='confirmed', src=['https://x.com/gabugaburigabu'])
+add('circle-41yonjuichi', 'circle', '41', '東ク08b', nameAlt=None, author='41', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「41🐣C109 3日目東１ク08b」',
+    links=['https://x.com/41yonjuichi'], conf='confirmed', src=['https://x.com/41yonjuichi'])
+add('circle-men-teru00', 'circle', '輝輝製麺所', '東チ39a', nameAlt=None, author='めんテル', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「めんテル🔞C109DAY3東チ39a」',
+    links=['https://x.com/men_teru00'], conf='confirmed', src=['https://x.com/men_teru00'])
+add('circle-shugabito', 'circle', 'sugarBt', '東S23b', nameAlt=None, author='sugarBt', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「sugarBt◆3日目 東7 S-23b」',
+    links=['https://x.com/shugabito'], conf='confirmed', src=['https://x.com/shugabito'])
+add('circle-wu-wu-l', 'circle', 'にいつき', '東ト37b', nameAlt=None, author='にいつき', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「にいつき🔞C109 3日目東2ト37b」',
+    links=['https://x.com/wu_wu_l'], conf='confirmed', src=['https://x.com/wu_wu_l'])
+add('circle-flydish1154r994', 'circle', 'じゃっこ', '東ス10b', nameAlt=None, author='じゃっこ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「じゃっこ /C109三日目ス10b」',
+    links=['https://x.com/flydish1154r994'], conf='confirmed', src=['https://x.com/flydish1154r994'])
+add('circle-trinity-kyoudan', 'circle', '雪咲みあれ', '東オ32a', nameAlt=None, author='雪咲みあれ', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「雪咲みあれ🔞3日目オ32a」',
+    links=['https://x.com/trinity_kyoudan'], conf='confirmed', src=['https://x.com/trinity_kyoudan'])
+add('circle-ririri-draw', 'circle', 'RiRiRi', '東B46a', nameAlt=None, author='RiRiRi', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「RiRiRi /C109▶︎3日目東7-B46a」',
+    links=['https://x.com/RiRiRi_draw'], conf='confirmed', src=['https://x.com/RiRiRi_draw'])
+add('circle-nether-melody', 'circle', '水面ルリ', '東カ43a', nameAlt=None, author='水面ルリ', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「水面ルリ@C109 3日目 カ43a」',
+    links=['https://x.com/Nether_Melody'], conf='confirmed', src=['https://x.com/Nether_Melody'])
+add('circle-19llddkk', 'circle', 'みなとく', '東テ29b', nameAlt=None, author='みなとく', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Bio: 「🔞comicアンスリウムにて成人向け漫画を描かせていただいております。美人女性にめちゃくちゃにされるやつが好きです。よろしくお願いします🐄⸒⸒ リンクまとめ🔗https://lit.link/19LLDDKK」. Own X: 「みなとく🌃3日目テ29b(東2)」',
+    links=['https://x.com/19LLDDKK'], conf='confirmed', src=['https://x.com/19LLDDKK'])
+add('circle-instovdr', 'circle', 'stein', '東B14b', nameAlt=None, author='stein', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Also on Day 1: 西あ25ab. Own X: 「stein＠1日目あ25ab/3日目B14b」',
+    links=['https://x.com/instovdr'], conf='confirmed', src=['https://x.com/instovdr'])
+add('circle-masochist-high', 'circle', '円之怜', '東テ41ab', nameAlt=None, author='円之怜', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「円之怜/Enno Rei |ω•,,)ﾉｼ C109 三日目 東2 テ41ab」',
+    links=['https://x.com/masochist_high'], conf='confirmed', src=['https://x.com/masochist_high'])
+add('circle-tree-man10', 'circle', '木人きと', '東ナ14b', nameAlt=None, author='木人きと', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「木人きと🔞C109 3日目(木) 東2ナ-14b」',
+    links=['https://x.com/Tree_Man10'], conf='confirmed', src=['https://x.com/Tree_Man10'])
+add('circle-posama-dayo', 'circle', 'ゼロ地点ポメラニアン', '東ト52a', nameAlt=None, author='ぽめらっぷ', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Bio: 「ぽめらっぷです（元ぽっ） ゼロ地点ポメラニアンというサークルで絵を描いています エチ絵描きます！のでお気をつけて！ 【FANBOX】https://possama.fanbox.cc/」. Own X: 「ぽめらっぷ🔞12/7新刊配信C109三日目ト52a」',
+    links=['https://x.com/posama_dayo'], conf='confirmed', src=['https://x.com/posama_dayo'])
+add('circle-buchio-b', 'circle', 'ぶちやまぶちお', '東テ31a', nameAlt=None, author='ぶちやまぶちお', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「ぶちやまぶちお🔞3日目 東テ－31a」',
+    links=['https://x.com/buchio_b'], conf='confirmed', src=['https://x.com/buchio_b'])
+add('circle-echigooriman', 'circle', 'えちごおりまん', '東オ28b', nameAlt=None, author='えちごおりまん', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「えちごおりまん🔞3日目オ28b」',
+    links=['https://x.com/echigooriman'], conf='confirmed', src=['https://x.com/echigooriman'])
+add('circle-littlepencil11', 'circle', 'えむみやにゃむ', '東ト58a', nameAlt=None, author='えむみやにゃむ', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「えむみやにゃむ🔞C109木曜日東ト58a」',
+    links=['https://x.com/littlepencil11'], conf='confirmed', src=['https://x.com/littlepencil11'])
+add('circle-tsukunendo', 'circle', 'つくねんど', '東ナ10a', nameAlt=None, author='つくねんど', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「つくねんど@三日目 東ナ10a」',
+    links=['https://x.com/tsukunendo'], conf='confirmed', src=['https://x.com/tsukunendo'])
+add('circle-gya-tei-r18', 'circle', 'ぎゃーてい', '東ク13a', nameAlt=None, author='ぎゃーてい', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Bio: 「DL同人を描いています🔞。総DL数10000突破!! 蛇舌・軟乳・痴女が好きです。FANZA様にて11/9（月）より新作発売予定！！」. Own X: 「ぎゃーてい@C109 3日目東1ク13a」',
+    links=['https://x.com/gya_tei_r18'], conf='confirmed', src=['https://x.com/gya_tei_r18'])
+add('circle-yuta-3510', 'circle', 'YU-TA', '東オ12a', nameAlt=None, author='YU-TA', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「𝙔𝙐-𝙏𝘼🔞C109 木曜 東オ12a」',
+    links=['https://x.com/yuta_3510'], conf='confirmed', src=['https://x.com/yuta_3510'])
+add('circle-takezumi-ero', 'circle', 'ケケ炭', '東シ39a', nameAlt=None, author='ケケ炭', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「ケケ炭 @C109 三日目（木）東シ-39a」',
+    links=['https://x.com/takezumi_ero'], conf='confirmed', src=['https://x.com/takezumi_ero'])
+add('circle-araidokagiri', 'circle', 'あらいどかぎり', '西め66ab', nameAlt=None, author='あらいどかぎり', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「あらいどかぎり3日目（木）西1め66ab」',
+    links=['https://x.com/araidokagiri'], conf='confirmed', src=['https://x.com/araidokagiri'])
+add('circle-motochan01', 'circle', 'にゅん太郎', '東ト15a', nameAlt=None, author='にゅん太郎', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Bio: 「毎週えち漫画をアップしています🔞 2025/9～活動開始 【FANZA新作】https://x.gd/wG4OS 【FANBOX】 https://x.gd/lVSLZ 進捗など→@nyuntaro1」. Own X: 「にゅん太郎🔞C109 3日目(木)東2ト-15a」',
+    links=['https://x.com/motochan01'], conf='confirmed', src=['https://x.com/motochan01'])
+add('circle-tatsuwaipu-sub1', 'circle', 'たつわの里', '東ウ50ab', nameAlt=None, author='タツワイプ', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「タツワイプ@3日目東1ホールウ50ab」',
+    links=['https://x.com/tatsuwaipu_sub1'], conf='confirmed', src=['https://x.com/tatsuwaipu_sub1'])
+add('circle-doyoufeellucky', 'circle', 'ゆかいまんが社', '東V09b', nameAlt=None, author='punk', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Bio: 「同人サークル ゆかいまんが社とか🔞商業とか。イラストは基本pixivに投稿します。成人向け→@doifeellucky_」. Own X: 「punk C109 水曜東3へ37b 木曜東7V09b」',
+    links=['https://x.com/_doyoufeellucky'], conf='confirmed', src=['https://x.com/_doyoufeellucky'])
+add('circle-nekojima4040', 'circle', 'ねこじまさき', '東チ08a', nameAlt=None, author='ねこじまさき', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「ねこじまさき@C109三日目_チ-08a」',
+    links=['https://x.com/nekojima4040'], conf='confirmed', src=['https://x.com/nekojima4040'])
+add('circle-mokuyamahito23', 'circle', '木山ヒト', '東ウ43b', nameAlt=None, author='木山ヒト', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Bio: 「🔞同人メインで活動してます●pixiv: https://www.pixiv.net/users/39700336 ●ご依頼：mokuyamahito1132@gmail.com🔞FANZA：http://x.gd/LhGxU」. Own X: 「木山ヒト🎨(*´꒳`*)🖌（東1ウ－43b）冬コミ3日目」',
+    links=['https://x.com/Mokuyamahito23'], conf='confirmed', src=['https://x.com/Mokuyamahito23'])
+add('circle-miyabi0907', 'circle', '落合雅', '西ぬ26ab', nameAlt=None, author='落合雅', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「落合雅@3日目西1ぬ26ab」',
+    links=['https://x.com/_miyabi0907'], conf='confirmed', src=['https://x.com/_miyabi0907'])
+add('circle-earosoligt', 'circle', 'ぞるそる', '東キ41b', nameAlt=None, author='ぞるそる', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Bio: 「FANBOX🔞https://earosoligt.fanbox.cc/  自我・ご飯・配信→＠subsolchan 電子・委託販売他各種支援サイトのリンクはこちら↓！ コミケWebカタログもこちらに↓↓↓」. Own X: 「ぞるそる🔞コミケ12月31日_東1_キ41b」',
+    links=['https://x.com/earosoligt'], conf='confirmed', src=['https://x.com/earosoligt'])
+add('circle-akiha55555', 'circle', 'あきは帝国', '東エ20a', nameAlt=None, author='あきは帝国', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「あきは帝国＠冬コミ3日目(木)東1エ20a」',
+    links=['https://x.com/akiha55555'], conf='confirmed', src=['https://x.com/akiha55555'])
+add('circle-erectman', 'circle', 'エレクトさわる', '東ス16a', nameAlt=None, author='エレクトさわる', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. HALL CONFLICT: the circle writes 東2 for ス, while our blockIndex puts ス in E1. Own X: 「エレクトさわる@木曜日 東2 ス-16a」',
+    links=['https://x.com/erectman'], conf='confirmed', src=['https://x.com/erectman'])
+add('circle-wakura081', 'circle', 'わくら', '東A32a', nameAlt=None, author='わくら', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Wall (A block). Circle name unknown; pen name used. Own X: 「わくら@三日目 東7 A-32a」',
+    links=['https://x.com/wakura081'], conf='confirmed', src=['https://x.com/wakura081'])
+add('circle-diisukehan', 'circle', 'Circle Eden', '東エ57ab', nameAlt=None, author='ヂイスケ', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「ヂイスケ@三日目東1エ-57ab」',
+    links=['https://x.com/DiisukeHan'], conf='confirmed', src=['https://x.com/DiisukeHan'])
+add('circle-kafeore1059', 'circle', 'WES', '東カ01b', nameAlt=None, author='WES', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「🅦🅔🅢🦈 3日目”東1”カ01b」',
+    links=['https://x.com/kafeore1059'], conf='confirmed', src=['https://x.com/kafeore1059'])
+add('circle-yotakanoyona', 'circle', '制服モノクローム', '東テ22a', nameAlt=None, author='夜鷹野ヨナ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Bio: 「同人サークル「制服モノクローム」で創作成人マンガを書いてます。」. Own X: 「夜鷹野ヨナ@冬コミ-31日(木) 東2 テ-22a」',
+    links=['https://x.com/yotakanoyona'], conf='confirmed', src=['https://x.com/yotakanoyona'])
+add('circle-cvatoshi', 'circle', 'チバトシロウ', '東U04b', nameAlt=None, author='チバトシロウ', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「チバトシロウ C109 3日目 東7 U04b」',
+    links=['https://x.com/cvatoshi'], conf='confirmed', src=['https://x.com/cvatoshi'])
+add('circle-ykttjam', 'circle', 'いわゆる焼きジャマの周一色', '東ト46ab', nameAlt=None, author='いわゆる焼きジャマの周一色', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Also on Day 1: 西け13ab. Own X: 「いわゆる焼きｼﾞｬﾏの周一色\u3000C109 1日目西2け13ab/3日目東2ト46ab」',
+    links=['https://x.com/ykttJAM'], conf='confirmed', src=['https://x.com/ykttJAM'])
+add('circle-iyashigorira12', 'circle', 'イヤシ ゴリラ', '西ふ02ab', nameAlt=None, author='イヤシ ゴリラ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「イヤシ ゴリラ\u3000c1093日目西1ふ02abお仕事募集中」',
+    links=['https://x.com/iyashigorira12'], conf='confirmed', src=['https://x.com/iyashigorira12'])
+add('circle-rucarachi', 'circle', 'ruca', '東P01ab', nameAlt=None, author='ruca', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「ruca @ C109 三日目(木)東7-P01ab」',
+    links=['https://x.com/rucarachi'], conf='confirmed', src=['https://x.com/rucarachi'])
+add('circle-saltyacurry', 'circle', '塩屋こるり', '東E24ab', nameAlt=None, author='塩屋こるり', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Also on Day 2: 東ア83ab. Own X: 「塩屋こるり◉C109水東ア83ab/木東E24ab」',
+    links=['https://x.com/saltyacurry'], conf='confirmed', src=['https://x.com/saltyacurry'])
+add('circle-amagi-shino', 'circle', '天城しの', '西そ28ab', nameAlt=None, author='天城しの', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「天城しの🍯31日西2そ28ab」',
+    links=['https://x.com/amagi_shino'], conf='confirmed', src=['https://x.com/amagi_shino'])
+add('circle-uminoryooo', 'circle', '海野りょう', '東チ16b', nameAlt=None, author='海野りょう', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「海野りょう🐟3日目東2チ16b」',
+    links=['https://x.com/uminoryooo'], conf='confirmed', src=['https://x.com/uminoryooo'])
+add('circle-shirasulatte', 'circle', 'しらす', '東エ30a', nameAlt=None, author='しらす', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「しらす🔞C109木東エ-30a」',
+    links=['https://x.com/shirasulatte'], conf='confirmed', src=['https://x.com/shirasulatte'])
+add('circle-doshimash0', 'circle', 'どうしま', '西ふ49a', nameAlt=None, author='どうしま', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「どうしま＠C109(木曜日)西1ふ-49a」',
+    links=['https://x.com/doshimash0'], conf='confirmed', src=['https://x.com/doshimash0'])
+add('circle-tgnanao', 'circle', 'ななお', '東H14b', nameAlt=None, author='ななお', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Also on Day 1: 東ス04a. Own X: 「ななお@C109_1日目ス04a _3日目H14b」',
+    links=['https://x.com/TGnanao'], conf='confirmed', src=['https://x.com/TGnanao'])
+add('circle-hiyoko-beam', 'circle', 'ひよこびーむ', '東オ10b', nameAlt=None, author='ひよこびーむ', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Also on Day 1: 西き52ab. Own X: 「ひよこびーむ🐥こシあな連載開始/c109火曜西き52ab&木曜東オ10b」',
+    links=['https://x.com/hiyoko_beam'], conf='confirmed', src=['https://x.com/hiyoko_beam'])
+add('circle-23kisaragi-real', 'circle', 'リアル', '東ト09b', nameAlt=None, author='リアル', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「リアル＠コミケ3日目東2ト09b」',
+    links=['https://x.com/23kisaragi_real'], conf='confirmed', src=['https://x.com/23kisaragi_real'])
+add('circle-carpsukidayo', 'circle', '吉本', '東ク24ab', nameAlt=None, author='吉本', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「吉本@木曜 東1 ク24ab」',
+    links=['https://x.com/carpsukidayo'], conf='confirmed', src=['https://x.com/carpsukidayo'])
+add('circle-virustink', 'circle', 'なんだそのパンツは...', '東カ44a', nameAlt=None, author='なんだそのパンツは...', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「なんだそのパンツは…🔞C109木曜【東1カ44a】」',
+    links=['https://x.com/virustink'], conf='confirmed', src=['https://x.com/virustink'])
+add('circle-yukitochronicle', 'circle', '福永ゆきと', '東キ54b', nameAlt=None, author='福永ゆきと', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「福永ゆきと@C109三日目東キ-54ｂ」',
+    links=['https://x.com/YUKITOchronicle'], conf='confirmed', src=['https://x.com/YUKITOchronicle'])
+add('circle-kanbaratouyo', 'circle', 'enari', '東オ35b', nameAlt=None, author='enari', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「enari🐾C109木曜東1 オ35b」',
+    links=['https://x.com/kanbaratouyo'], conf='confirmed', src=['https://x.com/kanbaratouyo'])
+add('circle-eight-tohyama', 'circle', '東山エイト', '東ウ44ab', nameAlt=None, author='東山エイト', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「東山エイト 3日目 東1 ウ-44ab」',
+    links=['https://x.com/eight_tohyama'], conf='confirmed', src=['https://x.com/eight_tohyama'])
+add('circle-178tye', 'circle', '稲葉白', '西ふ28a', nameAlt=None, author='稲葉白', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「稲葉白 コミケ3日目ふ28a」',
+    links=['https://x.com/178tye'], conf='confirmed', src=['https://x.com/178tye'])
+add('circle-turmixane', 'circle', 'つるみかざね', '東キ37a', nameAlt=None, author='つるみかざね', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「つるみかざね📛東キ37a(木)」',
+    links=['https://x.com/turmixane'], conf='confirmed', src=['https://x.com/turmixane'])
+add('circle-yohsyu', 'circle', '陽州', '東エ11b', nameAlt=None, author='陽州', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「陽州C109木曜エ11b」',
+    links=['https://x.com/yohsyu'], conf='confirmed', src=['https://x.com/yohsyu'])
+add('circle-ikaikamushi', 'circle', 'イカ虫', '東サ05a', nameAlt=None, author='イカ虫', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「イカ虫🔞 3日目 東１ホール サ05a」',
+    links=['https://x.com/ikaikamushi'], conf='confirmed', src=['https://x.com/ikaikamushi'])
+add('circle-higayukari2nd', 'circle', 'Apple Lip', '東ク32b', nameAlt=None, author='緋賀ゆかり', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Own X: 「🔞緋賀ゆかり🍎AppleLip３日目（木）東１ホール「ク32b」」',
+    links=['https://x.com/higayukari2nd'], conf='confirmed', src=['https://x.com/higayukari2nd'])
+add('circle-rerotas4545', 'circle', '星乃ろーたす', '東シ44a', nameAlt=None, author='星乃ろーたす', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「星乃ろーたす@3日目東1シ44a【冬コミ】」',
+    links=['https://x.com/rerotas4545'], conf='confirmed', src=['https://x.com/rerotas4545'])
+add('circle-neropaso', 'circle', 'neropaso', '東A28ab', nameAlt=None, author='neropaso', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Wall (A block). Circle name unknown; pen name used. Own X: 「neropaso＠抱き枕予約~12/29_木曜A28ab_BOOTH＆FANBOX」',
+    links=['https://x.com/neropaso'], conf='confirmed', src=['https://x.com/neropaso'])
+add('circle-mmzm0904', 'circle', 'ももずみ*', '東エ28a', nameAlt=None, author='ももずみ*', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「ももずみ*C109(木)東1 エ28a」',
+    links=['https://x.com/mmzm0904'], conf='confirmed', src=['https://x.com/mmzm0904'])
+add('circle-washizutan2', 'circle', 'wa', '東B11ab', nameAlt=None, author='wa', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「wa@C109 31日東7ホールB11ab」',
+    links=['https://x.com/washizutan2'], conf='confirmed', src=['https://x.com/washizutan2'])
+add('circle-uba-left', 'circle', '宇場義行', '東キ30a', nameAlt=None, author='宇場義行', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「宇場義行＠3日目東キ30a」',
+    links=['https://x.com/uba_left'], conf='confirmed', src=['https://x.com/uba_left'])
+add('circle-onikenteitoku', 'circle', 'おにけん', '東ト07b', nameAlt=None, author='おにけん', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「おにけん🔞C109三日目東２トー07b」',
+    links=['https://x.com/onikenteitoku'], conf='confirmed', src=['https://x.com/onikenteitoku'])
+add('circle-garagara-manga3', 'circle', 'ガラガラ太郎', '東セ38', nameAlt=None, author='ガラガラ太郎', tags=['adult'],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Space letter (a/b) not given. Own X: 「ガラガラ太郎🔞冬コミ3日目セ38」',
+    links=['https://x.com/garagara_manga3'], conf='confirmed', src=['https://x.com/garagara_manga3'])
+add('circle-irutamikazako22', 'circle', 'ワカメさん', '東ナ27a', nameAlt=None, author='ワカメさん', tags=[],
+    notes='X display name/bio via api.fxtwitter.com on 2026-12-22. Circle name unknown; pen name used. Own X: 「ワカメさん@冬コミ３日目東２「ナ27a」」',
+    links=['https://x.com/irutamikazako22'], conf='confirmed', src=['https://x.com/irutamikazako22'])
+
 # ---- X check 2026-12-20: each circle's own X post or bio (display name) ----
 # id: (status, profile, post or None, quote, extra handles). confirmed -> conf "confirmed",
 # source = the post (or profile), quote kept in notes. not-found: new handles only.
@@ -705,7 +1575,7 @@ for it in items:
 ids = [i["id"] for i in items]
 assert len(ids) == len(set(ids)), "duplicate ids"
 out = {"schema": "targets/1", "event": "c109", "exportedAt": None,
-       "note": "SEED from research on 2026-12-19, extended from circles' own X posts on 2026-12-20. Public candidates, bundled behind Load candidates (D4). Check 'likely'/'unverified' entries against the Webカタログ before the event.",
+       "note": "SEED from research on 2026-12-19, extended from circles' own X posts on 2026-12-20 and their X display names on 2026-12-22. Public candidates, bundled behind Load candidates (D4). Check 'likely'/'unverified' entries against the Webカタログ before the event.",
        "items": items}
 with open(sys.argv[1], "w", encoding="utf-8", newline="\n") as fh:
     json.dump(out, fh, ensure_ascii=False, indent=1)

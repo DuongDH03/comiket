@@ -35,7 +35,7 @@ Three tabs, not four:
 
 **First run (no targets).** Map and List both show the **onboarding card**:
 - the event and day ("C109 · 3日目 · Thu 12/31");
-- a primary button, **Load researched candidates** (229 for C109 Day 3) (one tap: load, apply, then switch to Browse);
+- a primary button, **Load researched candidates** (517 for C109 Day 3) (one tap: load, apply, then switch to Browse);
 - a secondary button, **Import a list file / paste**, which opens the import sheet;
 - a tertiary link, "Start empty: add circles by space code".
 
