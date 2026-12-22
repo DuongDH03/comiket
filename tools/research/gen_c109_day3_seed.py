@@ -1632,7 +1632,7 @@ X_CHECK = {
  'circle-aquadrop': ('confirmed', 'https://x.com/mika_mikami', None, '三上ミカ🐰3日目ア35ab', ['https://x.com/mika_mikami']),
  'circle-drop-dead': ('confirmed', 'https://x.com/sslake', None, 'みなせ☻3日目東1ア-37ab', ['https://x.com/sslake']),
  'circle-amagami-honpo': ('confirmed', 'https://x.com/manno555555', None, 'まんの(甘噛本舗) @3日目(木)東2ア40ab', ['https://x.com/manno555555']),
- 'circle-kamishiki': ('confirmed', 'https://x.com/Kamizuki_S1', 'https://x.com/Kamizuki_S1/status/2118617711479816413', '◎貴方のサークル「かみしき」は、木曜日 東地区 東２ホール ア46ab に配置されました。 冬コミ3日目、スペースいただきました🎉🎉', ['https://x.com/Kamizuki_S1']),
+ 'circle-kamishiki': ('confirmed', 'https://x.com/Kamizuki_S1', 'https://x.com/Kamizuki_S1/status/2118617711479816413', '◎貴方のサークル「かみしき」は、木曜日 東地区 東２ホール ア46ab に配置されました。 冬コミ3日目、スペースいただきました🎉🎉', ['https://x.com/Kamizuki_S1', 'https://x.com/Kamishiki_d1']),
  'circle-mosquito-on': ('confirmed', 'https://x.com/mosu_g', 'https://x.com/mosu_g/status/2121918621970784735', '遅ればせながら、もすきーと音。コミケ受かってました‼配置は3日目(木)東ア51ab(東2ホール)です。 間に合えばこういう本出す予定です😋', ['https://x.com/mosu_g']),
  'circle-da-hootch': ('confirmed', 'https://x.com/Shindo_L', None, '新堂エル\u3000C109 3日目(木) 東 ア52a Da Hootch', ['https://x.com/Shindo_L']),
  'circle-laminaria': ('confirmed', 'https://x.com/siokonbu_lam', None, 'しおこんぶ/3日目 ア53ab', ['https://x.com/siokonbu_lam']),

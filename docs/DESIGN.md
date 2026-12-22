@@ -39,6 +39,10 @@ Three tabs, not four:
 - a secondary button, **Import a list file / paste**, which opens the import sheet;
 - a tertiary link, "Start empty: add circles by space code".
 
+**What's new: a dot on More.** A pink dot on the More tab means something is waiting there:
+- an **app update** (the top banner's Later only hides the banner; More then opens with an "App update ready" row and a primary Reload);
+- **newer researched candidates** than the phone has (same merge as Update): the candidates row gets a pink dot, "3 new · 1 updated in this version · tap Update", and its Update button turns primary. Applying the update clears the dot.
+
 **Help: the guide is never more than one tap away.**
 - At launch, until "Don't show this again".
 - A **"?"** on each screen opens the guide at that screen's page: List title row (Plan), the map's control stack (On the day), the Add a circle sheet (space codes), the Friends sheet (sharing). The guide's dots and Back reach every other page, and the top button says Close (not Skip).

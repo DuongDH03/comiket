@@ -6,6 +6,7 @@ import { IconMore } from './ui/icons-extra'
 import { Guide } from './ui/Guide'
 import { Onboarding } from './ui/Onboarding'
 import { UpdateBanner } from './ui/UpdateBanner'
+import { useAppUpdate, useCandidateNews } from './ui/updates'
 import { ListView } from './views/ListView'
 import { MapView } from './views/MapView'
 import { MoreView } from './views/MoreView'
@@ -21,6 +22,10 @@ export default function App() {
   const { state, navigate, dayTargets, setGuideOpen } = useApp()
   const todo = useMemo(() => dayTargets.filter((t) => t.picked && t.status === 'todo').length, [dayTargets])
   const firstRun = state.ready && state.targets.length === 0
+  // A dot on More: an app update waiting, or newer researched candidates.
+  const appUpdate = useAppUpdate()
+  const news = useCandidateNews(state.targets, state.settings.day)
+  const moreDot = appUpdate.waiting || !!news
 
   if (!state.ready)
     return (
@@ -55,6 +60,11 @@ export default function App() {
             <Icon />
             {label}
             {id === 'list' && todo > 0 && <span className="tab-badge">{todo}</span>}
+            {id === 'more' && moreDot && (
+              <span className="tab-dot">
+                <span className="sr-only">, update available</span>
+              </span>
+            )}
           </button>
         ))}
       </nav>

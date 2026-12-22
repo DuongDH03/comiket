@@ -22,6 +22,7 @@ import { mergeTargets, personalFields, type MergeMode, type MergeReport } from '
 import type { LayoutFile, TargetItem } from '../data/schemas'
 import { useApp } from '../store/store'
 import { hallName } from '../ui/format'
+import { newsText, useCandidateNews } from '../ui/updates'
 import {
   IconCheck,
   IconChevronRight,
@@ -207,6 +208,7 @@ export function DataSection({ exportOpen, setExportOpen }: DataProps) {
 
   const total = state.targets.length
   const mine = useMemo(() => state.targets.filter((t) => t.picked).length, [state.targets])
+  const news = useCandidateNews(state.targets, state.settings.day)
   const handles = useMemo(() => new Set(state.targets.map(handleOf).filter(Boolean)).size, [state.targets])
   const [av, setAv] = useState<{ done: number; total: number; phase: 'idle' | 'run' | 'done' | 'error' }>({ done: 0, total: 0, phase: 'idle' })
 
@@ -380,14 +382,21 @@ export function DataSection({ exportOpen, setExportOpen }: DataProps) {
               <IconSparkle />
             </span>
             <span className="grp-main">
-              <span className="grp-title">Researched candidates</span>
+              <span className="grp-title">
+                {news?.seed.id === s.id && <span className="news-dot" aria-hidden="true" />}
+                Researched candidates
+              </span>
               <span className="grp-sub">
-                {total > 0 ? `${total} in the app · ${mine} in My list` : `${seedDay(s.id)}circles, booths, cosplayers`}
+                {news?.seed.id === s.id
+                  ? `${newsText(news)} in this version · tap Update`
+                  : total > 0
+                    ? `${total} in the app · ${mine} in My list`
+                    : `${seedDay(s.id)}circles, booths, cosplayers`}
               </span>
             </span>
             <button
               type="button"
-              className={`btn mo-load${total === 0 ? ' btn-primary' : ''}`}
+              className={`btn mo-load${total === 0 || news?.seed.id === s.id ? ' btn-primary' : ''}`}
               onClick={() => void loadSeed(s)}
               disabled={busySeed != null}
             >

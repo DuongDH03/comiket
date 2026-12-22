@@ -338,6 +338,16 @@ textarea {
 .tab[aria-current='page']::before {
   transform: none;
 }
+.tab .tab-dot {
+  position: absolute;
+  top: 6px;
+  left: calc(50% + 9px);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--surface);
+  background: var(--accent);
+}
 .tab .tab-badge {
   position: absolute;
   top: 4px;
