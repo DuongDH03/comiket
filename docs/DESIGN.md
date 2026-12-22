@@ -202,7 +202,7 @@ the avatar stays the loudest colour in a row.
 - **Brand:**
   - `LogoMark` (a pink pin over its blue plate, out of register, with a paper star) and `Wordmark` ("Ariake" in display 800 with a spaced "PLANNER" label) live in `ui/Brand.tsx`.
   - The wordmark heads onboarding (large) and More (medium, with an ink stamp for the event and day).
-  - The app icon (`tools/icons/make_icons.py`) is the same mark on newsprint.
+  - The app icon and favicon (`tools/icons/make_icons.py`) are the same mark on newsprint, plus a katakana ア (for Ariake) in the upper right, printed the same way: pink strokes over a slightly offset blue plate. The pin is shrunk a little and set down-left to make room. The in-app `LogoMark` stays the plain pin. The 512 maskable icon keeps all ink inside Android's 80% safe circle; check this whenever the mark changes.
 - **Stamp:** a 2 px outlined label, rotated −2.5°, for the event and day. It's never tappable.
 - **More → Data → "Avatars for offline":**
   - It calls `prefetchAvatars`, with a progress line and bar ("Saving 12 of 45…").
