@@ -172,18 +172,21 @@ export function MapView({ active }: { active: boolean }) {
   const focusId = state.focus?.targetId ?? null
 
   // ---- which targets
-  const { markers, hallItems, counts, offDots } = useMemo(() => {
+  const { markers, hallItems, counts, offDots, allOnFloor } = useMemo(() => {
     const markers: Marker[] = []
     const hallItems: HallItem[] = []
     const counts: Record<Floor, number> = { 1: 0, 4: 0 }
+    /** Everything with a place on each floor, picked or not (for the empty-floor card). */
+    const allOnFloor: Record<Floor, number> = { 1: 0, 4: 0 }
     /** Exact spots on the other floor: quiet dots on its plate when tilted. */
     const offDots: (OffDot & { floor: Floor })[] = []
     for (const t of dayTargets) {
-      // A target opened from the list is shown even when "My list" would hide it.
-      if (listView === 'mine' && !t.picked && t.id !== focusId) continue
       const r = resolved.get(t.id)
       if (!r?.xy || r.precision === 'none') continue
       const fl = (r.hall && model.halls.get(r.hall)?.floor) || 1
+      allOnFloor[fl]++
+      // A target opened from the list is shown even when "My list" would hide it.
+      if (listView === 'mine' && !t.picked && t.id !== focusId) continue
       if (!isDone(t)) counts[fl]++
       if (fl !== floor) {
         if (r.precision !== 'hall') offDots.push({ id: t.id, xy: r.xy, pri: t.priority, done: isDone(t), floor: fl })
@@ -204,8 +207,18 @@ export function MapView({ active }: { active: boolean }) {
     }
     // Paint order: done first, then maybe -> must, so the important ones sit on top.
     markers.sort((a, b) => Number(b.done) - Number(a.done) || b.pri - a.pri)
-    return { markers, hallItems, counts, offDots }
+    return { markers, hallItems, counts, offDots, allOnFloor }
   }, [dayTargets, resolved, listView, floor, model, focusId])
+
+  /** Each floor's hall rectangles and their union, to bring a floor into view. */
+  const floorHallBounds = useMemo(() => {
+    const m = new Map<Floor, { halls: ReturnType<typeof boundsOf>[]; all: ReturnType<typeof boundsOf> }>()
+    for (const f of FLOORS) {
+      const halls = [...model.halls.values()].filter((h) => h.floor === f && h.polygon?.length).map((h) => boundsOf(h.polygon!))
+      if (halls.length) m.set(f, { halls, all: boundsOf(halls.flatMap((b) => [[b.minX, b.minY], [b.maxX, b.maxY]] as XY[])) })
+    }
+    return m
+  }, [model])
 
   const badges = useMemo(() => {
     const out: Badge[] = []
@@ -376,6 +389,8 @@ export function MapView({ active }: { active: boolean }) {
   useEffect(() => {
     floorRef.current = floor
   })
+  /** Switch floor from a button or a floor tag (set below, once the view is known). */
+  const changeFloorRef = useRef<(f: Floor) => void>(() => {})
 
   /** Set after usePanZoom: pans so a newly selected marker isn't under the card or the top bar. */
   const revealRef = useRef<(xy: XY) => void>(() => {})
@@ -424,13 +439,10 @@ export function MapView({ active }: { active: boolean }) {
       if (st) onStationRef.current(st)
       // A floor tag on the tilted map: go to that floor.
       const fl = Number(el.getAttribute('data-floor'))
-      if ((fl === 1 || fl === 4) && fl !== floorRef.current) {
-        setSelected(null)
-        setSettings({ floor: fl })
-      }
+      if ((fl === 1 || fl === 4) && fl !== floorRef.current) changeFloorRef.current(fl)
       return true
     },
-    [onMarker, onBadge, setSettings],
+    [onMarker, onBadge],
   )
   const onLongPress = useCallback((p: PointInfo) => setPress({ xy: p.world, floor: floorRef.current }), [])
 
@@ -790,7 +802,22 @@ export function MapView({ active }: { active: boolean }) {
     if (f === floor) return
     setSelected(null)
     setSettings({ floor: f })
+    // Zoomed into a part with no halls on that floor (East has no 4F): the floor would
+    // look empty, so bring its halls into view.
+    const b = floorHallBounds.get(f)
+    const v = viewRef.current
+    const sz = sizeRef.current
+    if (!b || !v || !sz.w) return
+    const hw = sz.w / v.k / 2
+    const hh = sz.h / (v.k * tiltCos(v)) / 2
+    const onScreen = b.halls.some((h) => h.maxX > v.cx - hw && h.minX < v.cx + hw && h.maxY > v.cy - hh && h.minY < v.cy + hh)
+    if (!onScreen) fitBounds(b.all, { padding: 32 })
   }
+  useEffect(() => {
+    changeFloorRef.current = changeFloor
+  })
+  // This floor has items, but none of them are in My list: say so instead of a blank floor.
+  const floorEmptyInMine = listView === 'mine' && !markers.length && !badges.length && allOnFloor[floor] > 0
 
   // Callout above the selected marker, in screen px (HTML, so text measures itself).
   const callout = (() => {
@@ -1224,9 +1251,15 @@ export function MapView({ active }: { active: boolean }) {
             <span className="mv-where-detail">{where.detail}</span>
           </button>
         )}
-        {nothingShown && !peekOpen && (
+        {(nothingShown || floorEmptyInMine) && !peekOpen && (
           <div className="mv-empty" role="status">
-            <span className="mv-empty-text">{listView === 'mine' ? 'Nothing picked for this day yet' : 'Nothing with a known place'}</span>
+            <span className="mv-empty-text">
+              {nothingShown
+                ? listView === 'mine'
+                  ? 'Nothing picked for this day yet'
+                  : 'Nothing with a known place'
+                : `Nothing from My list on\u00a0${floor}F`}
+            </span>
             <button type="button" className="btn mv-empty-btn" onClick={() => (listView === 'mine' ? setSettings({ listView: 'browse' }) : navigate('list'))}>
               {listView === 'mine' ? 'Show all' : 'Open list'}
             </button>

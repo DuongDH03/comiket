@@ -242,7 +242,7 @@ the avatar stays the loudest colour in a row.
 - **Markers.**
   - **Your position:** a pink teardrop (`--me`), never round, so it can't be confused with a selected marker. GPS is blue. The "You:" pill has no inline ✕: clear it from the long-press sheet; it expires after 10 minutes.
 - **Controls.**
-  - **Floor stack:** 4F over 1F, then locate and fit. The other floor's count is a badge in the button's corner.
+  - **Floor stack:** 4F over 1F, then locate and fit. The other floor's count is a badge in the button's corner. Switching floor while zoomed into a part with none of that floor's halls (East has no 4F) brings the floor's halls into view. In My list, a floor whose items are all outside My list says so under the top bar ("Nothing from My list on 4F" + Show all), never a blank floor.
   - **Attribution:** top-left under the top bar (12 px, 44 px hit area), always visible, for ODbL.
   - **3D / 2D** (under the floors): tilts the map to 50° (D19); a two-finger drag up or down tilts it by hand (0–55°, snaps flat under 8°). A one-time toast teaches the gesture.
   - **From the station** (train glyph, under 3D/2D; D20): opens a sheet with the two stations (東京ビッグサイト駅 / 国際展示場駅) as a segmented control and one row per hall building ("East halls · ~10 min · no stairs"), the building with most of today's picks first ("Most of your list"). Tapping a station's icon on the map opens the same sheet on that station. A row draws the walk, switches to 1F and frames it tilted.
