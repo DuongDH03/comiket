@@ -13,10 +13,16 @@
 // and is retried later with backoff; lookups run one at a time and pause after a
 // 429 or a run of failures; nothing bad is stored.
 //
+// Baked first (D25): the seed's handles come with their picture URL, looked up at
+// build time (tools/research/bake_avatars.py), so those never need a lookup on the
+// phone; only the image is downloaded. Lookups are left for hand-added circles and
+// handles the bake had no picture for. A picture already stored on the phone wins.
+//
 // The lookup is stored in IndexedDB; the image bytes are cached by the service
 // worker (runtimeCaching 'avatars', CacheFirst), so once seen at home they show at
 // the venue with no network. Offline and unknown -> monogram.
 import { createStore, get, set } from 'idb-keyval'
+import { loadBakedAvatars } from './bundled'
 import type { TargetItem } from './schemas'
 
 export type Profile = {
@@ -80,6 +86,16 @@ export function readFx(status: number, body: unknown, retryAfter?: string | null
 
 const blank = (handle: string): Profile => ({ handle, avatar: null, xName: null, ts: 0, next: 0 })
 
+/**
+ * A stored profile completed with the baked picture: a picture the phone already
+ * has wins; otherwise the baked one is used and the handle is never looked up
+ * (next = Infinity; such records stay in memory and are not written back).
+ */
+export function withBaked(handle: string, p: Profile | null | undefined, bakedUrl: string | undefined): Profile | null {
+  if (p?.avatar || !isProfileImage(bakedUrl)) return p ?? null
+  return { handle, avatar: bakedUrl, xName: p?.xName ?? null, ts: p?.ts ?? 0, next: Infinity }
+}
+
 /** The profile after a lookup. A failure keeps the last good picture and backs off. */
 export function applyLookup(prev: Profile | undefined, handle: string, res: Lookup, now: number): Profile {
   if (res.kind === 'found') return { handle, avatar: res.avatar, xName: res.xName, ts: now, next: now + STALE_MS }
@@ -128,6 +144,9 @@ let failRun = 0 // failed lookups in a row
 let lastCall = 0
 let tail: Promise<unknown> = Promise.resolve()
 let healed = false
+let baked: Map<string, string> | null = null
+const bakedReady = async () => (baked ??= await loadBakedAvatars())
+const bakedFor = (handle: string) => baked?.get(handle.toLowerCase())
 const listeners = new Set<() => void>()
 let version = 0
 /**
@@ -184,7 +203,8 @@ async function readStored(handle: string): Promise<Profile | null> {
 
 /** The profile, looked up on the network first if it's due. Run inside serial(). */
 async function refresh(handle: string): Promise<Profile> {
-  let p = mem.get(handle) ?? (await readStored(handle)) ?? undefined
+  await bakedReady()
+  let p = mem.get(handle) ?? withBaked(handle, await readStored(handle), bakedFor(handle)) ?? undefined
   if (p && !mem.has(handle)) mem.set(handle, p)
   if (p && Date.now() < p.next) return p
   if (!online() || Date.now() < pausedUntil) return p ?? blank(handle)
@@ -218,9 +238,9 @@ function load(handle: string) {
     healed = true
     void healAvatarCache()
   }
-  readStored(handle)
-    .then((p) => {
-      if (!mem.has(handle)) mem.set(handle, p ?? blank(handle))
+  Promise.all([readStored(handle), bakedReady()])
+    .then(([p]) => {
+      if (!mem.has(handle)) mem.set(handle, withBaked(handle, p, bakedFor(handle)) ?? blank(handle))
     })
     .catch(() => {})
     .finally(() => {
@@ -242,13 +262,18 @@ export function profileFor(handle: string): Profile | null {
   return p
 }
 
+/** Pictures downloaded at once by prefetchAvatars (lookups still run one at a time). */
+const DOWNLOADS_AT_ONCE = 6
+
 /**
- * Warm everything for offline use (More → "Avatars for offline"). Looks up each
- * handle (one at a time) and writes its image straight into the 'avatars' Cache
- * Storage (the same cache the service worker's CacheFirst route reads), so it
- * works even on the first visit, before the service worker controls the page.
- * Images are fetched with CORS (pbs.twimg.com allows it), so only a real image
- * with a 200 is stored. Returns how many images are actually cached.
+ * Warm everything for offline use (More → "Avatars for offline"). Each handle's
+ * picture URL comes from the phone's store or the baked list (D25), or else from a
+ * lookup (one at a time, as everywhere). The images are written straight into the
+ * 'avatars' Cache Storage (the same cache the service worker's CacheFirst route
+ * reads), so it works even on the first visit, before the service worker controls
+ * the page. A few download at once. Images are fetched with CORS (pbs.twimg.com
+ * allows it), so only a real image with a 200 is stored. Pictures already in the
+ * cache are not downloaded again. Returns how many images are cached.
  */
 export async function prefetchAvatars(items: Pick<TargetItem, 'links'>[], onProgress?: (done: number, total: number) => void) {
   const handles = [...new Set(items.map(handleOf).filter((h): h is string => !!h))]
@@ -256,22 +281,29 @@ export async function prefetchAvatars(items: Pick<TargetItem, 'links'>[], onProg
   let cached = 0
   const cache = typeof caches !== 'undefined' ? await caches.open('avatars').catch(() => null) : null
   await healAvatarCache(cache)
+  await bakedReady()
   onProgress?.(0, handles.length)
-  for (const h of handles) {
-    const p = await serial(() => refresh(h)).catch(() => mem.get(h))
-    if (p?.avatar && cache) {
-      try {
-        if (!(await cache.match(p.avatar))) {
-          const res = await fetch(p.avatar, { mode: 'cors' })
-          if (res.ok && (res.headers.get('content-type') ?? '').startsWith('image/')) await cache.put(p.avatar, res)
+  const queue = [...handles]
+  const worker = async () => {
+    for (let h = queue.shift(); h !== undefined; h = queue.shift()) {
+      let p: Profile | undefined = mem.get(h) ?? withBaked(h, await readStored(h), bakedFor(h)) ?? undefined
+      if (p && !mem.has(h)) mem.set(h, p)
+      if (!p?.avatar) p = await serial(() => refresh(h!)).catch(() => mem.get(h!))
+      if (p?.avatar && cache) {
+        try {
+          if (!(await cache.match(p.avatar))) {
+            const res = await fetch(p.avatar, { mode: 'cors' })
+            if (res.ok && (res.headers.get('content-type') ?? '').startsWith('image/')) await cache.put(p.avatar, res)
+          }
+          if (await cache.match(p.avatar)) cached++
+        } catch {
+          /* offline or blocked: counted as not cached */
         }
-        if (await cache.match(p.avatar)) cached++
-      } catch {
-        /* offline or blocked: counted as not cached */
       }
+      onProgress?.(++done, handles.length)
     }
-    onProgress?.(++done, handles.length)
   }
+  await Promise.all(Array.from({ length: DOWNLOADS_AT_ONCE }, worker))
   emit()
   return cached
 }

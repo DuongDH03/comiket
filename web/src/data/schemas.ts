@@ -281,6 +281,17 @@ export const TargetsFile = z.object({
 })
 export type TargetsFile = z.infer<typeof TargetsFile>
 
+/** Baked X profile pictures for the seed's handles (D25): lower-case handle -> pbs.twimg.com URL. */
+export const AvatarsFile = z.object({
+  $schema: z.string().optional(),
+  schema: z.literal('avatars/1'),
+  event: z.string(),
+  checkedOn: z.string(),
+  source: z.string().optional(),
+  avatars: z.record(z.string(), z.string().regex(/^https:\/\/pbs\.twimg\.com\/profile_images\/\d+\/[^/?#\s]+$/)),
+})
+export type AvatarsFile = z.infer<typeof AvatarsFile>
+
 const UV = z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)])
 
 export const LayoutFile = z.object({

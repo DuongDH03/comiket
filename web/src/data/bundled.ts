@@ -4,7 +4,7 @@
 // bundle and skip zod at startup (D22). Files from users (import, storage) are always parsed.
 import eventJson from '@data/events/c109/event.json'
 import venueJson from '@data/venue/tokyo-big-sight.venue.json'
-import { AccessFile, EventInfo, LayoutFile, TargetsFile, Venue, VenueContext } from './schemas'
+import { AccessFile, AvatarsFile, EventInfo, LayoutFile, TargetsFile, Venue, VenueContext } from './schemas'
 import { buildVenueModel } from './venueModel'
 
 /** Our own bundled JSON: parsed in dev/tests, trusted as-is in production (D22). */
@@ -47,6 +47,7 @@ export type SeedInfo ={ id: string; label: string; load: () => Promise<TargetsFi
 // Lazy so they're separate chunks (still precached by the service worker).
 const seedModules = import.meta.glob<{ default: unknown }>('../../../data/events/c109/targets.seed-*.json')
 const layoutModules = import.meta.glob<{ default: unknown }>('../../../data/events/c109/*.layout.json')
+const avatarModules = import.meta.glob<{ default: unknown }>('../../../data/events/c109/*.avatars.json')
 
 export const seeds: SeedInfo[] = Object.entries(seedModules).map(([path, load]) => {
   const id = path.split('/').pop()!.replace(/\.json$/, '')
@@ -64,3 +65,15 @@ export const bundledLayouts: { id: string; load: () => Promise<LayoutFile> }[] =
     load: async () => own(LayoutFile, (await load()).default),
   }),
 )
+
+let bakedPromise: Promise<Map<string, string>> | null = null
+/**
+ * Profile pictures looked up at build time (D25), lower-case handle -> URL. A separate
+ * chunk, precached like the rest; empty if there is no avatars file or it fails to load.
+ */
+export const loadBakedAvatars = () =>
+  (bakedPromise ??= Promise.all(
+    Object.values(avatarModules).map(async (load) => own(AvatarsFile, (await load()).default).avatars),
+  )
+    .then((files) => new Map(files.flatMap((f) => Object.entries(f))))
+    .catch(() => new Map<string, string>()))

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { applyLookup, backoff, handleOf, healAvatarCache, healStored, isProfileImage, readFx, STALE_MS } from './avatars'
+import { applyLookup, backoff, withBaked, handleOf, healAvatarCache, healStored, isProfileImage, readFx, STALE_MS } from './avatars'
 
 // In-memory stand-in for IndexedDB (idb-keyval), shared by the module under test.
 const idb = vi.hoisted(() => new Map<string, unknown>())
@@ -8,6 +8,10 @@ vi.mock('idb-keyval', () => ({
   get: async (k: string) => idb.get(k),
   set: async (k: string, v: unknown) => void idb.set(k, v),
 }))
+
+// The baked list (D25) is controlled per test; empty means every handle is looked up.
+const baked = vi.hoisted(() => new Map<string, string>())
+vi.mock('./bundled', () => ({ loadBakedAvatars: async () => baked }))
 
 const GOOD = 'https://pbs.twimg.com/profile_images/1017810510887059456/6OunofYM_200x200.jpg'
 // What older versions stored when fxtwitter failed. For kedamaa and ishi_kei it
@@ -116,6 +120,7 @@ describe('profileFor (lookup queue)', () => {
 
   beforeEach(() => {
     idb.clear()
+    baked.clear()
     fx.clear()
     calls.length = 0
     vi.resetModules()
@@ -136,6 +141,19 @@ describe('profileFor (lookup queue)', () => {
     await vi.waitFor(() => expect(handles.every((h) => mod.profileFor(h) && Date.now() < mod.profileFor(h)!.next)).toBe(true), { timeout: 12000 })
     unsub()
   }
+
+  it('uses a baked picture without any lookup, and a stored picture wins over it (D25)', async () => {
+    const OLD = 'https://pbs.twimg.com/profile_images/1/old_200x200.jpg'
+    baked.set('mignon', GOOD).set('kedamaa', GOOD)
+    idb.set('kedamaa', { handle: 'kedamaa', avatar: OLD, xName: null, ts: Date.now(), next: Date.now() + STALE_MS })
+    const mod = await import('./avatars')
+    // handles are matched case-insensitively against the baked list
+    await vi.waitFor(() => expect(mod.profileFor('Mignon')?.avatar).toBe(GOOD))
+    await vi.waitFor(() => expect(mod.profileFor('kedamaa')?.avatar).toBe(OLD))
+    await new Promise((r) => setTimeout(r, 1200))
+    expect(calls).toEqual([])
+    expect(idb.has('Mignon')).toBe(false) // baked records stay in memory
+  }, 15000)
 
   it('heals a stored unavatar result: looks it up again once and stores the real picture', async () => {
     idb.set('kedamaa', { handle: 'kedamaa', avatar: UNAVATAR, xName: null, ts: Date.now() })
@@ -185,4 +203,25 @@ describe('profileFor (lookup queue)', () => {
     expect(calls).toEqual(['a', 'b', 'c'])
     expect(mod.profileFor('a')?.fails).toBe(1)
   }, 15000)
+})
+
+describe('withBaked (D25)', () => {
+  const url = 'https://pbs.twimg.com/profile_images/123/abc_200x200.jpg'
+  const other = 'https://pbs.twimg.com/profile_images/999/old_200x200.jpg'
+  it('uses the baked picture when the phone has none, and never looks it up', () => {
+    const p = withBaked('Mignon', null, url)
+    expect(p).toMatchObject({ handle: 'Mignon', avatar: url, next: Infinity })
+  })
+  it('fills a stored record that has no picture (e.g. after failed lookups)', () => {
+    const stored = { handle: 'x', avatar: null, xName: 'name', ts: 5, next: Date.now() + 3600_000, fails: 3 }
+    expect(withBaked('x', stored, url)).toEqual({ handle: 'x', avatar: url, xName: 'name', ts: 5, next: Infinity })
+  })
+  it('keeps a picture the phone already has', () => {
+    const stored = { handle: 'x', avatar: other, xName: null, ts: 5, next: 10 }
+    expect(withBaked('x', stored, url)).toBe(stored)
+  })
+  it('ignores a baked value that is not a real profile picture', () => {
+    expect(withBaked('x', null, 'https://abs.twimg.com/sticky/default_profile_images/default_profile.png')).toBeNull()
+    expect(withBaked('x', null, undefined)).toBeNull()
+  })
 })

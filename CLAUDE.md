@@ -44,6 +44,7 @@ web/                       Vite + React + TS app (the PWA)
 | Re-extract C109 West 1/2 | `python -I tools/layout/extract_c109_west.py <C109Map_w12_B4.pdf> --check` (same source page as East) |
 | Compat audit (iOS 15) | `cd web && npm run audit:compat` (also runs after every build; D18) |
 | Re-extract C109 corporate booths | `python -I tools/layout/extract_c109_corporate.py <C109_Kigyou_Booth_Pamphlet.pdf> --check` (PDF from the official C109 corporate booth page; never committed; D17) |
+| Bake avatar URLs for the seed | `python -I tools/research/bake_avatars.py` (after the seed gains handles; writes `data/events/c109/c109.avatars.json`, D25) |
 | Rebuild venue data | See the docstring in `tools/venue/build_venue.py` (curl the OSM extract, then run the script). Run with `python -I`. |
 | Web dev (P1+) | `cd web && npm run dev`: serves https on the LAN for phone testing (P1 adds basic-ssl and `--host`). |
 | Web test (P1+) | `cd web && npx vitest run` |

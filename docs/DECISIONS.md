@@ -295,3 +295,14 @@ Format: context → decision → consequences. Newest at the bottom. Status is
   - Anyone can read a shared list in the chat, fix a line by hand, or type one. A round trip gives the same My list (picks, to-do priorities, ticks); a test runs it over every seed item.
   - The text carries less than JSON: no notes, links, times or tags, and a ticked item's priority is not written. Hand-added circles arrive with only code, name and author.
   - Matching relies on both phones having the same candidates; a line whose code and name changed in a newer seed becomes a new item.
+
+## D25: Avatar URLs for the seed are baked at build time (accepted, 2026-12-22; amends D12/D21)
+- **Context:** a phone found each picture by asking a free profile proxy (fxtwitter), one handle per second, with long backoff after failures (D21). "Avatars for offline" therefore took 10+ minutes for a few hundred circles. On 2026-12-22 fxtwitter answered "not found" for every account, so new avatars, including 288 new circles, didn't load at all. vxtwitter answers scripts but refuses browser requests (403/500 with an Origin header), so it can't back fxtwitter up on the phone. Avatars are a one-off convenience for this event, so a picture going stale after the bake doesn't matter.
+- **Decision:**
+  - `tools/research/bake_avatars.py` looks up every seed handle from a script, rotating between fxtwitter (v1, v2) and vxtwitter (whichever answered last goes first, a short timeout, a second pass for failures). It writes `data/events/<id>/<id>.avatars.json`: lower-case handle → the 200x200 `pbs.twimg.com/profile_images/...` URL. Handles without a real picture are left out (monogram).
+  - The app loads it lazily (a precached chunk). A picture already stored on the phone wins; otherwise the baked URL is used and that handle is never looked up (`withBaked`). Phone lookups stay for hand-added circles and handles the bake had no picture for.
+  - "Avatars for offline" downloads six pictures at once and only looks up handles with no URL (still one at a time). Pictures already in the cache aren't downloaded again.
+- **Consequences:**
+  - No proxy is needed on the phone for seed circles, so the offline download is bounded by image downloads (seconds), and it works while fxtwitter is down.
+  - A circle that changes its picture after the bake shows the monogram until the next bake (the old URL stops working). Accepted: one-time use.
+  - Public profile-picture URLs of public accounts are committed (fine under D4). Re-run the bake whenever the seed gains handles.
