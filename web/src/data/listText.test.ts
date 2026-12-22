@@ -205,6 +205,9 @@ describe('matching', () => {
 })
 
 describe('round trip over the real seed', () => {
+  // The receiving phone's candidates with no picks, so only the text decides My list
+  // (the seed's own group must list, D27, is covered in resolve.test.ts).
+  const blank = seed.map((t) => ({ ...t, picked: false, priority: 2 as const }))
   // Phone A: picks, priorities and ticks spread over every seed item, plus two hand-added ones.
   const phoneA = [
     ...seed.map((t, i) => ({
@@ -219,7 +222,7 @@ describe('round trip over the real seed', () => {
 
   it('My list: export, then import on a fresh phone with the candidates', () => {
     const text = exportText(phoneA, 'mine')
-    const r = apply(seed, text)
+    const r = apply(blank, text)
     expect(r.unread).toEqual([])
     expect(myList(r.result)).toEqual(myList(phoneA))
     expect(r.created.map((t) => t.name).sort()).toEqual(['Hand added', 'No code at all'])
@@ -227,21 +230,21 @@ describe('round trip over the real seed', () => {
 
   it('every seed item picked once is found by its line (no duplicates, no misses)', () => {
     const all = seed.map((t) => ({ ...t, picked: true }))
-    const r = apply(seed, exportText(all, 'mine'))
+    const r = apply(blank, exportText(all, 'mine'))
     expect(r.created).toEqual([])
     expect(r.unread).toEqual([])
     expect(r.result.filter((t) => t.picked)).toHaveLength(seed.length)
   })
 
   it('Everything for the day keeps Browse items out of My list', () => {
-    const r = apply(seed, exportText(phoneA, 'all'))
+    const r = apply(blank, exportText(phoneA, 'all'))
     expect(myList(r.result)).toEqual(myList(phoneA))
     expect(r.result.filter((t) => !t.picked).length).toBe(phoneA.filter((t) => !t.picked).length)
   })
 
   it('importing the same text twice changes nothing the second time', () => {
     const text = exportText(phoneA, 'mine')
-    const once = apply(seed, text).result
+    const once = apply(blank, text).result
     const twice = apply(once, text)
     expect(twice.added).toBe(0)
     expect(twice.created).toEqual([])
@@ -253,6 +256,6 @@ describe('round trip over the real seed', () => {
       .split('\n')
       .map((l) => (l ? `> ${l.replace(/ /g, '\u3000 ')}` : l))
       .join('\r\n')
-    expect(myList(apply(seed, text).result)).toEqual(myList(phoneA))
+    expect(myList(apply(blank, text).result)).toEqual(myList(phoneA))
   })
 })

@@ -105,8 +105,10 @@ describe('the C109 Day 3 seed', () => {
     expect(res.hall).toMatch(/^[EWS]\d$/)
     expect(res.xy).not.toBeNull()
   })
-  it('nothing starts picked and nothing is pre-ranked "must" (D10: users pick their own)', () => {
-    expect(seed.items.filter((i) => i.picked)).toEqual([])
-    expect(seed.items.filter((i) => i.priority === 1)).toEqual([])
+  it("starts only the group's must list picked, all as must (D10, D27)", () => {
+    const picked = seed.items.filter((i) => i.picked)
+    expect(picked).toHaveLength(352)
+    expect(picked.every((i) => i.priority === 1)).toBe(true)
+    expect(seed.items.filter((i) => i.priority === 1 && !i.picked)).toEqual([])
   })
 })
