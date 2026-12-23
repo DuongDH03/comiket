@@ -221,7 +221,7 @@ export function Guide({ open, onClose, startPage = 0 }: { open: boolean; onClose
               In My list, switch to <b>Route</b>: musts first, then the shortest way round. Each hall shows how far the walk is.
             </li>
             <li>
-              Know a space code? <b>+</b> adds it straight to My list.
+              Found someone on X? Tap <b>+</b> and paste their link: it fills in the name, picture and space if they posted one. A space code works too.
             </li>
           </ol>
         </>

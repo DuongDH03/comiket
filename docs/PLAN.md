@@ -1,14 +1,14 @@
 # Plan and progress
 
 ## Status
-- **Updated:** 2026-12-20 (evening)
+- **Updated:** 2026-12-23
 - **Phase:** P1 done and deployed (https://duongdh03.github.io/comiket/). Layouts traced for East, West 1/2 and the corporate booths (W3/W4/S3/S4); South 1/2 is hall-level only. P3-lite route order, P4-lite spot sharing, the 2.5D/3D map with the station walk (D19, D20, D23), the guide with "?" help, and the List's drag-to-star, pinned filters and plain-text list sharing (D24) are built and WebKit-verified.
 - **Data:** 549 Day 3 candidates (523 circles, 479 confirmed), after the X post pass (log (ap)). Block ス is in East 2 (D26).
 - **Next:**
-  - The owner tests on real phones (P1.11): installed app, Messenger copy/paste of spots and lists between two phones, drag-to-star, GPS, the guide.
+  - The owner tests on real phones (P1.11): installed app, the X link field's Paste button, Messenger copy/paste of spots and lists between two phones, drag-to-star, GPS, the guide.
   - Candidates for the last build days (owner picks): split the list between members (P4.1), smarter route order (P3.2: sell-out and timed items first), skip/sold-out re-plan (P3.3), budget, South 1/2 layout, build-time avatar URLs.
   - Freeze by 12/27; install and load on all 5 phones by 12/28.
-- **Deadline pressure:** C109 Day 3 is **Thu 12/31**, 11 days away.
+- **Deadline pressure:** C109 Day 3 is **Thu 12/31**, 8 days away.
 - **Blockers / owner input needed:**
   - Recheck items in [research/C109.md](research/C109.md) → "Recheck before the event" (`likely` circles, お品書き posts from 12/24).
 
@@ -66,6 +66,7 @@ Acceptance for the whole phase: on an iPhone in airplane mode, the installed app
     - One tap (☆) moves an item between them.
   - [x] Quick add in the app:
     - Type a space code (`木東コ-60b`) or booth number with a live parse preview ("→ East 1, block コ").
+    - [x] Or paste an X link: name, picture and space fill in when found (D28).
     - Or tap a hall or block on the map → "add here". **(not done yet: QuickAdd needs a prefilled "Where" prop)**
     - Name, priority and tags are optional at first and can be filled in later.
   - [x] Edit and delete items. Set priority (must, want, maybe) with one tap.
@@ -260,3 +261,4 @@ One line per session: date, what changed, anything migrating.
 - 2026-12-23 (aq): **The group's must list ships in the seed (D27).** 352 candidates start picked as Must (`GROUP_MUST`), so Load researched candidates restores the list after Delete everything. listText round-trip tests now start from an unpicked copy of the seed.
 - 2026-12-23 (ar): **Map: no more blank 4F.** Owner report: after ticking Got it in My list, the map's 4F looked empty. Cause (two agents: a WebKit repro and a code trace): the map's My list / All is the List's own setting, so in My list only picked items are drawn and no 4F item was picked; and switching floor while zoomed into East kept the view over East, where 4F has no halls. Now a floor switch brings that floor's halls into view when none are on screen, and an empty floor in My list shows "Nothing from My list on 4F" with Show all. Verified in WebKit (iPhone 13 light, SE dark).
 - 2026-12-23 (as): **A dot on More for updates.** An app update waiting (also after Later on the banner) and newer researched candidates than the phone's copy now put a pink dot on the More tab; More shows an "App update ready" row with Reload, and the candidates row says what's new ("3 new · 1 updated") with a primary Update (`ui/updates.ts`). WebKit-verified on iPhone 13 light and SE dark, including a simulated service-worker update. Also: the second かみしき account (@Kamishiki_d1) is linked on its entry.
+- 2026-12-23 (at): **Paste an X link to add someone (D28).** Add and Edit start with an X link field: a profile link, post link or @handle fills in the name, picture and space (from the post, X name or bio), and says so when the account is already listed. List search finds @handles and pasted links. A lone link or @handle is no longer misread as a space (`x.com/artist123` was t-123). 914 tests pass; verified in WebKit (iPhone 13 and SE, light and dark) with live lookups of a post and a profile, plus stubbed outage, offline and look-up-later runs. fxtwitter's profile lookup was down for part of the session; its post lookup was not. Not yet tried on a real phone.

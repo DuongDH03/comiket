@@ -27,6 +27,8 @@ import { IconPlus, IconSearch, IconStar } from '../ui/icons'
 import { ActionSheet, IconCheck, IconChevronDown, IconClipboard, IconClock, IconClose, IconEllipsis, IconFile, IconShare, IconSliders, IconSparkle, Sheet } from '../ui/Sheet'
 import './ListView.css'
 import { AddFromTextSheet, ShareListSheet } from './ListText'
+import { handlesOf } from '../data/avatars'
+import { parseXUrl } from '../data/xLink'
 import { QuickAdd } from './QuickAdd'
 import { autoScrollStep, beginStroke, createOverlay, indexAtY, moveStroke, strokeChanged, type Overlay, type Stroke } from './stroke'
 
@@ -201,7 +203,7 @@ export function ListView() {
     for (const t of dayTargets) {
       const display = resolved.get(t.id)?.display
       // The display code also without its dash, so "東コ60" finds 木東コ-60b.
-      const parts = [t.name, t.nameAlt, t.author, display, display?.replace(/-/g, ''), t.where, t.notes]
+      const parts = [t.name, t.nameAlt, t.author, display, display?.replace(/-/g, ''), t.where, t.notes, ...handlesOf(t).map((h) => `@${h}`)]
       m.set(t.id, fold(parts.filter(Boolean).join('\n')))
     }
     return m
@@ -223,7 +225,9 @@ export function ListView() {
 
   // Filter + sort + group (memoised; ~100 items).
   const { groups, done, shown } = useMemo(() => {
-    const q = fold(filters.q.trim())
+    // A pasted X link finds that account's items.
+    const link = parseXUrl(filters.q)
+    const q = fold(link?.handle ? `@${link.handle}` : filters.q.trim())
     const terms = q ? q.split(/\s+/) : []
     const kinds = filters.kinds.length ? new Set(filters.kinds) : null
     const rows: Row[] = []
@@ -711,7 +715,7 @@ export function ListView() {
               type="search"
               inputMode="search"
               enterKeyHint="search"
-              placeholder="Name or space code"
+              placeholder="Name, space code or @handle"
               aria-label="Search"
               value={filters.q}
               onChange={(e) => setFilters((f) => ({ ...f, q: e.target.value }))}
@@ -833,7 +837,7 @@ export function ListView() {
         open={menuOpen}
         onClose={() => setMenuOpen(false)}
         actions={[
-          { label: 'Add circle', detail: 'By space code, into My list', icon: <IconPlus />, onSelect: () => setAddOpen(true) },
+          { label: 'Add circle', detail: 'From an X link or space code', icon: <IconPlus />, onSelect: () => setAddOpen(true) },
           {
             label: 'Load candidates',
             detail: seed ? 'New ones arrive in Browse' : 'None bundled in this version',

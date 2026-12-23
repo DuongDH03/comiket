@@ -13,6 +13,8 @@ import { HallStamp } from '../ui/HallStamp'
 import { IconExternal, IconLocate, IconPin, IconStar } from '../ui/icons'
 import { ActionSheet, IconCheck, IconChevronRight, IconClose, IconEllipsis, IconPencil, IconTrash, IconUndo, Sheet } from '../ui/Sheet'
 import './ListView.css'
+import { handleOf } from '../data/avatars'
+import { linksWithX, parseXRef } from '../data/xLink'
 import { PrecisionTag, TargetForm, type FormValues } from './TargetForm'
 
 export function TargetSheet() {
@@ -63,8 +65,9 @@ function TargetSheetBody({ t, r, onClose }: { t: TargetItem; r: Resolved | undef
   const times = useMemo(() => [...t.times].sort((a, b) => a.start.localeCompare(b.start)), [t.times])
   const nextIdx = times.findIndex((x) => (x.end ?? x.start) >= now)
 
+  const xHandle = handleOf(t)
   const startEdit = () => {
-    setForm({ where: t.where ?? '', name: t.name, kind: t.kind, priority: t.priority, tags: [...t.tags], notes: t.notes })
+    setForm({ x: xHandle ? `@${xHandle}` : '', xHandle: null, where: t.where ?? '', name: t.name, kind: t.kind, priority: t.priority, tags: [...t.tags], notes: t.notes })
     setFormError(null)
     setEditing(true)
   }
@@ -73,6 +76,10 @@ function TargetSheetBody({ t, r, onClose }: { t: TargetItem; r: Resolved | undef
     const name = form.name.trim()
     if (!name) {
       setFormError('Name is required.')
+      return
+    }
+    if (form.x.trim() && !parseXRef(form.x)) {
+      setFormError("The X link can't be read. Fix it or clear it.")
       return
     }
     const where = form.where.trim() || null
@@ -85,6 +92,7 @@ function TargetSheetBody({ t, r, onClose }: { t: TargetItem; r: Resolved | undef
       priority: form.priority,
       tags: form.tags,
       notes: form.notes.trim(),
+      links: linksWithX(t.links, form.x, form.xHandle),
       day: parsed?.day ?? t.day,
     })
     if (!res.success) {

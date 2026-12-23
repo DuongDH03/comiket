@@ -38,16 +38,21 @@ export type Profile = {
   fails?: number
 }
 
-const RESERVED = new Set(['i', 'intent', 'share', 'home', 'search', 'hashtag', 'explore', 'settings', 'messages', 'notifications'])
+/** First path parts of x.com links that aren't accounts. */
+export const RESERVED = new Set(['i', 'intent', 'share', 'home', 'search', 'hashtag', 'explore', 'settings', 'messages', 'notifications'])
 
-/** First X/Twitter handle in the item's links, if any. */
-export function handleOf(item: Pick<TargetItem, 'links'>): string | null {
+/** Every X/Twitter handle in the item's links, in order. */
+export function handlesOf(item: Pick<TargetItem, 'links'>): string[] {
+  const out: string[] = []
   for (const l of item.links) {
     const m = l.match(/^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]{1,15})(?:[/?#]|$)/)
-    if (m && m[1] && !RESERVED.has(m[1].toLowerCase())) return m[1]
+    if (m && m[1] && !RESERVED.has(m[1].toLowerCase())) out.push(m[1])
   }
-  return null
+  return out
 }
+
+/** First X/Twitter handle in the item's links, if any. */
+export const handleOf = (item: Pick<TargetItem, 'links'>): string | null => handlesOf(item)[0] ?? null
 
 const PROFILE_IMG = /^https:\/\/pbs\.twimg\.com\/profile_images\/\d+\/[^/?#\s]+$/
 /** A real X profile picture URL (not X's login-wall banner, a default egg or a proxy). */
@@ -249,6 +254,14 @@ function load(handle: string) {
       if (p && Date.now() >= p.next) enqueue(handle)
       emit()
     })
+}
+
+/** Keep a profile the Add form just looked up (D28), so its avatar needs no second lookup. */
+export function rememberProfile(p: Profile) {
+  mem.set(p.handle, p)
+  // async wrapper: with IndexedDB blocked, set() throws right away
+  void (async () => set(p.handle, p, db))().catch(() => {})
+  emit()
 }
 
 /** Current knowledge about a handle; kicks off one (deduplicated) lookup when due. */

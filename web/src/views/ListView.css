@@ -691,6 +691,66 @@
   color: var(--ink-2);
 }
 
+/* X link: input + Paste, then who it is */
+.tf-xrow {
+  display: flex;
+  gap: 8px;
+}
+.tf-xrow > .input {
+  flex: 1;
+  min-width: 0;
+}
+.tf-xrow > .btn {
+  flex: none;
+  min-height: 48px;
+}
+.tf-xcard {
+  margin-top: 8px;
+  padding: 12px 14px;
+  border-radius: var(--r-card);
+  background: var(--surface-2);
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--ink);
+}
+.tf-xhead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tf-xwho {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.tf-xhandle {
+  display: block;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-2);
+}
+.tf-xnote {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.tf-xcard > .tf-xnote:first-child {
+  margin-top: 0;
+}
+.tf-xcode {
+  white-space: nowrap;
+  color: var(--ink);
+}
+.tf-xacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+.tf-xacts > .btn {
+  min-height: 44px;
+  padding: 0;
+  text-align: left;
+}
+
 /* live preview: a ticket that names the spot */
 .tf-preview {
   margin: -6px 0 20px;
@@ -1174,7 +1234,7 @@
 
 /* Quick Add: the typed spot is already a known item */
 .qadd-existing {
-  margin: 8px 0 4px;
+  margin: 8px 0 16px;
   padding: 12px 14px 4px;
   border-radius: var(--r-card);
   background: var(--accent-soft);

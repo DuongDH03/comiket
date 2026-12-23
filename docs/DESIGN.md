@@ -261,7 +261,8 @@ the avatar stays the loudest colour in a row.
 - **Space codes are shown without the weekday** (`東コ-60b`), because the app filters by day. Parsing still accepts `木東コ-60b`.
 - **Destructive text uses `--must-text`** (#C42A1C light) for AA. The dark segmented thumb uses `--seg-thumb`, so the selection reads as raised.
 - **All buttons use the 12 px control radius (`--r-ctl`)**, with no pill-shaped buttons. Chips stay pills.
-- **Quick Add detects an existing item at the same spot,** e.g. a researched candidate, and offers to ☆ it instead of creating a nameless duplicate.
+- **Quick Add detects an existing item at the same spot,** e.g. a researched candidate, and offers to ☆ it instead of creating a nameless duplicate. It does the same for an X account that's already listed.
+- **The add and edit forms start with an X link field (D28):** the input plus Paste (Clear once filled), then a quiet card with the picture, X name and @handle, and one line saying where the space was found. Failures say what to do next and never block saving. An X link pasted into Where moves to this field.
 - **The status bar is `default`,** with light and dark `theme-color` (#F3EDE2 / #15120F). The manifest colours match `--bg`.
 - **Avatars replace the priority dot in rows** (v3). The priority moved to the avatar's ring, so a row still shows priority at a glance without a separate dot.
 

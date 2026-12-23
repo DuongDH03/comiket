@@ -76,6 +76,8 @@ function takeDay(s: string, days: readonly EventDay[]) {
 
 export function parseWhere(input: string | null | undefined, days: readonly EventDay[] = []): ParsedWhere | null {
   if (!input) return null
+  // A lone link or @handle is not a space ("x.com/artist123" would read as t-123).
+  if (/^\s*(?:https?:\/\/\S+|(?:www\.|mobile\.)?(?:x|twitter)\.com\/\S*|@[A-Za-z0-9_]{1,15})\s*$/i.test(input)) return null
   let s = normalize(input)
   if (!s) return null
 

@@ -1,10 +1,12 @@
 // Quick add (P1.5): type a space code or booth number, see a live parse preview,
-// save straight into My list (hand-added items default to picked, D10).
+// save straight into My list (hand-added items default to picked, D10). Or paste an
+// X link and the form fills itself in (XField, D28).
 import { useMemo, useState } from 'react'
 import { uniqueId } from '../data/merge'
 import { resolveTarget } from '../data/resolve'
 import { TargetItem, formatIssues } from '../data/schemas'
 import { parseWhere } from '../data/spaceCode'
+import { hasHandle, linksWithX, parseXRef } from '../data/xLink'
 import { useApp } from '../store/store'
 import { HelpButton } from '../ui/HelpButton'
 import { IconStar } from '../ui/icons'
@@ -20,8 +22,9 @@ const FORM_ID = 'qadd-form'
 /** Mount only while open: the form state resets on every open. */
 export function QuickAdd({ onClose, onSaved }: Props) {
   const { state, event, model, resolved, upsertTarget, patchTarget } = useApp()
-  const [forceNew, setForceNew] = useState(false)
-  const [values, setValues] = useState<FormValues>({ where: '', name: '', kind: 'circle', priority: 2, tags: [], notes: '' })
+  /** The existing item the user chose to add next to. */
+  const [forceNewFor, setForceNewFor] = useState<string | null>(null)
+  const [values, setValues] = useState<FormValues>({ x: '', xHandle: null, where: '', name: '', kind: 'circle', priority: 2, tags: [], notes: '' })
   const [kindTouched, setKindTouched] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const ids = useMemo(() => new Set(state.targets.map((t) => t.id)), [state.targets])
@@ -34,9 +37,14 @@ export function QuickAdd({ onClose, onSaved }: Props) {
     return r.parsed && r.display ? r.display.replace(/^[月火水木金土日](?=[東西南])/, '') : null
   }, [values.where, model, state.layout])
 
+  const xRef = parseXRef(values.x)
+  const handle = xRef?.handle ?? values.xHandle
+
   // Is this spot already a known item (e.g. a researched candidate)? Adding a
   // nameless duplicate would lose its research, so offer to star that one.
   const existing = useMemo(() => {
+    const listed = handle ? state.targets.find((t) => (t.day == null || t.day === state.settings.day) && hasHandle(t, handle)) : undefined
+    if (listed) return listed
     const w = values.where.trim()
     if (!w) return null
     const r = resolveTarget(TargetItem.parse({ id: 'preview', kind: 'other', name: 'preview', where: w }), model, state.layout)
@@ -56,8 +64,9 @@ export function QuickAdd({ onClose, onSaved }: Props) {
         return !p.half || !q.half || p.half === q.half || q.half === 'ab' || p.half === 'ab'
       }) ?? null
     )
-  }, [values.where, model, state.layout, state.targets, state.settings.day, resolved])
-  const useExisting = existing && !forceNew
+  }, [values.where, model, state.layout, state.targets, state.settings.day, resolved, handle])
+  const useExisting = existing && forceNewFor !== existing.id
+  const sameAccount = !!existing && !!handle && hasHandle(existing, handle)
 
   const starExisting = () => {
     if (!existing) return
@@ -78,9 +87,13 @@ export function QuickAdd({ onClose, onSaved }: Props) {
   }
 
   const save = () => {
-    const name = values.name.trim() || codeName || values.where.trim()
+    if (values.x.trim() && !xRef) {
+      setError("The X link can't be read. Fix it or clear it.")
+      return
+    }
+    const name = values.name.trim() || (handle ? `@${handle}` : null) || codeName || values.where.trim()
     if (!name) {
-      setError('Type a space code or a name.')
+      setError('Paste an X link, or type a space code or a name.')
       return
     }
     const where = values.where.trim() || null
@@ -96,6 +109,7 @@ export function QuickAdd({ onClose, onSaved }: Props) {
       picked: true,
       tags: values.tags,
       notes: values.notes.trim(),
+      links: linksWithX([], values.x, values.xHandle),
     })
     if (!res.success) {
       setError(formatIssues(res.error).join('; '))
@@ -131,16 +145,16 @@ export function QuickAdd({ onClose, onSaved }: Props) {
           <div className="qadd-existing-head">
             <Avatar item={existing} size={34} />
             <div>
-            <strong>{existing.name}</strong> is already at this spot
+            <strong>{existing.name}</strong> is already {sameAccount ? 'listed' : 'at this spot'}
             <span className="qadd-existing-sub">{existing.picked ? ' · in My list' : ' · in Browse'}</span>
             </div>
           </div>
-          <button type="button" className="btn btn-plain qadd-existing-new" onClick={() => setForceNew(true)}>
+          <button type="button" className="btn btn-plain qadd-existing-new" onClick={() => setForceNewFor(existing.id)}>
             Add as a new item anyway
           </button>
         </div>
       )}
-      <TargetForm formId={FORM_ID} values={values} onChange={change} onSubmit={save} error={error} mode="add" namePlaceholder={codeName ?? undefined} />
+      <TargetForm formId={FORM_ID} values={values} onChange={change} onSubmit={save} error={error} mode="add" namePlaceholder={handle ? `@${handle}` : (codeName ?? undefined)} />
     </Sheet>
   )
 }

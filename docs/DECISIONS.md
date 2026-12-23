@@ -317,3 +317,13 @@ Format: context → decision → consequences. Newest at the bottom. Status is
 - **Decision:** `GROUP_MUST` in `tools/research/gen_c109_day3_seed.py` lists those ids; they start picked with priority Must. Every other candidate still starts in Browse.
 - **Consequences:** Load researched candidates puts the 352 straight into My list as Must on any phone, including after Delete everything. A phone that already has the candidates keeps its own picks when it loads them again (the merge keeps local picks, §5), so such a phone gets the list from Delete everything then Load, or from the text list. A later event goes back to D10 unless its seed gets its own list.
 
+## D28: Paste an X link to add someone (accepted, 2026-12-23; extends D10, D12, D21)
+- **Context:** people find new circles on X, but the Add form only took a space code and a name, with nowhere to put a link (so no picture either). fxtwitter's profile lookup worked at 11:50 on 2026-12-23 and answered "User not found" for every account ten minutes later, while its post lookup kept working. vxtwitter shows browsers a Cloudflare challenge.
+- **Decision:**
+  - The add and edit forms start with an **X link** field: a profile link, a post link or an @handle. `data/xLink.ts` looks it up through fxtwitter (only when the user enters or asks for it) and suggests a name, picture and space.
+  - The space is read from the pasted post, then the X name, then the bio. It must include the area (東/西/南) or a booth number. Text about another event (`C108`, コミティア) or a day outside this event is ignored.
+  - Found values fill empty fields only, and the form says where the space came from and to check it. Typed values are never overwritten; they get a Use button.
+  - A failed lookup is never reported as a missing account (only a suspension is final). The form suggests pasting one of their posts instead. The link always saves, and Edit has "Look up their name and space" for later.
+  - An account already in the list is offered instead of a duplicate. A link to someone else's post doesn't count as that item's account.
+- **Consequences:** the lookup needs a connection and a free service that has outages, so it is a convenience for the days before the event. No format change: the account and post go into `links`. The handle or post id is sent to fxtwitter, as avatars already do.
+

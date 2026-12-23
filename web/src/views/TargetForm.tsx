@@ -3,6 +3,7 @@
 // first with a big live parse preview (DATA_FORMAT §4); kind, tags and notes
 // sit under "More options" (collapsed when adding).
 import { useMemo, useState } from 'react'
+import { cleanXName, findSpace, parseXUrl } from '../data/xLink'
 import { resolveTarget, type Precision } from '../data/resolve'
 import { TargetItem, TargetKind, type Priority } from '../data/schemas'
 import { useApp } from '../store/store'
@@ -10,8 +11,13 @@ import { FILTER_TAGS, KIND_LABEL, PRIORITY_LABEL, hallEnglish } from '../ui/form
 import { HallStamp } from '../ui/HallStamp'
 import { IconCheck, IconChevronDown, IconWarn } from '../ui/Sheet'
 import './ListView.css'
+import { XField } from './XField'
 
 export type FormValues = {
+  /** X link or @handle as typed; saved into the item's links. */
+  x: string
+  /** Account behind a post link that doesn't name it (x.com/i/status/...), once looked up. */
+  xHandle: string | null
   where: string
   name: string
   kind: TargetKind
@@ -37,7 +43,19 @@ const PRIORITIES: Priority[] = [1, 2, 3]
 const KINDS = TargetKind.options
 
 export function TargetForm({ formId, values, onChange, onSubmit, error, mode = 'edit', namePlaceholder }: Props) {
+  const { event, state } = useApp()
   const set = <K extends keyof FormValues>(k: K, v: FormValues[K]) => onChange({ ...values, [k]: v })
+  // An X link pasted here belongs in the X field; a pasted X name ("せの@C109木曜東ウ33b")
+  // holds both the space and the name.
+  const changeWhere = (v: string) => {
+    if (parseXUrl(v)) return onChange({ ...values, x: v.trim(), xHandle: null, where: '' })
+    if (v.length - values.where.length > 3 && !values.name.trim()) {
+      const hit = findSpace(v, event, state.settings.day)
+      const name = hit ? cleanXName(v) : ''
+      if (hit && name) return onChange({ ...values, where: hit.where, name })
+    }
+    set('where', v)
+  }
   const tagOptions = useMemo(() => [...new Set<string>([...FILTER_TAGS, ...values.tags])], [values.tags])
   const [moreOpen, setMoreOpen] = useState(mode === 'edit')
   const moreSummary = [KIND_LABEL[values.kind], values.tags.length ? `${values.tags.length} tag${values.tags.length === 1 ? '' : 's'}` : null, values.notes.trim() ? 'notes' : null]
@@ -54,12 +72,17 @@ export function TargetForm({ formId, values, onChange, onSubmit, error, mode = '
         onSubmit()
       }}
     >
+      <XField values={values} onChange={onChange} />
+
       <label className="tf-field">
-        <span className="sh-cap">Where</span>
+        <span className="sh-cap">
+          Where
+          {mode === 'add' && <span className="tf-optional">Optional</span>}
+        </span>
         <input
           className="input tf-where"
           value={values.where}
-          onChange={(e) => set('where', e.target.value)}
+          onChange={(e) => changeWhere(e.target.value)}
           placeholder="木東コ-60b"
           autoComplete="off"
           autoCorrect="off"
