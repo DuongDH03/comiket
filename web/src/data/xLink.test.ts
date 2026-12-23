@@ -18,6 +18,11 @@ describe('parseXRef', () => {
     ['https://x.com/artist123', 'artist123', null],
     ['https://x.com/artist123?s=21&t=abc', 'artist123', null],
     ['twitter.com/Foo_1/', 'Foo_1', null],
+    // what the X app's share button adds
+    ['https://x.com/foo/?=11', 'foo', null],
+    ['https://x.com/foo?s=11', 'foo', null],
+    ['https://x.com/foo/?s=11&t=AbC-1_2', 'foo', null],
+    ['https://x.com/foo/status/1234567890/?s=46', 'foo', '1234567890'],
     ['https://mobile.twitter.com/Foo_1/status/1234567890?s=20', 'Foo_1', '1234567890'],
     ['見て https://x.com/foo/status/1234567890 すごい', 'foo', '1234567890'],
     ['https://x.com/i/status/1234567890', null, '1234567890'],
@@ -42,6 +47,8 @@ describe('findSpace', () => {
     ['せの@C109木曜東ウ33b', '木東ウ-33b', 3],
     ['mignon@3日目東ア05ab', '木東ア-05ab', 3],
     ['せの 12/31 東ウ-33b', '木東ウ-33b', 3],
+    ['40原@３日目西１ 【ひ18ab】', '木西ひ-18ab', 3],
+    ['せの 3日目 東3(ウ-33b)', '木東ウ-33b', 3],
     ['冬コミ(木)東3ホール ウ-33b', null, 3],
     ['木曜日 東地区 “ス”ブロック－14a', '木東ス-14a', 3],
     ['C109 東ウ33b', '東ウ-33b', null],
@@ -66,6 +73,8 @@ describe('cleanXName', () => {
     ['せの@C109木曜東ウ33b', 'せの'],
     ['mignon＠3日目東ア05ab', 'mignon'],
     ['せの【C109 木 東ウ33b】', 'せの'],
+    ['40原@３日目西１ 【ひ18ab】', '40原'],
+    ['せの 3日目西1【ひ18ab】', 'せの'],
     ['C109(木)東ウ33b せの', 'せの'],
     ['日向 夏木', '日向 夏木'],
     ['サークル(仮)', 'サークル(仮)'],
@@ -119,6 +128,12 @@ describe('accounts', () => {
     expect((await go('foo')).kind).toBe('failed')
     stub(() => [404, { code: 404, reason: 'suspended' }])
     expect((await go('foo')).kind).toBe('gone')
+  })
+  it('never sends the ?s=11 tail of a shared link to the lookup', async () => {
+    const asked: string[] = []
+    stub((u) => (asked.push(u), [200, fx]))
+    for (const l of ['https://x.com/foo', 'https://x.com/foo/?=11', 'https://x.com/foo?s=11']) await lookupX(parseXRef(l)!, new AbortController().signal)
+    expect(asked).toEqual(Array(3).fill('https://api.fxtwitter.com/foo'))
   })
   it('uses the account when the post is gone', async () => {
     stub((u) => (u.includes('/status/') ? [404, {}] : [200, fx]))

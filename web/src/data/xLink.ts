@@ -73,8 +73,9 @@ export type EventRef = { id: string; days: readonly EventDay[] }
 
 // 東ウ33b, 東3ホール ウ-33b, 東地区“ウ”ブロック-33b. The area is required: without
 // it any "A 12" in a sentence would look like a space.
-const Q = `["'“”‘’「」『』]?`
-const SPACE_SRC = `([東西南])\\s*(?:地区|館)?\\s*(?:([1-8])\\s*(?:ホール|館)?)?\\s*${Q}([ァ-ヶぁ-ゖA-Za-z])${Q}\\s*(?:ブロック)?\\s*[-ー]?\\s*(\\d{1,2})(?!\\d)\\s*(?:(ab|a|b)(?![A-Za-z]))?`
+// Brackets count as quotes: 3日目西1 【ひ18ab】 puts only the block and number inside.
+const Q = `["'“”‘’「」『』【】\\[\\]()〔〕]?`
+const SPACE_SRC = `([東西南])\\s*(?:地区|館)?\\s*(?:([1-8])\\s*(?:ホール|館)?)?\\s*${Q}([ァ-ヶぁ-ゖA-Za-z])${Q}\\s*(?:ブロック)?\\s*[-ー]?\\s*(\\d{1,2})(?!\\d)\\s*(?:(ab|a|b)(?![A-Za-z]))?(?:\\s*[】\\])〕])?`
 const BOOTH_SRC = `(?:企業(?:ブース)?|No\\.?)\\s*[#:]?\\s*(\\d{4})(?!\\d)`
 const TAG_SRC = 'C(\\d{2,3})(?!\\d)'
 const DAY_SRC = '[1-9]\\s*日目|day\\s*-?[1-9](?!\\d)|\\d{1,2}\\s*[/月]\\s*\\d{1,2}日?|\\d{1,2}日(?!目)|[月火水木金土日]曜日?|\\([月火水木金土日]\\)'
