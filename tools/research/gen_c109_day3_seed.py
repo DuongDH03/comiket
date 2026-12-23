@@ -8,7 +8,7 @@ def add(id, kind, name, where, *, nameAlt=None, author=None, hall=None, priority
     items.append({
         "id": id, "kind": kind, "name": name, "nameAlt": nameAlt, "author": author,
         "day": 3, "where": where, "hall": hall, "priority": priority,
-        # D10: seed items are browse-only candidates; users pick their own (except GROUP_MUST, D27)
+        # D10: seed items are browse-only candidates; users pick their own (except GROUP_MUST, D27, and GROUP_ADDED, D29)
         "picked": False, "tags": list(tags),
         "times": list(times), "notes": notes, "links": list(links), "budgetYen": None,
         "status": "todo", "assignee": None,
@@ -1818,6 +1818,31 @@ for it in items:
     if it["id"] in CHECKED:
         it["source"]["checkedOn"] = CHECKED[it["id"]]
 
+# ---- Circles the group added by hand (its full list, 2026-12-23, D29) ----
+# (id, name, where, handle, own X text giving the space, extra tags)
+# No own text = the space is only in the group's list so far, so it is unverified.
+GROUP_ADDED = [
+ ("iyapan40", "40原", "西ひ18ab", "iyapan40", "40原@３日目西１ 【ひ18ab】", ()),
+ ("higashigate", "ひがしもん", "東カ13a", "higashigate", "🔞ひがしもん C109三日目東1カ‐13a", ("adult",)),
+ ("morimiva", "森宮缶", "東ス34b", "morimiva", "森宮缶🔞3日目東ス34b", ("adult",)),
+ ("onkyu99", "オンキュウ", "東ト50ab", "onkyu99", None, ("adult",)),
+ ("ed-su31a", "ED", "東ス31a", None, None, ("adult",)),
+ ("tsuzuri-su32a", "綴り", "東ス32a", None, None, ()),
+ ("maejima-te20a", "前島 龍", "東テ20a", None, None, ("adult",)),
+ ("akadashi-m01b", "赤だし", "東M01b", None, None, ()),
+]
+for sid, name, where, handle, own, tags in GROUP_ADDED:
+    links = [f"https://x.com/{handle}"] if handle else []
+    if own:
+        notes = f"X display name via api.fxtwitter.com on 2026-12-23. Circle name unknown; pen name used. Own X: 「{own}」"
+    elif handle:
+        notes = "Space from the group's own list (2026-12-23); the X profile doesn't show it. Check before going."
+    else:
+        notes = "Space from the group's own list (2026-12-23); no public source found yet. Check before going."
+    add("circle-" + sid, "circle", name, where, author=name, tags=tags, notes=notes, links=links,
+        conf="confirmed" if own else "unverified")
+    items[-1]["source"]["checkedOn"] = "2026-12-23"
+
 # The group's own C109 Day 3 must list (owner's call, D27): these start in My list as Must
 # for everyone who loads the candidates. Everything else stays a browse-only candidate (D10).
 GROUP_MUST = [
@@ -2180,6 +2205,11 @@ for it in items:
     if it["id"] in GROUP_MUST:
         it["picked"] = True
         it["priority"] = 1
+# The circles the group added by hand start in My list as Want (D29).
+for it in items:
+    if it["id"] in {"circle-" + g[0] for g in GROUP_ADDED}:
+        it["picked"] = True
+        it["priority"] = 2
 
 ids = [i["id"] for i in items]
 assert len(ids) == len(set(ids)), "duplicate ids"

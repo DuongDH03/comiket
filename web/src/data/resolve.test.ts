@@ -90,9 +90,9 @@ describe('resolveTarget: hall via the official C109 block index', () => {
 
 describe('the C109 Day 3 seed', () => {
   const seed = TargetsFile.parse(seedJson)
-  it('has 549 items with unique ids', () => {
-    expect(seed.items).toHaveLength(549)
-    expect(new Set(seed.items.map((i) => i.id)).size).toBe(549)
+  it('has 557 items with unique ids', () => {
+    expect(seed.items).toHaveLength(557)
+    expect(new Set(seed.items.map((i) => i.id)).size).toBe(557)
   })
   it.each(seed.items.map((i) => [i.id, i] as const))('%s resolves to a hall without warnings', (_id, it_) => {
     const res = resolveTarget(it_, model)
@@ -105,10 +105,11 @@ describe('the C109 Day 3 seed', () => {
     expect(res.hall).toMatch(/^[EWS]\d$/)
     expect(res.xy).not.toBeNull()
   })
-  it("starts only the group's must list picked, all as must (D10, D27)", () => {
+  it("starts only the group's own list picked: 352 must, 8 want (D10, D27, D29)", () => {
     const picked = seed.items.filter((i) => i.picked)
-    expect(picked).toHaveLength(352)
-    expect(picked.every((i) => i.priority === 1)).toBe(true)
+    expect(picked.filter((i) => i.priority === 1)).toHaveLength(352)
+    expect(picked.filter((i) => i.priority === 2)).toHaveLength(8)
+    expect(picked).toHaveLength(360)
     expect(seed.items.filter((i) => i.priority === 1 && !i.picked)).toEqual([])
   })
 })

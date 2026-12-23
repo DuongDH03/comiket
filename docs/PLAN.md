@@ -3,13 +3,14 @@
 ## Status
 - **Updated:** 2026-12-23
 - **Phase:** P1 done and deployed (https://duongdh03.github.io/comiket/). Layouts traced for East, West 1/2 and the corporate booths (W3/W4/S3/S4); South 1/2 is hall-level only. P3-lite route order, P4-lite spot sharing, the 2.5D/3D map with the station walk (D19, D20, D23), the guide with "?" help, and the List's drag-to-star, pinned filters and plain-text list sharing (D24) are built and WebKit-verified.
-- **Data:** 549 Day 3 candidates (523 circles, 479 confirmed), after the X post pass (log (ap)). Block ス is in East 2 (D26).
+- **Data:** 557 Day 3 candidates (531 circles, 482 confirmed), matching the owner's full list (log (av)). Block ス is in East 2 (D26).
 - **Next:**
   - The owner tests on real phones (P1.11): installed app, the X link field's Paste button, Messenger copy/paste of spots and lists between two phones, drag-to-star, GPS, the guide.
   - Candidates for the last build days (owner picks): split the list between members (P4.1), smarter route order (P3.2: sell-out and timed items first), skip/sold-out re-plan (P3.3), budget, South 1/2 layout, build-time avatar URLs.
   - Freeze by 12/27; install and load on all 5 phones by 12/28.
 - **Deadline pressure:** C109 Day 3 is **Thu 12/31**, 8 days away.
 - **Blockers / owner input needed:**
+  - X links for 4 circles whose seat has no public source yet: ED (東ス31a), 綴り (東ス32a), 前島 龍 (東テ20a), 赤だし (東M01b).
   - Recheck items in [research/C109.md](research/C109.md) → "Recheck before the event" (`likely` circles, お品書き posts from 12/24).
 
 ## Timeline (proposal)
@@ -263,3 +264,4 @@ One line per session: date, what changed, anything migrating.
 - 2026-12-23 (as): **A dot on More for updates.** An app update waiting (also after Later on the banner) and newer researched candidates than the phone's copy now put a pink dot on the More tab; More shows an "App update ready" row with Reload, and the candidates row says what's new ("3 new · 1 updated") with a primary Update (`ui/updates.ts`). WebKit-verified on iPhone 13 light and SE dark, including a simulated service-worker update. Also: the second かみしき account (@Kamishiki_d1) is linked on its entry.
 - 2026-12-23 (at): **Paste an X link to add someone (D28).** Add and Edit start with an X link field: a profile link, post link or @handle fills in the name, picture and space (from the post, X name or bio), and says so when the account is already listed. List search finds @handles and pasted links. A lone link or @handle is no longer misread as a space (`x.com/artist123` was t-123). 914 tests pass; verified in WebKit (iPhone 13 and SE, light and dark) with live lookups of a post and a profile, plus stubbed outage, offline and look-up-later runs. fxtwitter's profile lookup was down for part of the session; its post lookup was not. Not yet tried on a real phone.
 - 2026-12-23 (au): **X link: a space in brackets is read.** `40原@３日目西１ 【ひ18ab】` (@iyapan40) gave no space, because the pattern stopped at a bracket between the hall and the block letter. Brackets there are now accepted, giving 木西ひ-18ab. 923 tests pass.
+- 2026-12-23 (av): **The owner's full list ships to everyone (D29).** Compared all 557 lines with the seed: 352 Must and every seat already matched; 8 hand-added circles were new and now start as Want. 3 seats are confirmed from X profiles (40原, ひがしもん, 森宮缶); 5 are unverified. Avatars baked for the 4 with a known account.

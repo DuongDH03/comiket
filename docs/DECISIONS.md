@@ -327,3 +327,7 @@ Format: context → decision → consequences. Newest at the bottom. Status is
   - An account already in the list is offered instead of a duplicate. A link to someone else's post doesn't count as that item's account.
 - **Consequences:** the lookup needs a connection and a free service that has outages, so it is a convenience for the days before the event. No format change: the account and post go into `links`. The handle or post id is sent to fxtwitter, as avatars already do.
 
+## D29: Circles the group added by hand ship in the seed as Want (accepted, 2026-12-23; extends D27)
+- **Context:** the owner sent their full Day 3 list (557 lines) so that everyone gets the same one. It matched the seed (same 352 Must, same seats) plus 8 circles added by hand as Want.
+- **Decision:** those 8 are `GROUP_ADDED` in `tools/research/gen_c109_day3_seed.py` and start picked as Want. A seat seen on the circle's own X profile is `confirmed`. A seat known only from the group's list is `unverified`, and its note says to check it.
+- **Consequences:** the merge matches on id, and hand-added items have their own ids, so a phone where these were added by hand shows them twice until the hand-added copies are deleted. Phones that already have the candidates get the 8 as Want and keep their other picks (D27).

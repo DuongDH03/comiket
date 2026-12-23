@@ -16572,6 +16572,224 @@
      "https://x.com/yugudora460/status/2118615577245983139"
     ]
    }
+  },
+  {
+   "id": "circle-iyapan40",
+   "kind": "circle",
+   "name": "40原",
+   "nameAlt": null,
+   "author": "40原",
+   "day": 3,
+   "where": "西ひ18ab",
+   "hall": null,
+   "priority": 2,
+   "picked": true,
+   "tags": [],
+   "times": [],
+   "notes": "X display name via api.fxtwitter.com on 2026-12-23. Circle name unknown; pen name used. Own X: 「40原@３日目西１ 【ひ18ab】」",
+   "links": [
+    "https://x.com/iyapan40"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://x.com/iyapan40"
+    ]
+   }
+  },
+  {
+   "id": "circle-higashigate",
+   "kind": "circle",
+   "name": "ひがしもん",
+   "nameAlt": null,
+   "author": "ひがしもん",
+   "day": 3,
+   "where": "東カ13a",
+   "hall": null,
+   "priority": 2,
+   "picked": true,
+   "tags": [
+    "adult"
+   ],
+   "times": [],
+   "notes": "X display name via api.fxtwitter.com on 2026-12-23. Circle name unknown; pen name used. Own X: 「🔞ひがしもん C109三日目東1カ‐13a」",
+   "links": [
+    "https://x.com/higashigate"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://x.com/higashigate"
+    ]
+   }
+  },
+  {
+   "id": "circle-morimiva",
+   "kind": "circle",
+   "name": "森宮缶",
+   "nameAlt": null,
+   "author": "森宮缶",
+   "day": 3,
+   "where": "東ス34b",
+   "hall": null,
+   "priority": 2,
+   "picked": true,
+   "tags": [
+    "adult"
+   ],
+   "times": [],
+   "notes": "X display name via api.fxtwitter.com on 2026-12-23. Circle name unknown; pen name used. Own X: 「森宮缶🔞3日目東ス34b」",
+   "links": [
+    "https://x.com/morimiva"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "confirmed",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://x.com/morimiva"
+    ]
+   }
+  },
+  {
+   "id": "circle-onkyu99",
+   "kind": "circle",
+   "name": "オンキュウ",
+   "nameAlt": null,
+   "author": "オンキュウ",
+   "day": 3,
+   "where": "東ト50ab",
+   "hall": null,
+   "priority": 2,
+   "picked": true,
+   "tags": [
+    "adult"
+   ],
+   "times": [],
+   "notes": "Space from the group's own list (2026-12-23); the X profile doesn't show it. Check before going.",
+   "links": [
+    "https://x.com/onkyu99"
+   ],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "unverified",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://x.com/onkyu99"
+    ]
+   }
+  },
+  {
+   "id": "circle-ed-su31a",
+   "kind": "circle",
+   "name": "ED",
+   "nameAlt": null,
+   "author": "ED",
+   "day": 3,
+   "where": "東ス31a",
+   "hall": null,
+   "priority": 2,
+   "picked": true,
+   "tags": [
+    "adult"
+   ],
+   "times": [],
+   "notes": "Space from the group's own list (2026-12-23); no public source found yet. Check before going.",
+   "links": [],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "unverified",
+    "checkedOn": "2026-12-23",
+    "urls": []
+   }
+  },
+  {
+   "id": "circle-tsuzuri-su32a",
+   "kind": "circle",
+   "name": "綴り",
+   "nameAlt": null,
+   "author": "綴り",
+   "day": 3,
+   "where": "東ス32a",
+   "hall": null,
+   "priority": 2,
+   "picked": true,
+   "tags": [],
+   "times": [],
+   "notes": "Space from the group's own list (2026-12-23); no public source found yet. Check before going.",
+   "links": [],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "unverified",
+    "checkedOn": "2026-12-23",
+    "urls": []
+   }
+  },
+  {
+   "id": "circle-maejima-te20a",
+   "kind": "circle",
+   "name": "前島 龍",
+   "nameAlt": null,
+   "author": "前島 龍",
+   "day": 3,
+   "where": "東テ20a",
+   "hall": null,
+   "priority": 2,
+   "picked": true,
+   "tags": [
+    "adult"
+   ],
+   "times": [],
+   "notes": "Space from the group's own list (2026-12-23); no public source found yet. Check before going.",
+   "links": [],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "unverified",
+    "checkedOn": "2026-12-23",
+    "urls": []
+   }
+  },
+  {
+   "id": "circle-akadashi-m01b",
+   "kind": "circle",
+   "name": "赤だし",
+   "nameAlt": null,
+   "author": "赤だし",
+   "day": 3,
+   "where": "東M01b",
+   "hall": null,
+   "priority": 2,
+   "picked": true,
+   "tags": [],
+   "times": [],
+   "notes": "Space from the group's own list (2026-12-23); no public source found yet. Check before going.",
+   "links": [],
+   "budgetYen": null,
+   "status": "todo",
+   "assignee": null,
+   "source": {
+    "confidence": "unverified",
+    "checkedOn": "2026-12-23",
+    "urls": []
+   }
   }
  ]
 }
