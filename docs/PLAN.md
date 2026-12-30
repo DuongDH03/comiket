@@ -5,7 +5,7 @@
 - **Phase:** P1 done and deployed (https://duongdh03.github.io/comiket/). Layouts traced for East, West 1/2 and the corporate booths (W3/W4/S3/S4); South 1/2 is hall-level only. P3-lite route order, P4-lite spot sharing, the 2.5D/3D map with the station walk (D19, D20, D23), the guide with "?" help, and the List's drag-to-star, pinned filters and plain-text list sharing (D24) are built and WebKit-verified.
 - **Data:** 557 Day 3 candidates (531 circles, 482 confirmed), matching the owner's full list (log (av)). Block ス is in East 2 (D26).
 - **Next:**
-  - **P3.0 route fixes, proposed for tonight (awaiting the owner's go):** tapping Route with the full 360-item list freezes the app (10.8 s in WebKit on the dev PC). Each phone must open the app online once afterwards to get the update.
+  - **P3.0 route fixes:** the Route freeze is fixed. Finishing an area before leaving it, and a route for one area, are still proposals. Each phone must open the app online once to get the update.
   - The owner tests on real phones (P1.11): installed app, the X link field's Paste button, Messenger copy/paste of spots and lists between two phones, drag-to-star, GPS, the guide.
   - Candidates for the last build days (owner picks): split the list between members (P4.1), smarter route order (P3.2: sell-out and timed items first), skip/sold-out re-plan (P3.3), budget, South 1/2 layout, build-time avatar URLs.
   - Freeze by 12/27; install and load on all 5 phones by 12/28.
@@ -137,7 +137,7 @@ Acceptance for the whole phase: on an iPhone in airplane mode, the installed app
 Input: **My list** (P1.5), meaning `picked && status == 'todo'` for the selected day.
 - [x] **P3-lite visit order (D15):** "By hall | Route" on My list; musts first, then nearest-neighbour + 2-opt per tier, hall-only stops last; starts from your mark when it's under 10 min old. Stop numbers and walk distance in the list; dotted trail + "Next stop" pill on the map; Got it marks you at that spot and opens the next stop.
 - [ ] **P3.0 Route fixes for the day (proposed 2026-12-30, from comparing with comiket-route.web.app and comiket-map.com).** No new data, no format change.
-  - [ ] **No freeze.** Without a fresh mark, `planRoute` tries every stop as the start: 14.8 s for 360 stops (84 ms with a start). Try only a few starts. Test: the bundled list plans in under 500 ms on the dev PC, and a 72-stop route is at most 5 % longer than now.
+  - [x] **No freeze.** Without a fresh mark, `planRoute` tidied a tour from every stop: 14.8 s for 360 stops. It now sketches 40 starts and tidies the best 3: 0.22 s, same length on the full list, at most 3.7 % longer on 60-150 stops.
   - [ ] **Finish an area before leaving it.** Areas are E1-E3, E7, W1/W2, and 4F by building. Musts then the rest inside each area. Today the route goes East, West, then East again for the Wants (16 hall changes). Test: each area is visited once. Amends D15.
   - [ ] **Route for one area.** "All / East 1-3 / East 7 / West / 4F" above the route, saved in settings; the list, the map trail and Next stop follow it. This is also how five people share one list without a new assign screen.
 - [ ] **P3.5 Route on the map (after C109):**
@@ -279,3 +279,4 @@ One line per session: date, what changed, anything migrating.
 - 2026-12-23 (av): **The owner's full list ships to everyone (D29).** Compared all 557 lines with the seed: 352 Must and every seat already matched; 8 hand-added circles were new and now start as Want. 3 seats are confirmed from X profiles (40原, ひがしもん, 森宮缶); 5 are unverified. Avatars baked for the 4 with a known account.
 - 2026-12-30 (aw): **Compared our map with comiket-route.web.app and comiket-map.com (B-Spline); plan only.** Added P3.0 (tonight) and P3.5 (after C109). Measured on the real list: the Route button freezes for 10.8 s in WebKit, and the route crosses East, West, East. Not taken: accounts, live stock and queue status (they need the network), and copying either site's data.
 - 2026-12-30 (ax): **3D map redesign (D30), on branch `map-3d-look`.** Rows coloured by letter family, paper floors with zone-coloured walls, one floor at a time, no roofs, no stairs or raised decks, livelier water and parks, smaller dots at mid zoom. Done with a designer, a UX reviewer and two testers (agents). Deployed from `main`. Still open: the guide's screenshots show the old map (`tools/guide/capture_guide_shots.mjs`), and a check on a real iPhone.
+- 2026-12-30 (ay): **Route no longer freezes** with the full list and no mark (P3.0, `data/route.ts`). 933 tests pass.

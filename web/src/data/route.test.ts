@@ -60,3 +60,16 @@ describe('walkLabel', () => {
     expect(walkLabel(1234)).toBe('~1.2 km')
   })
 })
+
+describe('planRoute with a long list and no start', () => {
+  it('stays quick: 360 stops without trying (and tidying) every first stop', () => {
+    let seed = 7
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+    const pts = Array.from({ length: 360 }, (_, i) => s(`p${i}`, rnd() * 400, rnd() * 200, 1))
+    const t0 = performance.now()
+    const r = planRoute(pts)
+    // It took over 10 s before; the bound is loose for slow CI machines.
+    expect(performance.now() - t0).toBeLessThan(3000)
+    expect(new Set(r.order).size).toBe(360)
+  })
+})

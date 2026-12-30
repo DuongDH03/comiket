@@ -183,7 +183,7 @@ Format: context → decision → consequences. Newest at the bottom. Status is
 - **Decision:**
   - Route over My list's to-do items for the day, in three tiers: Musts, then the rest, then hall-only (approximate) stops. Each tier is a nearest-neighbour tour, tidied with 2-opt, continuing from the end of the previous tier.
   - Cost is straight-line metres plus 120 m per floor change. Input is sorted by id, so the same list always gives the same route.
-  - Start from your mark when it's under 10 minutes old (the same window as the status pill). Without one, the shortest open path picks its own start.
+  - Start from your mark when it's under 10 minutes old (the same window as the status pill). Without one, the shortest open path picks its own start. Long lists (over 40 stops) sketch a spread of starts and tidy only the best three (2026-12-30).
   - Ticking Got it (list, peek card or sheet) marks you at that spot. So the route re-plans from where you are, and the order doesn't flip after a tick.
 - **Consequences:** it ignores walls and doors, so a leg across a hall wall is underestimated. The order is good for sweeping a hall and fine between halls. P3.1 replaces the cost function, not the UI.
 

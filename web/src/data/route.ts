@@ -91,14 +91,27 @@ function twoOpt(pts: Stop[], tour: number[], start: Start | null): number[] {
   return t
 }
 
+/** Without a start: first stops to sketch a tour from, and how many of those tours to tidy with 2-opt. */
+const MAX_SKETCHES = 40
+const MAX_TIDIED = 3
+
 function tier(pts: Stop[], start: Start | null): number[] {
   if (pts.length === 0) return []
   if (start) return twoOpt(pts, nearestTour(pts, start), start)
-  // No start: try every stop as the first one, keep the shortest (n ≤ ~150).
+  // No start: sketch a tour from a spread of first stops, and tidy only the
+  // shortest few. (Tidying one from every stop froze the app for 10 s or more
+  // with 360 stops.) Short lists still try them all.
+  const step = Math.max(1, pts.length / MAX_SKETCHES)
+  const sketches: { t: number[]; l: number }[] = []
+  for (let k = 0; k < pts.length; k += step) {
+    const t = nearestTour(pts, Math.floor(k))
+    sketches.push({ t, l: tourLength(pts, t, null) })
+  }
+  sketches.sort((a, b) => a.l - b.l)
   let best: number[] = []
   let bl = Infinity
-  for (let s = 0; s < pts.length; s++) {
-    const t = twoOpt(pts, nearestTour(pts, s), null)
+  for (const { t: sketch } of pts.length <= MAX_SKETCHES ? sketches : sketches.slice(0, MAX_TIDIED)) {
+    const t = twoOpt(pts, sketch, null)
     const l = tourLength(pts, t, null)
     if (l < bl - 1e-6) {
       bl = l
