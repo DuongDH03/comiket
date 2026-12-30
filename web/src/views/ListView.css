@@ -10,9 +10,12 @@
   --lv-sticky-h: var(--lv-sticky-full);
   position: relative;
   height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 .lv-scroll {
-  height: 100%;
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
   overscroll-behavior: contain;
@@ -248,11 +251,101 @@
 }
 
 /* Inside the pinned stack: bleeds to the screen edges for horizontal scroll; the
-   5 px padding keeps each chip's 44 px hit area inside the scroll box. */
-.lv-chips {
+   5 px padding keeps each chip's 44 px hit area inside the scroll box. Select sits
+   after the chips, outside their scroll, so it is always in reach. */
+.lv-toolrow {
   flex: none;
+  display: flex;
+  align-items: center;
+  height: 44px;
   margin: -4px -16px 0;
+}
+.lv-chips {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
   padding: 5px 16px;
+}
+.lv-select {
+  flex: none;
+  height: 44px;
+  padding: 0 16px 0 8px;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.lv-select > span {
+  display: grid;
+  place-items: center;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: var(--r-ctl);
+  background: var(--accent-soft);
+  transition: transform 0.12s var(--ease-out);
+}
+.lv-select:active > span {
+  transform: scale(0.95);
+}
+/* Select mode: the chips give way to "Select all" and the count */
+.lv-selbar {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.lv-selall {
+  flex: none;
+  height: 44px;
+  padding: 0 8px 0 16px;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.lv-selall:disabled {
+  opacity: 0.4;
+}
+.lv-selcount {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-size: 15px;
+  line-height: 18px;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+/* Actions for the selection. In the flow between the list and the tab bar, so it
+   covers no row and the drag's auto-scroll zone ends above it. */
+.lv-actionbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px 6px;
+  background: var(--bg);
+  border-top: 1px solid var(--hairline-strong);
+}
+.lv-actionbar > .btn {
+  flex: 1;
+  min-height: 50px;
+  margin-bottom: 3px;
+}
+.lv-actionbar > .btn-primary {
+  flex: 2;
+}
+/* a toast from just before stays above the action bar (8 + 53 + 6 + 1) */
+.is-selecting > .toast {
+  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 80px);
 }
 .lv-chips .chip svg {
   flex: none;
@@ -404,7 +497,7 @@
   column-gap: 12px;
   row-gap: 1px;
   align-content: center;
-  padding: 10px 0 10px 14px;
+  padding: 10px 14px;
   border: 0;
   background: none;
   color: inherit;
@@ -413,6 +506,13 @@
 }
 .lv-row:has(.lv-main:active) {
   background: var(--surface-2);
+}
+/* a trailing ☆ or circle brings its own space */
+.lv-main:not(:last-child) {
+  padding-right: 0;
+}
+.lv-row.is-selected {
+  background: var(--accent-soft);
 }
 /* avatar with the priority as its ring: Must = red, Want = yellow, Maybe = none */
 .lv-av {
@@ -505,10 +605,19 @@
   color: var(--warn);
 }
 .lv-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
   font-family: var(--font-display);
   font-size: 13px;
   font-weight: 700;
   color: var(--ink-2);
+}
+.is-got .lv-status {
+  color: var(--done-text);
+}
+.is-soldout .lv-status {
+  color: var(--must-text);
 }
 .lv-row.is-done .lv-name {
   color: var(--ink-2);
@@ -582,41 +691,21 @@
 .lv-star[data-pop]::after {
   animation: burst 0.5s ease-out;
 }
-.lv-check-ring {
-  width: 30px;
-  height: 30px;
+.lv-pick-ring {
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  border: 2.5px solid var(--hairline-strong);
+  border: 2px solid var(--ink-3);
   display: grid;
   place-items: center;
-  color: var(--surface);
+  color: var(--on-accent);
   transition:
-    background-color 0.15s,
-    border-color 0.15s,
-    transform 0.15s var(--ease-out);
+    background-color 0.12s,
+    border-color 0.12s;
 }
-.lv-check:active .lv-check-ring {
-  transform: scale(0.86) rotate(-8deg);
-  border-color: var(--done);
-  background: color-mix(in srgb, var(--done) 18%, transparent);
-}
-.is-got .lv-check-ring {
-  background: var(--done);
-  border-color: var(--done);
-}
-.is-soldout .lv-check-ring {
-  background: var(--must);
-  border-color: var(--must);
-}
-.is-skipped .lv-check-ring {
-  background: var(--ink-3);
-  border-color: var(--ink-3);
-}
-.lv-check-dash {
-  width: 10px;
-  height: 3px;
-  border-radius: 2px;
-  background: currentColor;
+.is-selected .lv-pick-ring {
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 /* ---- empty state: riso illustration + one action ---- */

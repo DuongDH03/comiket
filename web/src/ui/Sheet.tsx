@@ -82,7 +82,8 @@ function useModal(open: boolean, onClose: () => void) {
     // Inputs scroll into view once the keyboard has opened.
     const onFocusIn = (e: FocusEvent) => {
       const el = e.target as HTMLElement | null
-      if (!el || !el.matches('input:not([type=file]), textarea, select')) return
+      // Not <select>: its picker covers nothing, and scrolling would close it.
+      if (!el || !el.matches('input:not([type=file]), textarea')) return
       setTimeout(() => el.scrollIntoView({ block: 'center', behavior: 'smooth' }), 280)
     }
     const p = panel.current

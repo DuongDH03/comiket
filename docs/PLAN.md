@@ -6,7 +6,8 @@
 - **Data:** 557 Day 3 candidates (531 circles, 482 confirmed), matching the owner's full list (log (av)). Block ス is in East 2 (D26).
 - **Next:**
   - **P3.0 route fixes:** the Route freeze is fixed. Finishing an area before leaving it, and a route for one area, are still proposals. Each phone must open the app online once to get the update.
-  - The owner tests on real phones (P1.11): installed app, the X link field's Paste button, Messenger copy/paste of spots and lists between two phones, drag-to-star, GPS, the guide.
+  - **Owner to decide:** while typing in the Add form, the Add button rides up above the keyboard. Hiding it until the keyboard closes was tried and left out; no change asked for yet.
+  - The owner tests on real phones (P1.11): installed app, the Add form's dropdowns and keyboard, dragging in Select mode, the X link field's Paste button, Messenger copy/paste of spots and lists between two phones, drag-to-star, GPS, the guide.
   - Candidates for the last build days (owner picks): split the list between members (P4.1), smarter route order (P3.2: sell-out and timed items first), skip/sold-out re-plan (P3.3), budget, South 1/2 layout, build-time avatar URLs.
   - Freeze by 12/27; install and load on all 5 phones by 12/28.
 - **Deadline pressure:** C109 Day 3 is **Thu 12/31**, tomorrow.
@@ -280,3 +281,4 @@ One line per session: date, what changed, anything migrating.
 - 2026-12-30 (aw): **Compared our map with comiket-route.web.app and comiket-map.com (B-Spline); plan only.** Added P3.0 (tonight) and P3.5 (after C109). Measured on the real list: the Route button freezes for 10.8 s in WebKit, and the route crosses East, West, East. Not taken: accounts, live stock and queue status (they need the network), and copying either site's data.
 - 2026-12-30 (ax): **3D map redesign (D30), on branch `map-3d-look`.** Rows coloured by letter family, paper floors with zone-coloured walls, one floor at a time, no roofs, no stairs or raised decks, livelier water and parks, smaller dots at mid zoom. Done with a designer, a UX reviewer and two testers (agents). Deployed from `main`. Still open: the guide's screenshots show the old map (`tools/guide/capture_guide_shots.mjs`), and a check on a real iPhone.
 - 2026-12-30 (ay): **Route no longer freezes** with the full list and no mark (P3.0, `data/route.ts`). 933 tests pass.
+- 2026-12-30 (az): **Safer adds, Select mode, guide for friends and 3D (D31).** Enter no longer saves in the add and edit forms; a location is required and chosen with Day / Zone / Row dropdowns plus a number. My list has no tick boxes: a pinned Select button, then Got it or To do with Undo. The guide has new pages for the 3D map and friends' pins, all pictures retaken, and step numbers now go on after a picture. 955 tests pass; WebKit-verified at 390 and 375 px, light and dark. Not checked: a real iPhone keyboard and real finger drags.

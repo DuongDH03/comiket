@@ -346,3 +346,11 @@ Format: context → decision → consequences. Newest at the bottom. Status is
   - Without a walk, the map no longer shows where stairs are.
   - The model is volumes only, so the merging and marking of flights (D23) is gone from `model3d.ts`; the access file still has them for the walk.
   - Two families in one hall share an ink only in East 3 (the ア wall and マ). Colour is an aid; the letter is the identifier, also for colour-blind readers.
+
+## D31: Deliberate adds with a required location, and a Select mode instead of tick boxes (accepted, 2026-12-30; amends D28)
+- **Context:** the owner, using the app on a phone: Enter after pasting an X link added the circle unseen and with no place; Japanese codes are hard to type; and tick boxes beside every My list row invited stray marks.
+- **Decision:**
+  - Enter never saves in the add and edit forms; only the button does.
+  - Adding needs a location that resolves to a hall. It's chosen with Day / Zone / Row selects and a number (`data/wherePick.ts`), which write the same `where` text as before, so the data format doesn't change. Existing items without a location stay editable.
+  - My list rows have no tick box. A pinned **Select** button works like iPhone's: circles, tap or drag, then Got it or To do, with one Undo.
+- **Consequences:** D28's "the link always saves" no longer holds: a link alone isn't enough to add. Marking one circle as got from the list takes three taps instead of one; the map card and the circle's own sheet still do it in one.

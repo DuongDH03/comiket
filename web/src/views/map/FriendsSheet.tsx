@@ -8,7 +8,7 @@ import { TargetItem } from '../../data/schemas'
 import { copyText, isHandheld, parseSpotText, spotMessage, type PlaceResolver, type Spot } from '../../data/spot'
 import { ROUTE_START_MS, useApp } from '../../store/store'
 import { hallEnglish, hallName } from '../../ui/format'
-import { GUIDE_SHARE_PAGE } from '../../ui/Guide'
+import { GUIDE_FRIENDS_PAGE } from '../../ui/Guide'
 import { HelpButton } from '../../ui/HelpButton'
 import { IconClipboard, IconClose, IconCopy, IconShare, Sheet } from '../../ui/Sheet'
 import { agoShort } from './status'
@@ -233,8 +233,8 @@ export function FriendsSheet({
         </div>
         {err && <p className="fr-err">{err}</p>}
         <p className="fr-note">A line with a name pins that friend ("yuu at 東1ア02" works too). A place on its own becomes the ★ Meet-up pin.</p>
-        <button type="button" className="btn btn-plain fr-how" onClick={() => setGuideOpen(true, GUIDE_SHARE_PAGE)}>
-          How sharing works
+        <button type="button" className="btn btn-plain fr-how" onClick={() => setGuideOpen(true, GUIDE_FRIENDS_PAGE)}>
+          How to pin a friend
         </button>
       </section>
     </Sheet>

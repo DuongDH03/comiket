@@ -1,0 +1,98 @@
+/* Add / edit form: the location picker (LocationField). The rest of the form's
+   styles are in ListView.css. Tokens only. */
+.loc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px 8px;
+}
+.loc-item {
+  display: block;
+  min-width: 0;
+}
+.loc-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.loc-select {
+  position: relative;
+  display: block;
+}
+.loc-select > select {
+  -webkit-appearance: none;
+  appearance: none;
+  min-height: 48px;
+  margin: 0;
+  padding: 0 24px 0 10px;
+  font-size: 16px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.loc-select > select:disabled {
+  opacity: 1; /* iOS fades disabled controls on its own */
+  color: var(--ink-3);
+  -webkit-text-fill-color: var(--ink-3);
+}
+.loc-select > select > option,
+.loc-select > select > optgroup {
+  background: var(--surface);
+  color: var(--ink);
+}
+.loc-select > svg {
+  position: absolute;
+  right: 7px;
+  top: 50%;
+  margin-top: -9px;
+  color: var(--ink-2);
+  pointer-events: none;
+}
+.loc-num {
+  min-height: 48px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.loc-grid .input[aria-invalid='true'],
+.loc-item > .input[aria-invalid='true'] {
+  border-color: var(--must-text);
+}
+.loc-half {
+  min-height: 48px;
+  align-items: center;
+}
+.loc-half > button {
+  padding: 0;
+}
+.loc-status.tf-preview {
+  margin: 12px 0 4px;
+}
+.loc-bad {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.loc-text {
+  margin-top: 2px;
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--ink);
+}
+.loc-codebtn {
+  min-height: 44px;
+  padding: 0;
+}
+.loc-status + .loc-item,
+.loc-grid ~ .loc-item {
+  margin-top: 12px;
+}
+.loc-num::placeholder {
+  font-family: var(--font);
+  font-size: 16px;
+  font-weight: 400;
+}

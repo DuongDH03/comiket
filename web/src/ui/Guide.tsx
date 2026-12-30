@@ -12,7 +12,14 @@ import shotBrowse from '../assets/guide/list-browse.webp'
 import shotRoute from '../assets/guide/list-route.webp'
 import shotGot from '../assets/guide/map-got.webp'
 import shotMark from '../assets/guide/share-mark.webp'
+import shotSelect from '../assets/guide/list-select.webp'
 import shotCopy from '../assets/guide/share-copy.webp'
+import shot3d from '../assets/guide/map-3d.webp'
+import shotRows from '../assets/guide/map-rows.webp'
+import shotFrButton from '../assets/guide/friends-button.webp'
+import shotFrPaste from '../assets/guide/friends-paste.webp'
+import shotFrPin from '../assets/guide/friends-pin.webp'
+import { IconPeople } from '../views/map/icons'
 import './guide.css'
 
 type Zone = 'east' | 'west' | 'south'
@@ -21,11 +28,11 @@ const ZONE_EN: Record<Zone, string> = { east: 'East', west: 'West', south: 'Sout
 const ZONE_OF: Record<string, Zone> = { E: 'east', W: 'west', S: 'south' }
 const WEEKDAY_EN: Record<string, string> = { 月: 'Mon', 火: 'Tue', 水: 'Wed', 木: 'Thu', 金: 'Fri', 土: 'Sat', 日: 'Sun' }
 const USE_EN: Record<string, string> = { corporate: 'Corporate booths', cosplay: 'Cosplay area', closed: 'Closed' }
-const PAGES = 7
+const PAGES = 9
 /** Page index per topic, for the "?" buttons (ui/HelpButton). */
-export const GUIDE_PAGE = { welcome: 0, venue: 1, code: 2, plan: 3, map: 4, share: 5, install: 6 } as const
-/** The sharing page, opened from Friends → "How sharing works". */
-export const GUIDE_SHARE_PAGE = GUIDE_PAGE.share
+export const GUIDE_PAGE = { welcome: 0, venue: 1, code: 2, plan: 3, map: 4, map3d: 5, share: 6, friends: 7, install: 8 } as const
+/** The pinning page, opened from Friends → "How to pin a friend". */
+export const GUIDE_FRIENDS_PAGE = GUIDE_PAGE.friends
 
 export function Guide({ open, onClose, startPage = 0 }: { open: boolean; onClose: () => void; startPage?: number }) {
   const { state, event, model, setSettings } = useApp()
@@ -221,7 +228,7 @@ export function Guide({ open, onClose, startPage = 0 }: { open: boolean; onClose
               In My list, switch to <b>Route</b>: musts first, then the shortest way round. Each hall shows how far the walk is.
             </li>
             <li>
-              Found someone on X? Tap <b>+</b> and paste their link: it fills in the name, picture and space if they posted one. A space code works too.
+              Found someone on X? Tap <b>+</b> and paste their link: it fills in the name, picture and space if they posted one. If not, pick the <b>zone</b> and <b>row</b> from the lists and type the number.
             </li>
           </ol>
         </>
@@ -241,7 +248,47 @@ export function Guide({ open, onClose, startPage = 0 }: { open: boolean; onClose
               <b>Long-press</b> the map to mark where you are. GPS is rough indoors, so marks win.
             </li>
             <li>
-              <b>1F / 4F</b> switches floors, and <b>3D</b> tilts the map (or drag up with two fingers). The chip at the top says which hall you're looking at.
+              <b>1F / 4F</b> switches floors. The chip at the top says which hall you're looking at.
+            </li>
+          </ol>
+          <h3 className="gd-sub">Bought from several?</h3>
+          <Shot src={shotSelect} alt="My list in Select mode: some circles ticked, Got it at the bottom ringed" caption="My list → Select → Got it" />
+          <ol className="gd-steps">
+            <li>
+              In <b>My list</b>, tap <b>Select</b>. Tap rows, or drag down the circles on the right.
+            </li>
+            <li>
+              Tap <b>Got it</b> at the bottom. Mistake? Tap <b>Undo</b>, or select them again and tap <b>To do</b>.
+            </li>
+          </ol>
+        </>
+      ),
+    },
+    {
+      kicker: 'On the day',
+      title: 'Read the 3D map',
+      body: (
+        <>
+          <Shot src={shot3d} alt="Tilted map of Big Sight with the 2D / 3D button ringed" caption="The 2D / 3D button, under 1F and 4F" />
+          <ol className="gd-steps">
+            <li>
+              Tap <b>2D</b> to tilt the map: the button now says <b>3D</b>. Tap it again to go flat. Dragging up or down with two fingers does the same.
+            </li>
+            <li>
+              It shows <b>one floor at a time</b>. A <b>4F</b> tag on a building means there are halls upstairs: tap it, or use <b>1F / 4F</b>.
+            </li>
+          </ol>
+          <Shot src={shotRows} alt="Zoomed in on a hall: coloured rows of tables, each with its block letter" caption="Zoom in: each coloured bar is a row of tables" />
+          <ol className="gd-steps" start={3}>
+            <li>
+              <b>Find the letter.</b> Each row has its block letter. The colour changes every few letters, so you can see from far away when you're close. It doesn't
+              show the genre.
+            </li>
+            <li>
+              <b>Dots are circles.</b> Zoom in and they get bigger, then show names.
+            </li>
+            <li>
+              Coming by train? The <b>train button</b> draws the walk from the station to your hall, with the stairs numbered.
             </li>
           </ol>
         </>
@@ -268,18 +315,52 @@ export function Guide({ open, onClose, startPage = 0 }: { open: boolean; onClose
             <li>Paste it in the group chat. It looks like this:</li>
           </ol>
           <p className="gd-example">Duong @ 東1 ア-02 (East 1, 1F) 11:42</p>
-          <h3 className="gd-sub">Pin a friend</h3>
+        </>
+      ),
+    },
+    {
+      kicker: 'With friends',
+      title: 'See friends on your map',
+      body: (
+        <>
+          <p className="gd-lead">When a friend sends their spot in the group chat, you can put them on your map.</p>
           <ol className="gd-steps">
             <li>
               In Messenger, <b>long-press</b> their message and tap <b>Copy</b>.
             </li>
             <li>
-              On the map, tap the <b>people button</b>, then <b>Paste</b>. Their pin appears. You can paste several messages at once.
+              Come back here. On the map, tap the{' '}
+              <b>
+                people button <IconPeople className="gd-ico" />
+              </b>
+              .
             </li>
           </ol>
+          <Shot src={shotFrButton} alt="Map with the people button on the right ringed" caption="The people button opens Friends" />
+          <ol className="gd-steps" start={3}>
+            <li>
+              Tap <b>Paste</b> under Add pins. If iPhone asks, tap <b>Paste</b> again. Several messages at once is fine.
+            </li>
+          </ol>
+          <Shot src={shotFrPaste} alt="Friends sheet with the Paste button under Add pins ringed" caption="Friends → Add pins → Paste" />
+          <ol className="gd-steps" start={4}>
+            <li>
+              The map jumps to them. The pin has their first letter, their name and how long ago they were there.
+            </li>
+          </ol>
+          <Shot src={shotFrPin} alt="Map with a blue friend pin showing a name and time" caption="Yuu's pin on the map" />
+          <h3 className="gd-sub">No message to paste?</h3>
+          <ul className="gd-list">
+            <li>
+              Type it in the same box: <b>yuu at 東1ア02</b> pins Yuu. Then tap <b>Pin</b>.
+            </li>
+            <li>
+              A place on its own (<b>東1ア02</b>) becomes the ★ Meet-up pin.
+            </li>
+            <li>To remove a pin, tap it on the map and choose Remove, or tap the ✕ next to it in Friends.</li>
+          </ul>
           <p className="gd-note">
-            Typing works too: <b>yuu at 東1ア02</b> pins Yuu. A place on its own (<b>東1ア02</b>) becomes the ★ Meet-up pin. A pin shows where someone was when they
-            shared, not where they are now.
+            A pin shows where someone <b>was</b> when they sent it. It doesn't follow them, so ask for a new message if it's old.
           </p>
           <p className="gd-note">
             Lists travel the same way: List <b>⋯</b> → <b>Share list as text</b>, and a friend pastes it into <b>Add from text</b>.

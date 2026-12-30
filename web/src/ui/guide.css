@@ -301,6 +301,16 @@
   display: grid;
   gap: 12px;
 }
+/* Our counter ignores <ol start>: steps go on after a picture. */
+.gd-steps[start='2'] {
+  counter-reset: gd 1;
+}
+.gd-steps[start='3'] {
+  counter-reset: gd 2;
+}
+.gd-steps[start='4'] {
+  counter-reset: gd 3;
+}
 .gd-steps li {
   position: relative;
   padding-left: 42px;
@@ -518,6 +528,11 @@
   font-size: 17px;
   font-weight: 800;
   color: var(--ink);
+}
+.gd-ico {
+  width: 18px;
+  height: 18px;
+  vertical-align: -4px;
 }
 .gd-example {
   margin: 10px 0 4px 42px;

@@ -1,4 +1,4 @@
-// Screenshots for the in-app guide (pages "Plan", "On the day", "Share").
+// Screenshots for the in-app guide (pages "Plan", "On the day", "3D map", "Share", "Friends").
 // Real app, WebKit, iPhone 13, light mode, with the button each page talks about
 // ringed in the accent colour. Output: PNGs in <outDir>; convert with
 // tools/guide/to_webp.py into web/src/assets/guide/.
@@ -75,6 +75,18 @@ await ring('.lv-order-seg')
 await page.screenshot({ path: `${OUT}/list-route.png`, clip: { x: 0, y: 84, width: 390, height: 330 } })
 await ring(null)
 
+// 2b. My list: Select, three rows ticked, Got it
+await click('.lv-select')
+await sleep(300)
+await page.evaluate(() => [...document.querySelectorAll('.lv-row .lv-main')].slice(0, 3).forEach((b) => b.click()))
+await sleep(300)
+await page.addStyleTag({ content: '.listview .toast{display:none!important}' }) // the one-time stars tip
+await ring('.lv-actionbar .btn-primary')
+await page.screenshot({ path: `${OUT}/list-select.png`, clip: { x: 0, y: 130, width: 390, height: 534 } })
+await ring(null)
+await click('.lv-select')
+await sleep(300)
+
 // 3. Map: next stop card with "Got it"
 await page.evaluate(() => (location.hash = '#map'))
 await sleep(1200)
@@ -104,6 +116,69 @@ await page.evaluate(() => document.activeElement?.blur())
 await sleep(300)
 await ring('.fr-share-row .btn-primary')
 await page.screenshot({ path: `${OUT}/share-copy.png`, clip: { x: 0, y: 60, width: 390, height: 380 } })
+
+// 5. Friends: the people button, Paste, then the pin
+const closeSheet = async () => {
+  await page.keyboard.press('Escape')
+  await sleep(700)
+}
+await ring(null)
+await closeSheet()
+await sleep(6000) // let the toast go
+await ring('.mv-stack [aria-label^="Friends"]')
+await page.screenshot({ path: `${OUT}/friends-button.png`, clip: { x: 0, y: 130, width: 390, height: 440 } })
+await ring(null)
+await click('.mv-stack [aria-label^="Friends"]')
+await sleep(900)
+await page.evaluate(() => document.querySelector('.fr-add')?.scrollIntoView({ block: 'center' }))
+await sleep(300)
+await ring('.fr-add .btn')
+{
+  const b = await page.locator('.fr-add').boundingBox()
+  await page.screenshot({ path: `${OUT}/friends-paste.png`, clip: { x: 0, y: Math.max(0, Math.min(664 - 330, b.y - 190)), width: 390, height: 330 } })
+}
+await ring(null)
+await page.fill('.fr-paste', `Yuu @ 東2 ソ-14 (East 2, 1F) ${await page.evaluate(() => new Date(Date.now() - 4 * 60e3).toTimeString().slice(0, 5))}`)
+await sleep(200)
+await click('.fr-add .btn')
+await sleep(1800)
+await ring(null)
+await page.screenshot({ path: `${OUT}/friends-pin.png`, clip: { x: 0, y: 110, width: 390, height: 360 } })
+
+// 6. The 3D map: the whole venue, then in among the rows (fresh phone, no list)
+const ctx2 = await browser.newContext({ ...devices['iPhone 13'], deviceScaleFactor: 2, colorScheme: 'light', ignoreHTTPSErrors: true, locale: 'ja-JP', timezoneId: 'Asia/Tokyo' })
+const p2 = await ctx2.newPage()
+await p2.goto(BASE + '#map')
+await p2.waitForTimeout(1800)
+await p2.evaluate(() => document.querySelector('.gd-skip')?.click())
+await p2.waitForTimeout(400)
+const p2tap = (t) => p2.evaluate((t) => [...document.querySelectorAll('button')].find((b) => (b.textContent || '').trim().startsWith(t))?.click(), t)
+await p2tap('Load researched candidates')
+await p2.waitForTimeout(1000)
+await p2.evaluate(() => (location.hash = '#map'))
+await p2.waitForTimeout(900)
+await p2.evaluate(() => document.querySelector('.toast .btn')?.click())
+await p2.click('.mv-tilt')
+await p2.waitForTimeout(8500) // the tilt, and its one-time tip
+await p2.evaluate(() => {
+  const el = document.querySelector('.mv-tilt')
+  el.style.cssText = 'outline:3px solid #c41c62;outline-offset:1px;border-radius:10px'
+})
+await p2.screenshot({ path: `${OUT}/map-3d.png`, clip: { x: 0, y: 60, width: 390, height: 440 } })
+await p2.evaluate(() => (document.querySelector('.mv-tilt').style.cssText = ''))
+// Pinning a place flies there; the pin is removed again before the shot.
+await p2.click('.mv-stack [aria-label^="Friends"]')
+await p2.waitForTimeout(800)
+await p2.fill('.fr-paste', 'Yuu at 東2 ソ-14')
+await p2.click('.fr-add .btn')
+await p2.waitForTimeout(1800)
+await p2.click('.mv-stack [aria-label^="Friends"]')
+await p2.waitForTimeout(800)
+await p2.evaluate(() => document.querySelector('.fr-del')?.click())
+await p2.keyboard.press('Escape')
+await p2.waitForTimeout(800)
+await p2.waitForTimeout(1200)
+await p2.screenshot({ path: `${OUT}/map-rows.png`, clip: { x: 0, y: 130, width: 390, height: 340 } })
 
 await browser.close()
 console.log('wrote', fs.readdirSync(OUT).join(', '))

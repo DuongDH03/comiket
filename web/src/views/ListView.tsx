@@ -1,7 +1,7 @@
 // List screen (P1.5, D10; DESIGN §4): "My list" (picked) vs "Browse" (candidates),
-// grouped by hall then block/number, with search, filter chips, quick add, a
-// one-tap ✓ on My list rows and ☆ on Browse rows; press and drag down that column to
-// set many rows at once (DESIGN §5.3).
+// grouped by hall then block/number, with search, filter chips and quick add.
+// Browse rows have a ☆; My list has a Select mode (circles, then Got it / To do).
+// Press and drag down the ☆ or circle column to set many rows at once (DESIGN §5.3).
 import {
   memo,
   useCallback,
@@ -30,6 +30,7 @@ import { AddFromTextSheet, ShareListSheet } from './ListText'
 import { handlesOf } from '../data/avatars'
 import { parseXUrl } from '../data/xLink'
 import { QuickAdd } from './QuickAdd'
+import { rowsToChange, selectionLabel, withSelected, type Selection } from './selection'
 import { autoScrollStep, beginStroke, createOverlay, indexAtY, moveStroke, strokeChanged, type Overlay, type Stroke } from './stroke'
 
 /** Venue order for hall groups; anything else follows, then "Hall unknown". */
@@ -70,11 +71,11 @@ function storageSet(key: string, value: string) {
   }
 }
 
-/** A live drag over the star (Browse) or tick (My list) column. */
+/** A live drag over the star (Browse) or select-circle (My list) column. */
 type Paint = {
-  kind: 'star' | 'check'
+  kind: 'star' | 'select'
   pointerId: number
-  /** Trailing buttons in visual order, and their items (index-aligned). */
+  /** Trailing cells in visual order, and their items (index-aligned). */
   els: HTMLElement[]
   items: (TargetItem | undefined)[]
   s: Stroke
@@ -85,6 +86,7 @@ type Paint = {
 }
 
 type Filters = { q: string; kinds: TargetKind[]; tags: string[]; hideDone: boolean; mustOnly: boolean }
+const NONE: Selection = new Set()
 const NO_FILTERS: Filters = { q: '', kinds: [], tags: [], hideDone: false, mustOnly: false }
 // ListView unmounts on tab switch; keep filters for the session.
 let savedFilters: Filters = NO_FILTERS
@@ -168,6 +170,12 @@ export function ListView() {
   // so a mis-tap can be undone in place instead of the row vanishing.
   const [sticky, setSticky] = useState<{ view: string; ids: ReadonlySet<string> }>({ view, ids: new Set() })
   const stickyIds = sticky.view === view ? sticky.ids : null
+  /** Select mode in My list: null when off. Nothing is saved until an action is tapped. */
+  const [selection, setSelection] = useState<Selection | null>(null)
+  const selecting = view === 'mine' && selection !== null
+  useEffect(() => {
+    if (view !== 'mine') setSelection(null)
+  }, [view])
 
   const lastScroll = useRef(0)
   useEffect(() => {
@@ -291,6 +299,9 @@ export function ListView() {
   // A flashed row inside the collapsed Done section opens it.
   const doneShown = doneOpen || (!!flashId && done.some((x) => x.t.id === flashId))
 
+  /** Rows on screen, top to bottom: the only ones Select mode counts or acts on. */
+  const visible = useMemo(() => [...groups.flatMap((g) => g.rows), ...(doneShown ? done : [])].map((x) => x.t), [groups, done, doneShown])
+
   const filtersActive =
     !!filters.q.trim() || filters.kinds.length > 0 || filters.tags.length > 0 || filters.hideDone || filters.mustOnly || !!focusHalls
   const clearFilters = () => {
@@ -344,21 +355,7 @@ export function ListView() {
     },
     [patchTarget, keepVisible],
   )
-  const checkOne = useCallback(
-    (t: TargetItem) => {
-      if (t.status !== 'todo') {
-        patchTarget(t.id, { status: 'todo' })
-        setToast(null)
-        return
-      }
-      patchTarget(t.id, { status: 'got' })
-      arriveAt(t.id)
-      setToast({ text: `Got ${t.name}`, tone: 'done', undo: () => patchTarget(t.id, { status: t.status }) })
-    },
-    [patchTarget, arriveAt],
-  )
-
-  // A press on ☆/✓ is handled by the drag code below (it flips on the press); the
+  // A press on ☆ is handled by the drag code below (it flips on the press); the
   // click that follows it is swallowed here. Clicks with no press before them
   // (keyboard, screen readers) toggle a single row as before.
   const ownClick = useRef<{ id: string; until: number } | null>(null)
@@ -378,23 +375,20 @@ export function ListView() {
     },
     [starOne, swallowClick, scrolledRecently],
   )
-  const onCheck = useCallback(
-    (t: TargetItem) => {
-      if (swallowClick(t.id) || scrolledRecently()) return
-      checkOne(t)
-    },
-    [checkOne, swallowClick, scrolledRecently],
+  const toggleSelected = useCallback(
+    (id: string) => setSelection((sel) => sel && withSelected(sel, [id], !sel.has(id))),
+    [],
   )
 
-  // ---- drag down the ☆ (Browse) or ✓ (My list) column to set many rows (DESIGN §5.3) ----
+  // ---- drag down the ☆ (Browse) or circle (My list, Select mode) column to set many rows (DESIGN §5.3) ----
   const scrollRef = useRef<HTMLDivElement>(null)
   const stackRef = useRef<HTMLDivElement>(null)
   const overlay = useMemo(() => createOverlay(), [])
   const paintRef = useRef<Paint | null>(null)
   const byId = useMemo(() => new Map(dayTargets.map((t) => [t.id, t])), [dayTargets])
-  const latest = useRef({ byId, starOne, checkOne, patchTargets, keepVisible })
+  const latest = useRef({ byId, starOne, selection, patchTargets, keepVisible })
   useEffect(() => {
-    latest.current = { byId, starOne, checkOne, patchTargets, keepVisible }
+    latest.current = { byId, starOne, selection, patchTargets, keepVisible }
   })
   // Leaving the screen mid-drag: drop the drag, change nothing.
   useEffect(
@@ -406,21 +400,21 @@ export function ListView() {
   )
 
   const onPaint = useCallback(
-    (e: ReactPointerEvent<HTMLButtonElement>, t: TargetItem) => {
+    (e: ReactPointerEvent<HTMLElement>, t: TargetItem) => {
       if (paintRef.current || !e.isPrimary || e.button !== 0) return
-      const btn = e.currentTarget
+      const cell = e.currentTarget
       const scroller = scrollRef.current
       ownClick.current = { id: t.id, until: performance.now() + 1000 }
       // A touch that stops a momentum scroll is not a tap (same guard as before).
       if (!scroller || scrolledRecently()) return
       const els = Array.from(scroller.querySelectorAll<HTMLElement>('.lv-trail[data-id]'))
-      const anchor = els.indexOf(btn)
+      const anchor = els.indexOf(cell)
       if (anchor < 0) return
-      const kind: Paint['kind'] = btn.classList.contains('lv-star') ? 'star' : 'check'
+      const kind: Paint['kind'] = cell.classList.contains('lv-star') ? 'star' : 'select'
       const items = els.map((el) => latest.current.byId.get(el.dataset.id ?? ''))
-      const isOn = (x: TargetItem | undefined) => (!x ? false : kind === 'star' ? x.picked : x.status !== 'todo')
+      const isOn = (x: TargetItem | undefined) => (!x ? false : kind === 'star' ? x.picked : !!latest.current.selection?.has(x.id))
       try {
-        btn.setPointerCapture(e.pointerId)
+        cell.setPointerCapture(e.pointerId)
       } catch {
         /* window listeners still see the moves */
       }
@@ -488,33 +482,30 @@ export function ListView() {
           .map((i) => p.items[i])
           .filter((x): x is TargetItem => !!x)
         const L = latest.current
-        // Rows keep their override until the store has the same value (same render).
+        // Rows keep their override until the state has the same value (same render).
         overlay.clear()
+        if (kind === 'select') {
+          if (cancelled && changed.length < 2) return
+          const ids = changed.map((x) => x.id)
+          setSelection((sel) => sel && withSelected(sel, ids, p.s.value))
+          return
+        }
         if (changed.length < 2) {
           // A plain tap (or a drag that only touched rows already set): one toggle.
           const one = changed[0]
-          if (!cancelled && one) (kind === 'star' ? L.starOne : L.checkOne)(one)
+          if (!cancelled && one) L.starOne(one)
           return
         }
         const v = p.s.value
         const n = changed.length
         lastHandStar.current = -Infinity
-        if (kind === 'star') {
-          storageSet(TIP_KEY, '1') // they found it; no tip needed
-          L.patchTargets(changed.map((x) => ({ id: x.id, patch: { picked: v } })))
-          L.keepVisible(changed.map((x) => x.id))
-          setToast({
-            text: v ? `Added ${n} to My list` : `Removed ${n} from My list`,
-            undo: () => latest.current.patchTargets(changed.map((x) => ({ id: x.id, patch: { picked: x.picked } }))),
-          })
-        } else {
-          L.patchTargets(changed.map((x) => ({ id: x.id, patch: { status: v ? 'got' : 'todo' } })))
-          setToast({
-            text: v ? `Marked ${n} as got` : `Marked ${n} as to do`,
-            tone: v ? 'done' : undefined,
-            undo: () => latest.current.patchTargets(changed.map((x) => ({ id: x.id, patch: { status: x.status } }))),
-          })
-        }
+        storageSet(TIP_KEY, '1') // they found it; no tip needed
+        L.patchTargets(changed.map((x) => ({ id: x.id, patch: { picked: v } })))
+        L.keepVisible(changed.map((x) => x.id))
+        setToast({
+          text: v ? `Added ${n} to My list` : `Removed ${n} from My list`,
+          undo: () => latest.current.patchTargets(changed.map((x) => ({ id: x.id, patch: { picked: x.picked } }))),
+        })
       }
       const p: Paint = {
         kind,
@@ -540,6 +531,36 @@ export function ListView() {
     },
     [overlay, scrolledRecently],
   )
+
+  // ---- Select mode (My list): pick rows, then one action for all of them ----
+  const selectBtn = useRef<HTMLButtonElement>(null)
+  const sel: Selection = selection ?? NONE
+  const selectedRows = visible.filter((t) => sel.has(t.id))
+  const toGot = rowsToChange(visible, sel, 'got')
+  const toTodo = rowsToChange(visible, sel, 'todo')
+  const allSelected = visible.length > 0 && selectedRows.length === visible.length
+  const startSelect = () => {
+    // Everything is done and folded away: open it, or there is nothing to select.
+    if (!groups.length && done.length) setDoneOpen(true)
+    setSelection(NONE)
+  }
+  const applyStatus = (to: 'got' | 'todo') => {
+    const changed = to === 'got' ? toGot : toTodo
+    const first = changed[0]
+    if (!first) return
+    patchTargets(changed.map((t) => ({ id: t.id, patch: { status: to } })))
+    // One circle ticked = you are standing there. Many at once doesn't move you.
+    if (to === 'got' && selectedRows.length === 1) arriveAt(first.id)
+    setToast({
+      text: to === 'todo' ? `Marked ${changed.length} as to do` : changed.length === 1 ? `Got ${first.name}` : `Marked ${changed.length} as got`,
+      tone: to === 'got' ? 'done' : undefined,
+      undo: () => latest.current.patchTargets(changed.map((t) => ({ id: t.id, patch: { status: t.status } }))),
+    })
+    setSelection(null)
+    // The action bar goes away with the focus in it.
+    selectBtn.current?.focus({ preventScroll: true })
+  }
+
   const onOpen = useCallback((id: string) => openTarget(id), [openTarget])
   const closeAdd = useCallback(() => setAddOpen(false), [])
   const onAdded = useCallback(
@@ -586,7 +607,9 @@ export function ListView() {
       flash={flashId === x.t.id}
       onOpen={onOpen}
       onStar={onStar}
-      onCheck={onCheck}
+      selecting={selecting}
+      selected={selecting && sel.has(x.t.id)}
+      onSelect={toggleSelected}
       onPaint={onPaint}
       overlay={overlay}
     />
@@ -675,7 +698,7 @@ export function ListView() {
   }
 
   return (
-    <div className="listview">
+    <div className={`listview${selecting ? ' is-selecting' : ''}`}>
       <div
         ref={scrollRef}
         className={`lv-scroll${scrolled ? ' is-scrolled' : ''}${scrolled === 2 ? ' is-compact' : ''}`}
@@ -731,59 +754,81 @@ export function ListView() {
               </button>
             )}
             </div>
-            {/* Add lives in the sticky row, never floating over rows (a FAB stole ☆/✓ taps). */}
+            {/* Add lives in the sticky row, never floating over rows (a FAB stole ☆ taps). */}
             <button type="button" className="lv-search-add" aria-label="Add a circle" onClick={() => setAddOpen(true)}>
               <IconPlus width={22} height={22} strokeWidth={2.6} />
             </button>
           </div>
 
-          <div className="chips lv-chips" role="toolbar" aria-label="Filters">
-            <button
-              type="button"
-              className={`chip lv-chip-filters${hiddenActive ? ' is-active' : ''}`}
-              aria-haspopup="dialog"
-              onClick={() => setFiltersOpen(true)}
-            >
-              <IconSliders width={16} height={16} strokeWidth={2.2} />
-              Filters
-              {hiddenActive > 0 && <span className="lv-chip-n">{hiddenActive}</span>}
-            </button>
-            {focusHalls && (
-              <button type="button" className="chip" aria-pressed="true" onClick={() => navigate('list')} aria-label="Remove hall filter">
-                {[...focusHalls].map(hallName).join(' ')}
-                <IconClose width={12} height={12} strokeWidth={3} />
+          <div className="lv-toolrow">
+            {selecting ? (
+              <div className="lv-selbar" role="group" aria-label="Selection">
+                <button
+                  type="button"
+                  className="lv-selall"
+                  disabled={!visible.length}
+                  onClick={() => setSelection((cur) => cur && withSelected(cur, visible.map((t) => t.id), !allSelected))}
+                >
+                  {allSelected ? 'Deselect all' : 'Select all'}
+                </button>
+                <SelectCount visible={visible} sel={sel} overlay={overlay} />
+              </div>
+            ) : (
+              <div className="chips lv-chips" role="toolbar" aria-label="Filters">
+                <button
+                  type="button"
+                  className={`chip lv-chip-filters${hiddenActive ? ' is-active' : ''}`}
+                  aria-haspopup="dialog"
+                  onClick={() => setFiltersOpen(true)}
+                >
+                  <IconSliders width={16} height={16} strokeWidth={2.2} />
+                  Filters
+                  {hiddenActive > 0 && <span className="lv-chip-n">{hiddenActive}</span>}
+                </button>
+                {focusHalls && (
+                  <button type="button" className="chip" aria-pressed="true" onClick={() => navigate('list')} aria-label="Remove hall filter">
+                    {[...focusHalls].map(hallName).join(' ')}
+                    <IconClose width={12} height={12} strokeWidth={3} />
+                  </button>
+                )}
+                <button type="button" className="chip" aria-pressed={filters.mustOnly} onClick={() => setFilters((f) => ({ ...f, mustOnly: !f.mustOnly }))}>
+                  <span className="dot dot-1 lv-chip-dot" aria-hidden />
+                  Must
+                </button>
+                {barKinds.length > 1 &&
+                  barKinds.map((k) => (
+                    <button
+                      key={k}
+                      type="button"
+                      className="chip"
+                      aria-pressed={filters.kinds.includes(k)}
+                      onClick={() => setFilters((f) => ({ ...f, kinds: toggleIn(f.kinds, k) }))}
+                    >
+                      {KIND_CHIP[k]}
+                    </button>
+                  ))}
+                {barTags.map((g) => (
+                  <button
+                    key={g}
+                    type="button"
+                    className="chip"
+                    aria-pressed={filters.tags.includes(g)}
+                    onClick={() => setFilters((f) => ({ ...f, tags: toggleIn(f.tags, g) }))}
+                  >
+                    {tagLabel(g)}
+                  </button>
+                ))}
+                <button type="button" className="chip" aria-pressed={filters.hideDone} onClick={() => setFilters((f) => ({ ...f, hideDone: !f.hideDone }))}>
+                  Hide done
+                </button>
+              </div>
+            )}
+            {/* Outside the scrolling chips, so it stays put; the same button turns into Cancel. */}
+            {(selecting || (view === 'mine' && shown > 0)) && (
+              <button ref={selectBtn} type="button" className="lv-select" onClick={() => (selecting ? setSelection(null) : startSelect())}>
+                <span>{selecting ? 'Cancel' : 'Select'}</span>
               </button>
             )}
-            <button type="button" className="chip" aria-pressed={filters.mustOnly} onClick={() => setFilters((f) => ({ ...f, mustOnly: !f.mustOnly }))}>
-              <span className="dot dot-1 lv-chip-dot" aria-hidden />
-              Must
-            </button>
-            {barKinds.length > 1 &&
-              barKinds.map((k) => (
-                <button
-                  key={k}
-                  type="button"
-                  className="chip"
-                  aria-pressed={filters.kinds.includes(k)}
-                  onClick={() => setFilters((f) => ({ ...f, kinds: toggleIn(f.kinds, k) }))}
-                >
-                  {KIND_CHIP[k]}
-                </button>
-              ))}
-            {barTags.map((g) => (
-              <button
-                key={g}
-                type="button"
-                className="chip"
-                aria-pressed={filters.tags.includes(g)}
-                onClick={() => setFilters((f) => ({ ...f, tags: toggleIn(f.tags, g) }))}
-              >
-                {tagLabel(g)}
-              </button>
-            ))}
-            <button type="button" className="chip" aria-pressed={filters.hideDone} onClick={() => setFilters((f) => ({ ...f, hideDone: !f.hideDone }))}>
-              Hide done
-            </button>
           </div>
         </div>
 
@@ -809,6 +854,18 @@ export function ListView() {
 
         <div className="lv-body">{body}</div>
       </div>
+
+      {selecting && (
+        <div className="lv-actionbar" role="group" aria-label="Actions for the selected circles">
+          <button type="button" className="btn" disabled={!toTodo.length} onClick={() => applyStatus('todo')}>
+            To do
+          </button>
+          <button type="button" className="btn btn-primary" disabled={!toGot.length} onClick={() => applyStatus('got')}>
+            <IconCheck width={18} height={18} strokeWidth={3} />
+            Got it
+          </button>
+        </div>
+      )}
 
       {toast && (
         <div className={`toast${toast.tone === 'tip' ? ' lv-toast-tip' : ''}`} role="status" key={toast.text}>
@@ -918,6 +975,17 @@ export function ListView() {
   )
 }
 
+/** "3 selected", live while a drag is still going (reads the drag's overlay). */
+function SelectCount({ visible, sel, overlay }: { visible: readonly TargetItem[]; sel: Selection; overlay: Overlay }) {
+  const count = useSyncExternalStore(overlay.subscribe, () => visible.reduce((n, t) => n + ((overlay.get(t.id) ?? sel.has(t.id)) ? 1 : 0), 0))
+  const hidden = sel.size - visible.reduce((n, t) => n + (sel.has(t.id) ? 1 : 0), 0)
+  return (
+    <span className="lv-selcount" role="status">
+      {selectionLabel(count, hidden)}
+    </span>
+  )
+}
+
 function SwitchRow({ label, checked, onChange }: { label: string; checked: boolean; onChange: () => void }) {
   return (
     <button type="button" className="grp-row" role="switch" aria-checked={checked} onClick={onChange}>
@@ -965,9 +1033,12 @@ type RowProps = {
   flash: boolean
   onOpen: (id: string) => void
   onStar: (t: TargetItem) => boolean
-  onCheck: (t: TargetItem) => void
-  /** Press on ☆/✓: starts a drag over the column (a plain tap is a drag of one row). */
-  onPaint: (e: ReactPointerEvent<HTMLButtonElement>, t: TargetItem) => void
+  /** My list in Select mode: a tap toggles the row instead of opening it. */
+  selecting: boolean
+  selected: boolean
+  onSelect: (id: string) => void
+  /** Press on ☆ or a select circle: starts a drag over the column (a plain tap is a drag of one row). */
+  onPaint: (e: ReactPointerEvent<HTMLElement>, t: TargetItem) => void
   /** Values shown while a drag is live, before the store has them. */
   overlay: Overlay
 }
@@ -976,17 +1047,17 @@ const noMenu = (e: { preventDefault: () => void }) => e.preventDefault()
 
 const STATUS_GLYPH: Record<TargetStatus, ReactNode> = {
   todo: null,
-  got: <IconCheck width={16} height={16} strokeWidth={3} />,
-  soldout: <IconClose width={14} height={14} strokeWidth={3} />,
-  skipped: <span className="lv-check-dash" />,
+  got: <IconCheck width={14} height={14} strokeWidth={3.2} />,
+  soldout: <IconClose width={12} height={12} strokeWidth={3} />,
+  skipped: null,
 }
 
-const ListRow = memo(function ListRow({ t, r, mode, now, floor4, step, showHall, flash, onOpen, onStar, onCheck, onPaint, overlay }: RowProps) {
+const ListRow = memo(function ListRow({ t, r, mode, now, floor4, step, showHall, flash, onOpen, onStar, selecting, selected, onSelect, onPaint, overlay }: RowProps) {
   // Only the rows a drag passes re-render while it is live.
   const over = useSyncExternalStore(overlay.subscribe, () => overlay.get(t.id))
   const picked = mode === 'browse' && over !== undefined ? over : t.picked
-  const status: TargetStatus =
-    mode === 'mine' && over !== undefined ? (over ? (t.status === 'todo' ? 'got' : t.status) : 'todo') : t.status
+  const on = selecting && (over ?? selected)
+  const status = t.status
   const slot = t.times.length ? nextSlot(t, now) : null
   const isTodo = status === 'todo'
   const display = r?.display || t.where
@@ -1005,8 +1076,14 @@ const ListRow = memo(function ListRow({ t, r, mode, now, floor4, step, showHall,
     else if (t.tags.includes('timed')) badges.push(<span key="t" className="lv-badge">Timed</span>)
   }
   return (
-    <li className={`lv-row${isTodo ? '' : ` is-done is-${status}`}${flash ? ' is-flash' : ''}`} data-row-id={t.id}>
-      <button type="button" className="lv-main" onClick={() => onOpen(t.id)}>
+    <li className={`lv-row${isTodo ? '' : ` is-done is-${status}`}${on ? ' is-selected' : ''}${flash ? ' is-flash' : ''}`} data-row-id={t.id}>
+      <button
+        type="button"
+        className="lv-main"
+        role={selecting ? 'checkbox' : undefined}
+        aria-checked={selecting ? on : undefined}
+        onClick={() => (selecting ? onSelect(t.id) : onOpen(t.id))}
+      >
         <span className={`lv-av prio-${picked ? t.priority : 'none'}`} role="img" aria-label={picked ? PRIORITY_LABEL[t.priority] : 'Not in My list'}>
           <Avatar item={t} size={34} />
           {step !== undefined && <span className="lv-step">{step}</span>}
@@ -1022,7 +1099,12 @@ const ListRow = memo(function ListRow({ t, r, mode, now, floor4, step, showHall,
               <span className="lv-hall">{hall}</span>
             </>
           )}
-          {!isTodo && <span className="lv-status">{STATUS_LABEL[status]}</span>}
+          {!isTodo && (
+            <span className="lv-status">
+              {STATUS_GLYPH[status]}
+              {STATUS_LABEL[status]}
+            </span>
+          )}
           {badges.slice(0, 2)}
         </span>
       </button>
@@ -1047,18 +1129,12 @@ const ListRow = memo(function ListRow({ t, r, mode, now, floor4, step, showHall,
           <IconStar filled={picked} width={26} height={26} strokeWidth={1.9} />
         </button>
       ) : (
-        <button
-          type="button"
-          className="lv-trail lv-check"
-          data-id={t.id}
-          onPointerDown={(e) => onPaint(e, t)}
-          onContextMenu={noMenu}
-          aria-pressed={!isTodo}
-          aria-label={isTodo ? `Got it: ${t.name}` : `Mark ${t.name} as to do`}
-          onClick={() => onCheck(t)}
-        >
-          <span className="lv-check-ring">{STATUS_GLYPH[status]}</span>
-        </button>
+        // The row itself is the checkbox; this column is only the finger's drag target.
+        selecting && (
+          <span className="lv-trail lv-pick" data-id={t.id} aria-hidden onPointerDown={(e) => onPaint(e, t)} onContextMenu={noMenu}>
+            <span className="lv-pick-ring">{on && <IconCheck width={16} height={16} strokeWidth={3} />}</span>
+          </span>
+        )
       )}
     </li>
   )

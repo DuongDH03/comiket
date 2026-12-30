@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { Resolved } from '../data/resolve'
 import { TargetItem, formatIssues, type Priority, type TargetStatus } from '../data/schemas'
 import { parseWhere } from '../data/spaceCode'
+import { whereProblem } from '../data/wherePick'
 import { useApp } from '../store/store'
 import { Avatar, useProfile } from '../ui/Avatar'
 import { CONFIDENCE_LABEL, KIND_LABEL, PRIORITY_LABEL, STATUS_LABEL, hallEnglish, clockForDay, todayInTokyo } from '../ui/format'
@@ -15,7 +16,8 @@ import { ActionSheet, IconCheck, IconChevronRight, IconClose, IconEllipsis, Icon
 import './ListView.css'
 import { handleOf } from '../data/avatars'
 import { linksWithX, parseXRef } from '../data/xLink'
-import { PrecisionTag, TargetForm, type FormValues } from './TargetForm'
+import { PrecisionTag } from './LocationField'
+import { TargetForm, type FormValues } from './TargetForm'
 
 export function TargetSheet() {
   const { state, resolved, openTarget } = useApp()
@@ -38,13 +40,14 @@ function host(u: string): string {
 }
 
 function TargetSheetBody({ t, r, onClose }: { t: TargetItem; r: Resolved | undefined; onClose: () => void }) {
-  const { model, event, patchTarget, upsertTarget, deleteTarget, navigate, setManualPos, arriveAt } = useApp()
+  const { state, model, event, patchTarget, upsertTarget, deleteTarget, navigate, setManualPos, arriveAt } = useApp()
   const [editing, setEditing] = useState(false)
   const [confirmDel, setConfirmDel] = useState(false)
   const [menu, setMenu] = useState(false)
   const [hereSet, setHereSet] = useState(false)
   const [form, setForm] = useState<FormValues | null>(null)
   const [formError, setFormError] = useState<string | null>(null)
+  const [whereAsk, setWhereAsk] = useState(0)
   const dayDate = event.days.find((d) => d.day === t.day)?.date
   const now = clockForDay(dayDate)
   const onTheDay = dayDate === todayInTokyo()
@@ -69,6 +72,7 @@ function TargetSheetBody({ t, r, onClose }: { t: TargetItem; r: Resolved | undef
   const startEdit = () => {
     setForm({ x: xHandle ? `@${xHandle}` : '', xHandle: null, where: t.where ?? '', name: t.name, kind: t.kind, priority: t.priority, tags: [...t.tags], notes: t.notes })
     setFormError(null)
+    setWhereAsk(0)
     setEditing(true)
   }
   const saveEdit = () => {
@@ -83,11 +87,19 @@ function TargetSheetBody({ t, r, onClose }: { t: TargetItem; r: Resolved | undef
       return
     }
     const where = form.where.trim() || null
+    // A location can be changed but not removed or left half done. An item that never
+    // had one (or has an old free-text one) can still be edited without touching it.
+    const moved = where !== (t.where?.trim() || null)
+    if (moved && whereProblem(where ?? '', form.kind, model, state.layout)) {
+      setWhereAsk((n) => n + 1)
+      return
+    }
     const parsed = parseWhere(where, event.days)
     const res = TargetItem.safeParse({
       ...t,
       name,
       where,
+      hall: moved ? null : t.hall, // the old hall says nothing about a new place
       kind: form.kind,
       priority: form.priority,
       tags: form.tags,
@@ -104,7 +116,6 @@ function TargetSheetBody({ t, r, onClose }: { t: TargetItem; r: Resolved | undef
   }
 
   if (editing && form) {
-    const formId = `tsheet-edit-${t.id}`
     return (
       <Sheet
         open
@@ -116,21 +127,21 @@ function TargetSheetBody({ t, r, onClose }: { t: TargetItem; r: Resolved | undef
             <button type="button" className="btn" onClick={cancelEdit}>
               Cancel
             </button>
-            <button type="submit" form={formId} className="btn btn-primary">
+            <button type="button" className="btn btn-primary" onClick={saveEdit}>
               Save
             </button>
           </>
         }
       >
         <TargetForm
-          formId={formId}
           values={form}
           onChange={(v) => {
             setFormError(null)
             setForm(v)
           }}
-          onSubmit={saveEdit}
           error={formError}
+          day={t.day ?? undefined}
+          whereAsk={whereAsk}
           mode="edit"
         />
       </Sheet>

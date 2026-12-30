@@ -45,7 +45,7 @@ Three tabs, not four:
 
 **Help: the guide is never more than one tap away.**
 - At launch, until "Don't show this again".
-- A **"?"** on each screen opens the guide at that screen's page: List title row (Plan), the map's control stack (On the day), the Add a circle sheet (space codes), the Friends sheet (sharing). The guide's dots and Back reach every other page, and the top button says Close (not Skip).
+- A **"?"** on each screen opens the guide at that screen's page: List title row (Plan), the map's control stack (On the day), the Add a circle sheet (space codes), the Friends sheet (sharing, with "How to pin a friend" opening the friends page). The guide's dots and Back reach every other page, and the top button says Close (not Skip).
 - More → "Guide" pill in the header and "Take the tour" on the first-run card open it from page 1.
 - A new screen with something to learn gets its own "?" and guide page (or points at an existing one) via `GUIDE_PAGE`.
 
@@ -204,7 +204,7 @@ On the map the zone colour is the hall's **edge** (outline or wall), never its f
 - **Chips (filters):** 34 high with an invisible 44 px hit area and a 1.5 px `--hairline-strong` border. Selected is an ink "stamp": ink fill with paper text.
 - **List row:**
   - [avatar 34 px with a priority ring: Must red 2.5 px, Want yellow 1.5 px, Maybe a hairline] · **Name** (headline), with the code in blue display type under it · [trailing action].
-  - The trailing action is ☆ in Browse and a ✓ ring in My list. Pressing it and dragging up or down the column sets many rows at once (§5.3).
+  - The trailing action is ☆ in Browse. My list has none until **Select** is tapped, then a select circle (§5.3, D31). Dragging up or down either column sets many rows at once.
   - Done rows: the name is struck through in ink-2, the code goes ink-2, and the avatar is greyscale at 45%.
   - Rows show at most 2 small badges (`wall`, `timed`), square-ish tags with a hairline border; other tags only appear in detail.
 - **Section header (list):** sticky and 44 high, pinned right under the search and filter chips (§5.3). It has the **hall stamp** (東1 on its zone ink), `EAST 1` as a label, a `4F` outline tag when relevant, and the count right-aligned in display 800.
@@ -280,19 +280,26 @@ On the map the zone colour is the hall's **edge** (outline or wall), never its f
 - **Destructive text uses `--must-text`** (#C42A1C light) for AA. The dark segmented thumb uses `--seg-thumb`, so the selection reads as raised.
 - **All buttons use the 12 px control radius (`--r-ctl`)**, with no pill-shaped buttons. Chips stay pills.
 - **Quick Add detects an existing item at the same spot,** e.g. a researched candidate, and offers to ☆ it instead of creating a nameless duplicate. It does the same for an X account that's already listed.
-- **The add and edit forms start with an X link field (D28):** the input plus Paste (Clear once filled), then a quiet card with the picture, X name and @handle, and one line saying where the space was found. Failures say what to do next and never block saving. An X link pasted into Where moves to this field.
+- **The add and edit forms start with an X link field (D28):** the input plus Paste (Clear once filled), then a quiet card with the picture, X name and @handle, and one line saying where the space was found. Failures say what to do next. An X link pasted into the code box moves to this field.
+- **Only the Add or Save button saves (D31).** Enter in a field closes the keyboard or moves on, never submits.
+- **Location is required when adding, and needs no Japanese typing (D31).** Day, Zone and Row are native selects (the iPhone wheel), rows with romaji ("コ  ko"), from `event.json`; the number has the numeric keyboard, then a / b. A circle needs zone, row and number, a corporate booth its number, a cosplayer or other at least a hall. Typing or pasting a code stays as a second way. Items that came without a location can still be edited. **Kind** sits with the location because it decides what's required.
 - **The status bar is `default`,** with light and dark `theme-color` (#F3EDE2 / #15120F). The manifest colours match `--bg`.
 - **Avatars replace the priority dot in rows** (v3). The priority moved to the avatar's ring, so a row still shows priority at a glance without a separate dot.
 
 ### 5.3 List: drag the stars, pinned filters (2026-12-20)
 - **Drag down the stars (owner's design).** In Browse, the press on a ☆ flips it at once (empty to starred, or starred to empty) and that sets the stroke: add or remove. Keep the finger down and drag up or down the star column; every row between the first star and the finger gets the same action, live. Dragging back restores the rows you leave to how they were before the stroke. A plain tap is a stroke of one row, so it works as before, with no hold delay.
-  - **The same gesture on the ✓ ring in My list:** drag to mark several as got, or, starting on a ticked row, back to to do. Rows stay in place while the finger is down and move to Done when it lifts. A bulk tick doesn't move "you are here" (a single tick still does).
+  - **The same gesture selects rows in My list's Select mode** (below).
   - **Only the 60 px trailing column is a drag** (`touch-action: none`); a touch anywhere else on the row scrolls the list as usual.
   - **Auto-scroll:** holding the finger over the pinned hall header (or above it) scrolls up, and holding it in the bottom 48 px of the list scrolls down, faster the deeper you go. Rows passed while it scrolls count.
   - **Feedback:** each row updates as it's passed, new stars pop, and Android gives an 8 ms buzz per row (iOS has no web vibration).
-  - **Commit and undo:** the store gets one update when the finger lifts. A stroke that changed 2 or more rows shows a toast in plain words ("Added 9 to My list", "Removed 4 from My list", "Marked 5 as got") with **Undo**, which restores all of them.
+  - **Commit and undo:** the store gets one update when the finger lifts. A stroke that changed 2 or more rows shows a toast in plain words ("Added 9 to My list", "Removed 4 from My list") with **Undo**, which restores all of them.
   - **Keyboard and screen readers:** a click with no press before it (Enter, Space, VoiceOver, TalkBack) toggles one row, as before.
   - **Discoverability:** the first time someone stars a second row by hand within 5 s, a one-time toast says "Tip: drag down the stars to add many at once." It never shows again once seen or once a stroke has been used.
+- **Select mode in My list (D31, owner's design).** Rows have no tick box. **Select** sits at the right end of the pinned chip row, outside its scroll, and turns into **Cancel**. While selecting:
+  - The chips give way to **Select all / Deselect all** and a live count. Each row shows an empty circle on the right; tapping anywhere on the row toggles it, and dragging down the circles sets many (same stroke, auto-scroll and drag-back as the stars).
+  - Nothing is saved until an action in the bottom bar: **Got it** or **To do**. Each is off when it would change nothing. It's one store update, then select mode ends and a toast offers **Undo**, which restores each row's own earlier status.
+  - Only rows on screen count. A selected row hidden by search or a filter is reported ("2 selected, 1 hidden") and never acted on. Switching to Browse or leaving the tab ends select mode.
+  - Got it on one selected row also marks you there; on several it doesn't move you.
 - **The filter chips are pinned.** The pinned stack is segment, search and the filter chip row; the hall headers ("East 1", …) stick right under it and never slide under or over it. The stack is 157 px.
 - **Compact stack on short screens.** On a screen 740 px tall or less (iPhone SE, or any iPhone in Safari with its bars), once the list is scrolled past the title plus one fold, the My list / Browse segment folds away and the pinned stack is search plus chips (105 px). Scroll back to the top to switch views. Measured in WebKit: an SE (375×667) shows about 7 rows under the pinned stack and header, instead of about 6; an SE in Safari (375×548) shows about 5 instead of 4. The fold keeps the stack's place in the flow, so the list doesn't jump. A 390×844 installed iPhone 13 never folds.
 

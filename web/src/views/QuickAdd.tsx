@@ -1,13 +1,15 @@
-// Quick add (P1.5): type a space code or booth number, see a live parse preview,
-// save straight into My list (hand-added items default to picked, D10). Or paste an
-// X link and the form fills itself in (XField, D28).
+// Quick add (P1.5): paste an X link and the form fills itself in (XField, D28), or
+// choose the location from dropdowns, then save straight into My list (hand-added
+// items default to picked, D10). A location is required, and only the Add button saves.
 import { useMemo, useState } from 'react'
 import { uniqueId } from '../data/merge'
 import { resolveTarget } from '../data/resolve'
 import { TargetItem, formatIssues } from '../data/schemas'
 import { parseWhere } from '../data/spaceCode'
+import { kindForWhere, whereProblem } from '../data/wherePick'
 import { hasHandle, linksWithX, parseXRef } from '../data/xLink'
 import { useApp } from '../store/store'
+import { hallEnglish } from '../ui/format'
 import { HelpButton } from '../ui/HelpButton'
 import { IconStar } from '../ui/icons'
 import { Avatar } from '../ui/Avatar'
@@ -17,8 +19,6 @@ import { TargetForm, type FormValues } from './TargetForm'
 
 type Props = { onClose: () => void; onSaved: (id: string) => void }
 
-const FORM_ID = 'qadd-form'
-
 /** Mount only while open: the form state resets on every open. */
 export function QuickAdd({ onClose, onSaved }: Props) {
   const { state, event, model, resolved, upsertTarget, patchTarget } = useApp()
@@ -27,6 +27,8 @@ export function QuickAdd({ onClose, onSaved }: Props) {
   const [values, setValues] = useState<FormValues>({ x: '', xHandle: null, where: '', name: '', kind: 'circle', priority: 2, tags: [], notes: '' })
   const [kindTouched, setKindTouched] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  /** Goes up each time Add is tapped without a usable location. */
+  const [whereAsk, setWhereAsk] = useState(0)
   const ids = useMemo(() => new Set(state.targets.map((t) => t.id)), [state.targets])
   // A code alone is enough: the name defaults to the canonical code (東コ-60b),
   // without the weekday prefix of the display form.
@@ -34,6 +36,7 @@ export function QuickAdd({ onClose, onSaved }: Props) {
     const w = values.where.trim()
     if (!w) return null
     const r = resolveTarget(TargetItem.parse({ id: 'preview', kind: 'other', name: 'preview', where: w }), model, state.layout)
+    if (r.parsed?.kind === 'hall') return hallEnglish(r.hall)
     return r.parsed && r.display ? r.display.replace(/^[月火水木金土日](?=[東西南])/, '') : null
   }, [values.where, model, state.layout])
 
@@ -79,9 +82,8 @@ export function QuickAdd({ onClose, onSaved }: Props) {
     setError(null)
     if (next.kind !== values.kind) setKindTouched(true)
     else if (!kindTouched && next.where !== values.where) {
-      // A booth code means a corporate booth unless the user chose a kind.
-      const isBooth = parseWhere(next.where, event.days)?.kind === 'booth'
-      next = { ...next, kind: isBooth ? 'corporate' : 'circle' }
+      // A booth means a company, a cosplay hall a cosplayer, unless the user chose a kind.
+      next = { ...next, kind: kindForWhere(next.where, event, values.kind) }
     }
     setValues(next)
   }
@@ -91,14 +93,14 @@ export function QuickAdd({ onClose, onSaved }: Props) {
       setError("The X link can't be read. Fix it or clear it.")
       return
     }
-    const name = values.name.trim() || (handle ? `@${handle}` : null) || codeName || values.where.trim()
-    if (!name) {
-      setError('Paste an X link, or type a space code or a name.')
+    if (whereProblem(values.where, values.kind, model, state.layout)) {
+      setWhereAsk((n) => n + 1)
       return
     }
-    const where = values.where.trim() || null
+    const where = values.where.trim()
+    const name = values.name.trim() || (handle ? `@${handle}` : null) || codeName || where
     const parsed = parseWhere(where, event.days)
-    const id = uniqueId(`${name} ${where ?? ''}`.trim(), ids)
+    const id = uniqueId(`${name} ${where}`, ids)
     const res = TargetItem.safeParse({
       id,
       kind: values.kind,
@@ -133,7 +135,7 @@ export function QuickAdd({ onClose, onSaved }: Props) {
             {existing.picked ? 'Already in My list' : `Add ${existing.name} to My list`}
           </button>
         ) : (
-          <button type="submit" form={FORM_ID} className="btn btn-primary">
+          <button type="button" className="btn btn-primary" onClick={save}>
             <IconStar filled width={18} height={18} />
             Add to My list
           </button>
@@ -154,7 +156,7 @@ export function QuickAdd({ onClose, onSaved }: Props) {
           </button>
         </div>
       )}
-      <TargetForm formId={FORM_ID} values={values} onChange={change} onSubmit={save} error={error} mode="add" namePlaceholder={handle ? `@${handle}` : (codeName ?? undefined)} />
+      <TargetForm values={values} onChange={change} error={error} whereAsk={whereAsk} mode="add" namePlaceholder={handle ? `@${handle}` : (codeName ?? undefined)} />
     </Sheet>
   )
 }

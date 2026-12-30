@@ -20,7 +20,9 @@ const TOPIC_LABEL: Record<Topic, string> = {
   code: 'Help: reading a space code',
   plan: 'Help: planning your list',
   map: 'Help: the map on the day',
+  map3d: 'Help: the 3D map',
   share: 'Help: sharing your spot',
+  friends: 'Help: seeing friends on your map',
   install: 'Help: Home Screen and offline',
 }
 

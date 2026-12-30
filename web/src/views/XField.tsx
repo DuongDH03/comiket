@@ -3,6 +3,7 @@
 // Values the user typed are never overwritten; they get a "Use" button instead.
 // Needs a connection only for the lookup: the link is saved either way.
 import { useEffect, useRef, useState } from 'react'
+import { samePlace } from '../data/wherePick'
 import { lookupX, parseXRef, parseXUrl, profileUrl, suggestFrom, type XAccount, type XResult, type XSuggestion } from '../data/xLink'
 import { useApp } from '../store/store'
 import { Avatar } from '../ui/Avatar'
@@ -87,6 +88,8 @@ export function XField({ values, onChange }: Props) {
       </button>
     </div>
   )
+  // The dropdowns write the same space with its weekday: that isn't another space.
+  const otherSpace = res.kind === 'found' && !!res.hint.space && !samePlace(values.where, res.hint.space.where, event, day)
   const who = ref?.handle ? `@${ref.handle}` : 'this post'
 
   return (
@@ -107,7 +110,7 @@ export function XField({ values, onChange }: Props) {
           autoCorrect="off"
           autoCapitalize="off"
           spellCheck={false}
-          enterKeyHint="next"
+          enterKeyHint="done"
         />
         {values.x ? (
           <button type="button" className="btn" onClick={() => setX('')}>
@@ -139,17 +142,17 @@ export function XField({ values, onChange }: Props) {
                   Space found in {FROM[res.hint.space.from]}: <span className="tf-xcode">{res.hint.space.where}</span>. Check it's right.
                 </>
               ) : (
-                'No space found. Type it below or add it later, or paste a link to the post that shows it.'
+                'No space found. Choose the location below, or paste a link to the post that shows it.'
               )}
             </p>
-            {(values.name !== res.hint.name || (res.hint.space && values.where !== res.hint.space.where)) && (
+            {(values.name !== res.hint.name || otherSpace) && (
               <div className="tf-xacts">
                 {values.name !== res.hint.name && (
                   <button type="button" className="btn btn-plain" onClick={() => onChange({ ...values, name: res.hint.name })}>
                     Use name {res.hint.name}
                   </button>
                 )}
-                {res.hint.space && values.where !== res.hint.space.where && (
+                {res.hint.space && otherSpace && (
                   <button type="button" className="btn btn-plain" onClick={() => onChange({ ...values, where: res.hint.space!.where })}>
                     Use space {res.hint.space.where}
                   </button>
@@ -162,12 +165,12 @@ export function XField({ values, onChange }: Props) {
           <div className="tf-xcard">
             <p className="tf-xnote">
               {res.kind === 'gone'
-                ? `${who} is suspended on X. You can still save it and type the rest.`
+                ? `${who} is suspended on X. Fill in the location and name below.`
                 : res.kind === 'offline'
-                  ? 'No connection. You can still save the link and look it up later from Edit.'
+                  ? 'No connection. Fill in the location and name below. The link is kept, so you can look it up later from Edit.'
                   : ref.post
-                    ? `Couldn't look up ${who} right now. Check the link, or save it and type the rest.`
-                    : `Couldn't look up ${who} right now. Check the spelling, or paste a link to one of their posts: that often works when this doesn't.`}
+                    ? `Couldn't look up ${who} right now. Check the link, or fill in the location and name below.`
+                    : `Couldn't look up ${who} right now. Check the spelling, or paste a link to one of their posts (that often works when this doesn't). Or fill in the location and name below.`}
             </p>
             {res.kind !== 'gone' && lookupButton('Try again')}
           </div>
