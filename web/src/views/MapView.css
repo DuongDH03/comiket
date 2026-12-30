@@ -60,7 +60,7 @@
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
 }
-.mapview :is(.cx-foot, .cx-case path, .cx-road, .cx-road-major, .cx-deck-case, .cx-deck, .cx-rail-case, .cx-rail) {
+.mapview :is(.cx-foot, .cx-case path, .cx-road, .cx-road-major, .cx-deck, .cx-rail-case, .cx-rail) {
   fill: none;
 }
 .mapview .cx-foot {
@@ -76,12 +76,9 @@
 .mapview .cx-road-major {
   stroke: var(--map-road-major);
 }
-/* Decks and footbridges: the walking routes from the stations, a pale band with a keyline. */
-.mapview .cx-deck-case {
-  stroke: color-mix(in srgb, var(--map-hall-stroke) 85%, var(--map-bg));
-}
+/* Decks and footbridges: the walking routes between the stations and the halls, in their own tone, so they don't read as streets. */
 .mapview .cx-deck {
-  stroke: var(--map-road);
+  stroke: var(--map-deck);
 }
 .mapview .cx-rail-case {
   stroke: var(--map-bg);
@@ -104,12 +101,12 @@
   stroke-width: 3px;
 }
 .mapview .cx-lbl-park {
-  fill: color-mix(in srgb, var(--done) 45%, var(--map-context-label));
+  fill: var(--map-park-label);
 }
 .mapview .cx-lbl-water {
   font-weight: 600;
   letter-spacing: 0.12em;
-  fill: color-mix(in srgb, var(--map-water) 15%, var(--map-context-label));
+  fill: var(--map-water-label);
   stroke: var(--map-water);
 }
 .mapview .cx-stn-ic {
@@ -152,7 +149,8 @@
   stroke-linejoin: round;
 }
 .mapview .mv-corridor {
-  fill: var(--map-corridor);
+  /* The Galleria and the other indoor links continue the walkways. */
+  fill: var(--map-deck);
   stroke: none;
 }
 .mapview .mv-area {
@@ -179,25 +177,24 @@
 .mapview .hall-unused {
   fill: var(--map-closed);
 }
-/* Zones (East / West / South): a soft tint on circle halls and buildings and a
-   coloured outline on every hall, so a glance says which side you're looking at. */
-.mapview .mv-hall.zone-east {
-  stroke: color-mix(in srgb, var(--zone-east) 50%, var(--map-hall-stroke));
+/* The zone (East / West / South) is the hall's edge, never its floor: the floor
+   stays paper so the coloured rows read on it (D30). */
+.mapview .mv-hall:is(.hall-circles, .hall-corporate, .hall-cosplay) {
+  stroke-width: 1.5;
 }
-.mapview .mv-hall.zone-west {
-  stroke: color-mix(in srgb, var(--zone-west) 50%, var(--map-hall-stroke));
+.mapview .mv-hall:is(.hall-circles, .hall-corporate, .hall-cosplay).zone-east {
+  stroke: var(--zone-east);
 }
-.mapview .mv-hall.zone-south {
-  stroke: color-mix(in srgb, var(--zone-south) 50%, var(--map-hall-stroke));
+.mapview .mv-hall:is(.hall-circles, .hall-corporate, .hall-cosplay).zone-west {
+  stroke: var(--zone-west);
 }
-.mapview .hall-circles.zone-east {
-  fill: var(--zone-east-soft);
+.mapview .mv-hall:is(.hall-circles, .hall-corporate, .hall-cosplay).zone-south {
+  stroke: var(--zone-south);
 }
-.mapview .hall-circles.zone-west {
-  fill: var(--zone-west-soft);
-}
-.mapview .hall-circles.zone-south {
-  fill: var(--zone-south-soft);
+/* Tilted, the walls draw that edge: one line per wall, not three. */
+.mapview .mv-lo .mv-hall:is(.hall-circles, .hall-corporate, .hall-cosplay):is(.zone-east, .zone-west, .zone-south),
+.mapview .mv-lo .mv-hall {
+  stroke: none;
 }
 .mapview .mv-building.zone-east {
   fill: color-mix(in srgb, var(--zone-east) 4%, var(--map-building));
@@ -228,8 +225,36 @@
   stroke: var(--map-hall-stroke);
 }
 .mapview .mv-islands {
-  fill: var(--map-island);
   pointer-events: none;
+}
+/* Rows of tables and their letter signs, by letter family (rowInk.ts, D30). */
+.mapview :is(.mv-islands rect, .mv-blk-plate) {
+  fill: var(--map-island);
+}
+.mapview :is(.mv-islands, .mv-blocks) .ink-1 {
+  fill: var(--map-row-1);
+}
+.mapview :is(.mv-islands, .mv-blocks) .ink-2 {
+  fill: var(--map-row-2);
+}
+.mapview :is(.mv-islands, .mv-blocks) .ink-3 {
+  fill: var(--map-row-3);
+}
+.mapview :is(.mv-islands, .mv-blocks) .ink-4 {
+  fill: var(--map-row-4);
+}
+.mapview :is(.mv-islands, .mv-blocks) .ink-5 {
+  fill: var(--map-row-5);
+}
+.mapview :is(.mv-islands, .mv-blocks) .ink-6 {
+  fill: var(--map-row-6);
+}
+.mapview :is(.mv-islands, .mv-blocks) .ink-booth {
+  fill: var(--map-booth);
+}
+.mapview .mv-blk-plate {
+  stroke: var(--map-hall);
+  stroke-width: 1.5;
 }
 
 /* ---------------------------------------------------------------- labels (px) */
@@ -238,7 +263,7 @@
 .mapview .mv-names {
   pointer-events: none;
 }
-.mapview :is(.mv-hl-name, .mv-hl-sub, .mv-area-lbl, .mv-blk, .mv-name, .mv-me-txt) {
+.mapview :is(.mv-hl-name, .mv-hl-sub, .mv-area-lbl, .mv-name, .mv-me-txt) {
   paint-order: stroke;
   stroke-linejoin: round;
 }
@@ -322,11 +347,9 @@
 }
 .mapview .mv-blk {
   font-family: var(--font-display);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 800;
-  fill: var(--ink-2);
-  stroke: var(--map-hall);
-  stroke-width: 3px;
+  fill: var(--ink);
 }
 .mapview .mv-name {
   font-weight: 600;
@@ -1533,36 +1556,32 @@
 
 /* ---------------------------------------------------------------- tilt (D19) */
 /* The tilted map reads like a printed axonometric floor guide: 1F halls are
-   open-topped trays whose walls are a second, translucent pass of their zone ink
-   (riso inks overprint), and 4F floats above on a faint riser, with a solid
-   printed edge like a primary button's. The floor you're not on prints lighter.
+   open-topped trays with low walls in their zone ink, and 4F floats above on a
+   faint riser, with a solid printed edge like a primary button's. One floor at a
+   time (D30): on 1F there's no 4F plate, on 4F the floor below is only a trace.
    Opacity only (no color-mix), so it holds on iOS 15. */
-.mapview :is(.mv-walls, .mv-up, .mv-offdots) {
+.mapview :is(.mv-walls, .mv-up) {
   pointer-events: none;
 }
 .mapview :is(.mv-wz, .mv-ftag, .mv-standin) {
   --zc: var(--ink-3);
-  --zsoft: var(--map-hall);
 }
 .mapview :is(.mv-wz, .mv-ftag, .mv-standin).zone-east {
   --zc: var(--zone-east);
-  --zsoft: var(--zone-east-soft);
 }
 .mapview :is(.mv-wz, .mv-ftag, .mv-standin).zone-west {
   --zc: var(--zone-west);
-  --zsoft: var(--zone-west-soft);
 }
 .mapview :is(.mv-wz, .mv-ftag, .mv-standin).zone-south {
   --zc: var(--zone-south);
-  --zsoft: var(--zone-south-soft);
 }
 .mapview .mv-wall-front {
   fill: var(--zc);
-  fill-opacity: 0.3;
+  fill-opacity: 0.22;
 }
 .mapview .mv-wall-back {
   fill: var(--zc);
-  fill-opacity: 0.12;
+  fill-opacity: 0.22;
 }
 .mapview .mv-wall-rim {
   fill: none;
@@ -1576,58 +1595,37 @@
   vector-effect: none;
 }
 .mapview .mv-walls.off {
-  opacity: 0.4;
+  opacity: 0.2;
 }
 .mapview .mv-riser {
   fill: var(--zc);
-  fill-opacity: 0.1;
-  stroke: var(--zc);
-  stroke-opacity: 0.3;
-  stroke-width: 1;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
+  fill-opacity: 0.14;
 }
 .mapview .mv-slab {
   fill: var(--zc);
 }
 .mapview .mv-standin {
-  fill: var(--zsoft);
+  fill: var(--map-hall);
   stroke: var(--zc);
-}
-/* Viewing 1F: 4F is a light plate you can see 1F through. */
-.mapview .mv-up.off .mv-plate {
-  opacity: 0.38;
-}
-.mapview .mv-up.off .mv-riser {
-  fill-opacity: 0.05;
-}
-.mapview .mv-up.off .mv-slab {
-  opacity: 0.45;
 }
 /* Viewing 4F: 1F halls and islands step back; the streets stay as they are. */
 .mapview .mv-lo.off :is(.mv-hall, .mv-area, .mv-hatch, .mv-islands) {
-  opacity: 0.45;
+  opacity: 0.25;
 }
-/* "4F" tag on the zone ink, off the plate's front-left corner. Tap (on 1F): go to 4F. */
+/* "4F" tag at a building's front-left corner: paper with the zone's edge, so it isn't taken for a hall stamp. */
 .mapview .mv-ftag[data-floor] {
   cursor: pointer;
 }
 .mapview .mv-ftag-bg {
-  fill: var(--zc);
-  stroke: var(--surface);
+  fill: var(--surface);
+  stroke: var(--zc);
   stroke-width: 1.5;
 }
 .mapview .mv-ftag-txt {
   font-family: var(--font-display);
   font-size: 12px;
   font-weight: 800;
-  fill: var(--on-zone);
-}
-.mapview .mv-offdots {
-  opacity: 0.6;
-}
-.mapview .mv-offdots .done .mv-fill {
-  fill: var(--ink-3);
+  fill: var(--zc);
 }
 .mapview .mv-route.faint polyline {
   opacity: 0.35;
@@ -1691,9 +1689,6 @@
   /* Drawing only: touches go to the svg (stable) or to data-* hit elements. */
   pointer-events: none;
 }
-.mapview .mv-model.off {
-  opacity: 0.55;
-}
 .mapview .mv-vol {
   --vr: var(--map-model-roof);
   --vw: var(--map-model-west);
@@ -1714,18 +1709,9 @@
   --vw: var(--map-model-column);
   --ve: var(--map-model-roof);
 }
-/* Hall buildings, closed (whole-venue view): roofs in their zone's soft ink, eaves in the ink. */
-.mapview .mv-vol.tone-hall {
-  --vr: var(--map-model-roof);
-}
-.mapview .mv-vol.tone-hall.zone-east {
-  --vr: var(--zone-east-soft);
-}
-.mapview .mv-vol.tone-hall.zone-west {
-  --vr: var(--zone-west-soft);
-}
-.mapview .mv-vol.tone-hall.zone-south {
-  --vr: var(--zone-south-soft);
+/* The entrance plaza and the bridges continue the flat walkways. */
+.mapview .mv-vol.tone-deck {
+  --vr: var(--map-deck);
 }
 .mapview .mv-vol path {
   stroke: var(--map-model-edge);
@@ -1742,53 +1728,6 @@
 .mapview .mv-vol-roof {
   fill: var(--vr);
 }
-.mapview .mv-vol-roof.est {
-  vector-effect: none;
-  stroke-width: 1.2px;
-}
-.mapview .mv-deck path,
-.mapview .mv-flight path {
-  fill: none;
-  stroke-linejoin: round;
-}
-.mapview .mv-deck-case {
-  stroke: var(--map-deck-edge);
-  stroke-linecap: butt;
-}
-.mapview .mv-deck-top {
-  stroke: var(--map-deck);
-  stroke-linecap: round;
-}
-/* Flights (D23): one quiet ribbon each, a light uphill chevron on it (two for an
-   escalator) or two neutral treads when the direction is unknown. No treads
-   hatching (it read as a crossing) and no blue (that's the railway). */
-.mapview .mv-flight-base {
-  stroke: var(--map-stairs-bg);
-  stroke-linecap: butt;
-}
-.mapview .mv-flight-top {
-  stroke: var(--map-stairs);
-  stroke-linecap: butt;
-}
-.mapview .mv-flight.kind-lift path {
-  stroke-linecap: round;
-}
-.mapview .mv-flight-mark {
-  stroke: var(--map-stairs-bg);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-}
-/* The walk's own flights (the only ones drawn while it's shown): amber, under its amber legs. */
-.mapview .mv-flight.on .mv-flight-top {
-  stroke: var(--want);
-}
-.mapview .mv-flight.on .mv-flight-base {
-  stroke: var(--ink);
-}
-.mapview .mv-flight.on .mv-flight-mark {
-  stroke: var(--on-want);
-}
-
 /* The walk from the station: ink dots on a paper band, distinct from the visit
    order's small blue dots. */
 .mapview .mv-walk {
@@ -1798,6 +1737,11 @@
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+.mapview .mv-walk-deck {
+  fill: none;
+  stroke: var(--map-deck);
+  stroke-linecap: round;
 }
 .mapview .mv-walk-band {
   stroke: var(--map-walk-band);

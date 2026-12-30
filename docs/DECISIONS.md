@@ -331,3 +331,18 @@ Format: context → decision → consequences. Newest at the bottom. Status is
 - **Context:** the owner sent their full Day 3 list (557 lines) so that everyone gets the same one. It matched the seed (same 352 Must, same seats) plus 8 circles added by hand as Want.
 - **Decision:** those 8 are `GROUP_ADDED` in `tools/research/gen_c109_day3_seed.py` and start picked as Want. A seat seen on the circle's own X profile is `confirmed`. A seat known only from the group's list is `unverified`, and its note says to check it.
 - **Consequences:** the merge matches on id, and hand-added items have their own ids, so a phone where these were added by hand shows them twice until the hand-added copies are deleted. Phones that already have the candidates get the 8 as Want and keep their other picks (D27).
+
+## D30: The map prints coloured rows, one floor at a time, and draws no stairs (accepted, 2026-12-30; amends D19, D20, D23)
+- **Context:** the owner wanted the 3D map to look better, after seeing 即売会 3D マップ: colour is nice, tables needn't be raised, and "the stairs and stuff" were still convoluted. A design pass and a separate UX review of 18 screenshots agreed on the causes: tan rows on tinted floors, a see-through 4F plate across West's 1F, three or four parallel lines per wall, and stairs as dark stubs joined to nothing.
+- **Decision:**
+  - **Rows have colour**, in 2D and 3D: six inks by letter family (`rowInk.ts`), and the letter signs use the same ink. Not by genre: the data has genres per hall only, so a whole hall would be one colour, and finer genre data would be invented (hard rule 4).
+  - **Hall floors are paper**; the zone ink is only the edge. Closed halls get neutral walls.
+  - **One floor at a time.** On 1F, 4F isn't drawn (a small tag says it's there). On 4F, 1F is a trace.
+  - **No hall roofs.** The trays with their rows show at every zoom, replacing D20's closed buildings.
+  - **No stairs, escalators, lifts or raised decks** on the 3D model. Walkways are flat bands in their own tone. The station walk keeps D23's amber legs, numbered chips and strip, which is where stairs matter.
+  - **Markers stay small dots** until about 0.36 m/px, so a full list doesn't bury the rows.
+- **Consequences:**
+  - The flat map changes too (D19 promised it was pixel-identical at tilt 0).
+  - Without a walk, the map no longer shows where stairs are.
+  - The model is volumes only, so the merging and marking of flights (D23) is gone from `model3d.ts`; the access file still has them for the walk.
+  - Two families in one hall share an ink only in East 3 (the ア wall and マ). Colour is an aid; the letter is the identifier, also for colour-blind readers.

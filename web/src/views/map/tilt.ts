@@ -9,9 +9,9 @@
 // metres per px), so 4F always floats clearly above 1F, at every zoom.
 import { pointInPolygon } from '../../data/geo'
 import type { XY } from '../../data/schemas'
-import type { Floor, VenueModel } from '../../data/venueModel'
+import type { Floor, HallInfo, VenueModel } from '../../data/venueModel'
 import type { ContextGeometry } from './context'
-import type { Geometry } from './geometry'
+import { hallKind, type Geometry } from './geometry'
 import { zoneOf, type Zone } from './zone'
 
 /** The tilt the 3D button goes to, degrees. */
@@ -22,7 +22,7 @@ export const HEIGHT_PX = {
   /** The 4F plane above 1F. */
   floor4: 64,
   /** 1F hall walls: low, open-topped, so the floor inside stays readable. */
-  wall: 14,
+  wall: 9,
   /** The 4F slab's printed edge. */
   slab: 5,
 } as const
@@ -132,6 +132,9 @@ export type Stack = {
   standIns: Block[]
 }
 
+/** Closed and unused halls get neutral walls, so the open ones stand out. */
+const isOpen = (h: HallInfo) => !['closed', 'unused'].includes(hallKind(h))
+
 /**
  * Which footprints rise. Halls with an outline use it; 4F halls without one
  * (S3/S4) use the building their anchor is in, marked approximate (the 2D map
@@ -144,7 +147,7 @@ export function buildStack(model: VenueModel): Stack {
   const standIn = new Map<string, Block>()
   for (const h of model.halls.values()) {
     if (h.polygon) {
-      ;(h.floor === 4 ? stack.upper : stack.lower).push({ id: h.id, poly: h.polygon, zone: zoneOf(h), approx: false })
+      ;(h.floor === 4 ? stack.upper : stack.lower).push({ id: h.id, poly: h.polygon, zone: isOpen(h) ? zoneOf(h) : null, approx: false })
       continue
     }
     // Outline-less 1F halls (E8, S1/S2) get no walls: a whole building's outline

@@ -185,6 +185,12 @@ describe('the stack (which footprints rise)', () => {
     expect(stack.lower.some((b) => b.id === 'W3')).toBe(false)
   })
 
+  it('gives closed halls neutral walls', () => {
+    const closed = [...model.halls.values()].filter((h) => h.use.includes('closed') && h.polygon).map((h) => h.id)
+    for (const b of [...stack.lower, ...stack.upper]) if (closed.includes(b.id)) expect(b.zone).toBeNull()
+    expect(stack.lower.find((b) => b.id === 'E1')?.zone).toBe('east')
+  })
+
   it('finds the front-left corner of a group', () => {
     expect(frontLeft([{ id: 'a', poly: [[0, 0], [10, 0], [10, 10], [0, 10]], zone: null, approx: false }])).toEqual([0, 10])
     expect(frontLeft([])).toBeNull()

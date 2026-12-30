@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { boxesHit, dedupeNear, edgeBoxes, fitText, measure, nameHalf, pillBox, placeLabels, placePills, stampH, type LabelInput } from './labels'
+import { thinSigns, boxesHit, dedupeNear, edgeBoxes, fitText, measure, nameHalf, pillBox, placeLabels, placePills, stampH, type LabelInput } from './labels'
 
 const m = (id: string, x: number, y: number, pri: 1 | 2 | 3 = 2, name = id, done = false): LabelInput => ({ id, xy: [x, y], pri, done, name })
 
@@ -78,5 +78,13 @@ describe('placePills', () => {
     const a = { key: 'E7', at: [380, 100] as [number, number], name: '東7', approx: false, w: 37 }
     const out = placePills([a], 1, 15, [], edgeBoxes(8, 382))
     expect(out.get('E7')!.x0).toBeLessThan(0)
+  })
+})
+
+describe('thinSigns', () => {
+  it('keeps signs that have room and drops the ones that would touch', () => {
+    const row = [0, 10, 20, 30, 40].map((x) => ({ at: [x, 0] as [number, number] }))
+    expect(thinSigns(row, 1, 20).map((l) => l.at[0])).toEqual([0, 20, 40])
+    expect(thinSigns(row, 0.5, 20)).toHaveLength(5)
   })
 })

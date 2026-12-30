@@ -183,7 +183,7 @@ export function shownHallLabels(geo: Geometry, floor: Floor, tier: HallTier, pil
   if (tier === 'zones') return geo.zoneLabels.filter((l) => l.floor === floor)
   return geo.labels.flatMap((l) => {
     if (l.floor !== floor || (tier === 'out' && l.kind === 'closed')) return []
-    const sub = tier === 'out' || pilled.has(anchorKey(l.at)) ? null : l.sub
+    const sub = tier === 'out' || (l.kind !== 'corporate' && pilled.has(anchorKey(l.at))) ? null : l.sub
     return [sub === l.sub ? l : { ...l, sub }]
   })
 }
@@ -211,3 +211,10 @@ export function hallLabelBoxes(geo: Geometry, floor: Floor, s: number, pilled: S
 
 /** Caption half width: 12 px bold caps with 0.06em tracking (≈0.72em a letter). */
 const subHalf = (sub: string) => (sub.length * 12 * 0.72) / 2
+
+/** Drop signs that would touch one already kept, whatever their group: on a zoomed-out row of letters every second or third stays. */
+export function thinSigns<T extends { at: XY }>(items: readonly T[], s: number, px: number): T[] {
+  const kept: T[] = []
+  for (const it of items) if (kept.every((k) => Math.max(Math.abs(k.at[0] - it.at[0]), Math.abs(k.at[1] - it.at[1])) >= px * s)) kept.push(it)
+  return kept
+}

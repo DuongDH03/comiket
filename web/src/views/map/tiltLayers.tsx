@@ -1,9 +1,8 @@
 // SVG layers that only exist on the tilted map (D19). Heights follow the zoom (s),
 // so these re-render on zoom steps and tilt changes, never on a pan.
 import { memo, useMemo } from 'react'
-import type { Priority, XY } from '../../data/schemas'
-import type { Floor } from '../../data/venueModel'
-import { at, PRI_CLASS } from './constants'
+import type { XY } from '../../data/schemas'
+import { at } from './constants'
 import { boxesHit, type Box } from './labels'
 import type { Geometry, Islands } from './geometry'
 import { BaseLayer, IslandLayer } from './layers'
@@ -62,10 +61,10 @@ export const LowerWalls = memo(function LowerWalls({ stack, P, off }: { stack: S
 /**
  * 4F: a translucent riser from the ground up to the 4F plane (so you see what it
  * stands on), the slab's solid printed edge, then the plate itself with its halls,
- * areas and booths. Off (viewing 1F): lighter, so 1F reads through it.
+ * areas and booths. Only drawn while 4F is the floor being viewed (D30).
  */
-export const UpperFloor = memo(function UpperFloor(props: { stack: Stack; geo: Geometry; islands: Islands; P: Projector; off: boolean }) {
-  const { stack, geo, islands, P, off } = props
+export const UpperFloor = memo(function UpperFloor(props: { stack: Stack; geo: Geometry; islands: Islands; P: Projector }) {
+  const { stack, geo, islands, P } = props
   const zones = useMemo(() => {
     const top = floorZ(4, P.s)
     const slab = heightM('slab', P.s)
@@ -76,7 +75,7 @@ export const UpperFloor = memo(function UpperFloor(props: { stack: Stack; geo: G
     }))
   }, [stack, P])
   return (
-    <g className={`mv-up${off ? ' off' : ''}`} aria-hidden="true">
+    <g className="mv-up" aria-hidden="true">
       {zones.map(({ zone, d }) => (
         <g key={zone ?? 'none'} className={`mv-wz${zc(zone)}`}>
           {d.riser && <path className="mv-riser" d={d.riser} />}
@@ -84,14 +83,13 @@ export const UpperFloor = memo(function UpperFloor(props: { stack: Stack; geo: G
         </g>
       ))}
       <g className="mv-plate" transform={P.matrix(4)}>
-        {/* A building standing in for halls with no outline: dashed, like every approximate thing. */}
+        {/* A building standing in for halls with no outline (their name stamp is dashed to say so). */}
         {stack.standIns.map((b) => (
           <path
             key={b.id}
             className={`mv-standin${zc(b.zone)}`}
             d={ringsD([b.poly])}
             strokeWidth={(1.5 * P.s).toFixed(2)}
-            strokeDasharray={`${(4 * P.s).toFixed(2)} ${(3 * P.s).toFixed(2)}`}
           />
         ))}
         <BaseLayer geo={geo} floor={4} ground={false} />
@@ -102,23 +100,22 @@ export const UpperFloor = memo(function UpperFloor(props: { stack: Stack; geo: G
 })
 
 /**
- * "4F" tags hanging off the front-left corner of each 4F group (one per zone):
- * they say what the floating plate is, and tapping one goes to that floor.
+ * "4F" tags at the front-left corner of the buildings with a 4F (one per zone),
+ * shown while viewing 1F: there's more upstairs, and tapping one goes there.
  */
 export const FloorTags = memo(function FloorTags(props: {
   stack: Stack
   P: Projector
-  current: Floor
   /** Hall stamps and pills (world / s px): a tag takes the first side of its corner clear of them. */
   avoid: Box[]
 }) {
-  const { stack, P, current, avoid } = props
+  const { stack, P, avoid } = props
   const tags = useMemo(() => {
     const out: { key: string; xy: XY; zone: Zone | null; dx: number; dy: number }[] = []
     for (const zone of ZONES) {
       const corner = frontLeft(stack.upper.filter((b) => b.zone === zone))
       if (!corner) continue
-      const xy = P.pt(corner, 4)
+      const xy = P.pt(corner, 1)
       const [ax, ay] = [xy[0] / P.s, xy[1] / P.s]
       // Tag rect offsets (px) from the corner: left of it, below, right, above; then
       // the same a step further out (a hall stamp can sit right on the corner).
@@ -133,28 +130,12 @@ export const FloorTags = memo(function FloorTags(props: {
     // A shortcut for touch only: the floor buttons are the accessible way to switch.
     <g className="mv-ftags" aria-hidden="true">
       {tags.map((t) => (
-        <g key={t.key} transform={at(t.xy, P.s)} className={`mv-ftag${zc(t.zone)}`} data-floor={current === 4 ? undefined : 4}>
+        <g key={t.key} transform={at(t.xy, P.s)} className={`mv-ftag${zc(t.zone)}`} data-floor={4}>
           <rect className="mv-hit" x={t.dx - 9} y={t.dy - 12} width={48} height={44} />
           <rect className="mv-ftag-bg" x={t.dx} y={t.dy} width={30} height={20} rx={6} />
           <text className="mv-ftag-txt" x={t.dx + 15} y={t.dy + 10} textAnchor="middle" dy="0.36em">
             4F
           </text>
-        </g>
-      ))}
-    </g>
-  )
-})
-
-export type OffDot = { id: string; xy: XY; pri: Priority; done: boolean }
-/** Exact-spot targets on the other floor: small, quiet dots on their plate (not tappable). */
-export const OffFloorDots = memo(function OffFloorDots({ dots, s }: { dots: OffDot[]; s: number }) {
-  if (!dots.length) return null
-  return (
-    <g className="mv-offdots" aria-hidden="true">
-      {dots.map((d) => (
-        <g key={d.id} transform={at(d.xy, s)} className={`mk-${PRI_CLASS[d.pri]}${d.done ? ' done' : ''}`}>
-          <circle className="mv-ring" r={4.5} />
-          <circle className="mv-fill" r={3.2} />
         </g>
       ))}
     </g>

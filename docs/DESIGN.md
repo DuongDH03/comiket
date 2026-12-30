@@ -156,6 +156,23 @@ teal, #B9531F rust, #7B45C9 violet, #2E8541 green. They're printed like a stamp
 (the ink on a 15% tint of itself, 30% in dark), so the **priority ring** around
 the avatar stays the loudest colour in a row.
 
+**Rows of tables** (D30). Six inks by the letter family of the block, so the colour
+changes every few blocks and helps find a letter. They are **not genres** (the data
+only knows genres per hall): never label them so. No red, amber, tan or pink here;
+those are the markers. The table is in `views/map/rowInk.ts`.
+
+| Token | Blocks | Light | Dark |
+|---|---|---|---|
+| `--map-row-1` | ア, マ rows; A–D | #73BDEB | #32709D |
+| `--map-row-2` | カ, ヤ rows; E–H | #A9CF5E | #557324 |
+| `--map-row-3` | サ, ラ rows; I–L | #CDA6EA | #8556AB |
+| `--map-row-4` | タ row; M–P | #4DBFB0 | #1B7A6D |
+| `--map-row-5` | ナ row; Q–T | #7F92E3 | #5464BF |
+| `--map-row-6` | ハ row; U–X | #82CB83 | #33793F |
+| `--map-booth` | corporate booths | #B79AE0 | #7A59B0 |
+
+On the map the zone colour is the hall's **edge** (outline or wall), never its floor.
+
 **Map palette:** the `--map-*` tokens are owned by the map pass (see §5 and
 `index.css`). They should sit on the same warm paper as `--bg`.
 
@@ -216,8 +233,9 @@ the avatar stays the loudest colour in a row.
 ## 5. Map
 - **Light by default.** Halls are white on a warm grey ground, buildings are pale, corridors are slightly darker. The look is quiet and paper-like, closer to Apple Maps indoor than a game minimap.
 - **Halls** have a hairline stroke and a large ink label (`東1`). Use is shown by fill tint plus a small caption: Corporate (tinted lavender), Cosplay (mint), Closed (hatched, label "Closed").
-- **Islands** are filled bars, with block letters shown when zoomed in. Wall-block letters sit along the walls.
+- **Islands** (rows of tables) are flat filled bars, coloured by letter family (§3.3, D30). When zoomed in, each block's letter is a small sign in the same colour. Wall-block letters sit along the walls.
 - **Markers.**
+  - Small dots until you're among the rows (`Z.dots`), so the colours show between them; then:
   - A 16 px circle in the priority colour, with a 2.5 px white ring and a soft shadow. Done markers are a smaller grey circle with ✓.
   - A selected marker grows to 22 px and shows a **callout label**: name plus code.
   - **Name labels** appear next to markers once zoomed in past a threshold, with collision-avoiding truncation (skip a label if it would overlap a neighbour).
@@ -250,9 +268,9 @@ the avatar stays the loudest colour in a row.
   - **Attribution:** top-left under the top bar (12 px, 44 px hit area), always visible, for ODbL.
   - **3D / 2D** (under the floors): tilts the map to 50° (D19); a two-finger drag up or down tilts it by hand (0–55°, snaps flat under 8°). A one-time toast teaches the gesture.
   - **From the station** (train glyph, under 3D/2D; D20): opens a sheet with the two stations (東京ビッグサイト駅 / 国際展示場駅) as a segmented control and one row per hall building ("East halls · ~10 min · no stairs"), the building with most of today's picks first ("Most of your list"). Tapping a station's icon on the map opens the same sheet on that station. A row draws the walk, switches to 1F and frames it tilted.
-- **Tilted map (D19).** An axonometric floor guide, not a scale model: 1F halls are open-topped trays whose walls are a translucent second pass of the zone ink; 4F floats above on a faint riser with a solid printed edge, and the South building stands in (dashed) for S3/S4. The floor you're not on prints lighter, with its exact-spot targets as quiet dots; a zone-ink "4F" tag on each raised group switches floor. Labels, pills and markers stay upright and constant-size. The button shows the mode you are in: "2D" on the flat map, "3D" while tilted (tap to switch).
-- **3D model (D20).** Tilted, Big Sight stands up as a massing model: paper-toned volumes with west faces lit and east faces in shade, hairline edges, from OSM heights. The Conference Tower's four inverted pyramids are stacked tier by tier (25–53 m) in sand metal over a cool glass core, on column legs. Real metres meet the D19 diagram at the 4F plate (15 m): below it heights scale with the plate, above it they keep true proportions, so the tower reads wide and squat. Walking decks float as raised ribbons. Stairs, escalators and lifts (D23) are one quiet ribbon per flight in the stairs ink: a light uphill chevron on it (two for an escalator), or two neutral treads when the data doesn't know which way is up. There's no tread hatching (it read as a crossing) and no blue (that's the railway). A wide stair mapped as parallel ways is one wider ribbon. Without a walk they show only zoomed in (≤ 1 m/px), never at venue zoom; with a walk only the walk's own flights draw. Zoomed out to the whole venue the halls close into buildings with zone-tinted roofs; one step in, the roofs come off and D19's trays and plates show. Estimated heights get a dashed roof edge. Flat, nothing changes.
-- **The walk from the station (D20, D23).** Ink dots on a paper band (the visit order is small blue dots), a station disc at the start and a door at the end. Where the walk changes level the band turns amber, and a numbered chip sits where you step on: **1↑ / 2↓** for a known direction, a two-tread glyph when it's unknown (the rise is inferred), ⇅ for a lift. Stairs chips are amber; escalator and lift chips (you ride them) are amber-ringed. The chips are drawn last, so a flight right at the station keeps its badge, and one that would overlap the previous chip steps down below it. Its card sits where the peek card does (it lifts the control stack): "From 国際展示場駅 / East halls / ~11 min · stairs [1] [2↑]" with the same chips, a **No stairs** toggle when a stair-free way exists, and ✕. Under it an **elevation strip** (56 px, the card's width) shows the walk from the side: distance across, street to deck height up (dashed hairline at the deck), the profile in ink-2 (dashed where heights are inferred), level changes as amber legs, and the same chips in a row above, each with a tick down to its flight. The station and "<halls> entrance" label its ends. It follows the No stairs toggle. Tapping the card re-frames the walk.
+- **Tilted map (D19, D30).** An axonometric floor guide, not a scale model, showing **one floor at a time**. On 1F, halls are open-topped trays: a paper floor, coloured rows and low walls in the zone ink (neutral for closed halls), at every zoom. Nothing of 4F is drawn except a small paper "4F" tag at the corner of the buildings that have one; tapping it goes there. On 4F, the plates are solid with a printed edge on a faint riser, and 1F is only a trace underneath. The South building stands in for S3/S4 (their name stamp is dashed). Labels, pills and markers stay upright and constant-size. The button shows the mode you are in: "2D" on the flat map, "3D" while tilted (tap to switch).
+- **3D model (D20, D30).** Tilted, the buildings that aren't halls stand up as a massing model: paper-toned volumes, west faces lit, east faces in shade, soft hairline edges, from OSM heights. The Conference Tower's four inverted pyramids are stacked tier by tier (25–53 m) in sand metal over a cool glass core, on column legs. Real metres meet the D19 diagram at the 4F plate (15 m). **Stairs, escalators, lifts and raised decks are not drawn.** Walkways are flat bands in their own cool tone (`--map-deck`), so they don't read as roads. No hall roofs.
+- **The walk from the station (D20, D23).** Ink dots on a paper band (the visit order is small blue dots), a station disc at the start and a door at the end. Where the walk changes level the band turns amber, and a numbered chip sits where you step on: **1↑ / 2↓** for a known direction, a two-tread glyph when it's unknown (the rise is inferred), ⇅ for a lift. Stairs chips are amber; escalator and lift chips (you ride them) are amber-ringed. The chips are drawn last, so a flight right at the station keeps its badge, and one that would overlap the previous chip steps down below it. Where the way is above the street, the walk's own stretch of deck shows under it. Its card sits where the peek card does (it lifts the control stack): "From 国際展示場駅 / East halls / ~11 min · stairs [1] [2↑]" with the same chips, a **No stairs** toggle when a stair-free way exists, and ✕. Under it an **elevation strip** (56 px, the card's width) shows the walk from the side: distance across, street to deck height up (dashed hairline at the deck), the profile in ink-2 (dashed where heights are inferred), level changes as amber legs, and the same chips in a row above, each with a tick down to its flight. The station and "<halls> entrance" label its ends. It follows the No stairs toggle. Tapping the card re-frames the walk.
 - **Sheets** opened from the map are portalled to `<body>`, so the tab bar can never cover them.
 
 ### 5.2 List and shell: deviations after review (2026-12-20)

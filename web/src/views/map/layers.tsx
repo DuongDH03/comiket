@@ -7,6 +7,7 @@ import type { Floor } from '../../data/venueModel'
 import { PRIORITY_LABEL } from '../../ui/format'
 import { r1, type Geometry, type Islands } from './geometry'
 import { roadWidth, type ContextGeometry, type ContextPlacement, type RoadClass, type StationSide } from './context'
+import type { RowInk } from './rowInk'
 import { at, AV_CLIP_ID, HALL_PX, hallTier, HATCH_ID, PRI_CLASS, Z } from './constants'
 import {
   boxesHit,
@@ -56,7 +57,6 @@ export const ContextLayer = memo(function ContextLayer({ geo, s }: { geo: Contex
       <path className="cx-road" d={geo.roads.minor} strokeWidth={w('minor').toFixed(2)} />
       <path className="cx-road-major" d={geo.roads.major} strokeWidth={w('major').toFixed(2)} />
       <path className="cx-building" d={geo.buildings} />
-      <path className="cx-deck-case" d={geo.roads.deck} strokeWidth={cw('deck')} />
       <path className="cx-deck" d={geo.roads.deck} strokeWidth={w('deck').toFixed(2)} />
       <path className="cx-rail-case" d={geo.rail} strokeWidth={(w('rail') + 3 * s).toFixed(2)} />
       <path className="cx-rail" d={geo.rail} strokeWidth={w('rail').toFixed(2)} />
@@ -159,6 +159,8 @@ export const BaseLayer = memo(function BaseLayer({ geo, floor, ground = true }: 
   )
 })
 
+const inkClass = (ink: RowInk) => (ink ? `ink-${ink}` : undefined)
+
 /** Islands are world-sized filled bars (≈2.2 m wide), so they re-render only on floor/layout change. */
 export const IslandLayer = memo(function IslandLayer({ islands, floor }: { islands: Islands; floor: Floor }) {
   return (
@@ -169,6 +171,7 @@ export const IslandLayer = memo(function IslandLayer({ islands, floor }: { islan
           i.bars.map((b, j) => (
             <rect
               key={`${i.key}-${j}`}
+              className={inkClass(i.ink)}
               x={b.x}
               y={b.y}
               width={b.w}
@@ -205,7 +208,7 @@ export const LabelLayer = memo(function LabelLayer(props: {
   geo: Geometry
   floor: Floor
   s: number
-  /** Anchors that carry a count pill: their use caption is dropped (the hall tint still says it). */
+  /** Anchors that carry a count pill: their use caption is dropped, except Corporate (its floor has no tint, D30). */
   pilled: Set<string>
   /** Boxes the area labels (屋上展示場) must keep clear of: pills; hall names are added here. */
   pillBoxes: Box[]
@@ -263,13 +266,14 @@ export const LabelLayer = memo(function LabelLayer(props: {
   )
 })
 
-/** Block letters at constant screen size (the caller passes them only when zoomed in enough, deduped). */
+/** Block letters as small signs in their rows' ink, at constant screen size (the caller passes them only when zoomed in enough, deduped). */
 export const BlockLabelLayer = memo(function BlockLabelLayer({ labels, s }: { labels: Islands['labels']; s: number }) {
   if (!labels.length) return null
   return (
     <g className="mv-blocks" aria-hidden="true">
       {labels.map((l) => (
         <g key={l.key} transform={at(l.at, s)}>
+          <rect className={`mv-blk-plate ${inkClass(l.ink) ?? ''}`} x={-10} y={-10} width={20} height={20} rx={5} />
           <text className="mv-blk" textAnchor="middle" dy="0.35em">
             {l.text}
           </text>
@@ -379,7 +383,7 @@ export const TargetLayer = memo(function TargetLayer(props: {
   onBadge: (key: string) => void
 }) {
   const { markers, badges, pillAt, s, selected, onMarker, onBadge } = props
-  const compact = s > Z.compact
+  const compact = s > Z.dots
 
   // Paint order: done, maybe → must, then the selected one on top.
   const ordered = useMemo(() => {

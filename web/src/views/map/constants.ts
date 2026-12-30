@@ -14,20 +14,20 @@ export const Z = {
   zones: 2.2,
   /** Above this hall names shrink and closed halls drop their names (the hatch says it). */
   out: 1.7,
-  /** Below this zoom markers are compact dots (whole-venue view). */
+  /** Above this exact spots fold into one count pill per hall. */
   compact: 0.75,
+  /** Above this markers are small dots, so the coloured rows show between them (D30). */
+  dots: 0.36,
   /** Block letters from here; hall names step aside. */
   blocks: 0.5,
   /** Marker name labels from here. */
-  names: 0.55,
+  names: 0.36,
   /** Profile pictures on exact-spot markers from here (a few blocks on screen). */
   avatars: 0.26,
   /** Footpaths in the surroundings from here. */
   footpaths: 1.4,
   /** Station entrances from here. */
   entrances: 0.9,
-  /** The 3D model's stairs, escalators and lifts from here when no walk is shown (D23). */
-  stairs: 1.0,
 } as const
 
 /** Constant screen size: draw in px inside translate(world) scale(s). */

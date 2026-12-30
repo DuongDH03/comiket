@@ -26,7 +26,7 @@ import { FriendsSheet, initialOf, MEETUP } from './map/FriendsSheet'
 import type { Spot } from '../data/spot'
 import { AV_CLIP_ID, HALL_PX, hallTier, HATCH_ID, PRI_CLASS, Z } from './map/constants'
 import { buildContext, nearbyPlace, placeLandmarks, placeStations, type ContextGeometry } from './map/context'
-import { anchorKey, dedupeNear, edgeBoxes, hallLabelBoxes, measure, pillBox, pillW, placePills, type Box, type PillPlace } from './map/labels'
+import { anchorKey, dedupeNear, thinSigns, edgeBoxes, hallLabelBoxes, measure, pillBox, pillW, placePills, type Box, type PillPlace } from './map/labels'
 import {
   BaseLayer,
   BlockLabelLayer,
@@ -46,7 +46,7 @@ import {
 } from './map/layers'
 import { PeekCard } from './map/PeekCard'
 import { buildStack, makeProjector, projectContext, projectGeometry, routeRuns, TILT_3D } from './map/tilt'
-import { FloorTags, LowerWalls, OffFloorDots, UpperFloor, type OffDot } from './map/tiltLayers'
+import { FloorTags, LowerWalls, UpperFloor } from './map/tiltLayers'
 import { agoShort, makeStatus } from './map/status'
 import { whereAt, zoneOf } from './map/zone'
 import '../ui/brand.css' // .hall-stamp, shared with the list's section heads
@@ -115,6 +115,9 @@ function storageSet(key: string, value: string) {
 type HallItem = { t: TargetItem; r: Resolved }
 type Toast = { id: number; text: string; action?: { label: string; run: () => void } }
 
+/** Wall blocks repeat their letter along the walls: E1-ア-0, E1-ア-1 ... */
+const WALL_LETTER = /-\d+$/
+
 export function MapView({ active }: { active: boolean }) {
   const { state, model, event, dayTargets, resolved, setSettings, navigate, openTarget, setManualPos, patchTarget, route, arriveAt, removeFriendSpot } = useApp()
   const { floor, listView } = state.settings
@@ -156,30 +159,19 @@ export function MapView({ active }: { active: boolean }) {
   }, [])
   /** Set the first time the map tilts: the 3D model (and its painter's sort) is built only then. */
   const [used3d, setUsed3d] = useState(false)
-  /** The model with the halls open (their trays and plates show) and closed (whole-venue view). */
-  const modelSets = useMemo(() => {
-    if (!access || !used3d) return null
-    const blds = model.features.filter((f) => f.kind === 'building' && f.polygon)
-    const zoneAt = (p: XY) => {
-      const b = blds.find((f) => pointInPolygon(p, f.polygon!))
-      return b ? zoneOf(b) : null
-    }
-    return { open: buildModel(access), shells: buildModel(access, { zoneAt }) }
-  }, [access, model, used3d])
+  const volumes = useMemo(() => (access && used3d ? buildModel(access) : null), [access, used3d])
   const walkGraph = useMemo(() => (access ? buildWalkGraph(access) : null), [access])
 
   const [selected, setSelected] = useState<string | null>(null)
   const focusId = state.focus?.targetId ?? null
 
   // ---- which targets
-  const { markers, hallItems, counts, offDots, allOnFloor } = useMemo(() => {
+  const { markers, hallItems, counts, allOnFloor } = useMemo(() => {
     const markers: Marker[] = []
     const hallItems: HallItem[] = []
     const counts: Record<Floor, number> = { 1: 0, 4: 0 }
     /** Everything with a place on each floor, picked or not (for the empty-floor card). */
     const allOnFloor: Record<Floor, number> = { 1: 0, 4: 0 }
-    /** Exact spots on the other floor: quiet dots on its plate when tilted. */
-    const offDots: (OffDot & { floor: Floor })[] = []
     for (const t of dayTargets) {
       const r = resolved.get(t.id)
       if (!r?.xy || r.precision === 'none') continue
@@ -188,10 +180,7 @@ export function MapView({ active }: { active: boolean }) {
       // A target opened from the list is shown even when "My list" would hide it.
       if (listView === 'mine' && !t.picked && t.id !== focusId) continue
       if (!isDone(t)) counts[fl]++
-      if (fl !== floor) {
-        if (r.precision !== 'hall') offDots.push({ id: t.id, xy: r.xy, pri: t.priority, done: isDone(t), floor: fl })
-        continue
-      }
+      if (fl !== floor) continue
       if (r.precision === 'hall') hallItems.push({ t, r })
       else
         markers.push({
@@ -207,7 +196,7 @@ export function MapView({ active }: { active: boolean }) {
     }
     // Paint order: done first, then maybe -> must, so the important ones sit on top.
     markers.sort((a, b) => Number(b.done) - Number(a.done) || b.pri - a.pri)
-    return { markers, hallItems, counts, offDots, allOnFloor }
+    return { markers, hallItems, counts, allOnFloor }
   }, [dayTargets, resolved, listView, floor, model, focusId])
 
   /** Each floor's hall rectangles and their union, to bring a floor into view. */
@@ -469,7 +458,7 @@ export function MapView({ active }: { active: boolean }) {
       const b = boundsOf(r.pts.map((p) => p.xy))
       const w = Math.max(80, b.maxX - b.minX)
       const h = Math.max(80, b.maxY - b.minY)
-      fitBounds({ minX: b.minX - w * 0.06, maxX: b.maxX + w * 0.3, minY: b.minY - h * 0.12, maxY: b.maxY + h * 0.4 }, { padding: 24, t: TILT_3D })
+      fitBounds({ minX: b.minX - w * 0.06, maxX: b.maxX + w * 0.45, minY: b.minY - h * 0.12, maxY: b.maxY + h * 0.4 }, { padding: 24, t: TILT_3D })
     },
     [fitBounds],
   )
@@ -501,7 +490,12 @@ export function MapView({ active }: { active: boolean }) {
   }, [tilted])
   const P = useMemo(() => makeProjector(tilt, s, floor), [tilt, s, floor])
   const stack = useMemo(() => buildStack(model), [model])
-  const geoDraw = useMemo(() => projectGeometry(geometry, P), [geometry, P])
+  /** While a walk is shown, closed halls drop their names: one could sit on the walk's end. */
+  const walking = !!inRoute
+  const geoDraw = useMemo(() => {
+    const g = projectGeometry(geometry, P)
+    return walking ? { ...g, labels: g.labels.filter((l) => l.kind !== 'closed') } : g
+  }, [geometry, P, walking])
   const ctxDraw = useMemo(() => (ctxGeo ? projectContext(ctxGeo, P) : null), [ctxGeo, P])
   const routeDraw = useMemo(() => routeRuns(routePts, P), [routePts, P])
   const floor4M = access?.floor4M ?? 15
@@ -512,11 +506,10 @@ export function MapView({ active }: { active: boolean }) {
     const seg = (i: number) => `M${r1(pts[i - 1]![0])} ${r1(pts[i - 1]![1])}L${r1(pts[i]![0])} ${r1(pts[i]![1])}`
     const legs = inRoute.flights.map((f) => Array.from({ length: f.i1 - f.i0 }, (_, k) => seg(f.i0 + k + 1)).join('')).join('')
     const chips = inRoute.flights.map((f) => ({ n: f.n, kind: f.kind, dir: f.dir, xy: pts[f.i0]! }))
-    return { pts, legs, chips }
-  }, [inRoute, P, floor4M])
-  /** The walk's flights light on the model; every other flight hides while it's shown. */
-  const walkWays = useMemo(() => (inRoute ? new Set(inRoute.flights.flatMap((f) => f.ways)) : null), [inRoute])
-  const offDraw = useMemo(() => (tilted ? offDots.map((d) => ({ ...d, xy: P.pt(d.xy, d.floor) })) : []), [tilted, offDots, P])
+    // Where the way is above the street, its own deck shows under it.
+    const deck = tilted ? inRoute.pts.map((p, i) => (i && Math.max(p.z, inRoute.pts[i - 1]!.z) > 0.5 ? seg(i) : '')).join('') : ''
+    return { pts, deck, legs, chips }
+  }, [inRoute, P, floor4M, tilted])
   const selInAll = selected ? markers.find((m) => m.id === selected) : undefined
   const baseMarkers = useMemo(() => (compact ? (selInAll ? [selInAll] : []) : markers), [compact, markers, selInAll])
 
@@ -563,10 +556,14 @@ export function MapView({ active }: { active: boolean }) {
   const floorBlocksDraw = useMemo(() => (P.flat ? floorBlocks : floorBlocks.map((l) => ({ ...l, at: P.pt(l.at) }))), [floorBlocks, P])
 
   // Block letters, at most one per wall side: drop a letter within 40 px of the same block's.
-  const shownBlocks = useMemo(
-    () => (s > Z.blocks ? [] : dedupeNear(floorBlocksDraw.map((l) => ({ ...l, group: l.key.replace(/-\d+$/, '') })), s, 40)),
-    [floorBlocksDraw, s],
-  )
+  // A wall letter under a marker goes too (its wall has others); an island's one letter stays.
+  const shownBlocks = useMemo(() => {
+    if (s > Z.blocks) return []
+    const clear = floorBlocksDraw.filter(
+      (l) => !WALL_LETTER.test(l.key) || !markersDraw.some((m) => Math.hypot(m.xy[0] - l.at[0], m.xy[1] - l.at[1]) < 15 * s),
+    )
+    return thinSigns(dedupeNear(clear.map((l) => ({ ...l, group: l.key.replace(WALL_LETTER, '') })), s, 40), s, 23)
+  }, [floorBlocksDraw, markersDraw, s])
   useEffect(() => {
     markersRef.current = shownMarkers
     badgesRef.current = shownBadges
@@ -891,7 +888,7 @@ export function MapView({ active }: { active: boolean }) {
 
   // Hall count pills: beside their hall name, moved to another side when that collides
   // (E3 and the approximate E8 at whole-venue zoom) or would leave the screen. A pilled
-  // hall drops its use caption (the hall tint still says Corporate / Cosplay).
+  // hall drops its use caption (Cosplay's tint still says it; Corporate keeps its caption).
   const pilled = useMemo(() => new Set(badgesDraw.map((b) => anchorKey(b.at))), [badgesDraw])
   const pillItems = useMemo(() => badgesDraw.map((b) => ({ key: b.key, at: b.at, name: b.name, approx: b.approx, w: pillW(b) })), [badgesDraw])
   // Marker names also keep clear of the hall stamps (mid zoom) and the zone chip.
@@ -966,7 +963,7 @@ export function MapView({ active }: { active: boolean }) {
             <circle cx={0.5} cy={0.5} r={0.5} />
           </clipPath>
         </defs>
-        {/* Painter's order: the ground (1F) plane, 1F walls, then 4F floating above.
+        {/* Painter's order: the ground (1F) plane, 1F walls, then 4F (only while viewing it, D30).
             One stable group whether tilted or flat: toggling tilt must not remount the
             paths under a finger (iOS then sends that touch's pointerup to a detached
             node and the gesture loses it). Decorative layers take no touches at all
@@ -978,15 +975,10 @@ export function MapView({ active }: { active: boolean }) {
         </g>
         {tilted ? (
           <g className="mv-deco">
-            {/* The 3D model stands on the street, behind the halls' trays and plates (it's north of them).
-                Zoomed out to the whole venue the halls close into buildings too: the model of Big Sight. */}
-            {modelSets && <ModelLayer items={zoneMode ? modelSets.shells : modelSets.open} P={P} floor4M={floor4M} off={floor !== 1 && !zoneMode} walkWays={walkWays} stairs={!zoneMode && s <= Z.stairs} />}
-            {!(zoneMode && modelSets) && (
-              <>
-                <LowerWalls stack={stack} P={P} off={floor !== 1} />
-                <UpperFloor stack={stack} geo={geometry} islands={islands} P={P} off={floor !== 4} />
-              </>
-            )}
+            {/* The tower and the other buildings stand on the street, behind the halls' trays and plates (it's north of them). */}
+            {volumes && <ModelLayer items={volumes} P={P} floor4M={floor4M} />}
+            <LowerWalls stack={stack} P={P} off={floor !== 1} />
+            {floor === 4 && <UpperFloor stack={stack} geo={geometry} islands={islands} P={P} />}
           </g>
         ) : (
           <g className="mv-deco">
@@ -1005,13 +997,12 @@ export function MapView({ active }: { active: boolean }) {
         <LabelLayer geo={geoDraw} floor={floor} s={s} pilled={pilled} pillBoxes={pillBoxes} />
         {ctxDraw && ctxPlaced && <ContextLabelLayer geo={ctxDraw} placed={ctxPlaced} s={s} showEntrances={s <= Z.entrances} walkable={walkable} />}
         <BlockLabelLayer labels={shownBlocks} s={s} />
-        {tilted && !compact && <OffFloorDots dots={offDraw} s={s} />}
-        {tilted && routeDraw.off.length > 0 && <RouteLine segments={routeDraw.off} s={s} faint />}
+        {tilted && floor === 4 && routeDraw.off.length > 0 && <RouteLine segments={routeDraw.off} s={s} faint />}
         {routeDraw.on.length > 0 && <RouteLine segments={routeDraw.on} s={s} />}
-        {walkDraw && <WalkLine pts={walkDraw.pts} legs={walkDraw.legs} chips={walkDraw.chips} s={s} />}
-        {/* Zoomed far out the zone stamps say enough; the tags would sit on them. */}
-        {tilted && !zoneMode && <FloorTags stack={stack} P={P} current={floor} avoid={tagAvoid} />}
+        {walkDraw && <WalkLine pts={walkDraw.pts} deck={walkDraw.deck} legs={walkDraw.legs} chips={walkDraw.chips} s={s} />}
         <TargetLayer markers={markersDraw} badges={badgesDraw} pillAt={pillAt} s={s} selected={selected} onMarker={onMarker} onBadge={onBadge} />
+        {/* Zoomed far out the zone stamps say enough; the tags would sit on them. Above the markers, so a dot can't take a tag's tap. */}
+        {tilted && floor === 1 && !zoneMode && <FloorTags stack={stack} P={P} avoid={tagAvoid} />}
         {showNames && <NameLayer markers={markersDraw} s={s} selected={selected} blocks={shownBlocks} reserved={nameReserved} />}
         {state.friends.map((f) => (
           <FriendPin
@@ -1105,7 +1096,7 @@ export function MapView({ active }: { active: boolean }) {
               showToast({ text: 'Tip: drag up or down with two fingers to tilt the map.' })
             }
           }}
-          aria-label={tilted ? 'Showing 3D. Switch to the flat map (2D)' : 'Showing 2D. Switch to 3D: 4F stacked above 1F'}
+          aria-label={tilted ? 'Showing 3D. Switch to the flat map (2D)' : 'Showing 2D. Switch to 3D'}
         >
           {/* Shows the mode you're in (owner's call): flat map "2D", tilted "3D". */}
           {tilted ? '3D' : '2D'}

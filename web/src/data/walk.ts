@@ -63,7 +63,7 @@ export type WalkFlight = {
   /** Indices into `pts`: where the walker steps on, and off. */
   i0: number
   i1: number
-  /** The access-file ways it uses (to light them on the 3D model). */
+  /** The access-file ways it uses. */
   ways: number[]
 }
 export type WalkRoute = {

@@ -4,6 +4,7 @@ import { boundsOf, uvToXY, type Bounds } from '../../data/geo'
 import type { LayoutFile, XY } from '../../data/schemas'
 import { labelPoint, type Floor, type HallInfo, type VenueModel } from '../../data/venueModel'
 import { hallName } from '../../ui/format'
+import { rowInk, type RowInk } from './rowInk'
 import { zoneOf, type Zone } from './zone'
 
 export type Shape = { id: string; d: string; zone: Zone | null }
@@ -125,8 +126,8 @@ export function buildGeometry(model: VenueModel): Geometry {
 
 /** A filled bar (one run of spaces) as a rotated rect, in metres. */
 export type Bar = { x: number; y: number; w: number; h: number; angle: number; cx: number; cy: number }
-export type Island = { key: string; floor: Floor; bars: Bar[] }
-export type BlockLabel = { key: string; floor: Floor; text: string; at: XY }
+export type Island = { key: string; floor: Floor; ink: RowInk; bars: Bar[] }
+export type BlockLabel = { key: string; floor: Floor; text: string; ink: RowInk; at: XY }
 export type Islands = { islands: Island[]; labels: BlockLabel[] }
 
 /** Back-to-back desks are ~1.8 m deep plus chairs' edge: draw islands 2.2 m wide. */
@@ -215,11 +216,12 @@ export function buildIslands(layout: LayoutFile | null, model: VenueModel): Isla
       const cy = o[1] + d[1] * t + n[1] * off
       bars.push({ x: r1(cx - L / 2), y: r1(cy - W / 2), w: r1(L), h: W, angle: r1(angleAt(i)), cx: r1(cx), cy: r1(cy) })
     }
-    islands.push({ key: `${b.hall}-${b.block}`, floor: hall.floor, bars })
+    const ink = rowInk(b.block)
+    islands.push({ key: `${b.hall}-${b.block}`, floor: hall.floor, ink, bars })
     const centre: XY = [mids.reduce((s, m) => s + m[0], 0) / mids.length, mids.reduce((s, m) => s + m[1], 0) / mids.length]
     const near = mids.some((m) => Math.hypot(m[0] - centre[0], m[1] - centre[1]) < 15)
-    if (near) labels.push({ key: `${b.hall}-${b.block}`, floor: hall.floor, text: b.block, at: centre })
-    else mids.forEach((m, i) => labels.push({ key: `${b.hall}-${b.block}-${i}`, floor: hall.floor, text: b.block, at: m }))
+    if (near) labels.push({ key: `${b.hall}-${b.block}`, floor: hall.floor, text: b.block, ink, at: centre })
+    else mids.forEach((m, i) => labels.push({ key: `${b.hall}-${b.block}-${i}`, floor: hall.floor, text: b.block, ink, at: m }))
   }
   // Corporate booths (P2.0c): one rotated rectangle each, inset a little so
   // neighbouring booths read as separate stands.
@@ -234,6 +236,7 @@ export function buildIslands(layout: LayoutFile | null, model: VenueModel): Isla
     islands.push({
       key: `booth-${bo.no}`,
       floor: hall.floor,
+      ink: 'booth',
       bars: [{ x: r1(cx - bw / 2), y: r1(cy - bh / 2), w: r1(bw), h: r1(bh), angle: Math.round(frame.angleDeg * 10) / 10, cx: r1(cx), cy: r1(cy) }],
     })
   }
